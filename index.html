@@ -8030,9 +8030,63 @@ html.is-reduced-motion *::after{
         REDACTED WORK PRODUCT DECK, MINIMAL CENTERED DOCK
    ===================================================================== */
 
-/* Hide redundant 3-version prototype review bars & inconsistent per-page sub-rails */
-html.sbar-off{--sbar:0px!important}
-html.sbar-off #variantBar,html.sbar-off #sbarShow{display:none!important}
+/* Always retire old agent-copy/variant review bar; replace with sleek real-viewport Resolution Bar (#resBar) */
+#variantBar,#sbarShow{display:none!important}
+:root{--sbar:32px!important}
+html.in-studio,html.resbar-off{--sbar:0px!important}
+html:not(.in-studio):not(.resbar-off) #rig{top:32px!important}
+@media (max-width:839px){
+  html:not(.in-studio):not(.resbar-off) body{padding-top:32px!important}
+  #s0{order:1!important}#sServices{order:2!important}#s1{order:3!important}#s2{order:4!important}#s3{order:5!important}#s4{order:6!important}#s5{order:7!important}#s6{order:8!important}#sWhyProof{order:9!important}#sConv{order:10!important}#sArgus{order:11!important}#s7{order:12!important}#s8{order:13!important}#recess{order:14!important}#s10{order:15!important}#sCoin{order:16!important}#sOlympus{order:17!important}
+}
+#resBar{
+  position:fixed;left:0;right:0;top:0;height:32px;z-index:9200;
+  display:flex;align-items:center;gap:6px;padding:0 12px;
+  background:#090D14;border-bottom:1px solid rgba(206,222,240,.20);
+  color:#DCE6F2;font:600 9.6px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;
+  overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+}
+html.in-studio #resBar,html.resbar-off #resBar{display:none!important}
+#resBar .rb-brand{color:#C2A87C;font-weight:700;letter-spacing:.13em;margin-right:2px;flex:none}
+#resBar .rb-sep{width:1px;height:14px;background:rgba(206,222,240,.18);flex:none}
+#resBar .rb-pills{display:inline-flex;align-items:center;gap:3px;flex:none}
+#resBar button{
+  height:22px;padding:0 8px;border-radius:2px;cursor:pointer;flex:none;
+  background:rgba(255,255,255,.05);border:1px solid rgba(206,222,240,.18);
+  color:#C8D5E4;font:700 9px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;
+  transition:background .14s ease,color .14s ease,border-color .14s ease;
+}
+#resBar button:hover,#resBar button:focus-visible{
+  background:rgba(255,255,255,.12);border-color:rgba(116,194,255,.65);color:#FFFFFF;outline:none;
+}
+#resBar button[aria-pressed="true"]{
+  background:#F2F5FA;border-color:#FFFFFF;color:#0E1622;
+}
+#resBar .rb-right{margin-left:auto;display:inline-flex;align-items:center;gap:8px;flex:none}
+#resBar .rb-meta{
+  font:500 9.2px/1 ui-monospace,Consolas,monospace;letter-spacing:.02em;text-transform:none;
+  color:#9BB1C8;font-variant-numeric:tabular-nums;
+}
+#resShowBtn{
+  position:fixed;top:6px;right:10px;z-index:9200;display:none;
+  height:24px;padding:0 9px;border-radius:2px;cursor:pointer;
+  background:rgba(9,13,20,.88);border:1px solid rgba(206,222,240,.30);
+  color:#E6EEF6;font:700 8.6px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:0 4px 12px rgba(0,0,0,.45);
+}
+#resShowBtn:hover{border-color:#74C2FF;color:#FFFFFF}
+html.resbar-off:not(.in-studio) #resShowBtn{display:inline-flex;align-items:center;gap:4px}
+/* Isolated real-viewport simulator stage (triggers genuine CSS @media queries & JS innerWidth!) */
+#resStage{
+  position:fixed;left:0;right:0;top:32px;bottom:0;z-index:9100;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,#141C29 0%,#05070B 72%);
+  display:flex;align-items:center;justify-content:center;overflow:auto;padding:16px;
+}
+#resStage[hidden]{display:none!important}
+#resStage.is-actual{align-items:flex-start;justify-content:safe center}
+#resScaleBox{position:relative;flex:none;box-shadow:0 28px 80px rgba(0,0,0,.85),0 0 0 1px rgba(210,224,240,.28);border-radius:3px;overflow:hidden;background:#080C12}
+#resFrame{display:block;border:0;transform-origin:0 0;background:#080C12}
+html.res-framed #dock,html.res-framed #dockJumpMenu,html.res-framed #whyMenu,html.res-framed #svcMenu,html.res-framed #teamMenu{display:none!important}
 #s6 .why-vars,.svc-rail,#tscmSvcRail{display:none!important}
 
 /* True horizontal centering of the 5 equidistant marble ribbon tabs */
@@ -8516,6 +8570,29 @@ html.nav-compact #ent .aud-sw{display:none!important}
 </head>
 <body>
 <script>try{if(window.self!==window.top)document.documentElement.classList.add("in-studio")}catch(e){document.documentElement.classList.add("in-studio")}</script>
+<div id="resBar" role="region" aria-label="Monitor resolution viewport previewer">
+  <span class="rb-brand">Viewport</span>
+  <span class="rb-sep" aria-hidden="true"></span>
+  <span class="rb-pills" id="rbPills" role="group" aria-label="Common monitor and device resolutions">
+    <button type="button" data-res="full" aria-pressed="true" title="Native full browser window">Full</button>
+    <button type="button" data-res="2560x1440" aria-pressed="false" title="QHD 27-inch Desktop (2560 × 1440)">2560×1440</button>
+    <button type="button" data-res="1920x1080" aria-pressed="false" title="Full HD Desktop (1920 × 1080)">1920×1080</button>
+    <button type="button" data-res="1440x900" aria-pressed="false" title="MacBook / Laptop (1440 × 900)">1440×900</button>
+    <button type="button" data-res="1366x768" aria-pressed="false" title="Standard Office Laptop (1366 × 768)">1366×768</button>
+    <button type="button" data-res="1280x720" aria-pressed="false" title="Compact Laptop / HD (1280 × 720)">1280×720</button>
+    <button type="button" data-res="1024x768" aria-pressed="false" title="Tablet / Compact Nav (1024 × 768)">1024×768</button>
+    <button type="button" data-res="390x844" aria-pressed="false" title="Mobile Phone (390 × 844)">390×844</button>
+  </span>
+  <span class="rb-right">
+    <span class="rb-meta" id="rbMeta">Native</span>
+    <button type="button" id="rbFitBtn" aria-pressed="true" hidden title="Toggle auto-fit scale versus 1:1 scrollable pixels">Fit</button>
+    <button type="button" id="rbHideBtn" title="Hide viewport resolution bar">Hide</button>
+  </span>
+</div>
+<button type="button" id="resShowBtn" title="Show resolution preview bar">Viewport ▾</button>
+<div id="resStage" hidden aria-label="Simulated screen resolution frame">
+  <div id="resScaleBox"><iframe id="resFrame" title="Atlas Forensics resolution preview"></iframe></div>
+</div>
 <div id="variantBar" role="region" aria-label="Prototype per-page variant selector">
   <span class="vb-brand">Atlas Review</span>
   <span class="vb-page" id="vbPage">Home</span>
@@ -14820,6 +14897,95 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
   };
   window.__setAudience=function(m){setAudience(m,true);return root.getAttribute("data-audience")};
   setAudience(readAudCookie(),true);
+})();
+
+/* ── v30 · Real-Viewport Monitor Resolution Switcher (#resBar + #resStage iframe) ── */
+(function initResolutionBar(){
+  if(root.classList.contains("in-studio"))return;
+  var bar=$("#resBar"),stage=$("#resStage"),box=$("#resScaleBox"),frame=$("#resFrame");
+  var meta=$("#rbMeta"),fitBtn=$("#rbFitBtn"),hideBtn=$("#rbHideBtn"),showBtn=$("#resShowBtn");
+  if(!bar||!stage||!box||!frame)return;
+  var activePreset="full",fitMode=true,targetW=0,targetH=0;
+
+  function updateFrameScale(){
+    if(activePreset==="full"){
+      if(meta)meta.textContent="Native · "+window.innerWidth+" × "+window.innerHeight;
+      return;
+    }
+    var availW=Math.max(240,window.innerWidth-32);
+    var availH=Math.max(240,window.innerHeight-32-32);
+    var sc=fitMode?Math.min(1,availW/targetW,availH/targetH):1;
+    frame.style.width=targetW+"px";
+    frame.style.height=targetH+"px";
+    frame.style.transform=(sc<0.999)?("scale("+sc.toFixed(4)+")"):"none";
+    box.style.width=Math.round(targetW*sc)+"px";
+    box.style.height=Math.round(targetH*sc)+"px";
+    stage.classList.toggle("is-actual",!fitMode);
+    if(meta){
+      var pct=Math.round(sc*100);
+      meta.textContent=targetW+" × "+targetH+(pct<100?(" · fit "+pct+"%"):" · 1:1");
+    }
+  }
+  function setPreset(key){
+    activePreset=key||"full";
+    $$("#rbPills button").forEach(function(b){
+      b.setAttribute("aria-pressed",b.getAttribute("data-res")===activePreset?"true":"false");
+    });
+    if(activePreset==="full"){
+      var syncH="";
+      try{if(frame.contentWindow&&frame.contentWindow.location.hash)syncH=frame.contentWindow.location.hash}catch(e){}
+      stage.hidden=true;
+      root.classList.remove("res-framed");
+      frame.removeAttribute("src");
+      if(fitBtn)fitBtn.hidden=true;
+      if(syncH&&syncH!==location.hash)applyHashRoute(syncH,true);
+      updateFrameScale();
+      onResize();
+      return;
+    }
+    var parts=activePreset.split("x");
+    targetW=parseInt(parts[0],10)||1440;
+    targetH=parseInt(parts[1],10)||900;
+    var curH=location.hash||"#home";
+    try{if(!stage.hidden&&frame.contentWindow&&frame.contentWindow.location.hash)curH=frame.contentWindow.location.hash}catch(e){}
+    if(typeof closeWhyMenu==="function")closeWhyMenu(false);
+    if(typeof closeSvcMenu==="function")closeSvcMenu(false);
+    if(typeof closeTeamMenu==="function")closeTeamMenu(false);
+    if(typeof closeDockJump==="function")closeDockJump(false);
+    stage.hidden=false;
+    root.classList.add("res-framed");
+    if(fitBtn){fitBtn.hidden=false;fitBtn.setAttribute("aria-pressed",fitMode?"true":"false");fitBtn.textContent=fitMode?"Fit":"1:1"}
+    updateFrameScale();
+    var baseUrl=location.href.split("#")[0];
+    var targetUrl=baseUrl+(baseUrl.indexOf("?")>=0?"&":"?")+"resframe=1"+curH;
+    if(!frame.getAttribute("src"))frame.src=targetUrl;
+    else{
+      try{frame.contentWindow.dispatchEvent(new Event("resize"))}catch(e){}
+    }
+  }
+  bar.addEventListener("click",function(e){
+    var b=e.target.closest("[data-res]");
+    if(b){setPreset(b.getAttribute("data-res"));return}
+  });
+  if(fitBtn)fitBtn.addEventListener("click",function(){
+    fitMode=!fitMode;
+    fitBtn.setAttribute("aria-pressed",fitMode?"true":"false");
+    fitBtn.textContent=fitMode?"Fit":"1:1";
+    updateFrameScale();
+  });
+  if(hideBtn)hideBtn.addEventListener("click",function(){
+    if(activePreset!=="full")setPreset("full");
+    root.classList.add("resbar-off");
+    onResize();
+  });
+  if(showBtn)showBtn.addEventListener("click",function(){
+    root.classList.remove("resbar-off");
+    updateFrameScale();
+    onResize();
+  });
+  window.addEventListener("resize",updateFrameScale);
+  updateFrameScale();
+  window.__setResPreset=function(k){setPreset(k);return {preset:activePreset,w:targetW,h:targetH,framed:root.classList.contains("res-framed")}};
 })();
 
 /* test hook (read-only + QA helpers): exposes camera, colorway & layout variation state */
