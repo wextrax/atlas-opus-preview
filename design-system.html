@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en" data-stone="carrara">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230B1018'/%3E%3Cpath d='M16 5 26 26h-4l-6-13-6 13H6z' fill='%23fff'/%3E%3Ccircle cx='16' cy='21' r='4' fill='none' stroke='%23008CFF' stroke-width='2'/%3E%3C/svg%3E">
+<title>Atlas Forensics · Universal Design Language &amp; Button Grab Bag</title>
+<style>
+:root{
+  --display:"Cera PRO Modern","Dubai","Segoe UI Variable Display","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --serif:"Segoe UI Variable Text","Dubai","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --sans:"Segoe UI Variable Small","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+
+  --blue:#008CFF;
+  --blue-ink:#0075CC;
+  --blue-hi:#74C2FF;
+  --brass:#C2A87C;
+  --brass-soft:#F0DEC0;
+  --amber:#E8B949;
+  --ok:#38B889;
+  --alert:#E05A6B;
+
+  --stone-ink:#111722;
+  --stone-ink2:#425062;
+  --alab:#E6ECF4;
+  --alab2:#F4F7FB;
+  --bg:#080C12;
+  --bg-card:#0D131D;
+
+  --carrara:url(assets/marble-carrara-white.jpg);
+  --carrara-v:url(assets/marble-carrara-veined.jpg);
+  --obsidian:url(assets/obsidian-honed-real.jpg);
+
+  --marble-btn-bg:linear-gradient(180deg,rgba(255,255,255,.46) 0%,rgba(232,237,245,.20) 54%,rgba(196,206,220,.32) 100%),var(--carrara);
+  --marble-btn-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 1px 0 0 rgba(255,255,255,.55),
+    inset 0 -2px 0 rgba(20,28,40,.18),
+    0 3px 0 #9FA9B6,
+    0 10px 24px rgba(0,0,0,.52);
+  --marble-btn-hover:
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -2px 0 rgba(20,28,40,.22),
+    0 4px 0 #B2BCC9,
+    0 15px 30px rgba(0,0,0,.64);
+  --marble-btn-press:
+    inset 0 3px 8px rgba(10,14,20,.48),
+    inset 0 1px 2px rgba(10,14,20,.38),
+    inset 0 -1px 0 rgba(255,255,255,.78),
+    0 1px 0 rgba(255,255,255,.18);
+}
+html[data-stone="pentelic"]{
+  --carrara:url(assets/marble-pentelic-soft.jpg);
+  --carrara-v:url(assets/marble-pentelic-soft-veined.jpg);
+  --stone-ink:#1C1C1B;
+  --stone-ink2:#4E4C47;
+  --alab:#E2DFD9;
+  --alab2:#F1EEE8;
+  --marble-btn-bg:linear-gradient(180deg,rgba(236,232,226,.36) 0%,rgba(216,212,205,.20) 55%,rgba(184,179,171,.32) 100%),var(--carrara);
+  --marble-btn-shadow:
+    inset 0 1px 0 rgba(247,244,239,.88),
+    inset 1px 0 0 rgba(244,241,236,.46),
+    inset 0 -2px 0 rgba(28,26,22,.22),
+    0 3px 0 #9D9890,
+    0 10px 24px rgba(0,0,0,.56);
+}
+html.is-static *,html.is-static *::before,html.is-static *::after{
+  transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:radial-gradient(ellipse 80% 40% at 50% 0%,#121A27 0%,#080C12 62%);
+  color:#E6EEF6;font:400 15px/1.55 var(--serif);padding-bottom:84px;
+}
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:linear-gradient(180deg,rgba(242,246,251,.84),rgba(220,228,238,.80)),var(--carrara-v) center/cover;
+  border-bottom:2px solid #0075CC;box-shadow:0 12px 32px rgba(0,0,0,.58);
+  color:var(--stone-ink);
+}
+.topbar-in{
+  max-width:1240px;margin:0 auto;padding:12px 24px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+}
+.tb-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--stone-ink)}
+.tb-brand b{font:700 14px/1.1 var(--display);letter-spacing:.12em;text-transform:uppercase}
+.tb-brand small{display:block;font:600 9.5px/1.1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--stone-ink2);margin-top:2px}
+.tb-ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.era-sw{display:inline-flex;border:1px solid rgba(14,20,30,.28);border-radius:2px;overflow:hidden;background:rgba(255,255,255,.5)}
+.era-sw button{
+  height:32px;padding:0 11px;border:0;background:transparent;color:var(--stone-ink);cursor:pointer;
+  font:700 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+}
+.era-sw button[aria-pressed="true"]{background:#121822;color:#FFFFFF}
+.tb-back{
+  display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:2px;
+  text-decoration:none;background:#121822;color:#FFFFFF;border:1px solid #090D14;
+  font:700 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+}
+.tb-back:hover{background:#0075CC;border-color:#0075CC}
+
+main{max-width:1240px;margin:0 auto;padding:34px 24px 0}
+.hero-hd{padding-bottom:26px;border-bottom:1px solid rgba(206,222,240,.16);margin-bottom:30px}
+.kick{font:700 10.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+h1{margin:8px 0 8px;font:500 clamp(28px,3.2vw,42px)/1.12 var(--display);letter-spacing:-.018em;color:#FFFFFF}
+.hero-hd p{margin:0;max-width:74ch;font:400 16px/1.58 var(--serif);color:#BAC8D8}
+.jump-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.jump-pills a{
+  padding:6px 11px;border-radius:2px;text-decoration:none;
+  background:rgba(255,255,255,.06);border:1px solid rgba(206,222,240,.20);color:#DCE7F4;
+  font:700 9.6px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+}
+.jump-pills a:hover{border-color:var(--blue-hi);background:rgba(0,140,255,.18);color:#FFFFFF}
+
+section.ds-sec{margin-bottom:44px;scroll-margin-top:78px}
+.sec-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.sec-hd h2{margin:4px 0 0;font:500 clamp(22px,2vw,29px)/1.15 var(--display);color:#FFFFFF}
+.sec-hd p{margin:3px 0 0;font:400 13.5px/1.45 var(--serif);color:#9EB0C4;max-width:68ch}
+
+.stage-marble{
+  padding:22px;border-radius:3px;
+  background:linear-gradient(180deg,rgba(238,243,249,.72),rgba(214,222,233,.72)),var(--carrara-v) center/cover;
+  border:1px solid rgba(255,255,255,.55);color:var(--stone-ink);
+  box-shadow:0 16px 38px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.stage-dark{
+  padding:22px;border-radius:3px;
+  background:linear-gradient(180deg,rgba(14,20,30,.92),rgba(7,10,16,.98)),var(--obsidian) center/cover;
+  border:1px solid rgba(206,222,240,.20);
+  box-shadow:0 18px 40px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:960px){.grid-2,.grid-3,.grid-4,.grid-5{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.grid-2,.grid-3,.grid-4,.grid-5{grid-template-columns:1fr}}
+
+/* ── Canonical Grab-Bag Buttons ── */
+/* 1. Ribbon Marble Key (from #ent .nav > li > a) */
+.a-btn-ribbon{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:44px;padding:0 16px;border-radius:2px;cursor:pointer;
+  background-image:var(--marble-btn-bg);background-size:100% 100%,240% auto;
+  border:1px solid rgba(255,255,255,.72);color:var(--stone-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 1px 2px rgba(8,14,24,.18);
+  font:700 11px/1.12 var(--sans);letter-spacing:.07em;text-transform:uppercase;
+  transition:transform .14s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease;
+}
+.a-btn-ribbon:hover,.a-btn-ribbon.st-hover{
+  transform:translateY(-1px);border-color:#0075CC;
+  box-shadow:inset 0 1px 0 #FFFFFF,0 4px 12px rgba(8,16,28,.24);
+}
+.a-btn-ribbon:focus-visible,.a-btn-ribbon.st-focus{
+  outline:2px solid #008CFF;outline-offset:2px;
+}
+.a-btn-ribbon:active,.a-btn-ribbon.st-press,.a-btn-ribbon[aria-current="page"]{
+  transform:translateY(1px);
+  box-shadow:var(--marble-btn-press);
+  border-color:rgba(16,24,36,.34);
+  background-image:linear-gradient(180deg,rgba(14,22,34,.14),rgba(255,255,255,.22)),var(--carrara);
+}
+.a-btn-ribbon:disabled,.a-btn-ribbon.st-disabled{
+  opacity:.42;cursor:not-allowed;transform:none;box-shadow:none;
+}
+.a-chev{width:9px;height:9px;stroke:currentColor;stroke-width:2.2;fill:none;opacity:.68;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
+.a-btn-ribbon:hover .a-chev,.a-btn-ribbon.st-hover .a-chev{transform:rotate(180deg);opacity:1}
+
+/* 2. Obsidian Inset Keywell CTA (from #ent .keywell .key — Retain Atlas) */
+.a-keywell{
+  display:inline-flex;padding:3px;border-radius:3px;
+  background:linear-gradient(180deg,rgba(8,12,18,.38),rgba(255,255,255,.72));
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.45);
+}
+.a-btn-key{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:40px;padding:0 20px;border-radius:2px;cursor:pointer;
+  background:linear-gradient(180deg,#1B2330 0%,#0B1018 65%,#06080D 100%),var(--obsidian) center/cover;
+  border:1px solid rgba(255,255,255,.18);color:#FFFFFF;
+  font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 3px 10px rgba(0,0,0,.55);
+  transition:transform .12s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.a-btn-key:hover,.a-btn-key.st-hover{border-color:var(--blue-hi);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 0 1px rgba(0,140,255,.35),0 6px 16px rgba(0,0,0,.65)}
+.a-btn-key:active,.a-btn-key.st-press{transform:translateY(1px);box-shadow:inset 0 3px 8px rgba(0,0,0,.85)}
+.a-btn-key:focus-visible,.a-btn-key.st-focus{outline:2px solid var(--blue);outline-offset:2px}
+.a-btn-key:disabled{opacity:.38;cursor:not-allowed}
+
+/* 3. Front-Page Hero Primary CTA */
+.a-btn-hero-pri{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  height:48px;padding:0 24px;border-radius:2px;cursor:pointer;
+  background:linear-gradient(180deg,#0A84E3 0%,#0068B8 100%);
+  border:1px solid #5EB8FF;color:#FFFFFF;
+  font:700 11.5px/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 10px 26px rgba(0,117,204,.42);
+  transition:transform .14s ease,filter .16s ease,box-shadow .16s ease;
+}
+.a-btn-hero-pri:hover,.a-btn-hero-pri.st-hover{transform:translateY(-1px);filter:brightness(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 30px rgba(0,140,255,.52)}
+.a-btn-hero-pri:active,.a-btn-hero-pri.st-press{transform:translateY(1px);filter:brightness(.94);box-shadow:inset 0 3px 8px rgba(0,22,48,.55)}
+.a-btn-hero-pri:focus-visible,.a-btn-hero-pri.st-focus{outline:2px solid #FFFFFF;outline-offset:2px}
+
+/* 4. Front-Page Hero Glass/Obsidian Secondary CTA */
+.a-btn-hero-sec{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  height:48px;padding:0 24px;border-radius:2px;cursor:pointer;
+  background:rgba(10,15,24,.74);border:1px solid rgba(216,228,242,.38);color:#F4F8FC;
+  font:700 11.5px/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 24px rgba(0,0,0,.48);
+  transition:transform .14s ease,background .16s ease,border-color .16s ease;
+}
+.a-btn-hero-sec:hover,.a-btn-hero-sec.st-hover{background:rgba(0,140,255,.18);border-color:var(--blue-hi);transform:translateY(-1px)}
+.a-btn-hero-sec:active,.a-btn-hero-sec.st-press{transform:translateY(1px);background:rgba(0,117,204,.28)}
+.a-btn-hero-sec:focus-visible,.a-btn-hero-sec.st-focus{outline:2px solid var(--blue);outline-offset:2px}
+
+/* 5. Raised Carved Marble Card Button (.m-btn) */
+.a-btn-slab{
+  position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:13px 15px;border-radius:2px;cursor:pointer;
+  background-color:#D8DFE8;background-image:var(--marble-btn-bg);
+  background-size:100% 100%,245% auto;background-repeat:no-repeat;
+  border:1px solid rgba(255,255,255,.68);box-shadow:var(--marble-btn-shadow);
+  color:var(--stone-ink);transition:transform .15s ease,box-shadow .16s ease;
+}
+.a-btn-slab:hover{transform:translateY(-2px);box-shadow:var(--marble-btn-hover)}
+.a-btn-slab:active{transform:translateY(1px);box-shadow:var(--marble-btn-press)}
+.a-btn-slab:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.a-btn-slab .ic{
+  width:34px;height:34px;border-radius:2px;flex:none;display:grid;place-items:center;
+  background:var(--obsidian) center/cover;color:#EDF2F8;font:700 12px/1 var(--sans);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.72);
+}
+.a-btn-slab b{display:block;font:700 13px/1.2 var(--sans);color:var(--stone-ink);text-shadow:0 1px 0 rgba(255,255,255,.68)}
+.a-btn-slab small{display:block;margin-top:2px;font:400 11.8px/1.3 var(--serif);color:var(--stone-ink2)}
+
+/* 6. Waiting (Matrix electric-blue scan) & Error states */
+.a-btn-wait{position:relative;overflow:hidden;pointer-events:none;opacity:.92}
+.a-btn-wait::after{
+  content:"";position:absolute;left:-40%;right:auto;bottom:0;height:2.5px;width:42%;
+  background:linear-gradient(90deg,transparent,#008CFF,#9AD6FF,transparent);
+  animation:atlasScan 1.15s linear infinite;
+}
+@keyframes atlasScan{from{left:-42%}to{left:104%}}
+.a-btn-err{
+  border-color:#E05A6B!important;background:rgba(224,90,107,.16)!important;color:#FFD3D9!important;
+}
+
+/* 7. Grab Bag / State Cards */
+.gb-card{
+  display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:3px;
+  background:rgba(16,23,35,.82);border:1px solid rgba(206,222,240,.16);
+}
+.gb-card .lbl{font:700 9px/1.1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--brass)}
+.gb-card .desc{font:400 12px/1.4 var(--sans);color:#A8B8CA;margin:0}
+.gb-card code{
+  display:block;padding:6px 8px;border-radius:2px;background:#070A10;border:1px solid rgba(206,222,240,.14);
+  font:500 10.6px/1.35 var(--mono);color:#9AD3FF;overflow-x:auto;
+}
+.copy-btn{
+  align-self:flex-start;margin-top:auto;height:26px;padding:0 10px;border-radius:2px;cursor:pointer;
+  background:rgba(255,255,255,.08);border:1px solid rgba(206,222,240,.24);color:#E6EEF6;
+  font:700 9px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+}
+.copy-btn:hover{border-color:var(--blue-hi);background:rgba(0,140,255,.22)}
+
+/* Cut-stone variance comparison */
+.stone-tile{
+  height:92px;border-radius:2px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;
+  border:1px solid rgba(255,255,255,.68);color:var(--stone-ink);box-shadow:var(--marble-btn-shadow);
+  background-image:linear-gradient(180deg,rgba(255,255,255,.18),rgba(205,214,226,.18)),var(--carrara-v);
+  background-repeat:no-repeat;
+}
+.stone-tile.is-stamped{background-size:100% 100%,cover;background-position:0 0,center center}
+.stone-tile.is-cut{background-size:100% 100%,260% auto}
+.stone-tile.is-cut[data-slot="1"]{background-position:0 0,10% 16%;filter:brightness(1.01)}
+.stone-tile.is-cut[data-slot="2"]{background-position:0 0,86% 68%;filter:brightness(.982) contrast(1.03)}
+.stone-tile.is-cut[data-slot="3"]{background-position:0 0,38% 88%;filter:brightness(1.02) contrast(.99)}
+.stone-tile.is-cut[data-slot="4"]{background-position:0 0,72% 20%;filter:brightness(.99) contrast(1.025)}
+.stone-tile span{font:700 8.8px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.78);padding:2px 6px;border-radius:2px;align-self:flex-start}
+.stone-tile code{font:600 9.6px/1 var(--mono);color:#1E2A38;background:rgba(255,255,255,.72);padding:2px 6px;border-radius:2px;align-self:flex-end}
+
+.obs-tile{
+  height:76px;border-radius:2px;padding:9px 11px;display:flex;flex-direction:column;justify-content:space-between;
+  border:1px solid rgba(214,226,242,.22);color:#EBF2FA;
+  background-image:var(--obsidian);background-repeat:no-repeat;background-size:245% auto;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 22px rgba(0,0,0,.55);
+}
+.obs-tile[data-slot="1"]{background-position:12% 20%}
+.obs-tile[data-slot="2"]{background-position:84% 66%;filter:brightness(.96) contrast(1.05)}
+.obs-tile[data-slot="3"]{background-position:44% 90%;filter:brightness(1.04)}
+.obs-tile[data-slot="4"]{background-position:76% 18%;filter:contrast(1.03)}
+.obs-tile span{font:700 8.8px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--brass-soft)}
+.obs-tile code{font:500 9.6px/1 var(--mono);color:#9BB6D0;align-self:flex-end}
+
+/* Swatches */
+.swatch{
+  padding:12px;border-radius:3px;border:1px solid rgba(206,222,240,.18);background:#0D131D;cursor:pointer;text-align:left;color:#E6EEF6;
+}
+.swatch:hover{border-color:var(--blue-hi)}
+.swatch i{display:block;height:40px;border-radius:2px;margin-bottom:8px;border:1px solid rgba(255,255,255,.16)}
+.swatch b{display:block;font:700 11.5px/1.2 var(--sans)}
+.swatch small{display:block;font:500 10.2px/1.3 var(--mono);color:#9AB0C8;margin-top:2px}
+
+/* Services typography specimen */
+.svc-spec{
+  padding:28px 30px;border-radius:3px;
+  background:linear-gradient(155deg,rgba(14,19,28,.96),rgba(7,10,16,.99));
+  border:1px solid rgba(206,222,240,.20);border-left:3px solid var(--brass);
+}
+.svc-spec h3{margin:8px 0 0;font:500 clamp(27px,2.75vw,39px)/1.12 var(--display);letter-spacing:-.018em;color:#FFFFFF}
+.svc-spec .body{margin:14px 0 0;max-width:60ch;font:400 16px/1.6 var(--serif);color:#C4D0DE}
+.svc-spec .sub{margin:8px 0 0;font:400 12.8px/1.45 var(--sans);color:#8FA3B8}
+.toast{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:80;
+  padding:9px 16px;border-radius:2px;background:#0D1521;border:1px solid var(--blue-hi);
+  color:#FFFFFF;font:600 11.5px/1.2 var(--sans);box-shadow:0 12px 28px rgba(0,0,0,.7);
+  opacity:0;pointer-events:none;transition:opacity .18s ease;
+}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="tb-brand" href="index.html">
+      <div>
+        <b>Atlas Forensics · UI Kit &amp; Design Language</b>
+        <small>Button Grab Bag · Services Typography · Cut-Stone Variance</small>
+      </div>
+    </a>
+    <div class="tb-ctrls">
+      <div class="era-sw" role="group" aria-label="Marble colorway">
+        <button type="button" data-stone="pentelic" aria-pressed="false">B.C.E. Pentelic</button>
+        <button type="button" data-stone="carrara" aria-pressed="true">A.D. Carrara</button>
+      </div>
+      <div class="era-sw" role="group" aria-label="Motion mode">
+        <button type="button" id="dsMotionBtn" aria-pressed="false">Motion: ON</button>
+      </div>
+      <a class="tb-back" href="index.html">← Back to Opus Preview</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero-hd">
+    <div class="kick">Atlas Forensics · Universal Visual System · Est. 2027 AD</div>
+    <h1>One button language. One type scale. Real cut stone.</h1>
+    <p>Anchored directly to the Opus <strong>top marble ribbon</strong> and <strong>front page</strong> for how every button looks and responds, and to the <strong>Services pages</strong> for typography, eyebrow kickers, body copy, and subtext across the entire website and client portal.</p>
+    <nav class="jump-pills" aria-label="Jump to design system section">
+      <a href="#ribbon-kit">1 · Ribbon &amp; Keywell</a>
+      <a href="#hero-kit">2 · Front-Page CTAs</a>
+      <a href="#states">3 · Interactive States</a>
+      <a href="#typography">4 · Services Typography</a>
+      <a href="#stone">5 · Cut-Stone Variance</a>
+      <a href="#colors">6 · Color Tokens</a>
+    </nav>
+  </div>
+
+  <!-- 1. RIBBON KIT -->
+  <section class="ds-sec" id="ribbon-kit">
+    <div class="sec-hd">
+      <div>
+        <div class="kick">01 · Primary Reference: Top Entablature Ribbon</div>
+        <h2>Marble Navigation Keys &amp; Obsidian Keywell</h2>
+        <p>Equidistant grid keys carved from the marble slab with tiny inline chevrons (no split seams), crisp depressed active state (<code>aria-current="page"</code>), and one dark inset obsidian keywell reserved strictly for the primary retention CTA.</p>
+      </div>
+    </div>
+    <div class="stage-marble">
+      <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch;margin-bottom:16px">
+        <button type="button" class="a-btn-ribbon" aria-current="page" style="background-position:0 0,8% 24%">Home</button>
+        <button type="button" class="a-btn-ribbon" style="background-position:0 0,31% 72%"><span>Services</span><svg class="a-chev" viewBox="0 0 12 12"><path d="M2.6 4.4 6 7.8l3.4-3.4"/></svg></button>
+        <button type="button" class="a-btn-ribbon" style="background-position:0 0,56% 18%"><span>Why Atlas</span><svg class="a-chev" viewBox="0 0 12 12"><path d="M2.6 4.4 6 7.8l3.4-3.4"/></svg></button>
+        <button type="button" class="a-btn-ribbon" style="background-position:0 0,79% 63%"><span>Our Team</span><svg class="a-chev" viewBox="0 0 12 12"><path d="M2.6 4.4 6 7.8l3.4-3.4"/></svg></button>
+        <button type="button" class="a-btn-ribbon" style="background-position:0 0,22% 86%">Counsel Resources</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;border-top:1px solid rgba(16,24,36,.16)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="a-keywell"><button type="button" class="a-btn-key">Retain Atlas</button></span>
+          <small style="font:600 11px/1.3 var(--sans);color:var(--stone-ink2)"><strong>Rule:</strong> Maximum 1 inset obsidian keywell per header bar — never compete with it.</small>
+        </div>
+        <button type="button" class="copy-btn" style="color:var(--stone-ink);border-color:rgba(16,24,36,.32);background:rgba(255,255,255,.7)" data-copy=".a-btn-ribbon | .a-keywell > .a-btn-key">Copy class names</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FRONT PAGE CTA GRAB BAG -->
+  <section class="ds-sec" id="hero-kit">
+    <div class="sec-hd">
+      <div>
+        <div class="kick">02 · Primary Reference: Front Page &amp; Action Slabs</div>
+        <h2>Button Grab Bag (Copy-Ready Hierarchy)</h2>
+        <p>Every interactive button across Atlas drops into one of six strict tiers. Zero orphan pill styles, zero speculative unbuilt buttons.</p>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="gb-card">
+        <span class="lbl">Tier 1 · Primary Action (Electric Blue)</span>
+        <button type="button" class="a-btn-hero-pri">Start Case Request →</button>
+        <p class="desc">Highest priority conversion or form commit on dark surfaces. Max one per screen region.</p>
+        <code>&lt;button class="a-btn-hero-pri"&gt;…&lt;/button&gt;</code>
+        <button type="button" class="copy-btn" data-copy='<button type="button" class="a-btn-hero-pri">Start Case Request →</button>'>Copy HTML</button>
+      </div>
+      <div class="gb-card">
+        <span class="lbl">Tier 2 · Secondary Action (Obsidian Outline)</span>
+        <button type="button" class="a-btn-hero-sec">Counsel Resources →</button>
+        <p class="desc">Paired next to Tier 1 on hero, section headers, and toolbars. Crisp 1px hairline lifts to electric blue on hover.</p>
+        <code>&lt;button class="a-btn-hero-sec"&gt;…&lt;/button&gt;</code>
+        <button type="button" class="copy-btn" data-copy='<button type="button" class="a-btn-hero-sec">Counsel Resources →</button>'>Copy HTML</button>
+      </div>
+      <div class="gb-card">
+        <span class="lbl">Tier 3 · Obsidian Keywell (Retention / Modal)</span>
+        <div><span class="a-keywell"><button type="button" class="a-btn-key">Retain Atlas</button></span></div>
+        <p class="desc">Sits on light marble/alabaster surfaces where electric blue would glare or lose architectural gravity.</p>
+        <code>&lt;span class="a-keywell"&gt;&lt;button class="a-btn-key"&gt;…&lt;/button&gt;&lt;/span&gt;</code>
+        <button type="button" class="copy-btn" data-copy='<span class="a-keywell"><button type="button" class="a-btn-key">Retain Atlas</button></span>'>Copy HTML</button>
+      </div>
+      <div class="gb-card" style="grid-column:span 2">
+        <span class="lbl">Tier 4 · Carved Marble Slab Action (.m-btn)</span>
+        <div class="grid-2">
+          <button type="button" class="a-btn-slab" style="background-position:0 0,14% 22%"><span class="ic">DF</span><span><b>Mobile Device Forensics</b><small>Handsets, app databases &amp; validated timelines</small></span></button>
+          <button type="button" class="a-btn-slab" style="background-position:0 0,82% 74%"><span class="ic">TS</span><span><b>Residential TSCM</b><small>Documented inspection &amp; civil/family matters</small></span></button>
+        </div>
+        <p class="desc">Tactile 3px chiseled bottom lip. Lifts <code>-2px</code> on hover, presses down <code>+1px</code> with inset shadow on active. Always pairs with distinct quarry offsets so sibling slabs read as separate cut stones.</p>
+        <button type="button" class="copy-btn" data-copy='<button type="button" class="m-btn">…</button>'>Copy class</button>
+      </div>
+      <div class="gb-card">
+        <span class="lbl">Tier 5 · Opaque Centered Dock Control</span>
+        <div style="display:flex;align-items:center;gap:5px;padding:6px;background:#0B1018;border:1px solid rgba(214,226,242,.34);border-top:2px solid #008CFF;border-radius:3px">
+          <button type="button" style="height:30px;padding:0 9px;background:rgba(255,255,255,.08);border:1px solid rgba(206,222,240,.25);color:#fff;border-radius:2px;font:700 10px/1 var(--sans);cursor:pointer">← Back</button>
+          <button type="button" style="flex:1;height:30px;padding:0 9px;background:linear-gradient(180deg,#F4F7FB,#DFE6F0);border:1px solid #fff;color:#0F1722;border-radius:2px;font:700 10px/1 var(--sans);cursor:pointer">Home · 1 / 17 ▴</button>
+        </div>
+        <p class="desc">Solid opaque rail always centered at bottom. Never whisper-faint (opacity locked to <code>1</code>).</p>
+        <button type="button" class="copy-btn" data-copy="#dock · position:fixed; bottom:14px; left:50%">Copy spec</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE STATES MATRIX -->
+  <section class="ds-sec" id="states">
+    <div class="sec-hd">
+      <div>
+        <div class="kick">03 · Universal Behavioral Contract</div>
+        <h2>Exact Interactive States (Frozen Visual Spec)</h2>
+        <p>Every clickable surface implements these exact eight visual responses consistently — zero guesswork about what is hoverable, focused, pressed, active, waiting, or blocked.</p>
+      </div>
+    </div>
+    <div class="stage-dark">
+      <div class="grid-4">
+        <div class="gb-card"><span class="lbl">1 · Rest</span><button type="button" class="a-btn-hero-sec">Inspect Item</button><p class="desc">Crisp 1px hairline border, neutral elevation, instant scanability.</p></div>
+        <div class="gb-card"><span class="lbl">2 · Hover</span><button type="button" class="a-btn-hero-sec st-hover">Inspect Item</button><p class="desc"><code>translateY(-1px)</code> + electric-blue border <code>#74C2FF</code> (140–160ms).</p></div>
+        <div class="gb-card"><span class="lbl">3 · Focus-Visible (Tab)</span><button type="button" class="a-btn-hero-sec st-focus">Inspect Item</button><p class="desc">High-contrast <code>2px solid #008CFF</code> ring, <code>2px</code> offset. Never suppressed.</p></div>
+        <div class="gb-card"><span class="lbl">4 · Pressed (:active)</span><button type="button" class="a-btn-hero-sec st-press">Inspect Item</button><p class="desc"><code>translateY(+1px)</code> + inset shadow. Feels like a seated physical key.</p></div>
+        <div class="gb-card"><span class="lbl">5 · Active / Selected</span><button type="button" class="a-btn-ribbon" aria-current="page">Why Atlas</button><p class="desc">Depressed marble recess (<code>aria-current</code> / <code>aria-pressed="true"</code>).</p></div>
+        <div class="gb-card"><span class="lbl">6 · Disabled</span><button type="button" class="a-btn-ribbon st-disabled" disabled>At Start</button><p class="desc"><code>opacity: .36–.42</code>, zero lift, <code>cursor: default</code> / <code>not-allowed</code>.</p></div>
+        <div class="gb-card"><span class="lbl">7 · Waiting (&gt;300ms)</span><button type="button" class="a-btn-hero-sec a-btn-wait">Verifying Hash…</button><p class="desc">Electric-blue Matrix scan line appears ONLY after 300ms delay (<code>AtlasWait</code>).</p></div>
+        <div class="gb-card"><span class="lbl">8 · Error / Blocked</span><button type="button" class="a-btn-hero-sec a-btn-err">Action Required</button><p class="desc"><code>#E05A6B</code> hairline + plain-language fallback inside <code>role="alert"</code>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SERVICES TYPOGRAPHY -->
+  <section class="ds-sec" id="typography">
+    <div class="sec-hd">
+      <div>
+        <div class="kick">04 · Primary Reference: Services Pages (#s1–#s5)</div>
+        <h2>Universal Typography, Subtext &amp; Hierarchy</h2>
+        <p>Carry this exact scale across every page so headlines, brass kickers, readable body text, and metadata feel cut from one house style. Zero decorative italics (<code>&lt;em&gt;</code>).</p>
+      </div>
+    </div>
+    <div class="svc-spec">
+      <div class="kick">Digital Forensics · Division I · Eyebrow Kicker (700 · 10.5px · +0.16em · #C2A87C)</div>
+      <h3>Write-Blocked Evidence &amp; Acquisition</h3>
+      <p class="body">Devices, cloud containers, and removable media preserved in read-only fashion with cryptographic hash verification and a documented chain of custody from initial pickup through peer-reviewed handoff. (<code>--serif</code> · 400 · <code>16px</code> / <code>1.6</code> · max <code>60ch</code>)</p>
+      <p class="sub">Subtext &amp; Methodology Note (<code>--sans</code> · 400 · <code>12.8px</code> / <code>1.45</code> · <code>#8FA3B8</code>): Tool outputs are observations, not conclusions. Written procedures reference SWGDE &amp; NIST CFTT published guidance; no accreditation is claimed.</p>
+      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:600 11px/1 var(--mono);color:#9AD3FF">
+        <span style="padding:4px 8px;background:#070B11;border:1px solid rgba(116,194,255,.28);border-radius:2px">ID: AF-2027-0139-E01</span>
+        <span style="padding:4px 8px;background:#070B11;border:1px solid rgba(206,222,240,.20);border-radius:2px;color:#CFE0F0">SHA-256: 9c1e…04ab (tabular-nums)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CUT-STONE VARIANCE -->
+  <section class="ds-sec" id="stone">
+    <div class="sec-hd">
+      <div>
+        <div class="kick">05 · Texture Engineering</div>
+        <h2>Cut-Stone Quarry Variance (No Stamped Clones)</h2>
+        <p>Repeating marble and obsidian cards sample distinct oversized crop coordinates (<code>230%–260% auto</code>) at prime/golden-ratio positions plus subtle <code>±2%</code> mineral contrast micro-deltas so sibling cards read like individually cut stone blocks.</p>
+      </div>
+      <button type="button" class="a-btn-hero-sec" id="recutBtn" style="height:36px;padding:0 14px;font-size:10px">↻ Re-cut Quarry Offsets</button>
+    </div>
+    <div class="grid-2">
+      <div class="stage-dark">
+        <div class="kick" style="color:#E08A95;margin-bottom:10px">✗ Avoid · Identical Stamped Crop (center / cover)</div>
+        <div class="grid-2">
+          <div class="stone-tile is-stamped"><span>Card 1</span><code>50% 50%</code></div>
+          <div class="stone-tile is-stamped"><span>Card 2</span><code>50% 50%</code></div>
+          <div class="stone-tile is-stamped"><span>Card 3</span><code>50% 50%</code></div>
+          <div class="stone-tile is-stamped"><span>Card 4</span><code>50% 50%</code></div>
+        </div>
+      </div>
+      <div class="stage-dark">
+        <div class="kick" style="color:#6CE0B3;margin-bottom:10px">✓ Atlas Standard · Distinct Cut-Stone Quarry Windows</div>
+        <div class="grid-2" id="cutMarbleGrid">
+          <div class="stone-tile is-cut" data-slot="1"><span>Block A</span><code>10% 16% · 1.01</code></div>
+          <div class="stone-tile is-cut" data-slot="2"><span>Block B</span><code>86% 68% · 0.98</code></div>
+          <div class="stone-tile is-cut" data-slot="3"><span>Block C</span><code>38% 88% · 1.02</code></div>
+          <div class="stone-tile is-cut" data-slot="4"><span>Block D</span><code>72% 20% · 0.99</code></div>
+        </div>
+      </div>
+    </div>
+    <div class="stage-dark" style="margin-top:14px">
+      <div class="kick" style="margin-bottom:10px">Honed Obsidian Quarry Variance (Dark Cards &amp; Pillars)</div>
+      <div class="grid-4" id="cutObsGrid">
+        <div class="obs-tile" data-slot="1"><span>Obsidian I</span><code>12% 20%</code></div>
+        <div class="obs-tile" data-slot="2"><span>Obsidian II</span><code>84% 66%</code></div>
+        <div class="obs-tile" data-slot="3"><span>Obsidian III</span><code>44% 90%</code></div>
+        <div class="obs-tile" data-slot="4"><span>Obsidian IV</span><code>76% 18%</code></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. COLOR TOKENS -->
+  <section class="ds-sec" id="colors">
+    <div class="sec-hd">
+      <div>
+        <div class="kick">06 · Palette Discipline</div>
+        <h2>Semantic Color &amp; Surface Tokens (Click to Copy)</h2>
+      </div>
+    </div>
+    <div class="grid-5">
+      <button type="button" class="swatch" data-copy="#0075CC"><i style="background:#0075CC"></i><b>Atlas Blue (Light UI)</b><small>#0075CC · Top rules &amp; links</small></button>
+      <button type="button" class="swatch" data-copy="#008CFF"><i style="background:#008CFF"></i><b>Electric Blue (Live)</b><small>#008CFF · Focus &amp; active</small></button>
+      <button type="button" class="swatch" data-copy="#C2A87C"><i style="background:#C2A87C"></i><b>Architectural Brass</b><small>#C2A87C · Eyebrow kickers</small></button>
+      <button type="button" class="swatch" data-copy="#0B1018"><i style="background:#0B1018"></i><b>Honed Obsidian</b><small>#0B1018 · Dock &amp; keywells</small></button>
+      <button type="button" class="swatch" data-copy="#F4F7FB"><i style="background:#F4F7FB"></i><b>Carrara Alabaster</b><small>#F4F7FB · Light sheets</small></button>
+      <button type="button" class="swatch" data-copy="#111722"><i style="background:#111722"></i><b>Stone Ink (Primary)</b><small>#111722 · Text on marble</small></button>
+      <button type="button" class="swatch" data-copy="#C4D0DE"><i style="background:#C4D0DE"></i><b>Gallery Body Ink</b><small>#C4D0DE · Text on dark</small></button>
+      <button type="button" class="swatch" data-copy="#38B889"><i style="background:#38B889"></i><b>Verified / Clear</b><small>#38B889 · Hash &amp; Motion</small></button>
+      <button type="button" class="swatch" data-copy="#E8B949"><i style="background:#E8B949"></i><b>Urgent Legal Notice</b><small>#E8B949 · Deadline strip</small></button>
+      <button type="button" class="swatch" data-copy="#E05A6B"><i style="background:#E05A6B"></i><b>Error / Cap Reached</b><small>#E05A6B · Alerts &amp; limits</small></button>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="dsToast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var toastEl=document.getElementById("dsToast"),tt=0;
+  function note(m){toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove("on")},2200)}
+  document.querySelectorAll("[data-stone]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var s=b.getAttribute("data-stone");
+      document.documentElement.setAttribute("data-stone",s);
+      document.querySelectorAll("[data-stone]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+      note("Marble colorway: "+(s==="carrara"?"A.D. Carrara":"B.C.E. Pentelic"));
+    });
+  });
+  var mb=document.getElementById("dsMotionBtn");
+  mb.addEventListener("click",function(){
+    var st=document.documentElement.classList.toggle("is-static");
+    mb.setAttribute("aria-pressed",st?"true":"false");
+    mb.textContent=st?"Motion: OFF (Static)":"Motion: ON";
+    note(st?"Static no-motion mode active":"Smooth motion active");
+  });
+  document.addEventListener("click",function(e){
+    var c=e.target.closest("[data-copy]");if(!c)return;
+    var val=c.getAttribute("data-copy");
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(val).then(function(){note("Copied: "+val)}).catch(function(){note(val)})}
+    else note(val);
+  });
+  document.getElementById("recutBtn").addEventListener("click",function(){
+    document.querySelectorAll("#cutMarbleGrid .stone-tile").forEach(function(t){
+      var x=Math.round(8+Math.random()*84),y=Math.round(8+Math.random()*84);
+      var br=(0.975+Math.random()*0.05).toFixed(2);
+      t.style.backgroundPosition="0 0, "+x+"% "+y+"%";
+      t.style.filter="brightness("+br+") contrast(1.02)";
+      var cd=t.querySelector("code");if(cd)cd.textContent=x+"% "+y+"% · "+br;
+    });
+    document.querySelectorAll("#cutObsGrid .obs-tile").forEach(function(t){
+      var x=Math.round(8+Math.random()*84),y=Math.round(8+Math.random()*84);
+      t.style.backgroundPosition=x+"% "+y+"%";
+      var cd=t.querySelector("code");if(cd)cd.textContent=x+"% "+y+"%";
+    });
+    note("Sampled fresh quarry crop coordinates.");
+  });
+})();
+</script>
+</body>
+</html>
