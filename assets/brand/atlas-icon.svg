@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Atlas Forensics icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A1E26"/>
+      <stop offset="100%" stop-color="#0D0F13"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#656D78" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#363B42" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#1F2329" stop-opacity="0.9"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="50%" cy="74%" r="44%">
+      <stop offset="0%" stop-color="#008CFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#008CFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="marble" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F3F2ED"/>
+      <stop offset="100%" stop-color="#D7D5CE"/>
+    </linearGradient>
+    <linearGradient id="globe" gradientUnits="userSpaceOnUse" x1="0" y1="34" x2="0" y2="52">
+      <stop offset="0%" stop-color="#54BAFF"/>
+      <stop offset="100%" stop-color="#008CFF"/>
+    </linearGradient>
+    <clipPath id="inner-a">
+      <polygon points="32,22.2 47.7,51.0 16.3,51.0"/>
+    </clipPath>
+  </defs>
+
+  <!-- Obsidian architectural badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#aura)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="13.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+
+  <!-- Electric blue celestial globe dome nestled smoothly inside the A -->
+  <g clip-path="url(#inner-a)" fill="none" stroke="url(#globe)">
+    <!-- Semicircular outer dome arc: exact crown at (32, 34.5) -->
+    <path d="M 18.0 48.5 A 14.0 14.0 0 0 1 46.0 48.5" stroke-width="2.55"/>
+    <!-- Lower latitude arc -->
+    <path d="M 17.8 48.6 Q 32 39.2 46.2 48.6" stroke-width="2.25"/>
+    <!-- Center vertical meridian -->
+    <line x1="32" y1="34.8" x2="32" y2="51.2" stroke-width="2.25"/>
+    <!-- Flanking curved meridians -->
+    <path d="M 32 34.8 C 26.9 37.9 24.9 43.9 24.3 51.2" stroke-width="2.15"/>
+    <path d="M 32 34.8 C 37.1 37.9 39.1 43.9 39.7 51.2" stroke-width="2.15"/>
+  </g>
+
+  <!-- Monumental marble A (faithful Atlas Forensics silhouette) -->
+  <path fill="url(#marble)" d="M 31.2 11 L 32.8 11 Q 33.45 11 34.53 13.0 L 55.05 51 L 47.65 51 L 32 22.0 L 16.35 51 L 8.95 51 L 29.47 13.0 Q 30.55 11 31.2 11 Z"/>
+</svg>
