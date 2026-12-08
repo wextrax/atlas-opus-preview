@@ -295,8 +295,28 @@ section.ds-sec .sub{margin:0 0 14px;color:#98ABC0;font:400 13.5px/1.45 var(--ser
       <p class="note">Subtext &amp; limits (<code>12.2px / 1.45</code> · <code>#8FA3B8</code>): Observations are not conclusions; SWGDE &amp; NIST CFTT referenced; no accreditation claimed.</p>
     </div>
   </section>
+  <section class="ds-sec">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px">
+      <div><div class="kick">06 · Low-Bandwidth Art Loader &amp; Inline Unravel</div><h2>Electric-Blue Idle Loader (Non-Blocking)</h2></div>
+      <button type="button" class="m-key" id="dsLoaderBtn" aria-pressed="true" style="min-height:34px;font-size:9.6px;padding:0 12px">Toggle Idle Loader</button>
+    </div>
+    <div class="panel-dark" id="dsLoaderBox" style="position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,rgba(216,228,242,.045) 0 18px,transparent 18px 88px),linear-gradient(180deg,#0B1018,#05080D)">
+      <div id="dsScanTrack" style="position:absolute;left:0;right:0;top:0;height:3px;background:rgba(0,140,255,.16);overflow:hidden">
+        <span style="position:absolute;top:0;bottom:0;left:-38%;width:38%;background:linear-gradient(90deg,transparent,#0075CC 28%,#4AA8FF 52%,#C9E8FF 64%,#008CFF 82%,transparent);box-shadow:0 0 12px rgba(0,140,255,.85);animation:dsSweep 1.35s cubic-bezier(.4,0,.2,1) infinite"></span>
+      </div>
+      <p style="margin:6px 0 0;font:600 10px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#9AD3FF">CSS Fluted Colonnade Placeholder (&lt;1 KB) · Instant navigation while high-res marble art streams in</p>
+      <p>Appears only if high-res imagery takes &gt;260ms. Never flashes on fast cached loads, never blocks clicking navigation, and collapses to a calm static hairline in <strong>No Motion</strong> mode.</p>
+    </div>
+  </section>
 </main>
+<style>@keyframes dsSweep{from{left:-38%}to{left:104%}}html.is-static #dsScanTrack span{left:0;width:100%;animation:none;opacity:.7}</style>
 <div class="toast" id="dsToast" role="status" aria-live="polite"></div>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  var lb=document.getElementById("dsLoaderBtn"),tr=document.getElementById("dsScanTrack");
+  if(lb&&tr)lb.addEventListener("click",function(){var on=tr.style.display!=="none";tr.style.display=on?"none":"block";lb.setAttribute("aria-pressed",on?"false":"true")});
+});
+</script>
 <script>
 (function(){
   var t=document.getElementById("dsToast"),tt=0;
