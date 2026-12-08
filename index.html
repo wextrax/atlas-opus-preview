@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-stone="carrara">
+<html lang="en" data-stone="carrara" class="sbar-off" data-audience="counsel">
 <head>
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 
@@ -83,7 +83,7 @@ em,i{font-style:normal}
 .keywell.sm .key:hover,.keywell.sm .key:focus-visible{transform:none;background:linear-gradient(180deg,#06080C,#0D131D);color:#F6F9FD;box-shadow:inset 0 4px 12px rgba(0,0,0,.9),inset 0 0 24px rgba(100,165,230,.22),inset 0 -1px 0 rgba(255,255,255,.22),0 1px 0 rgba(255,255,255,.72)}
 .keywell.sm .key:active,.keywell.sm .key.is-pressed{transform:translateY(1px);background:#05070A;color:#DCE5F0;box-shadow:inset 0 5px 14px rgba(0,0,0,.96),inset 0 0 22px rgba(100,165,230,.24),0 1px 0 rgba(255,255,255,.62)}
 
-/* Counsel Resources — recessed obsidian alcove entrance, subtle gold subtext, ZERO blue underline */
+/* Attorney Resources — recessed obsidian alcove entrance, subtle gold subtext, ZERO blue underline */
 .ar-btn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px 22px;border:1px solid rgba(210,224,242,.24);background:linear-gradient(180deg,rgba(14,19,27,.86),rgba(7,10,15,.94));color:var(--alab2);text-align:left;position:relative;transition:background .28s var(--ease),box-shadow .22s var(--ease),transform .15s var(--ease);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 22px rgba(100,165,230,.08),0 14px 30px rgba(0,0,0,.55)}
 .ar-btn b{font:700 13px/1.1 var(--sans);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
 .ar-btn small{font:400 13px/1.25 var(--serif);color:var(--bronze)}
@@ -8022,6 +8022,457 @@ html.is-reduced-motion *::after{
   transition-duration:.01ms!important;
   animation-duration:.01ms!important;
 }
+
+/* =====================================================================
+   12 · OPUS v29 — STREAMLINED MARBLE-FIRST LANGUAGE, 2-ICON AUDIENCE
+        TOGGLE, FAINT HOME MIDDLE + 3-COLUMN EXPRESS LEGAL SERVICES,
+        MIRRORED 3-COLUMN SERVICES HUB + HOVER PARITY→ADVANTAGE,
+        REDACTED WORK PRODUCT DECK, MINIMAL CENTERED DOCK
+   ===================================================================== */
+
+/* Hide redundant 3-version prototype review bars & inconsistent per-page sub-rails */
+html.sbar-off{--sbar:0px!important}
+html.sbar-off #variantBar,html.sbar-off #sbarShow{display:none!important}
+#s6 .why-vars,.svc-rail,#tscmSvcRail{display:none!important}
+
+/* True horizontal centering of the 5 equidistant marble ribbon tabs */
+@media (min-width:1061px){
+  html:not(.nav-compact) #ent .navwrap{
+    flex:1 1 auto!important;display:flex!important;justify-content:center!important;
+    min-width:0!important;padding:0 clamp(8px,1vw,18px)!important;
+  }
+  html:not(.nav-compact) #ent .nav{
+    margin-inline:auto!important;max-width:780px!important;
+  }
+}
+
+/* Compact 2-icon Attorney / Civilian mode switch in top ribbon (matches .era-sw marble style) */
+.aud-sw{
+  display:inline-flex;align-items:stretch;flex:none;height:38px;
+  border:1px solid rgba(14,20,30,.26);border-radius:2px;overflow:hidden;
+  background:rgba(255,255,255,.50);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.88),0 1px 2px rgba(8,12,20,.14);
+}
+.aud-sw button{
+  width:34px;height:100%;padding:0;border:0;background:transparent;color:#273242;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:background .15s ease,color .15s ease;
+}
+.aud-sw button+button{border-left:1px solid rgba(14,20,30,.18)}
+.aud-sw button svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.aud-sw button:hover,.aud-sw button:focus-visible{background:rgba(14,22,34,.10);color:#0D1520;outline:none}
+.aud-sw button[aria-pressed="true"]{
+  background:#121822;color:#FFFFFF;box-shadow:inset 0 2px 5px rgba(0,0,0,.55);
+}
+html.nav-compact #ent .aud-sw{display:none!important}
+@media (max-width:1060px){#ent .aud-sw{display:none!important}}
+
+/* ── 3-Style Marble-First Button Restraint: REMOVE solid electric-blue fill buttons! ── */
+.why-entry-acts .wea-pri,
+.u-btn-pri,
+.wpb-pri,
+.ag-btn-pri,
+.ag-view-tabs button[aria-selected="true"],
+.ag-subtabs button[aria-pressed="true"],
+.ag-subtabs button[aria-selected="true"]{
+  background:var(--marble-btn-bg)!important;
+  background-size:100% 100%,240% auto!important;
+  color:var(--stone-ink)!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 2px 0 #9FA9B6,0 8px 18px rgba(0,0,0,.38)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.65)!important;
+}
+.why-entry-acts .wea-pri:hover,.u-btn-pri:hover,.wpb-pri:hover{
+  transform:translateY(-1px)!important;
+  border-color:#0075CC!important;
+  box-shadow:inset 0 1px 0 #FFFFFF,0 3px 0 #B2BCC9,0 12px 24px rgba(0,0,0,.48)!important;
+}
+.why-entry-acts .wea-pri:active,.u-btn-pri:active,.wpb-pri:active{
+  transform:translateY(1px)!important;box-shadow:var(--marble-btn-press)!important;
+}
+.why-entry-acts .wea-sec,.wpb-sec{
+  background:rgba(10,15,24,.58)!important;color:#E6EEF6!important;
+  border:1px solid rgba(214,226,242,.26)!important;
+}
+.why-entry-acts .wea-sec:hover,.wpb-sec:hover{
+  border-color:rgba(116,194,255,.65)!important;background:rgba(18,26,40,.78)!important;
+}
+#dock .tour-btn[aria-pressed="true"]{
+  background:linear-gradient(180deg,#F4F7FB,#DFE6F0)!important;
+  border-color:#FFFFFF!important;color:#0E1622!important;
+}
+
+/* ── Front Page (#s0): centered CTAs, FAINT quiet middle tiles, bottom 3-col Express Legal Services ── */
+#s0 .hero{align-items:center!important;text-align:center!important}
+#s0 .hero .acts{margin-inline:auto!important;justify-content:center!important}
+#s0 .home-squares{
+  margin-inline:auto!important;gap:10px!important;
+  max-width:600px!important;
+}
+#s0 .home-squares button{
+  background:rgba(10,15,24,.26)!important;
+  border:1px solid rgba(210,224,240,.13)!important;
+  box-shadow:none!important;
+  backdrop-filter:blur(2px)!important;
+  padding:11px 10px!important;
+  opacity:.78!important;
+  transition:opacity .2s ease,border-color .2s ease,background .2s ease,transform .16s ease!important;
+}
+#s0 .home-squares button svg{opacity:.58!important;color:#C4D4E6!important;stroke-width:1.45!important}
+#s0 .home-squares button b{color:rgba(236,242,249,.86)!important;font-weight:600!important;letter-spacing:.09em!important;font-size:10.5px!important}
+#s0 .home-squares button small{color:rgba(176,194,214,.62)!important;font-size:10px!important}
+#s0 .home-squares button:hover,#s0 .home-squares button:focus-visible{
+  opacity:1!important;transform:translateY(-1px)!important;
+  background:rgba(14,21,34,.64)!important;
+  border-color:rgba(186,214,242,.42)!important;outline:none!important;
+}
+#s0 .home-squares button:hover svg{opacity:1!important;color:#74C2FF!important}
+
+/* Bottom Home 3-column faint-line Express Legal Services strip (replaces Sample Packet/Coin/Olympus) */
+.home-express{
+  width:min(680px,94vw);margin:14px auto 0;padding:10px 0 4px;
+  border-top:1px solid rgba(206,222,240,.14);
+  pointer-events:auto;
+}
+.he-k{
+  display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:7px;
+  font:600 8.8px/1.1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(194,168,124,.78);
+}
+.he-k i{width:22px;height:1px;background:rgba(194,168,124,.30);display:inline-block}
+.he-cols{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;
+}
+.he-item{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:10px 10px 9px;border:0;background:transparent;cursor:pointer;text-decoration:none;
+  color:rgba(222,232,244,.76);text-align:center;
+  transition:background .22s ease,color .18s ease,transform .16s ease;
+}
+.he-item+.he-item{border-left:1px solid rgba(206,222,240,.14)}
+.he-ic{
+  width:34px;height:34px;border-radius:2px;display:grid;place-items:center;
+  background:rgba(16,23,34,.52);border:1px solid rgba(206,222,240,.16);
+  color:rgba(198,216,236,.78);
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .18s ease;
+}
+.he-ic svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.he-item b{font:600 10.2px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(235,242,250,.86)}
+.he-item small{font:400 9.6px/1.25 var(--sans);color:rgba(164,182,202,.64)}
+.he-item:hover,.he-item:focus-visible{
+  background:radial-gradient(ellipse 85% 95% at 50% 60%,rgba(22,34,52,.66),rgba(10,15,24,.18));
+  color:#FFFFFF;outline:none;
+}
+.he-item:hover .he-ic,.he-item:focus-visible .he-ic{
+  background:rgba(12,18,28,.92);border-color:rgba(116,194,255,.55);color:#FFFFFF;transform:translateY(-1px);
+}
+.he-item.is-res small{color:rgba(194,168,124,.70)}
+.he-note{
+  margin:5px 0 0;font:400 8.8px/1.25 var(--sans);letter-spacing:.03em;
+  color:rgba(154,172,192,.52);text-align:center;
+}
+@media (max-width:680px){
+  .he-cols{grid-template-columns:1fr}
+  .he-item+.he-item{border-left:0;border-top:1px solid rgba(206,222,240,.14)}
+  .he-item{flex-direction:row;text-align:left;padding:8px 10px}
+}
+
+/* Even sleeker, minimal, uniform opaque centered #dock */
+#dock{
+  height:44px!important;padding:3px 6px!important;gap:3px!important;
+  border-top:1.5px solid rgba(116,194,255,.72)!important;
+}
+#dock #stopN{display:none!important}
+#dock #atlasBackBtn{padding:0 9px!important;height:32px!important;font-size:9.6px!important}
+#dock #atlasBackBtn small{max-width:86px!important}
+#dock #dockJumpBtn{min-width:176px!important;height:32px!important;padding:0 12px!important}
+#dock .nb{width:32px!important;height:32px!important;font-size:16px!important}
+#dock #motionToggleBtn,#dock .tour-btn{height:32px!important;padding:0 9px!important;font-size:9.2px!important}
+#toast{bottom:68px!important;z-index:78!important}
+
+/* ── 3-Column Services Hover Menu (#svcMenu widened cleanly for 3 parallel columns) ── */
+#svcMenu{width:min(780px,calc(100vw - 24px))!important;padding:10px!important}
+#svcMenu .sm-cols.is-3col{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:820px){#svcMenu .sm-cols.is-3col{grid-template-columns:1fr!important}}
+
+/* ── Unified Mirrored 3-Column Core Practices Hub (#sServices, data-k="10") ── */
+#sServices.flow{
+  justify-content:flex-start!important;overflow-y:auto!important;
+  padding:calc(var(--ent) + 22px) clamp(24px,3.2vw,60px) 84px!important;
+}
+.sh-wrap{width:100%;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.sh-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;
+  padding-bottom:10px;border-bottom:1px solid rgba(206,222,240,.16);
+}
+.sh-head h2{margin:4px 0 2px;font:500 clamp(26px,2.5vw,36px)/1.1 var(--display);letter-spacing:-.018em;color:#FFFFFF}
+.sh-head p{margin:0;font:400 14.5px/1.48 var(--serif);color:#BAC8D8;max-width:64ch}
+.sh-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sh-filter{
+  display:inline-flex;padding:3px;gap:3px;border-radius:2px;
+  background:rgba(10,15,24,.84);border:1px solid rgba(206,222,240,.22);
+}
+.sh-filter button{
+  height:30px;padding:0 11px;border-radius:2px;border:1px solid transparent;
+  background:transparent;color:#C2D0E0;cursor:pointer;
+  font:700 9.5px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+  transition:background .15s ease,color .15s ease;
+}
+.sh-filter button:hover{background:rgba(255,255,255,.08);color:#FFFFFF}
+.sh-filter button[aria-pressed="true"]{
+  background:var(--marble-btn-bg);background-size:100% 100%,220% auto;
+  color:var(--stone-ink);border-color:rgba(255,255,255,.85);
+}
+.sh-jump-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:600 9.6px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#8FA4BA}
+.sh-jump-row button{
+  height:27px;padding:0 10px;border-radius:2px;border:1px solid rgba(206,222,240,.18);
+  background:rgba(12,18,28,.55);color:#DCE7F4;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;
+}
+.sh-jump-row button:hover{border-color:#74C2FF;color:#FFFFFF}
+
+/* 3 Parallel Equal-Height Mirrored Columns */
+.sh-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;
+}
+.sh-col{
+  display:flex;flex-direction:column;gap:8px;padding:13px;border-radius:3px;
+  background-image:linear-gradient(180deg,rgba(14,19,28,.86),rgba(7,10,16,.95)),var(--obsidian);
+  background-size:100% 100%,210% auto;background-repeat:no-repeat;
+  border:1px solid rgba(206,222,240,.20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 16px 34px rgba(0,0,0,.52);
+}
+.sh-col:nth-child(1){background-position:0 0,14% 22%}
+.sh-col:nth-child(2){background-position:0 0,78% 64%}
+.sh-col:nth-child(3){background-position:0 0,42% 88%}
+.sh-col-hd{
+  display:flex;align-items:center;gap:11px;padding-bottom:10px;
+  border-bottom:1px solid rgba(206,222,240,.14);
+}
+.sh-col-ic{
+  width:42px;height:42px;border-radius:2px;flex:none;display:grid;place-items:center;
+  background:var(--marble-btn-bg);background-size:100% 100%,240% auto;
+  border:1px solid rgba(255,255,255,.78);color:var(--stone-ink);
+  box-shadow:inset 0 1px 0 #FFFFFF,0 3px 10px rgba(0,0,0,.45);
+}
+.sh-col-ic svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sh-col-hd .sh-ck{display:block;font:700 8.8px/1.1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#C2A87C}
+.sh-col-hd h3{margin:2px 0 0;font:600 17.5px/1.15 var(--display);color:#FFFFFF}
+.sh-col-hd .sh-cp{display:block;margin-top:2px;font:500 10px/1.2 var(--sans);color:#98ACC2}
+.sh-cards{display:flex;flex-direction:column;gap:8px;flex:1}
+
+/* Carved Marble Service Slab Card w/ nestled Point-of-Parity & Hover "+ Atlas Beyond Baseline" */
+.sh-card{
+  position:relative;display:flex;flex-direction:column;gap:5px;width:100%;text-align:left;
+  padding:11px 12px;border-radius:2px;cursor:pointer;
+  background-color:#DCE2EA;background-image:var(--marble-btn-bg);
+  background-size:100% 100%,255% auto;background-repeat:no-repeat;
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:var(--marble-btn-shadow);
+  color:var(--stone-ink);
+  transition:transform .16s ease,box-shadow .18s ease,border-color .18s ease,opacity .18s ease;
+}
+.sh-col.is-express .sh-card{flex:1;justify-content:center;padding:15px 14px}
+/* Distinct cut-stone quarry offsets per column & card slot */
+.sh-col:nth-child(1) .sh-card:nth-child(1){background-position:0 0,9% 14%;filter:brightness(1.01)}
+.sh-col:nth-child(1) .sh-card:nth-child(2){background-position:0 0,84% 66%;filter:brightness(.984) contrast(1.025)}
+.sh-col:nth-child(1) .sh-card:nth-child(3){background-position:0 0,36% 88%;filter:brightness(1.016)}
+.sh-col:nth-child(1) .sh-card:nth-child(4){background-position:0 0,71% 22%;filter:brightness(.992) contrast(1.02)}
+.sh-col:nth-child(1) .sh-card:nth-child(5){background-position:0 0,21% 52%;filter:brightness(1.008)}
+.sh-col:nth-child(2) .sh-card:nth-child(1){background-position:0 0,76% 18%;filter:brightness(.99) contrast(1.02)}
+.sh-col:nth-child(2) .sh-card:nth-child(2){background-position:0 0,16% 79%;filter:brightness(1.015)}
+.sh-col:nth-child(2) .sh-card:nth-child(3){background-position:0 0,58% 41%;filter:brightness(.982) contrast(1.03)}
+.sh-col:nth-child(2) .sh-card:nth-child(4){background-position:0 0,28% 12%;filter:brightness(1.01)}
+.sh-col:nth-child(2) .sh-card:nth-child(5){background-position:0 0,90% 82%;filter:brightness(.988) contrast(1.02)}
+.sh-col:nth-child(3) .sh-card:nth-child(1){background-position:0 0,47% 25%;filter:brightness(1.008)}
+.sh-col:nth-child(3) .sh-card:nth-child(2){background-position:0 0,12% 68%;filter:brightness(.986) contrast(1.025)}
+.sh-col:nth-child(3) .sh-card:nth-child(3){background-position:0 0,82% 48%;filter:brightness(.975) contrast(1.01)}
+
+.sh-card:hover,.sh-card:focus-visible{
+  transform:translateY(-2px);border-color:#0075CC;box-shadow:var(--marble-btn-hover);outline:none;z-index:2;
+}
+.sh-card:active{transform:translateY(1px);box-shadow:var(--marble-btn-press)}
+.sh-card.is-dimmed{opacity:.36!important;filter:saturate(.4)}
+.sh-card.is-reserved{opacity:.84}
+.sh-c-top{display:flex;align-items:center;gap:10px}
+.sh-c-ic{
+  width:34px;height:34px;border-radius:2px;flex:none;display:grid;place-items:center;
+  background-image:var(--obsidian);background-size:210% auto;
+  border:1px solid rgba(12,18,26,.8);color:#EFF4FA;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.78);
+}
+.sh-c-ic svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sh-c-meta{min-width:0;flex:1}
+.sh-c-meta b{display:block;font:700 12.6px/1.2 var(--sans);color:var(--stone-ink);text-shadow:0 1px 0 rgba(255,255,255,.68)}
+.sh-c-partner{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:2px;
+  font:600 8.8px/1.15 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#1D4872;
+}
+.sh-c-mtag{
+  padding:1px 5px;border-radius:2px;background:rgba(16,24,36,.10);color:#2D3B4C;
+  font:700 7.6px/1.2 var(--sans);letter-spacing:.06em;
+}
+.sh-c-parity{
+  margin:2px 0 0;font:400 11.1px/1.33 var(--serif);color:var(--stone-ink2);
+  padding-top:4px;border-top:1px solid rgba(16,24,36,.10);
+}
+.sh-c-parity strong{font:700 8.6px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#445366;margin-right:4px}
+/* Hover / Focus Reveal: "+ Atlas Beyond Baseline" */
+.sh-c-adv{
+  max-height:0;overflow:hidden;opacity:0;
+  transition:max-height .24s ease,opacity .2s ease,margin-top .2s ease,padding .2s ease;
+  background:#101722;color:#E8F0F8;border-left:2.5px solid #008CFF;border-radius:2px;
+  padding:0 9px;margin-top:0;font:400 10.6px/1.36 var(--sans);
+}
+.sh-c-adv strong{display:block;font:700 8.2px/1.15 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#7CC8FF;margin-bottom:2px}
+.sh-card:hover .sh-c-adv,.sh-card:focus-visible .sh-c-adv,.sh-card.is-pinned .sh-c-adv{
+  max-height:110px;opacity:1;margin-top:5px;padding:7px 9px;
+}
+.sh-col-ft{
+  margin-top:auto;padding-top:7px;border-top:1px solid rgba(206,222,240,.12);
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font:400 10px/1.3 var(--sans);color:#8DA2B8;
+}
+.sh-col-ft button{
+  background:transparent;border:0;color:#DCE8F5;cursor:pointer;padding:2px 0;
+  font:700 9.4px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;
+}
+.sh-col-ft button:hover{color:#74C2FF;text-decoration:underline}
+
+/* Scroll-down Division Detail Subsections inside #sServices */
+.sh-details{display:flex;flex-direction:column;gap:12px;margin-top:8px;padding-top:14px;border-top:1px solid rgba(206,222,240,.14)}
+.sh-dsec{
+  padding:16px 18px;border-radius:3px;scroll-margin-top:16px;
+  background:rgba(12,18,28,.82);border:1px solid rgba(206,222,240,.18);border-left:3px solid #C2A87C;
+}
+.sh-dsec-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.sh-dsec-hd h3{margin:2px 0 0;font:500 20px/1.15 var(--display);color:#FFFFFF}
+.sh-dsec-hd p{margin:3px 0 0;font:400 13.5px/1.48 var(--serif);color:#B8C7D8;max-width:74ch}
+.sh-dsec-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px;margin-top:10px}
+.sh-dbox{
+  padding:10px 12px;border-radius:2px;background:rgba(255,255,255,.04);border:1px solid rgba(206,222,240,.14);
+}
+.sh-dbox b{display:block;font:700 11.6px/1.2 var(--sans);color:#F0F5FB;margin-bottom:3px}
+.sh-dbox small{display:block;font:400 10.8px/1.38 var(--sans);color:#AFC0D2}
+.sh-dbox .sh-db-tag{font:700 8.4px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#C2A87C;margin-bottom:3px;display:block}
+
+@media (max-width:1040px){.sh-grid{grid-template-columns:1fr}}
+
+/* ── Standardized Redacted / Anonymized Work Product Deck inside Reports & Exhibits (#why/reports) ── */
+.rw-deck{
+  margin-top:12px;padding-top:12px;border-top:1px solid #C8D2DE;
+}
+.rw-deck-hd{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;
+}
+.rw-deck-hd h4{margin:0;font:700 13.5px/1.2 var(--sans);color:#0F1722;letter-spacing:.02em}
+.rw-deck-hd span{font:600 9.2px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#47586B}
+.rw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.rw-card{
+  display:flex;flex-direction:column;gap:6px;padding:11px 12px;border-radius:2px;text-align:left;cursor:pointer;
+  background:#F8FAFC;border:1px solid #C0CAD6;border-top:2.5px solid #121822;color:#141C26;
+  transition:transform .14s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.rw-card:hover,.rw-card:focus-visible{
+  transform:translateY(-1px);border-color:#0075CC;border-top-color:#0075CC;
+  box-shadow:0 8px 18px rgba(8,16,28,.14);outline:none;
+}
+.rw-card .rw-k{font:700 8.2px/1.15 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:#144C7E}
+.rw-card b{font:700 12px/1.2 var(--sans);color:#0E1622}
+.rw-excerpt{
+  padding:7px 8px;border-radius:2px;background:#FFFFFF;border:1px solid #D5DEE8;
+  font:400 10.2px/1.45 ui-monospace,Consolas,monospace;color:#253140;
+}
+.rw-bar{
+  display:inline-block;padding:0 4px;border-radius:1px;background:#121822;color:#121822;
+  user-select:none;font-size:9px;letter-spacing:.04em;position:relative;
+  transition:color .14s ease,background .14s ease;
+}
+.rw-card:hover .rw-bar{background:#1B2636;color:#9AD3FF}
+.rw-foot{margin-top:auto;font:700 8.8px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#121822;display:flex;justify-content:space-between;align-items:center}
+@media (max-width:980px){.rw-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.rw-grid{grid-template-columns:1fr}}
+
+/* ── Rebuilt Atlas Advantage (#s6): Visual Delineator (Industry Baseline vs. Atlas Advantage) ── */
+.aa-shell{display:flex;flex-direction:column;gap:12px}
+.aa-table{
+  border-radius:3px;overflow:hidden;
+  border:1px solid rgba(206,222,240,.22);
+  box-shadow:0 16px 36px rgba(0,0,0,.52);
+}
+.aa-head{
+  display:grid;grid-template-columns:175px 1fr 28px 1.18fr;align-items:center;
+  background:#090D14;border-bottom:1px solid rgba(206,222,240,.18);
+  font:700 8.8px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+}
+.aa-head div{padding:9px 12px;color:#8FA4BA}
+.aa-head .aa-h-atlas{
+  background:var(--marble-btn-bg);background-size:100% 100%,240% auto;
+  color:var(--stone-ink);border-left:2px solid #0075CC;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.aa-row{
+  display:grid;grid-template-columns:175px 1fr 28px 1.18fr;align-items:stretch;
+  border-top:1px solid rgba(206,222,240,.10);
+}
+.aa-stage{
+  padding:11px 12px;background:rgba(10,14,22,.94);color:#EBF2FA;
+  display:flex;flex-direction:column;justify-content:center;gap:2px;
+  border-right:1px solid rgba(206,222,240,.12);
+}
+.aa-stage span{font:700 8px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#C2A87C}
+.aa-stage b{font:700 11.8px/1.2 var(--sans);color:#FFFFFF}
+.aa-std{
+  padding:11px 13px;background:rgba(15,20,29,.84);color:#97A8BC;
+  font:400 12.2px/1.4 var(--serif);display:flex;align-items:center;
+}
+.aa-arr{
+  display:grid;place-items:center;background:#0C1119;color:#74C2FF;
+  font:700 13px/1 var(--sans);user-select:none;
+}
+.aa-adv{
+  padding:11px 14px;color:var(--stone-ink);
+  background-color:#DCE2EA;background-image:var(--marble-btn-bg);
+  background-size:100% 100%,250% auto;background-repeat:no-repeat;
+  border-left:2px solid #0075CC;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font:500 12.3px/1.38 var(--serif);
+}
+.aa-row:nth-child(2) .aa-adv{background-position:0 0,12% 18%}
+.aa-row:nth-child(3) .aa-adv{background-position:0 0,84% 66%;filter:brightness(.986) contrast(1.02)}
+.aa-row:nth-child(4) .aa-adv{background-position:0 0,34% 84%;filter:brightness(1.012)}
+.aa-row:nth-child(5) .aa-adv{background-position:0 0,76% 24%;filter:brightness(.992) contrast(1.02)}
+.aa-row:nth-child(6) .aa-adv{background-position:0 0,22% 58%}
+.aa-adv strong{color:#0B121C;font-weight:700}
+.aa-adv-lnk{
+  flex:none;padding:4px 8px;border-radius:2px;border:1px solid rgba(16,24,36,.28);
+  background:rgba(255,255,255,.68);color:#101824;text-decoration:none;cursor:pointer;
+  font:700 8.4px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+}
+.aa-adv-lnk:hover{border-color:#0075CC;background:#FFFFFF}
+.aa-lib{
+  padding:14px 16px;border-radius:3px;
+  background:rgba(244,247,251,.94);border:1px solid rgba(255,255,255,.7);
+  color:#121822;box-shadow:0 12px 28px rgba(0,0,0,.40);
+}
+.aa-lib .rw-deck{margin-top:0;padding-top:0;border-top:0}
+.aa-cav{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
+  font:400 10.6px/1.35 var(--sans);color:#97A8BC;padding:2px 2px 0;
+}
+.sh-c-sample{
+  display:inline-flex;align-items:center;gap:3px;margin-left:auto;flex:none;
+  padding:2px 6px;border-radius:2px;border:1px solid rgba(16,24,36,.26);
+  background:rgba(255,255,255,.72);color:#101824;cursor:pointer;
+  font:700 7.8px/1.1 var(--sans);letter-spacing:.07em;text-transform:uppercase;
+}
+.sh-c-sample:hover{border-color:#0075CC;background:#FFFFFF;color:#005FA8}
+@media (max-width:860px){
+  .aa-head{display:none}
+  .aa-row{grid-template-columns:1fr;border-top:2px solid rgba(206,222,240,.22)}
+  .aa-arr{display:none}
+  .aa-stage{border-right:0;border-bottom:1px solid rgba(206,222,240,.10)}
+  .aa-adv{border-left:0;border-top:2px solid #0075CC}
+}
 </style>
 <script id="opus-copy-packs">window.__ATLAS_COPY_PACKS={"codex":{"id":"codex","label":"Codex Sol · Trial-Direct","home":{"kick":"Atlas Forensics · Est. 2027 AD · Technical Investigations","hl1":"Put the Evidence on the Record","hl2":"Know What It Supports","lede":"Scope a digital examination or counter-surveillance inspection around the questions you need answered.","sigTscmTitle":"TSCM","sigTscmSub":"Counter-surveillance inspections","sigDfTitle":"Digital Forensics","sigDfSub":"Preserve, examine, and interpret evidence"},"services":{"s1":{"title":"Digital Evidence Acquisition","body":"Identify the devices and accounts in scope, plan authorized collection, and document who handled the evidence at each transfer.","cta":"Plan Evidence Collection"},"s2":{"title":"Digital Evidence Analysis","body":"Test timelines and competing explanations against the evidence. Examiners review tool observations before drawing conclusions.","cta":"Scope an Examination"},"s3":{"title":"Counter-Surveillance","body":"Talos is a proposed TSCM division for inspecting offices, residences, and vehicles. Define the inspection scope before work starts.","cta":"Discuss a TSCM Inspection"},"s4":{"title":"Chain of Custody","body":"Themis is a planned network for documenting authorized evidence transfers and confirming who takes custody at each handoff.","cta":"Plan an Evidence Handoff"},"s5":{"title":"Safety-Sensitive Matters","body":"Soteria is a proposed protocol for agreeing on safe contact times and channels. Safety planning stays with advocates.","cta":"Discuss Contact Options"}},"why":{"kick":"Methods and Limits","title":"What the Evidence Can Support","dfTitle":"Reviewable Findings","tscmTitle":"Documented Scope"},"sweeps":{"title":"Counter-Surveillance Inspections","body":"An inspection documents the areas checked, methods used, and observations made. No inspection guarantees detection of every device."},"team":{"kick":"Founders","title":"Meet the Founders","cap":"Nathan Goldman, Phillip Jones, and Seth Wechsler"},"counsel":{"title":"Counsel Resources","sub":"Prepare draft materials for appointment, funding, retention, and evidence submission.","triageTitle":"Scope Your Matter","triageSub":"Identify what needs preserving, what needs examination, and what deadlines shape the work."},"journal":{"title":"Atlas Journal","dek":"Methods, emerging threats, and illustrative cases that show how investigators test competing explanations."},"partners":{"title":"Strategic Partners and Legal Support","sub":"Partner listings require written approval. The Hermes legal support entry is reserved for future use."}},"claude":{"id":"claude","label":"Opus 5.5 · Editorial","home":{"kick":"Atlas Forensics · Est. 2027 AD · Technical Investigations","hl1":"Quiet assurance, carefully kept.","hl2":"Evidence you can stand on.","lede":"Discreet TSCM and digital forensics for counsel and executives, documented so every finding can be reviewed.","sigTscmTitle":"TSCM","sigTscmSub":"Counter-surveillance inspection, done discreetly","sigDfTitle":"Digital Forensics","sigDfSub":"Collection and analysis with documented custody"},"services":{"s1":{"title":"Digital Evidence Acquisition","body":"Authorized preservation of phones, computers and accounts with documented chain of custody. Procedures reference published SWGDE and NIST CFTT guidance.","cta":"Discuss a collection"},"s2":{"title":"Digital Evidence Analysis","body":"Careful examination of preserved data. Tool outputs are reported as observations, and each material finding is reviewed by an examiner.","cta":"Scope an analysis"},"s3":{"title":"Counter-Surveillance","body":"Talos is a proposed division for quiet TSCM inspection of offices, residences and vehicles, reported plainly. No inspection guarantees detection.","cta":"Arrange an inspection"},"s4":{"title":"Chain of Custody","body":"Themis is a planned network for documented evidence pickup, tamper-evident seals and logged handoffs — clear records prepared to withstand examination.","cta":"Coordinate a handoff"},"s5":{"title":"Safety-Sensitive Matters","body":"Soteria is a proposed protocol for discreet contact windows and neutral billing, coordinated carefully alongside advocates with no fanfare.","cta":"Discuss discreet intake"}},"why":{"kick":"Why counsel and executives choose us","title":"Measured work, documented at every step","dfTitle":"Forensics, reviewable","tscmTitle":"Inspections, discreet"},"sweeps":{"title":"Counter-surveillance inspections","body":"TSCM inspections for offices, residences and travel. Findings are observations, and no inspection can guarantee detection."},"team":{"kick":"The practitioners","title":"Accountable people, named","cap":"Nathan Goldman, Phillip Jones and Seth Wechsler — every material judgment rests with a named reviewer."},"counsel":{"title":"For counsel","sub":"Defensible findings, plain reports and a team prepared for review by opposing experts.","triageTitle":"Private document triage","triageSub":"Review files locally in your browser. Nothing is uploaded, stored or sent to us. No account required."},"journal":{"title":"Field Notes","dek":"Measured perspectives on evidence, privacy and counter-surveillance, written for counsel and the people they advise."},"partners":{"title":"For partners and referring professionals","sub":"Coordinated referrals with clear scope, confidential handling and reporting your clients can rely on."}}};</script>
 <!-- OPUS-COMPONENTS:END -->
@@ -8101,63 +8552,80 @@ html.is-reduced-motion *::after{
   </div>
 </div>
 <div id="svcMenu" role="region" aria-label="Services menu" hidden>
-  <div class="wm-k"><span>Services</span><span>2 Core Divisions · Partner Coordination</span></div>
-  <div class="sm-cols">
+  <div class="wm-k"><span>Core Practices · Services</span><a href="#services" data-go="services" style="color:#144C7E;text-decoration:none;font-weight:700">Open 3-Column Hub →</a></div>
+  <div class="sm-cols is-3col">
     <div class="sm-col" role="group" aria-label="Digital Forensics">
       <div class="sm-col-hd"><span>Digital Forensics</span><span>DF</span></div>
-      <a class="wm-item" href="#services/evidence" data-stop-jump="1" data-set-track="df" data-svc-item="evidence">
-        <b>Evidence &amp; Acquisition <span class="wm-badge">Devices</span></b>
-        <small>Phones, computers, cloud &amp; verified forensic imaging.</small>
+      <a class="wm-item" href="#services/digital-forensics" data-svc-sec="df" data-svc-item="df">
+        <b>Deleted Artifact Recovery <span class="wm-badge">Core</span></b>
+        <small>Recover deleted messages, call logs &amp; WAL database records.</small>
       </a>
       <a class="wm-item" href="#services/argus" data-stop-jump="2" data-set-track="df" data-svc-item="argus">
-        <b>Forensic Analysis <span class="wm-badge">ARGUS</span></b>
-        <small>Timeline reconstruction, artifact recovery &amp; review.</small>
+        <b>Mobile &amp; Device Extraction</b>
+        <small>iOS, Android &amp; locked handset preservation.</small>
       </a>
-      <a class="wm-item" href="#services/custody" data-stop-jump="4" data-set-track="df" data-svc-item="custody">
-        <b>Chain of Custody <span class="wm-badge">Themis</span></b>
-        <small>Documented evidence handoffs, hashes &amp; audit logs.</small>
+      <a class="wm-item" href="#services/evidence" data-stop-jump="1" data-set-track="df" data-svc-item="evidence">
+        <b>Computers, Cloud &amp; Media</b>
+        <small>Write-blocked imaging, cloud exports &amp; storage.</small>
+      </a>
+      <a class="wm-item" href="#services/digital-forensics" data-svc-sec="df">
+        <b>Timeline &amp; Location Metadata</b>
+        <small>Normalized UTC timelines, CSLI &amp; EXIF analysis.</small>
+      </a>
+      <a class="wm-item" href="#services/digital-forensics" data-svc-sec="df">
+        <b>Vehicle &amp; IoT Forensics</b>
+        <small>Infotainment, telematics &amp; connected device records.</small>
       </a>
       <div class="sm-col-note">
-        <b>Ongoing Research &amp; Training</b>
-        Continuous study of emerging threat vectors &amp; recurring team training. SWGDE &amp; NIST CFTT referenced; no accreditation claimed.
+        <b>Custody &amp; Preservation</b>
+        <a href="#why/evidence" data-go="why-evidence" style="color:#144C7E;font-weight:700;text-decoration:none">Why Atlas → Evidence Handling →</a>
       </div>
     </div>
     <div class="sm-col" role="group" aria-label="Technical Surveillance Countermeasures">
-      <div class="sm-col-hd"><span>TSCM Inspections</span><span>TSCM</span></div>
-      <a class="wm-item" href="#services/tscm" data-stop-jump="3" data-set-track="tscm" data-svc-item="tscm">
-        <b>TSCM Overview <span class="wm-badge">Talos</span></b>
-        <small>Scope, inspection process &amp; documented limitations.</small>
-      </a>
+      <div class="sm-col-hd"><span>TSCM · Talos</span><span>5 Checks</span></div>
       <a class="wm-item" href="#services/tscm-vehicle" data-tmode-jump="vehicle" data-svc-item="vehicle">
-        <b>Vehicle TSCM</b>
+        <b>1. Vehicle TSCM</b>
         <small>Physical, RF &amp; diagnostic tracker inspection.</small>
       </a>
       <a class="wm-item" href="#services/tscm-residential" data-tmode-jump="residence" data-svc-item="residence">
-        <b>Residential TSCM</b>
+        <b>2. Residential TSCM</b>
         <small>Private home inspections, civil &amp; family matters.</small>
       </a>
       <a class="wm-item" href="#services/tscm-corporate" data-tmode-jump="room" data-svc-item="room">
-        <b>Corporate TSCM</b>
-        <small>Boardrooms, suites &amp; executive facility sweeps.</small>
+        <b>3. Corporate TSCM</b>
+        <small>Offices, boardrooms &amp; executive suites.</small>
       </a>
-      <a class="wm-item" href="#services/tscm-armory" data-tmode-jump="armory" data-svc-item="armory">
-        <b>Armory &amp; Field Kit</b>
-        <small>Inspection instrumentation &amp; field deployment kit.</small>
+      <a class="wm-item" href="#services/tscm-hub" data-svc-sec="tscm">
+        <b>4. Wiretap / Line Inspection</b>
+        <small>Landline handset, wiring &amp; line-tap checks.</small>
+      </a>
+      <a class="wm-item" href="#services/tscm-hub" data-svc-sec="tscm">
+        <b>5. Cyber &amp; Network TSCM</b>
+        <small>Wi-Fi, rogue APs, router &amp; network monitoring review.</small>
       </a>
     </div>
-  </div>
-  <div class="sm-partner-strip">
-    <a class="wm-item" href="#partners" data-go="partners" data-svc-item="partners">
-      <b>Urgent Legal Coordination <span class="wm-badge">Via Partners</span></b>
-      <small>Coordinated introductions to independent counsel &amp; investigative partners.</small>
-    </a>
-    <a class="wm-item" href="#services/discreet" data-stop-jump="5" data-svc-item="discreet">
-      <b>Discreet Matters <span class="wm-badge">Soteria</span></b>
-      <small>Low-footprint handling for privacy- &amp; safety-sensitive requests.</small>
-    </a>
+    <div class="sm-col" role="group" aria-label="Express Legal Services via Strategic Partners">
+      <div class="sm-col-hd"><span>Express Legal</span><span>Partners</span></div>
+      <a class="wm-item" href="#services/express" data-svc-sec="express">
+        <b>Records Retrieval <span class="wm-badge">GLS</span></b>
+        <small>Urgent subpoenas, records mobilization &amp; trial support.</small>
+      </a>
+      <a class="wm-item" href="#services/express" data-svc-sec="express">
+        <b>Field Investigation <span class="wm-badge">PIG</span></b>
+        <small>Licensed surveillance, OSINT, locates &amp; witness work.</small>
+      </a>
+      <a class="wm-item is-reserved" href="#services/express" data-svc-sec="express">
+        <b>Process Service <span class="wm-badge">Reserved</span></b>
+        <small>Hermes Process Service — deferred placeholder slot.</small>
+      </a>
+      <div class="sm-col-note">
+        <b>Client Access Portal</b>
+        <a href="#why/portal" data-go="why-portal" style="color:#144C7E;font-weight:700;text-decoration:none">ARGUS Status on Demand →</a> Logged updates &amp; opt-in alerts.
+      </div>
+    </div>
   </div>
   <div class="sm-caveat">
-    <span>Atlas does not provide legal advice or representation; attorney referrals apply only where a confirmed arrangement exists.</span>
+    <span>Express services coordinated via independent strategic partners (scopes pending approval). Atlas does not provide legal advice or representation.</span>
     <span>Esc to close</span>
   </div>
 </div>
@@ -8185,7 +8653,7 @@ html.is-reduced-motion *::after{
     <small>Every case, every detail — status on demand &amp; access walkthrough.</small>
   </a>
   <div class="wm-foot">
-    <a href="#counsel" data-open-packet="appointed">Ready-to-File Packets (Counsel Resources) →</a>
+    <a href="#counsel" data-open-packet="appointed">Ready-to-File Packets (Attorney Resources) →</a>
   </div>
   <div class="wm-foot" style="border-top:0;margin-top:0;padding-top:2px">
     <a href="#conveniences" data-go="conveniences" style="color:#4A5B6E;font-size:9px">Logistics &amp; Hermes Courier →</a>
@@ -8231,10 +8699,11 @@ html.is-reduced-motion *::after{
     <div class="djm-col">
       <h4>Core &amp; Digital Forensics</h4>
       <a href="#home" data-go="home" data-dock-item="home">Home</a>
+      <a href="#services" data-go="services" data-dock-item="services">Services · 3-Column Hub</a>
       <a href="#services/evidence" data-stop-jump="1" data-set-track="df" data-dock-item="evidence">Evidence &amp; Acquisition</a>
       <a href="#services/argus" data-stop-jump="2" data-set-track="df" data-dock-item="argus">Forensic Analysis · ARGUS</a>
-      <a href="#services/custody" data-stop-jump="4" data-set-track="df" data-dock-item="custody">Chain of Custody · Themis</a>
-      <a href="#services/discreet" data-stop-jump="5" data-dock-item="discreet">Discreet Matters · Soteria</a>
+      <a href="#services/custody" data-stop-jump="4" data-set-track="df" data-dock-item="custody">Chain of Custody</a>
+      <a href="#services/discreet" data-stop-jump="5" data-dock-item="discreet">Discreet Handling</a>
     </div>
     <div class="djm-col">
       <h4>TSCM Inspections</h4>
@@ -8242,7 +8711,7 @@ html.is-reduced-motion *::after{
       <a href="#services/tscm-vehicle" data-tmode-jump="vehicle" data-dock-item="vehicle">Vehicle TSCM</a>
       <a href="#services/tscm-residential" data-tmode-jump="residence" data-dock-item="residence">Residential TSCM</a>
       <a href="#services/tscm-corporate" data-tmode-jump="room" data-dock-item="room">Corporate TSCM</a>
-      <a href="#services/tscm-armory" data-tmode-jump="armory" data-dock-item="armory">Armory &amp; Field Kit</a>
+      <a href="#services/tscm-armory" data-tmode-jump="armory" data-dock-item="armory">Equipment &amp; Capabilities</a>
     </div>
     <div class="djm-col">
       <h4>Atlas Advantage &amp; Firm</h4>
@@ -8252,7 +8721,7 @@ html.is-reduced-motion *::after{
       <a href="#why/reports" data-go="why-reports" data-dock-item="reporting">Reports &amp; Exhibits</a>
       <a href="#why/portal" data-go="why-portal" data-dock-item="portal">Client Portal · ARGUS</a>
       <a href="#team" data-go="team" data-dock-item="team">Our Team · Founders</a>
-      <a href="#counsel" data-go="counsel" data-dock-item="counsel">Counsel Resources</a>
+      <a href="#counsel" data-go="counsel" data-dock-item="counsel">Attorney Resources</a>
       <a href="#partners" data-go="partners" data-dock-item="partners">Strategic Partners</a>
     </div>
   </div>
@@ -8290,13 +8759,13 @@ html.is-reduced-motion *::after{
       <ul class="mnd-sub" id="mndSvcSub" hidden>
         <li><a href="#services/evidence" data-stop-jump="1" data-set-track="df" data-svc-item="evidence"><b>Digital Forensics · Acquisition</b><small>Devices, cloud &amp; verified imaging</small></a></li>
         <li><a href="#services/argus" data-stop-jump="2" data-set-track="df" data-svc-item="argus"><b>Digital Forensics · Analysis (ARGUS)</b><small>Timelines &amp; artifact examination</small></a></li>
-        <li><a href="#services/custody" data-stop-jump="4" data-set-track="df" data-svc-item="custody"><b>Digital Forensics · Custody (Themis)</b><small>Documented evidence handoffs</small></a></li>
+        <li><a href="#services/custody" data-stop-jump="4" data-set-track="df" data-svc-item="custody"><b>Digital Forensics · Custody</b><small>Documented evidence handoffs</small></a></li>
         <li><a href="#services/tscm" data-stop-jump="3" data-set-track="tscm" data-svc-item="tscm"><b>TSCM · Overview (Talos)</b><small>Technical surveillance countermeasures</small></a></li>
         <li><a href="#services/tscm-vehicle" data-tmode-jump="vehicle" data-svc-item="vehicle"><b>TSCM · Vehicle Inspection</b><small>Physical &amp; RF sweep</small></a></li>
         <li><a href="#services/tscm-residential" data-tmode-jump="residence" data-svc-item="residence"><b>TSCM · Residential Inspection</b><small>Private home &amp; family matters</small></a></li>
         <li><a href="#services/tscm-corporate" data-tmode-jump="room" data-svc-item="room"><b>TSCM · Corporate Inspection</b><small>Boardrooms &amp; executive spaces</small></a></li>
-        <li><a href="#services/tscm-armory" data-tmode-jump="armory" data-svc-item="armory"><b>TSCM · Armory &amp; Field Kit</b><small>Instrumentation overview</small></a></li>
-        <li><a href="#services/discreet" data-stop-jump="5" data-svc-item="discreet"><b>Discreet Matters · Soteria</b><small>Safety- &amp; privacy-sensitive handling</small></a></li>
+        <li><a href="#services/tscm-armory" data-tmode-jump="armory" data-svc-item="armory"><b>TSCM · Equipment &amp; Capabilities</b><small>Instrumentation overview</small></a></li>
+        <li><a href="#why/portal" data-go="why-portal"><b>Client Access Portal (ARGUS)</b><small>Status on demand, logged updates &amp; opt-in alerts</small></a></li>
         <li><a href="#partners" data-go="partners" data-svc-item="partners"><b>Urgent Legal Coordination (Partners)</b><small>Independent partner referrals only where confirmed; no legal advice</small></a></li>
       </ul>
     </li>
@@ -8331,12 +8800,16 @@ html.is-reduced-motion *::after{
         <li><a href="#team/olympus" data-go="olympus"><b>Mount Olympus</b><small>Counsel recognition &amp; coin registry</small></a></li>
       </ul>
     </li>
-    <li><a class="mnd-link" href="#counsel" data-go="counsel">Counsel Resources</a></li>
+    <li><a class="mnd-link" href="#counsel" data-go="counsel">Attorney Resources</a></li>
   </ul>
   <div class="mnd-utils">
+    <span class="mnd-era" role="group" aria-label="Visitor language mode">
+      <button type="button" data-aud-set="counsel" aria-pressed="true" title="Attorney / Legal mode">Attorney</button>
+      <button type="button" data-aud-set="civilian" aria-pressed="false" title="Civilian / Plain-English mode">Civilian</button>
+    </span>
     <span class="mnd-era" role="group" aria-label="Marble era colorway">
-      <button type="button" data-stone-set="pentelic" aria-pressed="false">B.C.E.</button>
       <button type="button" data-stone-set="carrara" aria-pressed="true">A.D.</button>
+      <button type="button" data-stone-set="pentelic" aria-pressed="false">B.C.E.</button>
     </span>
     <button type="button" class="mnd-cta" data-go="retain" aria-controls="intake">Retain Atlas</button>
   </div>
@@ -8396,13 +8869,21 @@ html.is-reduced-motion *::after{
           <li class="nav-dd-li" id="navTeamLi">
             <a href="#team" data-go="team" id="navTeamLink" aria-haspopup="true" aria-expanded="false" aria-controls="teamMenu"><span>Our Team</span><svg class="nav-why-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 4.4 6 7.8l3.4-3.4"/></svg></a>
           </li>
-          <li><a href="#counsel" data-go="counsel">Counsel Resources</a></li>
+          <li><a href="#counsel" data-go="counsel">Attorney Resources</a></li>
         </ul>
       </nav>
       <div class="ent-acts">
+        <span class="aud-sw" id="audienceSw" role="group" aria-label="Language lens: Attorney or Civilian (saved locally)">
+          <button type="button" data-aud-set="counsel" aria-pressed="true" title="Attorney / Legal Mode — technical forensic &amp; court terminology" aria-label="Attorney and legal mode">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M8 21h8M5 7l-2.5 5.5a2.7 2.7 0 0 0 5 0L5 7zM19 7l-2.5 5.5a2.7 2.7 0 0 0 5 0L19 7z"/></svg>
+          </button>
+          <button type="button" data-aud-set="civilian" aria-pressed="false" title="Civilian / Individual Mode — plain-English explanations" aria-label="Civilian plain-English mode">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          </button>
+        </span>
         <span class="era-sw" role="group" aria-label="Marble era colorway (hotkey C)">
-          <button type="button" data-stone-set="pentelic" aria-pressed="false" title="B.C.E. — Soft muted Pentelic gallery-white marble (hotkey C)">B.C.E.</button>
           <button type="button" data-stone-set="carrara" aria-pressed="true" title="A.D. (2027) — Crisp cool Carrara silver-white marble (hotkey C)">A.D.</button>
+          <button type="button" data-stone-set="pentelic" aria-pressed="false" title="B.C.E. — Soft muted Pentelic gallery-white marble (hotkey C)">B.C.E.</button>
         </span>
         <span class="keywell sm"><button class="key" type="button" data-go="retain" aria-controls="intake" aria-expanded="false"><i aria-hidden="true"></i>Retain Atlas</button></span>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileNavDrawer" id="menuBtn"><i aria-hidden="true"></i>Menu</button>
@@ -8469,7 +8950,7 @@ html.is-reduced-motion *::after{
         </div>
         <div class="acts">
           <span class="keywell"><button class="key" type="button" data-go="retain" aria-controls="intake" aria-expanded="false"><i aria-hidden="true"></i>Retain Atlas</button></span>
-          <button class="ar-btn" type="button" data-go="counsel"><b>Counsel Resources <span class="arrow" aria-hidden="true"></span></b><small>Outcome bundles</small></button>
+          <button class="ar-btn" type="button" data-go="counsel"><b>Attorney Resources <span class="arrow" aria-hidden="true"></span></b><small>Outcome bundles</small></button>
         </div>
         <div class="home-squares" aria-label="Explore Atlas Forensics">
           <button type="button" data-go="services">
@@ -8499,12 +8980,26 @@ html.is-reduced-motion *::after{
             <span>Analyze digital evidence</span>
           </button>
         </div>
-        <div class="home-brief-bar" aria-label="Direct shortcuts">
-          <button type="button" data-open-packet="appointed">Sample Packet</button>
-          <span class="hbb-dot" aria-hidden="true"></span>
-          <button type="button" data-go="coin">Got an Atlas coin?</button>
-          <span class="hbb-dot" aria-hidden="true"></span>
-          <button type="button" data-go="olympus">Mount Olympus</button>
+        <div class="home-express" id="homeExpressStrip" aria-label="Express Legal Services coordinated via independent strategic partners">
+          <div class="he-k"><i aria-hidden="true"></i><span>Express Legal Services · Via Strategic Partners</span><i aria-hidden="true"></i></div>
+          <div class="he-cols">
+            <a class="he-item" href="#services/express" data-svc-sec="express" data-partner-focus="1">
+              <span class="he-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h5"/><path d="M14 2v6h6"/><path d="M8 12h4M8 16h2"/><circle cx="16.5" cy="16.5" r="4.5"/><path d="M16.5 14.3v2.4l1.6 1"/></svg></span>
+              <b>Records Retrieval</b>
+              <small>Guardian Legal Solutions</small>
+            </a>
+            <a class="he-item" href="#services/express" data-svc-sec="express" data-partner-focus="2">
+              <span class="he-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><circle cx="11" cy="11" r="3.4" opacity=".45"/><path d="m20.5 20.5-4.7-4.7"/></svg></span>
+              <b>Field Investigation</b>
+              <small>Principled Investigations</small>
+            </a>
+            <a class="he-item is-res" href="#services/express" data-svc-sec="express" data-partner-focus="3">
+              <span class="he-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="2"/><path d="M9 11l3-3 3.5 1.8 2.5-1.3"/><path d="M12 8l-1.5 6 4 2.5-1 4.5"/><path d="M10.5 14 7 18l-2.5-.5"/></svg></span>
+              <b>Process Service</b>
+              <small>Hermes · Reserved Slot</small>
+            </a>
+          </div>
+          <p class="he-note">Coordinated via independent partners (scopes pending approval). Atlas does not provide legal advice or representation.</p>
         </div>
       </div>
 
@@ -8528,9 +9023,9 @@ html.is-reduced-motion *::after{
         <h2 class="hf-static-h">Counter-Surveillance.</h2>
         <div class="hf-cards" id="hfTscmCards" role="group" aria-label="TSCM inspection capabilities">
           <button type="button" class="m-btn is-active" data-htab="tscm:room" aria-pressed="true"><span class="mb-ic"><svg viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></svg></span><span><span class="mb-t">Room &amp; Office Inspections</span><span class="mb-s">Boardrooms, chambers &amp; offices — RF, NLJD &amp; thermal</span></span><span class="mb-go" aria-hidden="true">→</span></button>
-          <button type="button" class="m-btn" data-htab="tscm:armory" aria-pressed="false"><span class="mb-ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9z"/></svg></span><span><span class="mb-t">Residences &amp; Private Spaces</span><span class="mb-s">Discreet fixture, wiring &amp; transmitter armory kit</span></span><span class="mb-go" aria-hidden="true">→</span></button>
+          <button type="button" class="m-btn" data-htab="tscm:armory" aria-pressed="false"><span class="mb-ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9z"/></svg></span><span><span class="mb-t">Equipment &amp; Capabilities</span><span class="mb-s">Fixture, wiring &amp; transmitter inspection instrumentation</span></span><span class="mb-go" aria-hidden="true">→</span></button>
           <button type="button" class="m-btn" data-htab="tscm:vehicle" aria-pressed="false"><span class="mb-ic"><svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span><span><span class="mb-t">Vehicle TSCM Inspections</span><span class="mb-s">Undercarriage, wheel wells, harness &amp; GPS trackers</span></span><span class="mb-go" aria-hidden="true">→</span></button>
-          <button type="button" class="m-btn" data-htab="tscm:discreet" aria-pressed="false"><span class="mb-ic"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span><span class="mb-t">Soteria Discreet Protocol</span><span class="mb-s">Off-hours safety-sensitive coordination (proposed)</span></span><span class="mb-go" aria-hidden="true">→</span></button>
+          <button type="button" class="m-btn" data-htab="tscm:discreet" aria-pressed="false"><span class="mb-ic"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span><span class="mb-t">Discreet Handling</span><span class="mb-s">Off-hours safety-sensitive coordination</span></span><span class="mb-go" aria-hidden="true">→</span></button>
         </div>
         <div class="hf-detail" aria-live="polite">
           <div>
@@ -8544,7 +9039,7 @@ html.is-reduced-motion *::after{
           <button type="button" class="hf-sublink" id="hfTscmOpen" data-tmode-jump="room">Full Team Scene →</button>
           <button type="button" class="hf-sublink" id="hfTscmSample" data-read="sp-tscm">Sample TSCM ↗</button>
         </div>
-        <p class="hf-note" id="hfTscmNote">No inspection guarantees detection of every device. Safety-sensitive matters can use the Soteria discreet protocol.</p>
+        <p class="hf-note" id="hfTscmNote">No inspection guarantees detection of every device. Safety-sensitive matters may select discreet handling at intake.</p>
       </div>
 
       <!-- Opposite-side panel when RIGHT (Argus = Digital Forensics) is selected: 4 ANCHORED top rows stay pixel-locked; cycling body & chips below! -->
@@ -8559,7 +9054,7 @@ html.is-reduced-motion *::after{
           <button type="button" class="m-btn is-active" data-htab="df:mobile" aria-pressed="true"><span class="mb-ic"><svg viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span><span><span class="mb-t">Mobile Device Forensics</span><span class="mb-s">Handsets, app databases, validated parsers &amp; timelines</span></span><span class="mb-go" aria-hidden="true">→</span></button>
           <button type="button" class="m-btn" data-htab="df:computers" aria-pressed="false"><span class="mb-ic"><svg viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></svg></span><span><span class="mb-t">Computers, Cloud &amp; Pickup Logistics</span><span class="mb-s">Write-blocked imaging, courier &amp; evidence-room handling</span></span><span class="mb-go" aria-hidden="true">→</span></button>
           <button type="button" class="m-btn" data-htab="df:custody" aria-pressed="false"><span class="mb-ic"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span><span class="mb-t">Chain of Custody &amp; Expert Defense</span><span class="mb-s">Hash-verified transfers, peer-reviewed reports &amp; testimony</span></span><span class="mb-go" aria-hidden="true">→</span></button>
-          <button type="button" class="m-btn" data-htab="df:discreet" aria-pressed="false"><span class="mb-ic"><svg viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span><span><span class="mb-t">Soteria Discreet Protocol</span><span class="mb-s">Safety-sensitive intake, advocate relay &amp; neutral billing</span></span><span class="mb-go" aria-hidden="true">→</span></button>
+          <button type="button" class="m-btn" data-htab="df:discreet" aria-pressed="false"><span class="mb-ic"><svg viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span><span><span class="mb-t">Discreet Handling</span><span class="mb-s">Safety-sensitive intake, advocate relay &amp; neutral billing</span></span><span class="mb-go" aria-hidden="true">→</span></button>
         </div>
         <div class="hf-detail" aria-live="polite">
           <div>
@@ -8604,9 +9099,9 @@ html.is-reduced-motion *::after{
     <section class="stop flow" id="s6" data-k="6" aria-labelledby="whyT">
       <div class="ch-head why-head">
         <div>
-          <div class="kick">Why Atlas · Overview</div>
+          <div class="kick">Why Atlas · No Stone Left Unturned</div>
           <h2 id="whyT">Atlas Advantage</h2>
-          <p class="why-subline">Never, never less rigor.</p>
+          <p class="why-subline">No stone left unturned. Never, never less rigor.</p>
           <p class="why-frontier">Raising the bar on industry standards and expanding the frontier of technical investigations.</p>
         </div>
         <nav class="why-hub-bar" aria-label="Atlas Advantage sections">
@@ -8632,8 +9127,8 @@ html.is-reduced-motion *::after{
           <p>Drag in a document you already have. Atlas pulls the relevant details into a new case draft or fills in a ready-to-file template. Review what we found, correct anything that needs it, and approve when it looks right.</p>
         </div>
         <div class="why-entry-acts">
-          <a class="wea-pri" href="#why/methodology" data-go="why-methodology">Tailored Methodology →</a>
-          <a class="wea-sec" href="#counsel" data-open-packet="appointed">Ready-to-File Packets (Counsel Resources) →</a>
+          <a class="wea-pri" href="#services" data-go="services">Explore Services &amp; Parity →</a>
+          <a class="wea-sec" href="#counsel" data-open-packet="appointed">Ready-to-File Packets →</a>
         </div>
       </div>
       <div class="why-rd-strip" role="region" aria-label="Ongoing research and consistent training">
@@ -8675,9 +9170,9 @@ html.is-reduced-motion *::after{
       </div>
       <div class="why-packets-band" aria-labelledby="wpbT">
         <div class="wpb-head">
-          <span class="wpb-k">Available in <a href="#counsel" data-go="counsel" style="color:#005FA8;text-decoration:underline">Counsel Resources</a> · Court-Appointed &amp; Private Retention</span>
+          <span class="wpb-k">Available in <a href="#counsel" data-go="counsel" style="color:#005FA8;text-decoration:underline">Attorney Resources</a> · Court-Appointed &amp; Private Retention</span>
           <h3 id="wpbT">Need ready-to-file outcome packets?</h3>
-          <p>Our ready-to-file motion and proposed funding order packets live in <a href="#counsel" data-go="counsel" style="color:#005FA8;font-weight:700;text-decoration:underline">Counsel Resources</a>. Start from counsel-reviewed templates, reuse details from discovery locally, review populated fields, and export a draft to file.</p>
+          <p>Our ready-to-file motion and proposed funding order packets live in <a href="#counsel" data-go="counsel" style="color:#005FA8;font-weight:700;text-decoration:underline">Attorney Resources</a>. Start from counsel-reviewed templates, reuse details from discovery locally, review populated fields, and export a draft to file.</p>
           <span class="wpb-disc">Templates are starting drafts adapted from prior matters — not court-approved forms and no guarantee of funding.</span>
         </div>
         <ul class="wpb-bens" aria-label="Three concrete benefits">
@@ -8760,7 +9255,7 @@ html.is-reduced-motion *::after{
               <span class="cc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span>
               <div>
                 <h3>Event Milestones &amp; Discreet Handling</h3>
-                <p>Separate factual status for custody, acquisition, analysis, and billing derived from recorded events — plus plain-label arrival and proposed Soteria advocate-relayed scheduling.</p>
+                <p>Separate factual status for custody, acquisition, analysis, and billing derived from recorded events — plus plain-label arrival and discreet advocate-relayed scheduling.</p>
               </div>
             </article>
           </div>
@@ -8796,7 +9291,7 @@ html.is-reduced-motion *::after{
           <button type="button" data-tmode="vehicle" aria-pressed="true">Vehicle TSCM</button>
           <button type="button" data-tmode="residence" aria-pressed="false">Residential TSCM</button>
           <button type="button" data-tmode="room" aria-pressed="false">Corporate TSCM</button>
-          <button type="button" data-tmode="armory" aria-pressed="false">Armory</button>
+          <button type="button" data-tmode="armory" aria-pressed="false">Equipment &amp; Capabilities</button>
         </div>
         <div class="tscm-quick">
           <button type="button" class="u-btn-pri" style="height:32px!important;min-height:32px!important;padding:0 13px!important;font-size:10px!important" data-go="retain" data-obj="tscm">Request TSCM</button>
@@ -8835,7 +9330,7 @@ html.is-reduced-motion *::after{
           <img src="assets/justice-statue-full.jpg" alt="" width="896" height="1200" loading="lazy" decoding="async">
         </div>
         <div class="js-head">
-          <div class="js-k">Counsel Resources · Weigh the Matter</div>
+          <div class="js-k">Attorney Resources · Weigh the Matter</div>
           <h2 id="jsTitle">How is this matter retained?</h2>
           <p id="jsSub">Select either pan to tip the balance and filter directly to what you need — or skip straight to all seven bundles.</p>
         </div>
@@ -8874,7 +9369,7 @@ html.is-reduced-motion *::after{
         <!-- Column 1: Dark Architectural Action-Verb Menu Rail -->
         <nav class="counsel-menu" aria-label="Counsel actions">
           <div>
-            <div class="s-kick">Counsel Resources · Ready-to-File Packets &amp; Bundles</div>
+            <div class="s-kick">Attorney Resources · Ready-to-File Packets &amp; Bundles</div>
             <h2 id="arT">Select an action</h2>
             <p class="s-sub">Weigh the matter on the scale to trim what isn’t needed, or pick any action below directly.</p>
             <div class="cm-filter" id="cmFilter">
@@ -8932,9 +9427,12 @@ html.is-reduced-motion *::after{
       </div>
     </section>
 
-    <!-- Journal & Cases / Cases of Legend removed for now per framework scope -->
+    <!-- ============== STOP 10 · MIRRORED 3-COLUMN SERVICES HUB (#sServices) ============== -->
+    <section class="stop flow" id="sServices" data-k="10" aria-labelledby="shTitle">
+      <div class="sh-wrap" id="svcHubRoot"></div>
+    </section>
 
-    <!-- ============== STOP 10 · STRATEGIC PARTNERS (2×2 MARBLE QUADRANTS) ============== -->
+    <!-- ============== STOP 11 · STRATEGIC PARTNERS (2×2 MARBLE QUADRANTS) ============== -->
     <section class="stop flow" id="s10" data-k="11" aria-labelledby="ptT">
         <div class="ch-head">
           <div>
@@ -9015,11 +9513,11 @@ html.is-reduced-motion *::after{
             <summary>Acceptance notes</summary>
             <div class="notes-panel">
               <ul>
-                <li><b>User effort:</b> Retain Atlas and Counsel Resources are one click from the ribbon and the home gallery; intake asks only objective, timing and contact route.</li>
+                <li><b>User effort:</b> Retain Atlas and Attorney Resources are one click from the ribbon and the home gallery; intake asks only objective, timing and contact route.</li>
                 <li><b>Redundant entry:</b> The current service or counsel outcome preselects the intake objective; packets prefill only authorized, reliable fields.</li>
                 <li><b>Minimization / retention:</b> Zero tracking or document uploads; UI-only layout/copy IDs cached locally.</li>
                 <li><b>Authorization:</b> Conflict, scope and engagement checks precede custody; partner sharing only by consent.</li>
-                <li><b>Accuracy:</b> Talos and Soteria are proposed; Themis is planned; no fabricated likenesses, credentials, accreditation or detection guarantees.</li>
+                <li><b>Accuracy:</b> Talos naming is provisional; no fabricated likenesses, credentials, accreditation or detection guarantees.</li>
                 <li><b>Human review:</b> Examiner and peer review precede any release; tool output is framed as observation.</li>
               </ul>
             </div>
@@ -9046,22 +9544,26 @@ html.is-reduced-motion *::after{
         </div>
         <div class="ag-pitch-grid" aria-label="ARGUS positioning overview and product preview">
           <div>
-            <div class="ag-kick">Why Atlas · Client Portal <span class="ag-pill">Preview · Synthetic Data Only</span></div>
+            <div class="ag-kick">Why Atlas · Client Access Portal <span class="ag-pill">Preview · Synthetic Data Only</span></div>
             <div class="ag-tag-line">ARGUS | Every case, every detail.</div>
             <h2 id="argusT" class="ag-lead-h">Digital forensics, easier to access.</h2>
-            <p class="ag-lead-sub">See the latest status of your case whenever you need it.</p>
-            <ul class="ag-pillars" aria-label="Three core ARGUS capabilities">
+            <p class="ag-lead-sub">See logged case status updates, courier handoffs, and courteous opt-in alerts whenever you need them.</p>
+            <ul class="ag-pillars" aria-label="Core ARGUS client access capabilities">
               <li>
-                <b>1. Current case status on demand</b>
-                <small>Event-derived milestones with a clear last-updated timestamp — verify recorded progress without chasing email threads. Timestamps reflect the latest verified update, not unverified real-time claims.</small>
+                <b>1. Case status on demand &amp; logged updates</b>
+                <small>Timestamped status log derived from verified case events — review recorded milestones without chasing email threads. Timestamps reflect the latest logged update, not unverified real-time claims.</small>
               </li>
               <li>
-                <b>2. Available connectors within existing permissions</b>
-                <small>Connect approved tools and AI agents so authorized teams work together without bypassing matter-scoped access controls. <span style="color:#8EA5BC">(Integrations detail: optional Model Context Protocol / MCP.)</span></small>
+                <b>2. Courteous opt-in &amp; push notifications</b>
+                <small>Choose optional push or email alerts only for milestones you want. <strong>Quiet by default for safety-sensitive / discreet matters</strong> — zero unsolicited notifications or follow-up emails unless pre-discussed.</small>
               </li>
               <li>
-                <b>3. Documented chain of custody across supported handoffs</b>
-                <small>Chain of custody across documented handoffs, powered by Demis.<span class="ag-tentative">Tentative internal name · pending approval</span> Covers supported handoff events recorded by Atlas; does not claim uninterrupted external coverage.</small>
+                <b>3. Courier chain of custody on demand</b>
+                <small>Documented courier &amp; lab custody handoffs powered by Demis.<span class="ag-tentative">Tentative internal name · pending approval</span> Covers supported handoff events recorded by Atlas; does not claim uninterrupted external coverage.</small>
+              </li>
+              <li>
+                <b>4. Available connectors within existing permissions</b>
+                <small>Connect approved tools and AI agents within matter-scoped access controls (optional Model Context Protocol / MCP).</small>
               </li>
             </ul>
             <div class="ag-hero-acts" style="justify-content:flex-start">
@@ -9290,7 +9792,7 @@ html.is-reduced-motion *::after{
               </article>
               <article class="co-card">
                 <h3>How to see eligible resources</h3>
-                <p>Browse local draft packets directly in Counsel Resources, or verify a commemorative code below (separate from account sign-in) to view eligible public briefings.</p>
+                <p>Browse local draft packets directly in Attorney Resources, or verify a commemorative code below (separate from account sign-in) to view eligible public briefings.</p>
               </article>
               <article class="co-card">
                 <h3>How retained counsel reaches ARGUS</h3>
@@ -9451,7 +9953,7 @@ html.is-reduced-motion *::after{
         <div class="wp-panel" id="wpStage" aria-live="polite"></div>
 
         <div class="wp-foot-row">
-          <span>Looking for ready-to-file motion or funding packets? <a href="#counsel" data-go="counsel" style="color:#7CC6FF;font-weight:700;text-decoration:underline">Open Counsel Resources →</a></span>
+          <span>Looking for ready-to-file motion or funding packets? <a href="#counsel" data-go="counsel" style="color:#7CC6FF;font-weight:700;text-decoration:underline">Open Attorney Resources →</a></span>
           <div style="display:flex;flex-wrap:wrap;gap:7px">
             <button type="button" class="u-btn-pri" style="height:32px!important;min-height:32px!important;padding:0 13px!important;font-size:10px!important" data-open-exhibits="all">View sample exhibits ↗</button>
             <button type="button" class="u-btn-sec" style="height:32px!important;min-height:32px!important;padding:0 12px!important;font-size:10px!important" data-go="why-portal">Client Portal (ARGUS) →</button>
@@ -9523,13 +10025,13 @@ var DIVS=[
    body:"Physical and electronic counter-surveillance covering three dedicated environments right inside our TSCM track: Vehicle TSCM (trackers, OBD-II, harness), Residential TSCM (private homes & living areas), and Corporate TSCM (boardrooms, offices & chambers) — combining RF spectrum baselining, NLJD, thermal, and optical inspection.",
    caveat:"No inspection guarantees detection of every device. Reports state scope, method, and documented observations.",cta:"Request TSCM Consultation",obj:"tscm",
    load:[["probe","Vehicle TSCM","GPS, harness & cavities"],["spectrum","Residential TSCM","Homes & private rooms"],["wand","Corporate TSCM","Offices & boardrooms"],["thermal","NLJD & optical","Dormant hardware & lenses"]]},
-  {id:"themis",track:"DF",title:"Chain of Custody & Preservation",emblem:"Themis · Digital Forensics",short:"Custody",plaque:"Chain of Custody · Themis",status:"Planned network",
+  {id:"themis",track:"DF",title:"Chain of Custody & Preservation",emblem:"Evidence Handling · Digital Forensics",short:"Custody",plaque:"Chain of Custody & Preservation",status:"Standard protocol",
    img:"assets/themis-statue.jpg",cut:"assets/themis-cut.png",side:"R",Z:3800,X:.44,face:[.49,.135],
    alt:"Draped marble statue of Themis holding a sealed metallic Faraday evidence bag with a barcode-only tag, a write-blocker and a brushed-titanium encrypted vault",
    body:"Every physical handoff and cryptographic hash verified from pickup through return. Designed to support courtroom defensibility, barcode-only intake tags, restricted encrypted vaults, and planned cross-organization custody acknowledgments.",
    caveat:"Planned network. Integrations require written agreements; nothing shares automatically.",cta:"Set Up a Custody Transfer",obj:"custody",
    load:[["bag","Faraday bag","Barcode-only tag"],["block","Write-blocker","Read-only intake"],["vault","Encrypted vault","Restricted access"],["chain","Transfer log","Every hand-off signed"]]},
-  {id:"soteria",track:"ALL",title:"Discreet & Safety-Sensitive Matters",emblem:"Soteria · Both Practices",short:"Discreet",plaque:"Discreet Matters · Soteria",status:"Proposed protocol",
+  {id:"soteria",track:"ALL",title:"Discreet & Safety-Sensitive Matters",emblem:"Discreet Handling · Both Practices",short:"Discreet",plaque:"Discreet & Safety-Sensitive Matters",status:"Confidential intake",
    img:"assets/soteria-statue.jpg",cut:"assets/soteria-cut.png",side:"L",Z:5000,X:-.44,face:[.52,.19],
    alt:"Draped marble statue of Soteria with sculpted braided crown holding an unbranded matte-black smartphone, an RF Faraday pouch and a USB hardware security key",
    body:"Applies across both Digital Forensics and TSCM when personal safety or sensitivity is paramount: client-controlled contact windows, neutral billing descriptors, advocate coordination, minimized identifiers, and hardened loaner-phone concepts.",
@@ -9566,7 +10068,7 @@ var CYCLE=[
 
 var TSCM_MODES={
   armory:{
-    title:"The Greek TSCM Armory.",
+    title:"Equipment & Capabilities.",
     sub:"Unbranded counter-surveillance instruments racked inside recessed obsidian alcoves. Inspect each bay, switch to the active room team, or view Vehicle TSCM.",
     img:"assets/tscm-armory-real.jpg",
     alt:"Cool white Carrara marble Greek armory wall with four recessed dark obsidian alcoves holding unbranded modern TSCM instruments mounted upright (illustrative render)",
@@ -9742,14 +10244,14 @@ var OBJECTIVES=[
   {id:"counsel",t:"Prepare counsel documents",d:"Funding, retention, designation or reliability packet."},
   {id:"tscm",t:"Technical surveillance countermeasures (TSCM)",d:"Residence, office or vehicle — Talos, proposed division."},
   {id:"custody",t:"Set up a custody transfer",d:"Acknowledged hand-off between organizations."},
-  {id:"discreet",t:"Discreet, safety-sensitive contact",d:"Soteria protocol — careful scheduling, neutral billing."},
+  {id:"discreet",t:"Discreet, safety-sensitive contact",d:"Careful scheduling, neutral billing & no unsolicited follow-up emails."},
   {id:"unsure",t:"Not sure yet — talk to an examiner",d:"No case facts needed here."}
 ];
 
 /* the sixteen stops of the walk — plain-English names for the plaque (12=ARGUS, 13=Coin, 14=Mount Olympus, 15=Why Atlas Evidence & Exhibits) */
 var LAST=15;
-var STOPNAME=["Home","Services","Services","Services","Services","Services","Atlas Advantage","Atlas Advantage · Logistics","TSCM Inspections","Counsel Resources","Strategic Partners","Strategic Partners","ARGUS Client Portal","Got an Atlas Coin?","Mount Olympus","Atlas Advantage · Details"];
-var STOPROUTE=["home","services","services","services","services","services","why","conveniences","sweeps","counsel","partners","partners","argus","coin","olympus","why-proof"];
+var STOPNAME=["Home","Services · Acquisition","Services · Analysis","Services · TSCM","Services · Custody","Services · Discreet","Atlas Advantage","Atlas Advantage · Logistics","TSCM Inspections","Attorney Resources","Services","Strategic Partners","ARGUS Client Portal","Got an Atlas Coin?","Mount Olympus","Atlas Advantage · Details"];
+var STOPROUTE=["home","services","services","services","services","services","why","conveniences","sweeps","counsel","services","partners","argus","coin","olympus","why-proof"];
 /* camera path through the Parthenon (z = depth, x = gentle truck toward each statue) */
 var CAM=[{z:300,x:0},{z:1000,x:-.2},{z:1060,x:.2},{z:2200,x:-.2},{z:3400,x:.2},{z:4600,x:-.2},{z:5900,x:0},{z:6500,x:0},{z:7200,x:0},{z:8400,x:0},{z:9600,x:0},{z:10800,x:0},{z:12000,x:0},{z:13200,x:0},{z:14400,x:0},{z:15600,x:0}];
 
@@ -9789,12 +10291,12 @@ var medalsEl=$("#medallions"),spritesEl=$("#sprites");
 var snakeTrack="df";
 var SNAKE_ORDER={
   df:[
-    {k:0},{k:1},{k:2},{k:4},{k:5},
+    {k:0},{k:10},{k:1},{k:2},{k:4},{k:5},
     {k:3},{k:8,tm:"vehicle"},{k:8,tm:"residence"},{k:8,tm:"room"},
     {k:6},{k:15},{k:7},{k:12},{k:9},{k:11},{k:13},{k:14}
   ],
   tscm:[
-    {k:0},
+    {k:0},{k:10},
     {k:3},{k:8,tm:"vehicle"},{k:8,tm:"residence"},{k:8,tm:"room"},
     {k:1},{k:2},{k:4},{k:5},
     {k:6},{k:15},{k:7},{k:12},{k:9},{k:11},{k:13},{k:14}
@@ -9920,7 +10422,7 @@ var ALL_SVCS=[
   {k:1,ic:"car",lbl:"Vehicle Forensics"},
   {k:4,ic:"shield",lbl:"Chain of Custody"},
   {k:4,ic:"gavel",lbl:"Expert Testimony"},
-  {k:5,ic:"fp",lbl:"Soteria Discreet"},
+  {k:5,ic:"fp",lbl:"Discreet Handling"},
   {sep:1},{grp:"TSCM"},
   {k:3,ic:"radio",lbl:"TSCM Overview"},
   {k:8,tm:"vehicle",ic:"car",sub:"radio",lbl:"Vehicle TSCM"},
@@ -10010,99 +10512,66 @@ function openParitySheet(opener){
 }
 function renderWhyAtlas(){
   var stage=$("#whyStage");if(!stage)return;
-  var lf=LIFE4[whyLife];
-  var paneA=
-    '<div class="why-pane'+(whyVar==="a"?" is-on":"")+'" data-wp="a">'+
-      '<div class="va-pillars">'+
-        '<div class="va-pil"><span class="vp-ic">'+wIcon("brief")+'</span><div><b>Effortless Logistics</b><small>We run scheduling, pickup &amp; custody.</small></div></div>'+
-        '<div class="va-pil"><span class="vp-ic">'+wIcon("shield")+'</span><div><b>Defensible Rigor</b><small>Reproducible methods built for cross-exam.</small></div></div>'+
-        '<div class="va-pil"><span class="vp-ic">'+wIcon("cpu")+'</span><div><b>Beyond Push-Button</b><small>Custom parsers &amp; hypothesis testing.</small></div></div>'+
+  var isCiv=(root.getAttribute("data-audience")==="civilian");
+  var rows=[
+    {n:"01 · Intake",t:"Intake & Logistics",std:isCiv?"You fill out long forms and ship your own device at your own risk.":"Counsel fills static forms, manages courier shipping & tracks clerk calls.",adv:isCiv?"We coordinate safe pickup, confirm scope first, and never ask twice for what you already shared.":"Document-first prefill, guided pickup & coordinated evidence-room logistics end to end.",act:"Logistics →",go:"conveniences"},
+    {n:"02 · Custody",t:"Preservation & Chain of Custody",std:isCiv?"A basic drop-off slip with minimal handoff tracking.":"Single intake receipt with limited environmental or enclosure notes.",adv:isCiv?"Read-only preservation copies with digital fingerprint (SHA-256) matching and a complete handoff log.":"Write-blocked SHA-256 verification, dry/wet storage draft, protective enclosures & auditable CoC log.",act:"Evidence Log →",go:"why-evidence"},
+    {n:"03 · Method",t:"Analysis & Methodology",std:isCiv?"Automated software printouts taken at face value.":"Push-button commercial extraction dump with little context.",adv:isCiv?"Manual double-checking, recovery beyond standard exports, and testing other explanations honestly.":"Raw SQLite/WAL parsing, custom validated scripts, competing-hypothesis testing & peer review.",act:"Methodology →",go:"why-methodology"},
+    {n:"04 · Frontier",t:"Research & Training",std:isCiv?"Periodic software updates only.":"Static annual tool refresh; reactive to new apps or devices.",adv:isCiv?"Ongoing research into new surveillance & device threats paired with regular team training.":"Ongoing threat-vector research & consistent recurring examiner training for modern threats.",act:"Services →",go:"services"},
+    {n:"05 · Delivery",t:"Reports, Exhibits & Portal",std:isCiv?"A confusing technical PDF emailed at the very end.":"Dense unformatted export emailed on close; email chains for status.",adv:isCiv?"Plain-English reports showing exactly what we found (and couldn’t confirm) plus on-demand status.":"Source-linked reports, modular jury visuals & on-demand ARGUS case status (with approved connectors).",act:"Reports →",go:"why-reports"}
+  ];
+  stage.innerHTML=
+    '<div class="aa-shell">'+
+      '<div class="aa-table" role="region" aria-label="Visual comparison: Industry Standard versus Atlas Advantage">'+
+        '<div class="aa-head"><div>Stage</div><div>Industry Standard (Parity)</div><div></div><div class="aa-h-atlas"><span>Atlas Advantage · No Stone Left Unturned</span><button type="button" class="aa-adv-lnk" data-open-parity="1">Full 8×8 Ledger</button></div></div>'+
+        rows.map(function(r){
+          return '<div class="aa-row">'+
+            '<div class="aa-stage"><span>'+esc(r.n)+'</span><b>'+esc(r.t)+'</b></div>'+
+            '<div class="aa-std">'+esc(r.std)+'</div>'+
+            '<div class="aa-arr" aria-hidden="true">→</div>'+
+            '<div class="aa-adv"><span><strong>+ Atlas:</strong> '+esc(r.adv)+'</span><button type="button" class="aa-adv-lnk" data-go="'+r.go+'">'+esc(r.act)+'</button></div>'+
+          '</div>';
+        }).join("")+
       '</div>'+
-      '<div class="fork-bridge">'+
-        '<span class="fork-key" aria-hidden="true">OR</span>'+
-        '<div class="fork-wing">'+
-          '<div class="fw-head"><div><span class="fw-k">Path I · Digital Evidence</span><h3>Digital Forensics</h3></div><span class="fw-n">3 services</span></div>'+
-          '<div class="fw-list">'+
-            '<button type="button" class="m-btn" data-stop-jump="2"><span class="mb-ic">'+wIcon("phone")+'</span><span><span class="mb-t">Mobile Device Forensics</span><span class="mb-s">Handsets, app databases &amp; validated timelines</span></span><span class="mb-go" aria-hidden="true">→</span></button>'+
-            '<button type="button" class="m-btn" data-stop-jump="1"><span class="mb-ic">'+wIcon("cloud")+'</span><span><span class="mb-t">Computers, Cloud &amp; Media</span><span class="mb-s">Write-blocked imaging &amp; cross-source analysis</span></span><span class="mb-go" aria-hidden="true">→</span></button>'+
-            '<button type="button" class="m-btn" data-stop-jump="4"><span class="mb-ic">'+wIcon("scale")+'</span><span><span class="mb-t">Custody &amp; Expert Defense</span><span class="mb-s">Hash-verified preservation, reports &amp; testimony</span></span><span class="mb-go" aria-hidden="true">→</span></button>'+
+      '<div class="aa-lib" role="region" aria-label="Standardized redacted work product library">'+
+        '<div class="rw-deck">'+
+          '<div class="rw-deck-hd">'+
+            '<h4>Anonymized &amp; Redacted Work Product Library</h4>'+
+            '<span>Standardized Reporting Formats · Synthetic Samples · Hover Bars for Legal Basis · Click to Open</span>'+
           '</div>'+
-          '<div class="fw-samples" aria-label="Redacted digital forensics work samples"><span class="fws-lbl">Redacted samples:</span><button type="button" data-read="sp-report">Exam Report ↗</button><button type="button" data-read="sp-custody">Custody Log ↗</button><button type="button" data-read="sp-decl">Declaration ↗</button></div>'+
-          '<div class="fw-foot"><span>SWGDE &amp; NIST CFTT referenced; no accreditation claimed.</span><button type="button" class="fw-link" data-stop-jump="1">All DF →</button></div>'+
-        '</div>'+
-        '<div class="fork-wing">'+
-          '<div class="fw-head"><div><span class="fw-k">Path II · Counter-Surveillance</span><h3>TSCM Inspections</h3></div><span class="fw-n">3 services</span></div>'+
-          '<div class="fw-list">'+
-            '<button type="button" class="m-btn" data-tmode-jump="vehicle"><span class="mb-ic">'+wIcon("car")+'</span><span><span class="mb-t">Vehicle TSCM</span><span class="mb-s">Undercarriage, harness &amp; GPS/cellular trackers</span></span><span class="mb-go" aria-hidden="true">→</span></button>'+
-            '<button type="button" class="m-btn" data-tmode-jump="residence"><span class="mb-ic">'+wIcon("home")+'</span><span><span class="mb-t">Residential TSCM</span><span class="mb-s">Discreet fixture, wiring &amp; transmitter checks</span></span><span class="mb-go" aria-hidden="true">→</span></button>'+
-            '<button type="button" class="m-btn" data-tmode-jump="room"><span class="mb-ic">'+wIcon("room")+'</span><span><span class="mb-t">Corporate TSCM</span><span class="mb-s">Conference room RF, NLJD, optical &amp; thermal sweep</span></span><span class="mb-go" aria-hidden="true">→</span></button>'+
+          '<div class="rw-grid">'+
+            '<button type="button" class="rw-card" data-read="sp-report">'+
+              '<span class="rw-k">Digital Forensics · Format 01</span>'+
+              '<b>Examination Report</b>'+
+              '<div class="rw-excerpt">Matter: <span class="rw-bar">PII</span> v. <span class="rw-bar">SEAL</span><br>SHA-256: 9c1e…04ab (verified)<br>WAL page rewrite · UTC basis<br>Observations &amp; stated limits</div>'+
+              '<span class="rw-foot"><span>Redacted specimen</span><span>Open ↗</span></span>'+
+            '</button>'+
+            '<button type="button" class="rw-card" data-read="sp-custody">'+
+              '<span class="rw-k">Custody &amp; Preservation · Format 02</span>'+
+              '<b>Chain-of-Custody Log</b>'+
+              '<div class="rw-excerpt">Item: AF-2027-0139-E01<br>Custodian: <span class="rw-bar">PII</span> → Lab Vault<br>Seal #7741 · Faraday pouch<br>4 handoffs · hash-matched</div>'+
+              '<span class="rw-foot"><span>Redacted specimen</span><span>Open ↗</span></span>'+
+            '</button>'+
+            '<button type="button" class="rw-card" data-read="sp-decl">'+
+              '<span class="rw-k">Court Filing · Format 03</span>'+
+              '<b>Expert Declaration</b>'+
+              '<div class="rw-excerpt">Court: <span class="rw-bar">SEAL</span> Dist. TX<br>Scope: <span class="rw-bar">PRIV</span> acquisition<br>Tool versions &amp; validation<br>Competing hypotheses listed</div>'+
+              '<span class="rw-foot"><span>Redacted specimen</span><span>Open ↗</span></span>'+
+            '</button>'+
+            '<button type="button" class="rw-card" data-read="sp-tscm">'+
+              '<span class="rw-k">TSCM · Talos · Format 04</span>'+
+              '<b>TSCM Observations</b>'+
+              '<div class="rw-excerpt">Site: <span class="rw-bar">VIC</span> Residence<br>Window: 09:10–13:40 CT<br>NLJD / RF check logged<br>Limits stated · no guarantee</div>'+
+              '<span class="rw-foot"><span>Redacted specimen</span><span>Open ↗</span></span>'+
+            '</button>'+
           '</div>'+
-          '<div class="fw-samples" aria-label="Redacted TSCM work samples"><span class="fws-lbl">Redacted sample:</span><button type="button" data-read="sp-tscm">TSCM Observations ↗</button></div>'+
-          '<div class="fw-foot"><span>No inspection guarantees detection; observations only.</span><button type="button" class="fw-link" data-tmode-jump="room">Full Team →</button></div>'+
         '</div>'+
       '</div>'+
-      '<div class="life-bar" role="group" aria-label="Evidence lifecycle phases">'+
-        LIFE4.map(function(x,idx){return '<button type="button" class="life-step" data-wlife="'+idx+'" aria-pressed="'+(idx===whyLife)+'"><span class="ls-n">'+x.n+'</span><span><b>'+esc(x.t)+'</b><small>'+esc(x.s)+'</small></span></button>'}).join("")+
-      '</div>'+
-      '<div class="why-foot-bar"><span><span class="why-method-tag">No stone unturned</span><strong>'+esc(lf.n+' · '+lf.t)+':</strong> '+esc(lf.d)+' <small style="opacity:.78">(Disciplined methodology — not a guarantee of outcome or detection.)</small></span>'+
-        '<span class="why-foot-acts">'+
-          '<button type="button" class="why-chip" data-open-parity="1">Parity vs. Atlas (8×8)</button>'+
-          '<button type="button" class="why-chip" data-open-exhibits="all">View sample exhibits ↗</button>'+
-          '<button type="button" class="why-chip" data-go="argus">Explore ARGUS →</button>'+
-          '<button type="button" class="why-chip dark" data-stop-jump="5">Soteria Protocol →</button>'+
-        '</span>'+
+      '<div class="aa-cav">'+
+        '<span>Disciplined methodology — not a guarantee of outcome or detection. Written procedures reference SWGDE &amp; NIST CFTT published guidance; no accreditation claimed.</span>'+
+        '<span><button type="button" class="why-chip" data-go="services">Service-by-Service Parity →</button> <button type="button" class="why-chip" data-open-exhibits="all">Visual Exhibit Samples ↗</button></span>'+
       '</div>'+
     '</div>';
-
-  var paneB=
-    '<div class="why-pane'+(whyVar==="b"?" is-on":"")+'" data-wp="b">'+
-      '<div class="vb-grid">'+
-        '<button type="button" class="vb-card" data-stop-jump="1"><div class="vb-top"><span class="vb-ic">'+wIcon("brief")+'</span><span class="vb-tag">Logistics</span></div><h3>Full-Service Coordination</h3><p>Pickup, courier, evidence-room scheduling and attorney-facing updates — never dumped on counsel.</p></button>'+
-        '<button type="button" class="vb-card" data-stop-jump="2"><div class="vb-top"><span class="vb-ic">'+wIcon("cpu")+'</span><span class="vb-tag">Engineering</span></div><h3>Custom Validated Tooling</h3><p>Proprietary parsers and manual artifact review when automated push-button suites miss context.</p></button>'+
-        '<button type="button" class="vb-card" data-go="counsel"><div class="vb-top"><span class="vb-ic">'+wIcon("chart")+'</span><span class="vb-tag">Courtroom</span></div><h3>Litigation-Ready Visuals</h3><p>Traceable exhibits, clean timelines and plain-English explanations built for judges and juries.</p></button>'+
-        '<button type="button" class="vb-card" data-tmode-jump="room"><div class="vb-top"><span class="vb-ic">'+wIcon("eye")+'</span><span class="vb-tag">TSCM + DF</span></div><h3>Dual-Practice Reach</h3><p>Digital evidence and physical counter-surveillance under one roof with Soteria discreet handling.</p></button>'+
-      '</div>'+
-      '<div class="vb-base">'+
-        '<div class="vb-box"><h4>Standard Lab Baseline · Included on Every Matter</h4><ul class="vb-checks">'+
-          PARITY.map(function(r){return '<li>'+esc(r[0])+'</li>'}).join("")+
-        '</ul></div>'+
-        '<div class="vb-box"><h4>Choose Your Starting Track</h4><div class="vb-forks">'+
-          '<button type="button" class="m-btn" data-stop-jump="2" style="padding:10px 11px"><span class="mb-ic" style="width:30px;height:30px">'+wIcon("phone")+'</span><span><span class="mb-t" style="font-size:12.5px">Digital Forensics</span><span class="mb-s">Mobile · PC · Custody</span></span></button>'+
-          '<button type="button" class="m-btn" data-tmode-jump="room" style="padding:10px 11px"><span class="mb-ic" style="width:30px;height:30px">'+wIcon("room")+'</span><span><span class="mb-t" style="font-size:12.5px">TSCM Sweeps</span><span class="mb-s">Room · Home · Vehicle</span></span></button>'+
-          '<button type="button" class="m-btn" data-stop-jump="5" style="padding:10px 11px;grid-column:1/-1"><span class="mb-ic" style="width:30px;height:30px">'+wIcon("shield")+'</span><span><span class="mb-t" style="font-size:12.5px">Soteria Discreet Handling</span><span class="mb-s">Safety-sensitive protocol spanning both DF &amp; TSCM</span></span><span class="mb-go" aria-hidden="true">→</span></button>'+
-        '</div></div>'+
-      '</div>'+
-      '<div class="why-foot-bar"><span><strong>Standards note:</strong> Written procedures reference SWGDE &amp; NIST CFTT guidance. No accreditation or compliance claimed.</span>'+
-        '<button type="button" class="why-chip" data-open-parity="1">Full 8×8 Ledger</button>'+
-      '</div>'+
-    '</div>';
-
-  var g=VC_GROUPS[vcIdx];
-  var paneC=
-    '<div class="why-pane'+(whyVar==="c"?" is-on":"")+'" data-wp="c">'+
-      '<div class="vc-wrap">'+
-        '<div>'+
-          '<div class="vc-tabs" role="group" aria-label="Comparison category">'+
-            VC_GROUPS.map(function(x,i){return '<button type="button" class="vc-tab" data-vct="'+i+'" aria-pressed="'+(i===vcIdx)+'">'+wIcon(x.ic)+'<span>'+esc(x.lbl)+'</span></button>'}).join("")+
-          '</div>'+
-          '<div class="vc-card"><div class="vc-pair">'+
-            '<div class="vc-col"><h4>Lab Baseline (Parity)</h4><ul>'+g.par.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul></div>'+
-            '<div class="vc-col adv"><h4>Atlas Advantage</h4><ul>'+g.adv.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul></div>'+
-          '</div>'+
-          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(226,232,240,.13)">'+
-            '<button type="button" class="m-btn" data-stop-jump="2" style="padding:9px 11px"><span class="mb-ic" style="width:28px;height:28px">'+wIcon("phone")+'</span><span><span class="mb-t" style="font-size:12px">DF · 3 Services</span><span class="mb-s">Mobile · Cloud · Custody</span></span></button>'+
-            '<button type="button" class="m-btn" data-tmode-jump="room" style="padding:9px 11px"><span class="mb-ic" style="width:28px;height:28px">'+wIcon("room")+'</span><span><span class="mb-t" style="font-size:12px">TSCM · 3 Services</span><span class="mb-s">Room · Home · Vehicle</span></span></button>'+
-          '</div></div>'+
-        '</div>'+
-        '<div class="vc-card">'+
-          '<h4 style="margin:0 0 10px;font:700 10.5px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#C2A87C">8-Step Evidence Lifecycle · Proposed</h4>'+
-          '<ol class="vc-steps">'+CYCLE.map(function(c,i){return '<li><span>0'+(i+1)+'</span>'+esc(c[0])+'</li>'}).join("")+'</ol>'+
-          '<p style="margin:12px 0 0;font:400 12px/1.4 var(--serif);color:#9FA8B4">References SWGDE &amp; NIST CFTT published guidance. No accreditation, certification or formal compliance claimed.</p>'+
-        '</div>'+
-      '</div>'+
-    '</div>';
-
-  stage.innerHTML=paneA+paneB+paneC;
 }
 function setWhyVar(v){
   if(["a","b","c"].indexOf(v)<0)return;
@@ -10303,7 +10772,7 @@ function specKick(){if(!specRaf&&specActive()&&!reduced())specRaf=requestAnimati
 if("IntersectionObserver" in window){new IntersectionObserver(function(en){specVisible=en[0].isIntersecting;specKick()}).observe($(".spec"))}
 
 /* ---------------------------------------------------------------------
-   Counsel Resources
+   Attorney Resources
 --------------------------------------------------------------------- */
 var objsEl=$("#objs"),packetEl=$("#packet"),s8El=$("#s8"),docPreviewEl=$("#docPreview");
 var curBundleIdx=0,bundleChecks={},ocrState=null,previewTab=0;
@@ -10855,22 +11324,23 @@ function render(){
       o.el.classList.remove("is-lit","is-dim","is-atlas-home","is-focused");
       var activeDist=Math.abs(c-o.stop);
       var aheadDist=o.stop-c;
-      /* Foreground figure at current stop + realistic-scale, very shadowy, soft-blurred upcoming statues in the deep colonnade */
+      /* Distant background statues start at COMPLETE ZERO opacity on Home (c <= 0.08) and fade smoothly in during transition! */
       var isFg=(activeDist<.49);
-      var isHomeGhosts=(c<.49&&homeFocus==="none"&&(o.stop===3||o.stop===4));
+      var isHomeGhosts=(c>.08&&c<.49&&homeFocus==="none"&&(o.stop===3||o.stop===4));
       var isWalkGhosts=(c>=.49&&c<5.2&&aheadDist>=.49&&aheadDist<=2.35);
       var isBgGhost=(!isFg&&(isHomeGhosts||isWalkGhosts));
-      if(c>5.45||(!isFg&&!isBgGhost)||F+d<=140||d<-280||d>4800){if(o.vis){o.el.style.visibility="hidden";o.vis=false}continue}
+      if(c>5.45||(!isFg&&!isBgGhost)||F+d<=140||d<-280||d>4800){if(o.vis){o.el.style.visibility="hidden";o.el.style.setProperty("--sop","0");o.vis=false}continue}
       var s=K/(F+d);
       if(isBgGhost){
         o.el.classList.add("is-ghost");
         var gT=isHomeGhosts?clamp((o.stop-2.5)/2.2,0,1):clamp((aheadDist-.49)/1.85,0,1);
+        var homeFade=isHomeGhosts?clamp((c-.08)/.41,0,1):1;
         var gScale=isHomeGhosts?.56:clamp(s*.84,.36,.68);
         var gX=isHomeGhosts?(o.side==="L"?W*.298:W*.706):((.5+(o.X*.80-cam.x*.55)*s)*W);
         var gYb=isHomeGhosts?(H*.935):(yh+(fl-yh)*clamp(s*.94,.52,.88));
         var gBlur=isHomeGhosts?4.4:(2.2+gT*4.0);
         var gLit=isHomeGhosts?.30:(.38-.15*gT);
-        var gOp=isHomeGhosts?.42:(clamp(.48-.24*gT,.18,.48)*(c>4.5?clamp((5.2-c)/.7,0,1):1));
+        var gOp=isHomeGhosts?(.42*homeFade):(clamp(.48-.24*gT,.18,.48)*(c>4.5?clamp((5.2-c)/.7,0,1):1));
         if(!o.vis){o.el.style.visibility="visible";o.vis=true}
         o.el.style.transform="translate3d("+(gX-o.w/2).toFixed(1)+"px,"+(gYb-o.h).toFixed(1)+"px,0) scale("+gScale.toFixed(4)+")";
         o.el.style.setProperty("--sb",gLit.toFixed(3));
@@ -10990,7 +11460,7 @@ function updateNav(k,up){
   if(dLocEl&&typeof labelForHash==="function"&&typeof hashForStop==="function"){
     dLocEl.textContent=up?"Our Team":labelForHash(hashForStop(k,false));
   }
-  var dkKey=up?"team":k===0?"home":k===1?"evidence":k===2?"argus":k===3?"tscm":k===4?"custody":k===5?"discreet":k===6?"why":k===8?(curMode||"room"):k===9?"counsel":k===11?"partners":k===12?"portal":k===15?(activeChild==="evidence"?"why-evidence":activeChild):"";
+  var dkKey=up?"team":k===0?"home":k===10?"services":k===1?"evidence":k===2?"argus":k===3?"tscm":k===4?"custody":k===5?"discreet":k===6?"why":k===8?(curMode||"room"):k===9?"counsel":k===11?"partners":k===12?"portal":k===15?(activeChild==="evidence"?"why-evidence":activeChild):"";
   $$("#dockJumpMenu [data-dock-item]").forEach(function(el){
     if(dkKey&&el.getAttribute("data-dock-item")===dkKey)el.setAttribute("aria-current","page");
     else el.removeAttribute("aria-current");
@@ -11086,7 +11556,7 @@ function wheelStep(s){
 function settle(){
   if(gBase===null)return;
   var d=cT-gBase,t=d>.035?gBase+1:d<-.035?gBase-1:gBase;
-  t=clamp(t,0,LAST);if(t===10)t=d<0?9:11;gBase=null;cT=t;follow(A.c,t);
+  t=clamp(t,0,LAST);gBase=null;cT=t;follow(A.c,t);
   pushRouteHash(hashForStop(t,false));
 }
 var rmLock=0,dosWheelAcc=0,dosExitLock=0;
@@ -11276,7 +11746,7 @@ var GOAL_OPTS={
     {b:4,t:"Designate Expert",s:"CV & designation draft"}
   ]
 };
-var SCOPE_CHIPS=["Phones / Mobile","Computers / Cloud","Storage Media","TSCM Sweep","Custody Transfer","Soteria Discreet"];
+var SCOPE_CHIPS=["Phones / Mobile","Computers / Cloud","Storage Media","TSCM Sweep","Custody Transfer","Discreet Handling"];
 var TIMING_CHIPS=["Routine","Upcoming Hearing","Urgent"];
 function computeScaleTilt(){
   if(briefState.balanced)return 0;
@@ -11512,7 +11982,7 @@ function nextTourLeg(){
   if(!tour.on)return;
   var seq=SNAKE_ORDER[snakeTrack]||SNAKE_ORDER.df;
   var ni=snakeIdxFor(Math.round(A.c.v))+1;
-  if(ni>=seq.length){stopTour();toast("Tour complete. Retain Atlas or Counsel Resources are always one click away on the ribbon.");return}
+  if(ni>=seq.length){stopTour();toast("Tour complete. Retain Atlas or Attorney Resources are always one click away on the ribbon.");return}
   goSnakeNode(seq[ni],2200,false).then(function(){if(tour.on){clearTimeout(tour.t);tour.t=setTimeout(nextTourLeg,7000)}});
 }
 function playTour(){
@@ -11530,14 +12000,14 @@ doc.addEventListener("pointerdown",function(e){if(tour.on&&!(e.target.closest&&e
 /* ---------------------------------------------------------------------
    Routing + Shareable Hash History (Back / Forward support)
 --------------------------------------------------------------------- */
-var SECT={home:"s0",services:"s1",why:"s6","why-proof":"sWhyProof","why-methodology":"sWhyProof","why-evidence":"sWhyProof","why-reports":"sWhyProof","why-jury":"sWhyProof","why-packets":"s8","why-portal":"sArgus","why-argus":"sArgus",conveniences:"sConv",sweeps:"s7",team:"recess",counsel:"s8",partners:"s10",argus:"sArgus",coin:"sCoin",olympus:"sOlympus"};
-var STOPOF={home:0,services:1,why:6,"why-proof":15,"why-methodology":15,"why-evidence":15,"why-reports":15,"why-jury":15,"why-packets":9,"why-portal":12,"why-argus":12,conveniences:7,sweeps:8,counsel:9,partners:11,argus:12,coin:13,olympus:14};
+var SECT={home:"s0",services:"sServices",why:"s6","why-proof":"sWhyProof","why-methodology":"sWhyProof","why-evidence":"sWhyProof","why-reports":"sWhyProof","why-jury":"sWhyProof","why-packets":"s8","why-portal":"sArgus","why-argus":"sArgus",conveniences:"sConv",sweeps:"s7",team:"recess",counsel:"s8",partners:"s10",argus:"sArgus",coin:"sCoin",olympus:"sOlympus"};
+var STOPOF={home:0,services:10,why:6,"why-proof":15,"why-methodology":15,"why-evidence":15,"why-reports":15,"why-jury":15,"why-packets":9,"why-portal":12,"why-argus":12,conveniences:7,sweeps:8,counsel:9,partners:11,argus:12,coin:13,olympus:14};
 var hashLock=0;
 var navStack=[],navPos=0;
 var atlasBackBtn=$("#atlasBackBtn"),atlasBackLbl=$("#atlasBackLbl");
 function labelForHash(h){
   var s=String(h||"#home").replace(/^#\/?/,"").toLowerCase().split("?")[0];
-  var map={home:"Home",services:"Services","services/evidence":"Evidence","services/argus":"Analysis","services/tscm":"TSCM","services/custody":"Custody","services/discreet":"Discreet","services/tscm-vehicle":"Vehicle TSCM","services/tscm-residential":"Residential TSCM","services/tscm-corporate":"Corporate TSCM","services/tscm-armory":"Armory",why:"Atlas Advantage","why/methodology":"Methodology","why/evidence":"Evidence Handling","why/proof":"Evidence Handling","why/reports":"Reports & Exhibits","why/jury":"Jury Comparison","why/portal":"Client Portal","why/argus":"Client Portal",argus:"Client Portal",conveniences:"Logistics",team:"Our Team","team/olympus":"Mount Olympus",olympus:"Mount Olympus",coin:"Coin Registry",counsel:"Counsel Resources",partners:"Strategic Partners"};
+  var map={home:"Home",services:"Services","services/evidence":"Evidence","services/argus":"Analysis","services/tscm":"TSCM","services/custody":"Custody","services/discreet":"Discreet","services/tscm-vehicle":"Vehicle TSCM","services/tscm-residential":"Residential TSCM","services/tscm-corporate":"Corporate TSCM","services/tscm-armory":"Equipment & Capabilities",why:"Atlas Advantage","why/methodology":"Methodology","why/evidence":"Evidence Handling","why/proof":"Evidence Handling","why/reports":"Reports & Exhibits","why/jury":"Jury Comparison","why/portal":"Client Portal","why/argus":"Client Portal",argus:"Client Portal",conveniences:"Logistics",team:"Our Team","team/olympus":"Mount Olympus",olympus:"Mount Olympus",coin:"Coin Registry",counsel:"Attorney Resources",partners:"Strategic Partners"};
   return map[s]||"Previous";
 }
 function syncBackBtn(){
@@ -11695,6 +12165,9 @@ function applyHashRoute(raw,instant){
       if(desk())goStop(12,dur);else{scrollToId("sArgus");curStopMobile=12}
       updateNav(12,false);return;
     }
+    if(h==="services/digital-forensics"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("df")},90);return}
+    if(h==="services/tscm-hub"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("tscm")},90);return}
+    if(h==="services/express"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("express")},90);return}
     if(h==="services/evidence"||h==="s1"){setSnakeTrack("df");desk()?goStop(1,dur):scrollToId("s1");return}
     if(h==="services/argus"||h==="s2"){setSnakeTrack("df");desk()?goStop(2,dur):scrollToId("s2");return}
     if(h==="services/tscm"||h==="s3"){setSnakeTrack("tscm");desk()?goStop(3,dur):scrollToId("s3");return}
@@ -11891,12 +12364,12 @@ var HOME_TABS={
         chips:[["Forensic imaging","Write-blocked & verified"],["Cloud accounts","Scoped & hash-logged"],["Pickup logistics","Courier or on-site"],["Evidence seals","Documented from intake"]],
         cut:"assets/atlas-cut.png",fb:"assets/atlas-museum.jpg",stop:1,sample:"sp-custody",sampleLbl:"Custody Log ↗",obj:"acquire",
         note:"Fast intake; thorough write-blocked acquisition takes the time the evidence requires."},
-      custody:{badge:"Digital Forensics · Custody & Defense",kick:"Digital Forensics · Themis Stewardship",title:"Chain of custody & defense.",
+      custody:{badge:"Digital Forensics · Custody & Defense",kick:"Digital Forensics · Evidence Stewardship",title:"Chain of custody & defense.",
         body:"Barcode-only intake tags, cryptographic hash logs at every transfer, peer-reviewed reports written in plain English and defensible courtroom testimony.",
         chips:[["Faraday isolation","Barcode-only labeling"],["Hash verification","Intake through delivery"],["Peer-reviewed QA","Hypothesis testing"],["Expert testimony","Hearing & trial support"]],
         cut:"assets/themis-cut.png",fb:"assets/themis-statue.jpg",stop:4,sample:"sp-decl",sampleLbl:"Declaration ↗",obj:"custody",
         note:"Planned cross-org custody network; nothing shares automatically without written agreement."},
-      discreet:{badge:"Digital Forensics · Soteria Protocol",kick:"Digital Forensics · Safety-Sensitive",title:"Discreet evidence intake.",
+      discreet:{badge:"Digital Forensics · Discreet Handling",kick:"Digital Forensics · Safety-Sensitive",title:"Discreet evidence intake.",
         body:"Careful contact windows, neutral billing descriptors and advocate coordination for survivor-facing or high-sensitivity forensic matters.",
         chips:[["Safe scheduling","Authorized windows only"],["Neutral billing","Minimized identifiers"],["Account hygiene","Security-key concepts"],["Advocate-aligned","Safety stays first"]],
         cut:"assets/soteria-cut.png",fb:"assets/soteria-statue.jpg",stop:5,sample:"sp-custody",sampleLbl:"Custody Log ↗",obj:"discreet",
@@ -11914,7 +12387,7 @@ var HOME_TABS={
         chips:[["RF baselining","Ambient vs. anomalous"],["NLJD sweeps","Dormant semiconductors"],["Optical & thermal","Pinholes & heat draw"],["Written findings","Scope & observations"]],
         cut:"assets/atlas-cut.png",fb:"assets/atlas-museum.jpg",tmode:"room",sample:"sp-tscm",sampleLbl:"Sample TSCM ↗",obj:"tscm",
         note:"No inspection guarantees detection of every device. Reports document scope, method and observations."},
-      armory:{badge:"TSCM · Residences & Private Spaces",kick:"TSCM · Talos Field Armory",title:"Residences & private spaces.",
+      armory:{badge:"TSCM · Equipment & Capabilities",kick:"TSCM · Talos Equipment & Capabilities",title:"Equipment & capabilities.",
         body:"Discreet fixture, outlet, HVAC, wiring and smart-device inspections using dedicated portable field instrumentation without disrupting the household.",
         chips:[["Dedicated kit","Portable RF & NLJD"],["Fixture checks","Lighting, power & trim"],["Network review","Rogue Wi-Fi / BLE"],["Discreet arrival","Plain-label logistics"]],
         cut:"assets/talos-cut.png",fb:"assets/talos-statue.jpg",tmode:"residence",sample:"sp-tscm",sampleLbl:"Sample TSCM ↗",obj:"tscm",
@@ -11924,7 +12397,7 @@ var HOME_TABS={
         chips:[["OBD-II & harness","Wired taps & draws"],["Exterior bays","Bumpers & wheel wells"],["Cellular / GPS","Active & burst checks"],["Photo log","Condition documented"]],
         cut:"assets/talos-cut.png",fb:"assets/talos-statue.jpg",tmode:"vehicle",sample:"sp-tscm",sampleLbl:"Sample TSCM ↗",obj:"tscm",
         note:"No inspection guarantees detection of every dormant or externally removed tracker."},
-      discreet:{badge:"TSCM · Soteria Protocol",kick:"TSCM · Safety-Sensitive Sweep",title:"Safety-sensitive sweeps.",
+      discreet:{badge:"TSCM · Discreet Handling",kick:"TSCM · Safety-Sensitive Sweep",title:"Safety-sensitive sweeps.",
         body:"Quiet off-hours coordination, survivor-advocate communication channels and strict minimization of identifying locations or metadata.",
         chips:[["Off-hours access","Minimal visibility"],["Advocate relay","Consent-first contact"],["Minimized records","Location codes only"],["Non-publicized","Zero case promotion"]],
         cut:"assets/soteria-cut.png",fb:"assets/soteria-statue.jpg",tmode:"room",sample:"sp-tscm",sampleLbl:"Sample TSCM ↗",obj:"discreet",
@@ -12312,6 +12785,8 @@ doc.addEventListener("click",function(e){
   }
   var sf=e.target.closest("[data-snake-flip]");
   if(sf){e.preventDefault();setSnakeTrack(snakeTrack==="tscm"?"df":"tscm");$$(".panel .svc-rail").forEach(function(nav){var sec=nav.closest(".stop");var sk=sec?+sec.getAttribute("data-k"):1;nav.outerHTML=svcRailHtml(sk)});toast("Snake scroll order set: "+(snakeTrack==="tscm"?"TSCM first → Digital Forensics → Why Atlas":"Digital Forensics first → TSCM → Why Atlas"));return}
+  var ssc=e.target.closest("[data-svc-sec]");
+  if(ssc){e.preventDefault();toggleMenu(false);closeSvcMenu(false);closeWhyMenu(false);closeTeamMenu(false);closeDockJump(false);stopTour();var secKey=ssc.getAttribute("data-svc-sec");var hMap={df:"#services/digital-forensics",tscm:"#services/tscm-hub",express:"#services/express"};pushRouteHash(hMap[secKey]||"#services");if(!desk()){scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec(secKey)},120);return}goStop(10).then(function(){setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec(secKey)},80)});return}
   var sj=e.target.closest("[data-stop-jump]");
   if(sj){e.preventDefault();toggleMenu(false);closeSvcMenu(false);closeWhyMenu(false);closeTeamMenu(false);closeDockJump(false);stopTour();var stTr=sj.getAttribute("data-set-track");if(stTr)setSnakeTrack(stTr);var sk=+sj.getAttribute("data-stop-jump");pushRouteHash(hashForStop(sk,false));if(!desk()){scrollToId("s"+sk);return}goStop(sk);return}
   var tj=e.target.closest("[data-tmode-jump]");
@@ -12938,7 +13413,7 @@ function openIntake(src){
         '<div class="in-field"><label for="inMsgName">Your name</label><input id="inMsgName" name="name" type="text" placeholder="e.g. Jordan Mercer (fictional)"></div>'+
         '<div class="in-field"><label for="inMsgContact">One safe callback number or email</label><input id="inMsgContact" name="contact" type="text" placeholder="e.g. (555) 019-4402 or counsel@example.org"></div>'+
         '<div class="in-field"><label for="inMsgWin">Preferred callback window / voicemail note (optional)</label><input id="inMsgWin" name="win" type="text" placeholder="e.g. Weekdays 9–11 AM CT · okay / not okay to leave voicemail"></div>'+
-        '<label class="in-safe-box"><input type="checkbox" name="safe" id="inMsgSafe" data-safe-toggle="inMsgSafeAlert"><span><b>Safety-sensitive / discreet matter (Soteria)</b><small>No follow-up emails unless pre-discussed. Zero voicemail left if unanswered; contact only during your chosen window.</small></span></label>'+
+        '<label class="in-safe-box"><input type="checkbox" name="safe" id="inMsgSafe" data-safe-toggle="inMsgSafeAlert"><span><b>Safety-sensitive / discreet matter</b><small>No follow-up emails unless pre-discussed. Zero voicemail left if unanswered; contact only during your chosen window.</small></span></label>'+
         '<div class="in-safe-alert" id="inMsgSafeAlert" role="note" hidden><strong>Discreet protocol active:</strong> When live, zero automated or follow-up emails will be sent unless pre-discussed and authorized.</div>'+
         '<div class="intake-acts" style="margin-top:14px"><button class="btn-ink" type="submit">Preview Callback Note</button><button class="btn-txt" type="button" data-clear>Close</button></div>'+
       '</form>'+
@@ -12954,7 +13429,7 @@ function openIntake(src){
         '</select></div>'+
         '<div class="in-field"><label for="inBrief">Brief non-sensitive summary (optional)</label><textarea id="inBrief" name="brief" rows="2" placeholder="General objective only — no passwords, client names, or evidence contents."></textarea></div>'+
         '<div class="in-field"><label for="inDead">Known deadline or hearing window (optional)</label><input id="inDead" name="deadline" type="text" placeholder="e.g. Pretrial conference in 3 weeks"></div>'+
-        '<label class="in-safe-box"><input type="checkbox" name="safe" id="inReqSafe" data-safe-toggle="inReqSafeAlert"'+(obj==="discreet"?" checked":"")+'><span><b>Safety-sensitive / discreet matter (Soteria)</b><small>No follow-up emails unless pre-discussed. No voicemail, contact only through your chosen safe channel and window.</small></span></label>'+
+        '<label class="in-safe-box"><input type="checkbox" name="safe" id="inReqSafe" data-safe-toggle="inReqSafeAlert"'+(obj==="discreet"?" checked":"")+'><span><b>Safety-sensitive / discreet matter</b><small>No follow-up emails unless pre-discussed. No voicemail, contact only through your chosen safe channel and window.</small></span></label>'+
         '<div class="in-safe-alert" id="inReqSafeAlert" role="note"'+(obj==="discreet"?"":" hidden")+'><strong>Discreet protocol active:</strong> When live, zero automated or follow-up emails will be sent unless pre-discussed and authorized.</div>'+
         '<details class="in-more"><summary>+ Optional non-sensitive details</summary>'+
           '<div style="margin-top:8px">'+
@@ -13003,7 +13478,7 @@ $("#intake").addEventListener("submit",function(e){
     var mc=(f.contact&&f.contact.value.trim())||"";
     if(!mn||!mc){out.innerHTML='<p style="font-size:12.5px;color:#8A2E22;margin-top:10px">Enter your name and one safe callback number or email to preview.</p>';return}
     var ms=!!(f.safe&&f.safe.checked);
-    out.innerHTML='<div class="receipt"><div class="rh"><span>Callback Preview · 2027 AD</span><span>Not sent · Preview only</span></div><dl><dt>Name</dt><dd>'+esc(mn)+'</dd><dt>Safe contact</dt><dd>'+esc(mc)+'</dd><dt>Window</dt><dd>'+esc((f.win&&f.win.value.trim())||"Any business hour")+'</dd><dt>Discreet / email</dt><dd>'+(ms?"Safety-sensitive (Soteria) · No voicemail · No follow-up emails unless pre-discussed":"Standard")+'</dd></dl><p class="mlabel" style="margin-top:8px">Prepared locally in preview — NOT sent, dialed, or saved externally.</p></div>';
+    out.innerHTML='<div class="receipt"><div class="rh"><span>Callback Preview · 2027 AD</span><span>Not sent · Preview only</span></div><dl><dt>Name</dt><dd>'+esc(mn)+'</dd><dt>Safe contact</dt><dd>'+esc(mc)+'</dd><dt>Window</dt><dd>'+esc((f.win&&f.win.value.trim())||"Any business hour")+'</dd><dt>Discreet / email</dt><dd>'+(ms?"Safety-sensitive · No voicemail · No follow-up emails unless pre-discussed":"Standard")+'</dd></dl><p class="mlabel" style="margin-top:8px">Prepared locally in preview — NOT sent, dialed, or saved externally.</p></div>';
     return;
   }
   var nm=(f.name&&f.name.value.trim())||"";
@@ -13012,7 +13487,7 @@ $("#intake").addEventListener("submit",function(e){
   var ov=f.obj?f.obj.value:"analyze";
   var ob=OBJECTIVES.filter(function(x){return x.id===ov})[0]||OBJECTIVES[0];
   var safe=!!(f.safe&&f.safe.checked);
-  out.innerHTML='<div class="receipt"><div class="rh"><span>Local Request Preview · 2027 AD</span><span>Not sent</span></div><dl><dt>Name</dt><dd>'+esc(nm)+'</dd><dt>Contact</dt><dd>'+esc(ct)+'</dd><dt>Service need</dt><dd>'+esc(ob.t)+'</dd><dt>Deadline</dt><dd>'+esc((f.deadline&&f.deadline.value.trim())||"Not specified")+'</dd><dt>Handling</dt><dd>'+(safe?"Safety-sensitive (Soteria) · No follow-up emails unless pre-discussed":"Standard")+'</dd></dl><p class="mlabel" style="margin-top:8px">Prepared locally in browser memory — NOT transmitted, stored, or queued to any live inbox.</p></div>';
+  out.innerHTML='<div class="receipt"><div class="rh"><span>Local Request Preview · 2027 AD</span><span>Not sent</span></div><dl><dt>Name</dt><dd>'+esc(nm)+'</dd><dt>Contact</dt><dd>'+esc(ct)+'</dd><dt>Service need</dt><dd>'+esc(ob.t)+'</dd><dt>Deadline</dt><dd>'+esc((f.deadline&&f.deadline.value.trim())||"Not specified")+'</dd><dt>Handling</dt><dd>'+(safe?"Safety-sensitive · No follow-up emails unless pre-discussed":"Standard")+'</dd></dl><p class="mlabel" style="margin-top:8px">Prepared locally in browser memory — NOT transmitted, stored, or queued to any live inbox.</p></div>';
 });
 
 /* ---------------------------------------------------------------------
@@ -13064,7 +13539,7 @@ $("#intake").addEventListener("submit",function(e){
        ["AF-0139_CDR_Coverage_Draft.pdf","SHA-256 6d04…c812 · 3.8 MB","Shared by Atlas"]
      ],
      tasks:[
-       ["Prepare supplemental funding packet draft","Ready in Counsel Resources","Assigned: NG"],
+       ["Prepare supplemental funding packet draft","Ready in Attorney Resources","Assigned: NG"],
        ["Property-room evidence return scheduling","Awaiting trial date","Assigned: PJ"]
      ],
      msgs:[
@@ -13560,7 +14035,7 @@ $("#intake").addEventListener("submit",function(e){
           '<div class="wp-meth-step"><span>07–08 · Deliver</span><b>Peer Review &amp; Handoff</b><small>Independent technical review before release, optional tailored exhibits, and clean disposition back to counsel or custodian.</small></div>'+
         '</div>'+
         '<div style="margin-top:10px;padding:9px 12px;background:#F3F6FA;border:1px solid #C8D2DE;border-radius:2px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font:400 11px/1.4 var(--sans);color:#263242">'+
-          '<span><strong>Need motion or funding templates?</strong> Ready-to-file outcome packets are kept in <a href="#counsel" data-go="counsel" style="color:#005FA8;font-weight:700;text-decoration:underline">Counsel Resources</a> (court-appointed &amp; private retention, local browser prefill).</span>'+
+          '<span><strong>Need motion or funding templates?</strong> Ready-to-file outcome packets are kept in <a href="#counsel" data-go="counsel" style="color:#005FA8;font-weight:700;text-decoration:underline">Attorney Resources</a> (court-appointed &amp; private retention, local browser prefill).</span>'+
           '<span>References SWGDE &amp; NIST CFTT guidance · no accreditation claimed.</span>'+
         '</div>';
     }else if(wpSec==="evidence"){
@@ -13623,6 +14098,38 @@ $("#intake").addEventListener("submit",function(e){
             '<h4 style="margin:0 0 7px;font:700 15px/1.2 var(--sans);color:#FFFFFF">'+esc(ex.title)+'</h4>'+
             '<ul style="margin:0;padding:0 0 0 16px;font:400 11.8px/1.5 var(--sans);color:#CFD8E3">'+ex.notes.map(function(n){return '<li style="margin-bottom:5px">'+esc(n)+'</li>'}).join("")+'</ul>'+
             '<p style="margin:9px 0 0;font:400 10.4px/1.35 var(--sans);color:#93A1B3">Not every case needs every module. Underlying source records are preserved separately from derivative exhibits.</p>'+
+          '</div>'+
+        '</div>'+
+        '<div class="rw-deck" aria-label="Standardized redacted and anonymized work product samples">'+
+          '<div class="rw-deck-hd">'+
+            '<h4>Standardized Redacted Work Product — See What Counsel Receives</h4>'+
+            '<span>Synthetic / Anonymized · Hover to inspect legal redaction basis · Click to open full reader</span>'+
+          '</div>'+
+          '<div class="rw-grid">'+
+            '<button type="button" class="rw-card" data-read="sp-report">'+
+              '<span class="rw-k">Digital Forensics · Format 01</span>'+
+              '<b>Examination Report</b>'+
+              '<div class="rw-excerpt">Matter: <span class="rw-bar">PII</span> v. <span class="rw-bar">SEAL</span><br>SHA-256: 9c1e…04ab (verified)<br>WAL page rewrite · UTC basis<br>Basis: Observations only</div>'+
+              '<span class="rw-foot"><span>Redacted specimen</span><span>Open ↗</span></span>'+
+            '</button>'+
+            '<button type="button" class="rw-card" data-read="sp-custody">'+
+              '<span class="rw-k">Evidence Handling · Format 02</span>'+
+              '<b>Chain-of-Custody Log</b>'+
+              '<div class="rw-excerpt">Item: AF-2027-0139-E01<br>Custodian: <span class="rw-bar">PII</span> → Lab Vault<br>Seal #7741 · Faraday pouch<br>4 handoffs · hash-matched</div>'+
+              '<span class="rw-foot"><span>Redacted specimen</span><span>Open ↗</span></span>'+
+            '</button>'+
+            '<button type="button" class="rw-card" data-read="sp-decl">'+
+              '<span class="rw-k">Court Filing · Format 03</span>'+
+              '<b>Expert Declaration</b>'+
+              '<div class="rw-excerpt">Court: <span class="rw-bar">SEAL</span> Dist. TX<br>Scope: <span class="rw-bar">PRIV</span> acquisition<br>Tool versions &amp; validation<br>Competing hypotheses listed</div>'+
+              '<span class="rw-foot"><span>Redacted specimen</span><span>Open ↗</span></span>'+
+            '</button>'+
+            '<button type="button" class="rw-card" data-read="sp-tscm">'+
+              '<span class="rw-k">TSCM · Talos · Format 04</span>'+
+              '<b>TSCM Observations</b>'+
+              '<div class="rw-excerpt">Site: <span class="rw-bar">VIC</span> Residence<br>Window: 09:10–13:40 CT<br>NLJD / RF check logged<br>Limits stated · no guarantee</div>'+
+              '<span class="rw-foot"><span>Redacted specimen</span><span>Open ↗</span></span>'+
+            '</button>'+
           '</div>'+
         '</div>';
     }else if(wpSec==="packets"){
@@ -13852,7 +14359,7 @@ function triggerAtlasAdvBridge(fromK,toK){
 function focusStopHeading(k){
   if(doc.querySelector(".sheet[aria-modal='true']:not([hidden])"))return;
   if(A.asc.v>.5)return;
-  var map={0:"#homeT",1:"#svcT1",2:"#svcT2",3:"#svcT3",4:"#svcT4",5:"#svcT5",6:"#whyT",7:"#convT",8:"#tscmT",9:"#arT",11:"#ptT",12:"#argusT",13:"#coinT",14:"#olyT",15:"#wpT"};
+  var map={0:"#homeT",1:"#svcT1",2:"#svcT2",3:"#svcT3",4:"#svcT4",5:"#svcT5",6:"#whyT",7:"#convT",8:"#tscmT",9:"#arT",10:"#shTitle",11:"#ptT",12:"#argusT",13:"#coinT",14:"#olyT",15:"#wpT"};
   var sel=map[k]||"";if(!sel)return;
   requestAnimationFrame(function(){
     requestAnimationFrame(function(){
@@ -14088,6 +14595,233 @@ window.addEventListener("load",function(){
 if(window.ResizeObserver){try{new ResizeObserver(function(){if(innerWidth!==W||innerHeight!==H)onResize()}).observe(root)}catch(e){}}
 measure();render();
 requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!==ENT))onResize()});
+/* ── v29 · Mirrored 3-Column Core Practices Hub (#sServices) + First-Party Attorney/Civilian Cookie Lens ── */
+(function initServicesHubAndAudience(){
+  var SH_IC={
+    /* Trash bin with circular windback / undo arrow for Deleted Artifact Recovery */
+    trashUndo:'<path d="M4 7h16"/><path d="M9 7V4.8c0-.4.3-.8.8-.8h4.4c.5 0 .8.4.8.8V7"/><path d="M6.2 7 7 19.2c.1 1 .9 1.8 1.9 1.8h6.2c1 0 1.8-.8 1.9-1.8L17.8 7"/><path d="M10.2 12.2a2.9 2.9 0 1 1-.6 3.5"/><path d="M8.7 10.6v2.6h2.6"/>',
+    phone:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 6h4"/><circle cx="12" cy="18" r=".8"/>',
+    laptop:'<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9H4V6z"/><path d="M2 18h20"/>',
+    timeline:'<circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/>',
+    carChip:'<path d="M19 16h2v-3l-2-2.2L16.5 7h-9L5 10.8 3 13v3h2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M9.5 16.5h5"/><path d="M10.5 10.5h3v2.5h-3z"/>',
+    car:'<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+    home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/>',
+    building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/>',
+    /* Classic curved landline handset icon (distinct from smartphone) */
+    landline:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M15 3c3.3 0 6 2.7 6 6" opacity=".6"/><path d="M15 6.5c1.4 0 2.5 1.1 2.5 2.5" opacity=".6"/>',
+    network:'<circle cx="12" cy="5" r="2.3"/><circle cx="5" cy="18" r="2.3"/><circle cx="19" cy="18" r="2.3"/><path d="M10.7 7 6.2 15.8M13.3 7l4.5 8.8M7.4 18h9.2"/>',
+    docClock:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h5"/><path d="M14 2v6h6"/><path d="M8 12h4M8 16h2"/><circle cx="16.5" cy="16.5" r="4.5"/><path d="M16.5 14.3v2.4l1.6 1"/>',
+    magnifier:'<circle cx="11" cy="11" r="6.5"/><circle cx="11" cy="11" r="3.4" opacity=".45"/><path d="m20.5 20.5-4.7-4.7"/>',
+    runningMan:'<circle cx="14.5" cy="4.5" r="2"/><path d="M9 11l3-3 3.5 1.8 2.5-1.3"/><path d="M12 8l-1.5 6 4 2.5-1 4.5"/><path d="M10.5 14 7 18l-2.5-.5"/>',
+    dfHead:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>',
+    tscmHead:'<path d="M16.2 7.8a6 6 0 0 1 0 8.5M19.1 4.9a10 10 0 0 1 0 14.1M4.9 19.1a10 10 0 0 1 0-14.1M7.8 16.2a6 6 0 0 1 0-8.5"/><circle cx="12" cy="12" r="2"/>',
+    expHead:'<path d="M12 3v18M5 7h14M8 21h8M5 7l-2.5 5.5a2.7 2.7 0 0 0 5 0L5 7zM19 7l-2.5 5.5a2.7 2.7 0 0 0 5 0L19 7z"/>'
+  };
+  function ic(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(SH_IC[k]||"")+'</svg>'}
+
+  var SH_COLS=[
+    {
+      id:"df",kick:"Division I · Digital Evidence",title:"Digital Forensics",ic:"dfHead",
+      partner:"Atlas Forensics · Technical Anchor",
+      foot:"Custody & preservation live under Why Atlas.",footBtn:"Evidence Handling →",footAttr:'data-go="why-evidence"',
+      descCounsel:"Read-only preservation, manual artifact parsing, and competing-hypothesis review across mobile, desktop, cloud, and vehicle systems. Chain of custody & evidence-room standards live under Atlas Advantage → Evidence Handling.",
+      descCiv:"Careful, step-by-step recovery and examination of data from phones, computers, cloud accounts, and vehicles — presented in plain English with clear limits.",
+      items:[
+        {id:"deleted",ic:"trashUndo",name:"Deleted Artifact Recovery",partner:"Atlas Forensics",tags:["criminal","civil"],sample:"sp-report",attr:'data-stop-jump="2" data-set-track="df"',
+         parC:"Standard commercial carve & summary table of rows marked deleted.",parCiv:"Basic automated scan for recently deleted texts or files.",
+         advC:"Direct SQLite WAL/freelist parsing with custom validated scripts distinguishing deletion from retention cleanup or OS re-sync.",advCiv:"Deeper database review that checks whether a message was deleted manually, auto-cleared by an app, or lost during an update."},
+        {id:"mobile",ic:"phone",name:"Mobile & Device Extraction",partner:"Atlas Forensics",tags:["criminal","civil"],sample:"sp-report",attr:'data-stop-jump="2" data-set-track="df"',
+         parC:"Logical backup or standard commercial extraction report.",parCiv:"Standard copy of active messages, photos, and call history.",
+         advC:"Full file-system preservation where supported, versioned tool logging & manual verification of messaging apps (Signal, WhatsApp, iMessage).",advCiv:"Thorough copy protecting the original phone untouched, checking third-party messaging apps and explaining missing gaps honestly."},
+        {id:"cloud",ic:"laptop",name:"Computers, Cloud & Media",partner:"Atlas Forensics",tags:["criminal","civil"],sample:"sp-report",attr:'data-stop-jump="1" data-set-track="df"',
+         parC:"Write-blocked disk image & automated keyword export.",parCiv:"Copying files from a laptop, thumb drive, or cloud account.",
+         advC:"Cross-source APFS/NTFS & cloud timeline synthesis, account-access logs, and review beyond raw keyword hits.",advCiv:"Comparing computer, USB, and cloud sign-in history side by side so you can see how files moved or changed over time."},
+        {id:"timeline",ic:"timeline",name:"Timeline, Location & Metadata",partner:"Atlas Forensics",tags:["criminal","civil"],sample:"sp-decl",attr:'data-stop-jump="2" data-set-track="df"',
+         parC:"Raw carrier CDR spreadsheet or single-source timestamp list.",parCiv:"Basic list of call times or approximate phone location.",
+         advC:"UTC normalization across devices, approximate CSLI sector mapping (clearly distinguishing towers from GPS) & photo/document EXIF checks.",advCiv:"Clean, easy-to-follow timeline lining up time zones accurately — and clearly explaining what cell-tower records can and cannot prove."},
+        {id:"vehdf",ic:"carChip",name:"Vehicle & IoT Forensics",partner:"Atlas Forensics",tags:["criminal","civil"],sample:"sp-report",attr:'data-stop-jump="1" data-set-track="df"',
+         parC:"Basic diagnostic scan or paired-phone summary where supported.",parCiv:"Checking basic vehicle infotainment history where accessible.",
+         advC:"Corroborating infotainment logs, Bluetooth pairings, call/track events & connected-home telemetry with handset records.",advCiv:"Matching car Bluetooth, route, and smart-home activity against phone records to clarify timing — stating limits honestly."}
+      ]
+    },
+    {
+      id:"tscm",kick:"Division II · Talos Counter-Surveillance",title:"TSCM Inspections",ic:"tscmHead",
+      partner:"Atlas Forensics · Talos Protocol",
+      foot:"Observations only; no sweep guarantees detection.",footBtn:"Field Findings ↗",footAttr:'data-open-ff="empty"',
+      descCounsel:"Structured physical, RF, NLJD, optical, line, and network inspections documenting exact scope examined, observed findings in place, and limits. Presented in deployment order: Vehicle → Residential → Corporate → Wiretap / Line → Cyber & Network.",
+      descCiv:"Discreet, thorough inspections looking for signs of unauthorized cameras, microphones, trackers, or monitoring — clearly documenting what was checked, found, and remains uncertain.",
+      items:[
+        {id:"veh",ic:"car",name:"Vehicle TSCM",partner:"Atlas Forensics · Talos",tags:["criminal","civil"],sample:"sp-tscm",attr:'data-tmode-jump="vehicle"',
+         parC:"Visual mirror check & handheld RF wand pass.",parCiv:"Quick walkaround scan looking for obvious trackers.",
+         advC:"Undercarriage, trim, OBD-II/wiring-harness inspection, broadband RF, NLJD & documented preservation if an item is located.",advCiv:"Careful physical and electronic check of the undercarriage, interior panels, diagnostic port, and wiring — documenting anything found in place."},
+        {id:"res",ic:"home",name:"Residential TSCM",partner:"Atlas Forensics · Talos",tags:["civil","criminal"],sample:"sp-tscm",attr:'data-tmode-jump="residence"',
+         parC:"Walkthrough RF scan of common living rooms.",parCiv:"Basic wireless signal check of main rooms.",
+         advC:"Discreet fixture, optical lens, thermal, NLJD & RF sweep built for civil/family matters — honest documentation usable by counsel.",advCiv:"Quiet, low-stress inspection of outlets, fixtures, vents, and devices — giving you and your attorney clear written observations."},
+        {id:"corp",ic:"building",name:"Corporate TSCM",partner:"Atlas Forensics · Talos",tags:["civil"],sample:"sp-tscm",attr:'data-tmode-jump="room"',
+         parC:"Single-pass conference-room RF sweep.",parCiv:"Standard check of a conference room or office.",
+         advC:"Full-suite boardroom, ceiling plenum, cabling, thermal, NLJD & optical inspection scheduled for minimal operational disruption.",advCiv:"Comprehensive office, conference room, and executive-suite sweep coordinated discreetly outside business hours."},
+        {id:"wiretap",ic:"landline",name:"Wiretap / Line Inspection",partner:"Atlas Forensics · Talos",tags:["civil","criminal"],sample:"sp-tscm",attr:'data-stop-jump="3" data-set-track="tscm"',
+         parC:"Visual handset check & dial-tone continuity test.",parCiv:"Basic glance at phone jacks and desk cords.",
+         advC:"Landline handset, wall-jack, telecom closet & conductor anomaly inspection (distinct from carrier-level interception; limits documented).",advCiv:"Hands-on inspection of desk/landline handsets, jacks, and internal wiring — clearly noting what a physical line check can and cannot rule out."},
+        {id:"cyber",ic:"network",name:"Cyber & Network TSCM",partner:"Atlas Forensics · Talos",tags:["civil","criminal"],sample:"sp-tscm",attr:'data-stop-jump="3" data-set-track="tscm"',
+         parC:"Router admin glance & Wi-Fi SSID scan.",parCiv:"Checking the Wi-Fi password and connected device list.",
+         advC:"Rogue access-point review, IoT/camera MAC inventory, DNS/forwarding audit & suspicious outbound-beacon screening.",advCiv:"Checking your Wi-Fi, router settings, and every connected smart device for unfamiliar cameras, hidden hotspots, or remote-access rules."}
+      ]
+    },
+    {
+      id:"express",kick:"Division III · Strategic Partners",title:"Express Legal Services",ic:"expHead",
+      partner:"Independent Strategic Partners",cls:"is-express",
+      foot:"No legal advice; scopes pending partner approval.",footBtn:"Partner Map →",footAttr:'data-go="partners"',
+      descCounsel:"Time-sensitive operational legal support coordinated seamlessly through independent strategic investigative partners. Atlas maintains distinct identity, billing, and confidentiality; referrals occur only where confirmed and approved.",
+      descCiv:"When you need urgent records, licensed field investigation, or process service alongside technical work, we coordinate directly with trusted independent partner firms.",
+      items:[
+        {id:"records",ic:"docClock",name:"Records Retrieval",partner:"Guardian Legal Solutions",tags:["criminal","civil"],attr:'data-go="partners" data-partner-focus="1"',
+         parC:"Standard third-party records copy request with manual follow-up.",parCiv:"Submitting a basic paperwork request and waiting weeks.",
+         advC:"Coordinated trial-support mobilization, subpoena tracking & defense records alignment synchronized with forensic preservation deadlines.",advCiv:"Fast, organized coordination of certified records and litigation paperwork through Guardian Legal Solutions — pending formal partner scope approval."},
+        {id:"field",ic:"magnifier",name:"Field Investigation",partner:"Principled Investigations Group",tags:["criminal","civil"],attr:'data-go="partners" data-partner-focus="2"',
+         parC:"Standalone database background check or uncoordinated surveillance.",parCiv:"Hiring a separate private investigator with no link to your digital evidence.",
+         advC:"Licensed field investigation, OSINT research, witness locates & interviews aligned directly with technical timelines (separate entity/engagement).",advCiv:"Coordinated licensed surveillance, background work, and witness interviews via Principled Investigations Group — pending formal partner approval."},
+        {id:"process",ic:"runningMan",name:"Process Service",partner:"Hermes Process Service · Reserved",tags:["civil","criminal"],reserved:true,attr:'data-go="partners" data-partner-focus="3"',
+         parC:"Routine service-of-process placeholder — deferred sister brand.",parCiv:"Reserved placeholder for future process-service partner.",
+         advC:"Entry point reserved only — zero active Hermes build or live offering until explicitly activated and approved.",advCiv:"Reserved placeholder slot only — not currently active or offered."}
+      ]
+    }
+  ];
+
+  var curMatter="all";
+  function readAudCookie(){
+    try{
+      var q=new URLSearchParams(location.search).get("mode")||new URLSearchParams(location.search).get("lens");
+      if(q==="civilian"||q==="private"||q==="individual")return "civilian";
+      if(q==="counsel"||q==="attorney"||q==="legal")return "counsel";
+    }catch(e){}
+    try{
+      var m=doc.cookie.match(/(?:^|;\s*)atlas_aud=(counsel|civilian)/);
+      if(m)return m[1];
+    }catch(e){}
+    try{
+      var ls=localStorage.getItem("atlas_aud");
+      if(ls==="counsel"||ls==="civilian")return ls;
+    }catch(e){}
+    return "counsel";
+  }
+  function saveAudCookie(val){
+    try{doc.cookie="atlas_aud="+val+"; path=/; max-age=7776000; SameSite=Lax"}catch(e){}
+    try{localStorage.setItem("atlas_aud",val)}catch(e){}
+  }
+  function setAudience(mode,silent){
+    var m=(mode==="civilian")?"civilian":"counsel";
+    root.setAttribute("data-audience",m);
+    saveAudCookie(m);
+    $$("[data-aud-set]").forEach(function(b){
+      b.setAttribute("aria-pressed",b.getAttribute("data-aud-set")===m?"true":"false");
+    });
+    var hp=$("#s0 .home-plain-lbl");
+    if(hp)hp.textContent=(m==="civilian")
+      ?"Plain-English phone, computer & privacy-sweep investigations — clear facts, zero guesswork."
+      :"Digital forensics & technical surveillance countermeasures — independent, verifiable investigations.";
+    renderServicesHub();
+    if(typeof renderWhyAtlas==="function")renderWhyAtlas();
+    if(!silent)toast(m==="civilian"?"Civilian mode active — plain-English explanations (saved locally).":"Attorney mode active — technical & court terminology (saved locally).");
+  }
+  function renderServicesHub(){
+    var host=$("#svcHubRoot");if(!host)return;
+    var isCiv=(root.getAttribute("data-audience")==="civilian");
+    var colsHtml=SH_COLS.map(function(col){
+      var cardsHtml=col.items.map(function(it){
+        var match=(curMatter==="all"||it.tags.indexOf(curMatter)>=0);
+        var parTxt=isCiv?it.parCiv:it.parC;
+        var advTxt=isCiv?it.advCiv:it.advC;
+        var mtags=it.tags.map(function(t){return '<span class="sh-c-mtag">'+(t==="criminal"?"Crim":"Civil")+'</span>'}).join("");
+        var smp=it.sample?'<span role="button" tabindex="0" class="sh-c-sample" data-read="'+it.sample+'" title="Open redacted sample work product">Sample ↗</span>':"";
+        return '<button type="button" class="sh-card'+(match?"":" is-dimmed")+(it.reserved?" is-reserved":"")+'" '+it.attr+'>'+
+          '<div class="sh-c-top">'+
+            '<span class="sh-c-ic">'+ic(it.ic)+'</span>'+
+            '<span class="sh-c-meta">'+
+              '<b>'+esc(it.name)+'</b>'+
+              '<span class="sh-c-partner"><span>'+esc(it.partner)+'</span>'+mtags+'</span>'+
+            '</span>'+
+            smp+
+          '</div>'+
+          '<div class="sh-c-parity"><strong>Baseline:</strong>'+esc(parTxt)+'</div>'+
+          '<div class="sh-c-adv"><strong>'+(it.reserved?"Status note":"+ Atlas Beyond Baseline")+'</strong>'+esc(advTxt)+'</div>'+
+        '</button>';
+      }).join("");
+      return '<article class="sh-col'+(col.cls?" "+col.cls:"")+'">'+
+        '<div class="sh-col-hd">'+
+          '<span class="sh-col-ic">'+ic(col.ic)+'</span>'+
+          '<div><span class="sh-ck">'+esc(col.kick)+'</span><h3>'+esc(col.title)+'</h3><span class="sh-cp">'+esc(col.partner)+'</span></div>'+
+        '</div>'+
+        '<div class="sh-cards">'+cardsHtml+'</div>'+
+        '<div class="sh-col-ft"><span>'+esc(col.foot)+'</span><button type="button" '+col.footAttr+'>'+esc(col.footBtn)+'</button></div>'+
+      '</article>';
+    }).join("");
+
+    var detHtml=SH_COLS.map(function(col){
+      return '<div class="sh-dsec" id="svcSec_'+col.id+'">'+
+        '<div class="sh-dsec-hd">'+
+          '<div><div class="kick">'+esc(col.kick)+' · '+esc(col.partner)+'</div><h3>'+esc(col.title)+' — Full Service Breakdown</h3><p>'+esc(isCiv?col.descCiv:col.descCounsel)+'</p></div>'+
+          '<button type="button" class="u-btn-sec" style="height:32px;min-height:32px;padding:0 12px;font-size:9.6px" '+col.footAttr+'>'+esc(col.footBtn)+'</button>'+
+        '</div>'+
+        '<div class="sh-dsec-list">'+
+          col.items.map(function(it){
+            return '<div class="sh-dbox">'+
+              '<span class="sh-db-tag">'+esc(it.partner)+'</span>'+
+              '<b>'+esc(it.name)+'</b>'+
+              '<small><strong>Industry baseline:</strong> '+esc(isCiv?it.parCiv:it.parC)+'</small>'+
+              '<small style="margin-top:4px;color:#DCE8F6"><strong>+ Atlas:</strong> '+esc(isCiv?it.advCiv:it.advC)+'</small>'+
+              (it.sample?'<div style="margin-top:6px"><button type="button" class="sh-c-sample" data-read="'+it.sample+'">Open redacted sample ↗</button></div>':"")+
+            '</div>';
+          }).join("")+
+        '</div>'+
+      '</div>';
+    }).join("");
+
+    host.innerHTML=
+      '<div class="sh-head">'+
+        '<div>'+
+          '<div class="kick">Core Practices · '+(isCiv?"Plain-English Civilian View":"Attorney / Legal View")+'</div>'+
+          '<h2 id="shTitle">Services &amp; Point-of-Parity</h2>'+
+          '<p>'+(isCiv
+            ?"Hover or focus any carved marble card to see what Atlas adds beyond a standard service. Use the icons at the top right anytime to switch between Attorney and Civilian wording."
+            :"Mirrored three-column practice overview. Each card nests the industry baseline at rest — hover or focus to reveal what Atlas does beyond parity, paired with redacted sample work product.")+'</p>'+
+        '</div>'+
+        '<div class="sh-controls">'+
+          '<div class="sh-filter" role="group" aria-label="Filter services by matter type">'+
+            '<button type="button" data-sh-matter="all" aria-pressed="'+(curMatter==="all")+'">All Matters</button>'+
+            '<button type="button" data-sh-matter="criminal" aria-pressed="'+(curMatter==="criminal")+'">Criminal Defense</button>'+
+            '<button type="button" data-sh-matter="civil" aria-pressed="'+(curMatter==="civil")+'">Civil &amp; Family</button>'+
+          '</div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="sh-jump-row" aria-label="Scroll to division subsection">'+
+        '<span>Jump to subsection:</span>'+
+        '<button type="button" data-sh-scroll="df">↓ Digital Forensics (5)</button>'+
+        '<button type="button" data-sh-scroll="tscm">↓ TSCM · Talos (5)</button>'+
+        '<button type="button" data-sh-scroll="express">↓ Express Legal · Partners (3)</button>'+
+        '<button type="button" data-go="why-evidence" style="margin-left:auto">Chain of Custody &amp; Preservation →</button>'+
+      '</div>'+
+      '<div class="sh-grid" aria-label="Three parallel core practice columns">'+colsHtml+'</div>'+
+      '<div class="sh-details" aria-label="Scrollable division detail subsections">'+detHtml+'</div>';
+  }
+  doc.addEventListener("click",function(e){
+    var ab=e.target.closest("[data-aud-set]");
+    if(ab){setAudience(ab.getAttribute("data-aud-set"),false);return}
+    var fm=e.target.closest("[data-sh-matter]");
+    if(fm){curMatter=fm.getAttribute("data-sh-matter");renderServicesHub();return}
+    var sc=e.target.closest("[data-sh-scroll]");
+    if(sc){window.__scrollSvcSec&&window.__scrollSvcSec(sc.getAttribute("data-sh-scroll"));return}
+    var smp=e.target.closest(".sh-card .sh-c-sample");
+    if(smp){e.preventDefault();e.stopPropagation();openReader(smp.getAttribute("data-read"),smp);return}
+  },true);
+  window.__scrollSvcSec=function(id){
+    var el=doc.getElementById("svcSec_"+id);
+    if(el)el.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
+  };
+  window.__setAudience=function(m){setAudience(m,true);return root.getAttribute("data-audience")};
+  setAudience(readAudCookie(),true);
+})();
+
 /* test hook (read-only + QA helpers): exposes camera, colorway & layout variation state */
 window.__atlasWalk={state:function(){return {c:A.c.v,asc:A.asc.v,target:cT,base:gBase,tour:tour.on,tscmMode:curMode,snakeTrack:snakeTrack,optIn:optInMotion,stone:root.getAttribute("data-stone"),whyVar:whyVar,inTeam:body.classList.contains("in-team"),homeFocus:homeFocus,homeHover:homeHover,page:activeRouteKey(),sky:curSky.state,prefs:Object.assign({},varPrefs)}},go:function(k,d,f){return goStop(k,d,f)},step:function(d){var seq=SNAKE_ORDER[snakeTrack]||SNAKE_ORDER.df;var ni=clamp(snakeIdxFor(Math.round(A.c.v))+d,0,seq.length-1);var nd=seq[ni];if(nd.k===8&&nd.tm)setTscmMode(nd.tm);A.c.v=nd.k;A.c.to=nd.k;A.c.mode=null;cT=nd.k;render();syncSnakePills()},setSnake:function(t){setSnakeTrack(t)},snap:function(){measure();render()},team:function(){return ascend()},tscm:function(m){return setTscmMode(m)},stone:function(m){return setStone(m)},whyVar:function(v){return setWhyVar(v)},setVar:function(p,v){return applyPageVariant(p,v,true,false)},resetVars:function(){return resetAllVariants(false)},homeFocus:function(w){return setHomeFocus(w)},homeHover:function(w){return setHomeHover(w)},setWeather:function(s,src,persist){setOfficeWeather(s,src||"preview fixture",!!persist);return Object.assign({},curSky)},weatherState:function(){return Object.assign({office:OFFICE_WEATHER_CFG.officeLabel,endpointConfigured:!!OFFICE_WEATHER_CFG.endpoint,usesVisitorLocation:false},curSky)},testStalledWeather:function(timeoutMs){setOfficeWeather("neutral","neutral default",true);return fetchOfficeWeatherWithTimeout(function(sig){return new Promise(function(_,rej){if(sig)sig.addEventListener("abort",function(){rej(Object.assign(new Error("aborted"),{name:"AbortError"}))})})},timeoutMs||220)},bridgeState:function(){return Object.assign({},aabLast)},openWhyMenu:function(on){if(on)openWhyMenu(false);else closeWhyMenu(false);return !whyMenu.hidden},openSvcMenu:function(on){if(on)openSvcMenu(false);else closeSvcMenu(false);return !svcMenu.hidden},openTeamMenu:function(on){if(on)openTeamMenu(false);else closeTeamMenu(false);return !teamMenu.hidden},openDockJump:function(on){toggleDockJump(on);return !dockJumpMenu.hidden},setMotionStatic:function(st){motionPref=st?"static":"motion";optInMotion=!st;syncMotionBtn();return reduced()},openMobileNav:function(on){toggleMenu(on);return !mobDrawer.hidden},bioCarState:function(){return {slug:curFounderSlug,idx:curFounderIdx,phase:bioCar.phase,pausedManual:bioCar.pausedManual,pausedBy:Array.from(bioCar.pausedBy),orbitCount:bioCar.orbitCount,lastDir:bioCar.lastDir,forceLongBio:bioCar.forceLongBio}},setBioLong:function(on){bioCar.forceLongBio=!!on;if(curFounderSlug)openDossier(curFounderSlug,null,true,0,true)},stepFounder:function(d){stepFounder(d,"api")},checkRibbon:function(){syncRibbonCompactMode();var er=ent.getBoundingClientRect();var fr=$("#ent .frieze").getBoundingClientRect();var compact=root.classList.contains("nav-compact");var items=compact?[]:$$("#navList>li>a").map(function(a){var r=a.getBoundingClientRect();return {txt:a.textContent.trim(),top:Math.round(r.top),bot:Math.round(r.bottom),left:Math.round(r.left),right:Math.round(r.right),h:Math.round(r.height),fs:parseFloat(getComputedStyle(a).fontSize),clipped:a.scrollWidth>a.clientWidth+2||r.right>fr.right+1}});var rows=items.length?(items.reduce(function(acc,x){if(!acc.some(function(y){return Math.abs(y-x.top)<=6}))acc.push(x.top);return acc},[]).length):1;var mb=menuBtn.getBoundingClientRect();return {innerW:window.innerWidth,entH:Math.round(er.height),compact:compact,itemCount:items.length,rows:compact?1:rows,anyClipped:compact?(mb.right>window.innerWidth+1):items.some(function(x){return x.clipped}),minFontPx:items.length?Math.min.apply(null,items.map(function(x){return x.fs})):parseFloat(getComputedStyle(menuBtn).fontSize),menuBtnVisible:compact&&(mb.width>0&&mb.right<=window.innerWidth+1),whyMenuOpen:whyMenu?!whyMenu.hidden:false,svcMenuOpen:svcMenu?!svcMenu.hidden:false,mobileDrawerOpen:mobDrawer?!mobDrawer.hidden:false,items:items}},demoWait:function(action,sel,text){var el=$(sel||"#sweepPlate");if(!el)return false;if(action==="begin"){AtlasWait.begin(el,text||"Loading Residential TSCM scene…");return true}if(action==="end"){AtlasWait.end(el);return true}if(action==="error"){AtlasWait.error(el,text||"Scene image unavailable. Fallback preserved.");return true}return AtlasWait.isShowing(el)}};
 })();
