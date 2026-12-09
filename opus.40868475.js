@@ -420,7 +420,7 @@ DIVS.forEach(function(g,i){
   var initImgHtml=k===1
     ?'<img src="'+g.cut+'" data-fb="'+g.img+'" alt="" width="896" height="1200" fetchpriority="high" decoding="async"><img class="atlas-ring-glow" data-lazy-src="assets/atlas-ring-glow.webp" alt="" aria-hidden="true" width="896" height="1200" decoding="async">'
     :(k===2
-      ?'<img src="assets/justice-cut.webp" data-argus-src="'+g.cut+'" data-fb="'+g.img+'" alt="Blindfolded marble statue of Lady Justice holding precision balance scales and a case portfolio" width="896" height="1200" fetchpriority="high" decoding="async">'
+      ?'<img src="assets/justice-body-cut.webp" data-argus-src="'+g.cut+'" data-fb="'+g.img+'" alt="Blindfolded marble statue of Lady Justice holding precision balance scales and a case portfolio" width="896" height="1200" fetchpriority="high" decoding="async"><div class="home-scale-rig js-rig" data-balance-rig="home" aria-hidden="true"><img class="js-rig-pan is-l" src="assets/justice-pan-cut.webp" alt="" width="180" height="336" decoding="async"><img class="js-rig-pan is-r" src="assets/justice-pan-cut.webp" alt="" width="180" height="336" decoding="async"><img class="js-rig-beam" src="assets/justice-beam-cut.webp" alt="" width="368" height="68" decoding="async"><img class="js-rig-pin" src="assets/justice-pin-cut.webp" alt="" width="44" height="44" decoding="async"></div>'
       :'<img data-lazy-src="'+g.cut+'" data-fb="'+g.img+'" alt="" width="896" height="1200" decoding="async">');
   s.innerHTML=initImgHtml;
   spritesEl.appendChild(s);
@@ -612,7 +612,7 @@ function renderWhyAtlas(){
       '<div class="aa-zone" id="aaParityZone" role="region" aria-label="Six-stage comparison: Industry standard boxes checked at Atlas plus where Atlas goes further">'+
         '<div class="aa-zone-hd">'+
           '<div>'+
-            '<div class="kick">Subgroup II · Atlas Standard Operating Procedures · Six Expected Stages</div>'+
+            '<div class="kick">Standard Operating Procedures · Points of Parity &amp; Atlas Pluses · Six Expected Stages</div>'+
             '<h3>Every Industry-Standard Box Checked — Plus Where Atlas Goes Further</h3>'+
             '<p>'+(isCiv
               ?"Good forensic and investigative work starts with proven professional standards. Atlas includes every standard step on the left, then adds the practical pluses on the right."
@@ -1532,8 +1532,8 @@ function ensureHomeRightJustice(o){
   var curImgEl=$("img:not(.atlas-ring-glow)",o.el);
   if(!curImgEl)return;
   if(!curImgEl.getAttribute("data-argus-src"))curImgEl.setAttribute("data-argus-src",curImgEl.getAttribute("src")||"assets/argus-cut.webp");
-  if((curImgEl.getAttribute("src")||"").indexOf("justice-cut")<0){
-    curImgEl.setAttribute("src","assets/justice-cut.webp");
+  if((curImgEl.getAttribute("src")||"").indexOf("justice-body-cut")<0){
+    curImgEl.setAttribute("src","assets/justice-body-cut.webp");
     curImgEl.setAttribute("alt","Blindfolded marble statue of Lady Justice holding precision balance scales and a case portfolio");
   }
 }
@@ -1576,7 +1576,7 @@ function applyAgoraWalkFrame(p){
       if(sop<.01){if(o.vis){o.el.style.visibility="hidden";o.vis=false}continue}
       var curImgEl=$("img:not(.atlas-ring-glow)",o.el),curSrc=curImgEl?(curImgEl.getAttribute("src")||""):"";
       var isAtlasFig=curSrc.indexOf("atlas-cut")>=0;
-      var isJustFig=curSrc.indexOf("justice-cut")>=0;
+      var isJustFig=curSrc.indexOf("justice-")>=0;
       var baseSc=isAtlasFig?1.07:(isJustFig?.88:.79);
       var baseX=isL?W*.146:(isJustFig?W*.845:W*.868);
       var outX=baseX+(isL?-1:1)*W*0.24*e;
@@ -1674,7 +1674,7 @@ function runPageGlide(fromK,toK,durMs){
             if(o.stop===2)ensureHomeRightJustice(o);
             var isL=(o.stop===1);
             var cImg=$("img:not(.atlas-ring-glow)",o.el),cSrc=cImg?(cImg.getAttribute("src")||""):"";
-            var isAt=cSrc.indexOf("atlas-cut")>=0,isJu=cSrc.indexOf("justice-cut")>=0;
+            var isAt=cSrc.indexOf("atlas-cut")>=0,isJu=cSrc.indexOf("justice-")>=0;
             var hSc=isAt?1.07:(isJu?.88:.79);
             var hX=isL?W*.146:(isJu?W*.845:W*.868);
             var hYb=isAt?H*1.004:(isJu?H*1.024:H*1.014);
@@ -1749,12 +1749,12 @@ function render(){
         var curImgEl=$("img:not(.atlas-ring-glow)",o.el);
         if(curImgEl&&o.stop===2){
           if(!curImgEl.getAttribute("data-argus-src"))curImgEl.setAttribute("data-argus-src",curImgEl.getAttribute("src")||"assets/argus-cut.webp");
-          var justSrc="assets/justice-cut.webp";
-          if((curImgEl.getAttribute("src")||"").indexOf("justice-cut")<0){curImgEl.setAttribute("src",justSrc);curImgEl.setAttribute("alt","Blindfolded marble statue of Lady Justice holding precision balance scales and a case portfolio")}
+          var justSrc="assets/justice-body-cut.webp";
+          if((curImgEl.getAttribute("src")||"").indexOf("justice-body-cut")<0){curImgEl.setAttribute("src",justSrc);curImgEl.setAttribute("alt","Blindfolded marble statue of Lady Justice holding precision balance scales and a case portfolio")}
         }
         var curSrc=curImgEl?(curImgEl.getAttribute("src")||""):"";
         var isAtlasFig=curSrc.indexOf("atlas-cut")>=0;
-        var isJustFig=curSrc.indexOf("justice-cut")>=0;
+        var isJustFig=curSrc.indexOf("justice-")>=0;
         o.el.classList.remove("is-ghost");
         o.el.classList.toggle("is-atlas-home",isAtlasFig&&isLeftTSCM);
         o.el.classList.toggle("is-justice-home",isJustFig&&!isLeftTSCM);
@@ -2461,6 +2461,7 @@ if(justiceStageEl){
       var isLeft=(track==="appointed");
       justiceStageEl.setAttribute("data-tilt",isLeft?"left":"right");
       setJsLit(isLeft?"left":"right");
+      if(window.__atlasBalancePhysics)window.__atlasBalancePhysics.nudge(isLeft?-28:28);
       if(jsBeamBar)jsBeamBar.style.setProperty("--jtilt",isLeft?"-9deg":"9deg");
       $$("[data-js-track]",justiceStageEl).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-js-track")===track?"true":"false")});
       if(jsTitleEl)jsTitleEl.textContent=isLeft?"Court-Appointed · What is your immediate need?":"Privately Retained · What is your immediate need?";
@@ -2540,14 +2541,14 @@ doc.addEventListener("pointerdown",function(e){if(tour.on&&!(e.target.closest&&e
 /* ---------------------------------------------------------------------
    Routing + Shareable Hash History (Back / Forward support)
 --------------------------------------------------------------------- */
-var SECT={home:"s0",services:"sServices",why:"s6","why-proof":"sWhyProof","why-methodology":"sWhyProof","why-evidence":"sWhyProof","why-reports":"sWhyProof","why-jury":"sWhyProof","why-packets":"s8","why-portal":"sArgus","why-argus":"sArgus",conveniences:"sConv",sweeps:"s7",team:"recess",counsel:"s8",partners:"s10",argus:"sArgus",coin:"sCoin",olympus:"sOlympus"};
-var STOPOF={home:0,services:10,why:6,"why-proof":15,"why-methodology":15,"why-evidence":15,"why-reports":15,"why-jury":15,"why-packets":9,"why-portal":12,"why-argus":12,conveniences:7,sweeps:8,counsel:9,partners:11,argus:12,coin:13,olympus:14};
+var SECT={home:"s0",services:"sServices",why:"s6","why-advantage":"sArgus","why-themis":"sArgus","why-proof":"sWhyProof","why-methodology":"sWhyProof","why-evidence":"sWhyProof","why-reports":"sWhyProof","why-jury":"sWhyProof","why-packets":"s8","why-portal":"sArgus","why-argus":"sArgus",conveniences:"sConv",sweeps:"s7",team:"recess",counsel:"s8",partners:"s10",argus:"sArgus",coin:"sCoin",olympus:"sOlympus"};
+var STOPOF={home:0,services:10,why:6,"why-advantage":12,"why-themis":12,"why-proof":15,"why-methodology":15,"why-evidence":15,"why-reports":15,"why-jury":15,"why-packets":9,"why-portal":12,"why-argus":12,conveniences:7,sweeps:8,counsel:9,partners:11,argus:12,coin:13,olympus:14};
 var hashLock=0;
 var navStack=[],navPos=0;
 var atlasBackBtn=$("#atlasBackBtn"),atlasBackLbl=$("#atlasBackLbl");
 function labelForHash(h){
   var s=String(h||"#home").replace(/^#\/?/,"").toLowerCase().split("?")[0];
-  var map={home:"Home",services:"Services","services/evidence":"Evidence","services/argus":"Analysis","services/tscm":"TSCM","services/custody":"Custody","services/discreet":"Discreet","services/tscm-vehicle":"Vehicle TSCM","services/tscm-residential":"Residential TSCM","services/tscm-corporate":"Corporate TSCM","services/tscm-armory":"Equipment & Capabilities",why:"Atlas Advantage","why/methodology":"Methodology","why/evidence":"Evidence Handling","why/proof":"Evidence Handling","why/reports":"Reports & Exhibits","why/jury":"Jury Comparison","why/portal":"Custom Software","why/argus":"Custom Software",argus:"Custom Software",conveniences:"Logistics",team:"About Us","team/frieze":"Founders’ Frieze","team/olympus":"Mount Olympus",olympus:"Mount Olympus",coin:"Coin Registry",counsel:"Attorney Resources",partners:"Strategic Partners"};
+  var map={home:"Home",services:"Services","services/evidence":"Evidence","services/argus":"Analysis","services/tscm":"TSCM","services/custody":"Custody","services/discreet":"Discreet","services/tscm-vehicle":"Vehicle TSCM","services/tscm-residential":"Residential TSCM","services/tscm-corporate":"Corporate TSCM","services/tscm-armory":"Equipment & Capabilities",why:"Standard Operating Procedures","why/sop":"Standard Operating Procedures","why/advantage":"Atlas Advantage","why/themis":"Themis Custody","why/methodology":"Methodology","why/evidence":"Evidence Handling","why/proof":"Evidence Handling","why/reports":"Reports & Exhibits","why/jury":"Jury Comparison","why/portal":"Atlas Advantage","why/argus":"Atlas Advantage",argus:"Atlas Advantage",conveniences:"Logistics",team:"About Us","team/frieze":"Founders’ Frieze","team/olympus":"Mount Olympus",olympus:"Mount Olympus",coin:"Coin Registry",counsel:"Attorney Resources",partners:"Strategic Partners"};
   return map[s]||"Previous";
 }
 function syncBackBtn(){
@@ -2707,8 +2708,13 @@ function applyHashRoute(raw,instant){
       if(desk())goStop(9,dur);else{scrollToId("s8");curStopMobile=9}
       updateNav(9,false);return;
     }
-    if(h==="why/portal"||h==="why-portal"||h==="why/argus"||h==="why-argus"||h==="argus"){
-      if(desk())goStop(12,dur);else{scrollToId("sArgus");curStopMobile=12}
+    if(h==="why/advantage"||h==="why-advantage"||h==="why/portal"||h==="why-portal"||h==="why/argus"||h==="why-argus"||h==="argus"){
+      if(desk()){goStop(12,dur);var saTop=$("#sArgus");if(saTop)saTop.scrollTop=0}else{scrollToId("sArgus");curStopMobile=12}
+      updateNav(12,false);return;
+    }
+    if(h==="why/themis"||h==="why-themis"){
+      var jumpTh=function(){var sa=$("#sArgus"),th=$("#agThemisComp");if(sa&&th)sa.scrollTo({top:Math.max(0,sa.scrollTop+th.getBoundingClientRect().top-sa.getBoundingClientRect().top-ENT-18),behavior:instant||reduced()?"auto":"smooth"})};
+      if(desk()){goStop(12,dur).then(jumpTh)}else{scrollToId("agThemisComp");curStopMobile=12}
       updateNav(12,false);return;
     }
     if(h==="services/digital-forensics"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("df")},90);return}
@@ -2768,7 +2774,8 @@ function route(r,src){
     "why-proof":"#why/evidence","why-evidence":"#why/evidence",
     "why-reports":"#why/reports","why-jury":"#why/jury",
     "why-packets":"#counsel",
-    "why-portal":"#why/portal","why-argus":"#why/portal","argus":"#why/portal",
+    "why-advantage":"#why/advantage","why-themis":"#why/themis",
+    "why-portal":"#why/advantage","why-argus":"#why/advantage","argus":"#why/advantage",
     "olympus":"#team/olympus"
   };
   if(r==="why-methodology")window.__setWhyProofSec&&window.__setWhyProofSec("methodology");
@@ -3026,7 +3033,7 @@ function stepHomeSubTab(side,dir){
 }
 function restoreNativeHomeSprites(){
   swapHomeSprite("tscm",HOME_TABS.tscm.defCut,HOME_TABS.tscm.defFb);
-  swapHomeSprite("df","assets/justice-cut.webp","assets/justice-statue.webp");
+  swapHomeSprite("df","assets/justice-body-cut.webp","assets/justice-statue.webp");
 }
 setHomeSubTab("df","mobile",false);
 setHomeSubTab("tscm","room",false);
@@ -3205,7 +3212,7 @@ function applyPageVariant(page,val,persist,fromParent){
     root.setAttribute("data-v-team",val);
   }else if(page==="counsel"){
     var ji=$("#justiceImg");
-    if(ji)ji.src="assets/justice-cut.webp";
+    if(ji)ji.src="assets/justice-body-cut.webp";
     root.setAttribute("data-v-counsel",val);
   }else{
     root.setAttribute("data-v-"+page,val);
@@ -6416,7 +6423,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     coin:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/>',
     peak:'<path d="M3 19l6-11 4 6 3-4 5 9H3z"/>'
   };
-  var dpnSig="",dpnWhyBand="hero",dpnWhyRaf=0;
+  var dpnSig="",dpnWhyBand="hero",dpnWhyRaf=0,dpnAdvBand="argus",dpnAdvRaf=0;
   function whyRelTop(s6,el){
     return Math.max(0,Math.round(s6.scrollTop+el.getBoundingClientRect().top-s6.getBoundingClientRect().top));
   }
@@ -6467,20 +6474,22 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         key:"why-bands",
         label:"Why Atlas sections on this page",
         items:[
-          {id:"hero",lbl:"Atlas Advantage",ic:"shield",active:bId==="hero",attrs:'data-dpn-why=".why-hero-zone"'},
-          {id:"parity",lbl:"Standard Operating Procedures",ic:"compare",active:bId==="parity",attrs:'data-dpn-why="#aaParityZone"'},
+          {id:"hero",lbl:"Standard Operating Procedures",ic:"shield",active:bId==="hero",attrs:'data-dpn-why=".why-hero-zone"'},
+          {id:"parity",lbl:"Points of Parity (6 Stages)",ic:"compare",active:bId==="parity",attrs:'data-dpn-why="#aaParityZone"'},
           {id:"samples",lbl:"Redacted Samples",ic:"doc",active:bId==="samples",attrs:'data-dpn-why="#aaLibraryZone"'},
-          {id:"sections",lbl:"Custom Software & Accessibility",ic:"eye",active:bId==="sections",attrs:'data-dpn-why=".why-hub-grid"'}
+          {id:"sections",lbl:"Atlas Advantage (ARGUS & Themis)",ic:"eye",active:bId==="sections",attrs:'data-dpn-why=".why-hub-grid"'}
         ]
       };
     }
     if(k===12){
+      var advBand=dpnAdvBand||"argus";
       return {
-        key:"why-software",
-        label:"Why Atlas pages",
+        key:"why-advantage",
+        label:"Atlas Advantage components",
         items:[
-          {id:"overview",lbl:"Atlas Advantage & SOPs",ic:"shield",active:false,attrs:'data-go="why"'},
-          {id:"software",lbl:"Custom Software & Accessibility",ic:"eye",active:true,attrs:'data-go="why-portal"'}
+          {id:"sop",lbl:"Standard Operating Procedures",ic:"shield",active:false,attrs:'data-go="why"'},
+          {id:"argus",lbl:"ARGUS Case Management Portal",ic:"eye",active:advBand==="argus",attrs:'data-dpn-adv="argus"'},
+          {id:"themis",lbl:"Themis Chain of Custody",ic:"lock",active:advBand==="themis",attrs:'data-dpn-adv="themis"'}
         ]
       };
     }
@@ -6650,8 +6659,105 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       if(e.target.closest&&e.target.closest("[data-dpn-weigh]")){setCounselStage("weigh");return}
       var gb=e.target.closest&&e.target.closest("[data-dpn-bundle]");
       if(gb){showBundle(+gb.getAttribute("data-dpn-bundle"));return}
+      var abn=e.target.closest&&e.target.closest("[data-dpn-adv]");
+      if(abn){
+        var which=abn.getAttribute("data-dpn-adv"),sa=$("#sArgus"),th=$("#agThemisComp");
+        if(sa){
+          var yDest=(which==="themis"&&th)?Math.max(0,whyRelTop(sa,th)-ENT-18):0;
+          sa.scrollTo({top:yDest,behavior:reduced()?"auto":"smooth"});
+          dpnAdvBand=which;syncDockLocNodes();
+        }
+        return;
+      }
     });
   }
+  var sArgScrollEl=$("#sArgus");
+  if(sArgScrollEl){
+    sArgScrollEl.addEventListener("scroll",function(){
+      if(dpnAdvRaf)return;
+      dpnAdvRaf=requestAnimationFrame(function(){
+        dpnAdvRaf=0;
+        var th=$("#agThemisComp");
+        var nb=(th&&sArgScrollEl.scrollTop+sArgScrollEl.clientHeight*0.45>=whyRelTop(sArgScrollEl,th))?"themis":"argus";
+        if(nb!==dpnAdvBand){dpnAdvBand=nb;syncDockLocNodes()}
+      });
+    },{passive:true});
+  }
+  /* ── v44 · Slow, Reactive, Self-Stabilizing Spring-Damped Balance Scale Physics ──
+     Moving pointer left tips left pan down (theta < 0); moving right tips right pan down (theta > 0).
+     Restoring spring + smooth viscous damping always returns the heavy titanium beam smoothly to 0 deg. */
+  (function initJusticeBalancePhysics(){
+    var theta=0,omega=0,panSway=0,panVel=0,lastX=null,lastT=0,raf=0;
+    var K_SPRING=5.2,C_DAMP=2.55,MAX_DEG=12.5,MAX_SWAY=4.2;
+    function applyRigAngle(deg,sway){
+      var rad=deg*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad);
+      var ldx=-155*(c-1)-15*s,ldy=-155*s+15*(c-1);
+      var rdx=156*(c-1)-15*s,rdy=156*s+15*(c-1);
+      var lTf="translate3d("+((ldx/180)*100).toFixed(3)+"%,"+((ldy/336)*100).toFixed(3)+"%,0) rotate("+sway.toFixed(3)+"deg)";
+      var rTf="translate3d("+((rdx/180)*100).toFixed(3)+"%,"+((rdy/336)*100).toFixed(3)+"%,0) rotate("+sway.toFixed(3)+"deg) scaleX(-1)";
+      var bTf="rotate("+deg.toFixed(3)+"deg)";
+      var rigs=$$("[data-balance-rig]");
+      for(var i=0;i<rigs.length;i++){
+        var rg=rigs[i];
+        var bm=$(".js-rig-beam",rg),pl=$(".js-rig-pan.is-l",rg),pr=$(".js-rig-pan.is-r",rg);
+        if(bm)bm.style.transform=bTf;
+        if(pl)pl.style.transform=lTf;
+        if(pr)pr.style.transform=rTf;
+      }
+      var svgStg=$("#scaleTriage .scale-stage");
+      if(svgStg){
+        var baseT=(typeof computeScaleTilt==="function")?computeScaleTilt():0;
+        svgStg.style.setProperty("--tilt",(clamp(baseT+deg*0.75,-14,14)).toFixed(2)+"deg");
+      }
+    }
+    function step(now){
+      raf=0;
+      if(reduced()){theta=0;omega=0;panSway=0;panVel=0;applyRigAngle(0,0);return}
+      var dt=lastT?Math.min((now-lastT)/1000,0.04):0.016;
+      lastT=now;
+      var acc=-K_SPRING*theta-C_DAMP*omega;
+      omega+=acc*dt;
+      theta+=omega*dt;
+      if(theta>MAX_DEG){theta=MAX_DEG;if(omega>0)omega*=-0.25}
+      else if(theta<-MAX_DEG){theta=-MAX_DEG;if(omega<0)omega*=-0.25}
+      var pAcc=-18.0*panSway-5.2*panVel-acc*0.22;
+      panVel+=pAcc*dt;
+      panSway=clamp(panSway+panVel*dt,-MAX_SWAY,MAX_SWAY);
+      if(Math.abs(theta)<0.015&&Math.abs(omega)<0.02&&Math.abs(panSway)<0.015&&Math.abs(panVel)<0.02){
+        theta=0;omega=0;panSway=0;panVel=0;applyRigAngle(0,0);return;
+      }
+      applyRigAngle(theta,panSway);
+      raf=requestAnimationFrame(step);
+    }
+    function wake(){
+      if(raf||reduced())return;
+      lastT=performance.now();
+      raf=requestAnimationFrame(step);
+    }
+    doc.addEventListener("pointermove",function(e){
+      if(reduced())return;
+      var k=desk()?Math.round(A.c.v):curStopMobile;
+      var active=(k===9||(k===0&&!body.classList.contains("in-about-tenets")&&A.asc.v<.2));
+      if(!active){lastX=e.clientX;return}
+      if(lastX===null){lastX=e.clientX;return}
+      var dx=e.clientX-lastX;
+      lastX=e.clientX;
+      if(Math.abs(dx)<0.6)return;
+      /* Weighted impulse scaled to viewport width — gentle, slow reactivity that always settles back to 0 */
+      var norm=clamp(dx/Math.max(window.innerWidth||1440,900),-0.14,0.14);
+      var gain=(k===9)?68:44;
+      omega=clamp(omega+norm*gain,-36,36);
+      wake();
+    },{passive:true});
+    doc.addEventListener("pointerleave",function(){lastX=null});
+    applyRigAngle(0,0);
+    window.__atlasBalancePhysics={
+      nudge:function(vel){if(reduced())return;omega=clamp(omega+(+vel||0),-40,40);wake()},
+      setAngle:function(deg,sway){theta=clamp(+deg||0,-MAX_DEG,MAX_DEG);omega=0;panSway=clamp(+sway||0,-MAX_SWAY,MAX_SWAY);panVel=0;applyRigAngle(theta,panSway);wake()},
+      freezeAngle:function(deg,sway){if(raf){cancelAnimationFrame(raf);raf=0}theta=clamp(+deg||0,-MAX_DEG,MAX_DEG);omega=0;panSway=clamp(+sway||0,-MAX_SWAY,MAX_SWAY);panVel=0;applyRigAngle(theta,panSway)},
+      state:function(){return {theta:+theta.toFixed(2),omega:+omega.toFixed(2),panSway:+panSway.toFixed(2),running:!!raf}}
+    };
+  })();
   var s6ScrollEl=$("#s6");
   if(s6ScrollEl){
     s6ScrollEl.addEventListener("scroll",function(){
@@ -6677,6 +6783,24 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
   },{passive:true});
 
   doc.addEventListener("click",function(e){
+    var thLnk=e.target.closest&&e.target.closest("[data-go-themis]");
+    if(thLnk){
+      e.preventDefault();
+      var wmT=$("#whyMenu");if(wmT)wmT.hidden=true;
+      toggleMenu(false);
+      pushRouteHash("#why/themis");
+      var goTh=function(){
+        var sa=$("#sArgus"),th=$("#agThemisComp");
+        if(sa&&th){
+          sa.scrollTo({top:Math.max(0,whyRelTop(sa,th)-ENT-18),behavior:reduced()?"auto":"smooth"});
+          dpnAdvBand="themis";syncDockLocNodes();
+        }
+      };
+      if(desk()&&Math.round(A.c.v)!==12){updateNav(12,false);goStop(12).then(goTh)}
+      else if(!desk()){var thM=$("#agThemisComp");if(thM)thM.scrollIntoView({behavior:reduced()?"auto":"smooth"})}
+      else goTh();
+      return;
+    }
     var sopLnk=e.target.closest&&e.target.closest("[data-go-why-sop]");
     if(sopLnk){
       e.preventDefault();
