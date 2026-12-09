@@ -12071,6 +12071,224 @@ html[data-stone="future"] #dock #dockJumpBtn:hover #dockLocName{color:#3DF2E4!im
   body.in-frieze #edgeQuadNav .eq-zone.is-top{top:0!important;height:50px!important}
 }
 
+/* =====================================================================
+   20 · OPUS v41 — GENUINE PHOTOGRAPHED MARBLE & OBSIDIAN VEIN FINISHES,
+        BOTTOM-EDGE OPACITY FADE "EXPLORE SOLUTIONS" (NEW FONT, NO ICON,
+        GIGANTIC CLICKBOX), ALIGNED DOCK ROW (‹ › | ▶) & LARGER NAV ICONS
+   ===================================================================== */
+
+/* 1) Genuine photographed Carrara marble veining on buttons & dossiers
+      (lightened translucent glaze so real stone veins clearly show through!) */
+.ag-tl-panel.is-marble-dossier{
+  background-image:var(--grain),linear-gradient(176deg,rgba(244,247,252,.26),rgba(218,226,238,.22)),var(--carrara-v)!important;
+  background-size:240px 240px,100% 100%,cover!important;
+  background-position:0 0,0 0,58% 42%!important;
+}
+.ag-tl-panel.is-marble-dossier .ag-tl-card{
+  background-color:#E0E6EE!important;
+  background-image:var(--grain),linear-gradient(178deg,rgba(252,254,255,.32),rgba(220,228,239,.20)),var(--carrara-v)!important;
+  background-size:240px 240px,100% 100%,180% auto!important;
+  background-position:0 0,0 0,68% 36%!important;
+  border:1px solid rgba(18,26,38,.24)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.94),inset 0 -1px 0 rgba(124,138,158,.42),0 2px 7px rgba(10,16,26,.16)!important;
+}
+/* Stagger marble slab crop per button so neighboring buttons read as freshly cut natural stone */
+.ag-tl-panel.is-marble-dossier .ag-tl-card:nth-child(2){background-position:0 0,0 0,24% 66%!important}
+.ag-tl-panel.is-marble-dossier .ag-tl-card:nth-child(3){background-position:0 0,0 0,84% 72%!important}
+.ag-tl-panel.is-marble-dossier .ag-tl-card:nth-child(4){background-position:0 0,0 0,46% 22%!important}
+.ag-tl-panel.is-marble-dossier .ag-tl-card:nth-child(5){background-position:0 0,0 0,64% 58%!important}
+.ag-tl-panel.is-marble-dossier .ag-tl-card:nth-child(6){background-position:0 0,0 0,18% 44%!important}
+.ag-tl-panel.is-marble-dossier[data-cls="df"] .ag-tl-card:hover,
+.ag-tl-panel.is-marble-dossier[data-cls="df"] .ag-tl-card:focus-visible{
+  background-image:var(--grain),linear-gradient(178deg,rgba(255,255,255,.46),rgba(228,241,255,.32)),var(--carrara-v)!important;
+}
+.ag-tl-panel.is-marble-dossier[data-cls="tscm"] .ag-tl-card:hover,
+.ag-tl-panel.is-marble-dossier[data-cls="tscm"] .ag-tl-card:focus-visible{
+  background-image:var(--grain),linear-gradient(178deg,rgba(255,254,249,.46),rgba(248,236,214,.32)),var(--carrara-v)!important;
+}
+.ag-tl-panel.is-marble-dossier[data-cls="express"] .ag-tl-card:hover,
+.ag-tl-panel.is-marble-dossier[data-cls="express"] .ag-tl-card:focus-visible{
+  background-image:var(--grain),linear-gradient(178deg,rgba(255,255,255,.52),rgba(232,238,247,.36)),var(--carrara-v)!important;
+}
+/* Real marble finish on ALL ribbon dropdown buttons, primary marble buttons & hero CTA */
+#svcMenu .wm-item.has-inlay,
+#whyMenu .wm-item.has-inlay,
+#teamMenu .wm-item.has-inlay,
+#attMenu .wm-item.has-inlay{
+  background-color:#E2E8F0!important;
+  background-image:var(--grain),linear-gradient(178deg,rgba(252,254,255,.34),rgba(220,228,238,.22)),var(--carrara-v)!important;
+  background-size:240px 240px,100% 100%,195% auto!important;
+  background-position:0 0,0 0,70% 42%!important;
+  border:1px solid rgba(18,26,38,.20)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 1px 4px rgba(10,16,26,.12)!important;
+}
+#svcMenu .wm-item.has-inlay:nth-of-type(even),
+#whyMenu .wm-item.has-inlay:nth-of-type(even),
+#teamMenu .wm-item.has-inlay:nth-of-type(even),
+#attMenu .wm-item.has-inlay:nth-of-type(even){background-position:0 0,0 0,28% 72%!important}
+#svcMenu .wm-item.has-inlay:hover,
+#whyMenu .wm-item.has-inlay:hover,
+#teamMenu .wm-item.has-inlay:hover,
+#attMenu .wm-item.has-inlay:hover{
+  background-image:var(--grain),linear-gradient(178deg,rgba(255,255,255,.52),rgba(226,238,252,.36)),var(--carrara-v)!important;
+}
+.sh-marble-btn,.key,.act{
+  background-color:#E0E6EE!important;
+  background-image:var(--grain),linear-gradient(178deg,rgba(250,252,255,.26),rgba(216,225,236,.20)),var(--carrara-v)!important;
+  background-size:240px 240px,100% 100%,cover!important;
+  background-position:0 0,0 0,66% 48%!important;
+}
+.sh-marble-btn:hover,.key:hover,.act:hover{
+  background-image:var(--grain),linear-gradient(178deg,rgba(255,255,255,.40),rgba(228,238,248,.30)),var(--carrara-v)!important;
+}
+
+/* Genuine photographed honed black marble veining (--obsidian) on recessed header & EVERY .sm-inlay / .ag-tl-inlay!
+   Positioned right over obsidian-honed-real.jpg's rich silver-ash diagonal vein band (62%..94% X) with minimal tint! */
+.ag-tl-slab-hd{
+  background-color:#080B10!important;
+  background-image:var(--grain),linear-gradient(158deg,rgba(8,12,18,.12),rgba(4,6,10,.26)),var(--obsidian)!important;
+  background-size:240px 240px,100% 100%,cover!important;
+  background-position:0 0,0 0,80% 48%!important;
+}
+.sm-inlay,.ag-tl-inlay,
+#svcMenu .sm-inlay,#whyMenu .sm-inlay,#teamMenu .sm-inlay,#attMenu .sm-inlay,.ar-argus-row .sm-inlay{
+  background-color:#0B0F16!important;
+  background-image:linear-gradient(155deg,rgba(18,22,30,.04),rgba(4,6,10,.16)),var(--obsidian)!important;
+  background-size:100% 100%,210% auto!important;
+  background-position:0 0,86% 52%!important;
+  border:1px solid #18202C!important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.78),inset 0 -1px 0 rgba(255,255,255,.26),0 1px 0 rgba(255,255,255,.92)!important;
+}
+.ag-tl-card:nth-child(2) .ag-tl-inlay,#svcMenu .wm-item:nth-of-type(2) .sm-inlay{background-position:0 0,72% 28%!important}
+.ag-tl-card:nth-child(3) .ag-tl-inlay,#svcMenu .wm-item:nth-of-type(3) .sm-inlay{background-position:0 0,94% 74%!important}
+.ag-tl-card:nth-child(4) .ag-tl-inlay,#svcMenu .wm-item:nth-of-type(4) .sm-inlay{background-position:0 0,78% 64%!important}
+.ag-tl-card:nth-child(5) .ag-tl-inlay,#svcMenu .wm-item:nth-of-type(5) .sm-inlay{background-position:0 0,90% 34%!important}
+.ag-tl-card:nth-child(6) .ag-tl-inlay,#svcMenu .wm-item:nth-of-type(6) .sm-inlay{background-position:0 0,66% 70%!important}
+#ent .keywell.sm .key,.ar-btn{
+  background-image:linear-gradient(170deg,rgba(10,14,20,.16),rgba(4,6,10,.34)),var(--obsidian)!important;
+  background-size:100% 100%,cover!important;background-position:0 0,82% 52%!important;
+}
+/* Keep A.D. (data-stone="future") dark marble veining clearly visible with subtle teal architectural wash */
+html[data-stone="future"] .ag-tl-panel.is-marble-dossier .ag-tl-card,
+html[data-stone="future"] #svcMenu .wm-item.has-inlay,
+html[data-stone="future"] #whyMenu .wm-item.has-inlay,
+html[data-stone="future"] #teamMenu .wm-item.has-inlay,
+html[data-stone="future"] #attMenu .wm-item.has-inlay{
+  background-image:var(--grain),linear-gradient(176deg,rgba(10,28,30,.36),rgba(4,10,12,.46)),var(--obsidian)!important;
+  background-size:240px 240px,100% 100%,180% auto!important;
+}
+html[data-stone="future"] .key,
+html[data-stone="future"] .sh-marble-btn{
+  background-image:var(--grain),linear-gradient(176deg,rgba(12,42,44,.48),rgba(5,16,18,.58)),var(--obsidian)!important;
+  background-size:240px 240px,100% 100%,cover!important;color:#ECFFFD!important;
+}
+
+/* 2) Homepage "Explore Solutions": classical engraved serif font, NO icon above it,
+      gigantic seamless bottom clickbox & gradual bottom proximity opacity fade-in! */
+.hev-arc.is-b{
+  opacity:calc(.05 + var(--prox-b,0) * .92)!important;
+  background:radial-gradient(ellipse 52% 42% at 50% 100%,
+    rgba(2,4,8,.88) 0%,rgba(2,4,8,.42) 48%,transparent 82%)!important;
+  transition:opacity .54s cubic-bezier(.25,.46,.45,.94)!important;
+}
+#s0 .half-zone.is-center-svc{
+  left:24vw!important;right:24vw!important;width:auto!important;
+  top:56%!important;bottom:146px!important;height:auto!important;z-index:17!important;
+}
+#s0 .home-explore-row{
+  margin:10px auto 0!important;position:relative;z-index:22;display:flex;justify-content:center;
+}
+#s0 .home-agora-link.is-bot-cue{
+  display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;min-width:min(560px,48vw)!important;padding:24px 68px 34px!important;
+  text-decoration:none!important;cursor:pointer;transform:none!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  opacity:calc(.14 + var(--prox-b,0) * .86)!important;
+  transition:opacity .54s cubic-bezier(.25,.46,.45,.94),color .32s ease!important;
+}
+#s0 .home-agora-link.is-bot-cue:hover,
+#s0 .home-agora-link.is-bot-cue:focus-visible{
+  opacity:1!important;transform:none!important;outline:none;
+}
+#s0 .home-agora-link.is-bot-cue .hag-k{
+  font:600 9px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(210,188,148,.92);text-shadow:0 2px 14px rgba(0,0,0,.98);
+}
+#s0 .home-agora-link.is-bot-cue .hag-gold{
+  font:600 clamp(24px,2.15vw,34px)/1.08 "Palatino Linotype","Book Antiqua",Georgia,serif!important;
+  letter-spacing:.035em!important;text-transform:none!important;color:#F4F7FC!important;
+  text-shadow:0 2px 20px rgba(0,0,0,.98),0 1px 5px rgba(0,0,0,1)!important;
+}
+#s0 .home-agora-link.is-bot-cue:hover .hag-gold,
+#s0 .home-agora-link.is-bot-cue:focus-visible .hag-gold{
+  color:#FFFFFF!important;letter-spacing:.035em!important;
+}
+#s0 .home-agora-link.is-bot-cue .hag-down{
+  font:400 17px/1 var(--display);color:rgba(220,232,246,.82);margin-top:2px;
+  text-shadow:0 2px 12px rgba(0,0,0,.98);transition:color .28s ease;
+}
+#s0 .home-agora-link.is-bot-cue:hover .hag-down{color:#3EB2FF}
+html[data-stone="future"] #s0 .home-agora-link.is-bot-cue .hag-k{color:#66EAE0!important}
+html[data-stone="future"] #s0 .home-agora-link.is-bot-cue .hag-gold{color:#E6FCFA!important;text-shadow:0 0 22px rgba(24,207,194,.38),0 2px 16px rgba(0,0,0,.98)!important}
+html[data-stone="future"] #s0 .home-agora-link.is-bot-cue:hover .hag-down{color:#3DF2E4!important}
+body.in-about-tenets #s0 .home-agora-link.is-bot-cue{opacity:0!important;pointer-events:none!important}
+
+/* 3) Bottom Navigator (#dock): Exact same row, exact same optical height (‹ › | ▶)
+      Vertical column divides bidirectional arrows from Play/Pause!
+      Enlarged navigator icons & bottom node icons for effortless clicking (ZERO hover bump-up!) */
+#dock{bottom:6px!important;gap:0!important}
+#dock #dockJumpBtn{height:26px!important;padding:0 16px!important}
+#dock #dockLocName{font:500 15.5px/1 var(--display)!important;letter-spacing:.18em!important}
+#dock .dk-ctrl-row{
+  display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+  height:58px!important;gap:2px!important;
+}
+#dock .nb,#dock .tour-btn{
+  width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  vertical-align:middle!important;margin:0!important;padding:0!important;line-height:1!important;
+  transform:none!important;
+}
+#dock .nb .dk-arr-ic{
+  width:24px!important;height:24px!important;display:block!important;flex:none!important;
+  fill:none;stroke:currentColor;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 2px 10px rgba(0,0,0,.98));
+}
+#dock .nb:hover:not(:disabled),#dock .nb:focus-visible:not(:disabled){
+  transform:none!important;color:#2EA6FF!important;
+  filter:drop-shadow(0 0 14px rgba(0,140,255,.78))!important;
+}
+/* Column divider sits cleanly BETWEEN (‹ ›) and (▶/⏸), centered & matched in height! */
+#dock .dk-sep.is-nav-col{
+  display:inline-block!important;align-self:center!important;flex:none!important;
+  width:2px!important;height:24px!important;margin:0 8px!important;
+  background:linear-gradient(180deg,rgba(226,236,248,.16),rgba(232,240,252,.78) 20%,rgba(232,240,252,.78) 80%,rgba(226,236,248,.16))!important;
+  border-radius:1px;
+}
+#dock .tour-btn .ic{
+  display:block!important;box-sizing:border-box!important;width:0!important;height:0!important;
+  border-style:solid!important;border-width:10px 0 10px 18px!important;
+  border-color:transparent transparent transparent rgba(244,248,254,.92)!important;
+  margin-left:3px!important;border-radius:0!important;
+}
+#dock .tour-btn[aria-pressed="true"] .ic{
+  width:15px!important;height:20px!important;margin-left:0!important;
+  border-style:solid!important;border-width:0 4.8px 0 4.8px!important;
+  border-color:transparent rgba(244,248,254,.94) transparent rgba(244,248,254,.94)!important;
+}
+#dock .tour-btn:hover,#dock .tour-btn:focus-visible{transform:none!important}
+html[data-stone="future"] #dock .nb:hover:not(:disabled){color:#3DF2E4!important;filter:drop-shadow(0 0 14px rgba(24,207,194,.76))!important}
+html[data-stone="future"] #dock .tour-btn:hover .ic{border-color:transparent transparent transparent #3DF2E4!important}
+html[data-stone="future"] #dock .tour-btn[aria-pressed="true"]:hover .ic{border-color:transparent #3DF2E4 transparent #3DF2E4!important}
+
+/* Enlarged bottom page & division service node icons (44×44px targets, 20px SVGs, easy to click!) */
+#dockPageNodes,#dockSvcBubbles{bottom:100px!important}
+#dockJumpMenu{bottom:104px!important}
+.dpn-track,.dsb-track{gap:12px!important;padding:2px 6px!important}
+.dpn-line,.dsb-line{left:24px!important;right:24px!important}
+.dpn-btn,.dsb-btn{width:44px!important;height:44px!important;transform:none!important}
+.dpn-btn svg,.dsb-btn svg{width:20px!important;height:20px!important;stroke-width:1.72!important}
+
 @media (max-width:960px){
   .ag-filter-float{position:relative;top:auto;right:auto;margin:12px 14px 0;display:flex;justify-content:flex-end}
   .rot-back-cue{position:relative;top:auto;left:auto;margin:8px 14px 0}
@@ -12207,11 +12425,11 @@ html[data-stone="future"] #dock #dockJumpBtn:hover #dockLocName{color:#3DF2E4!im
       <div class="sm-col-hd"><span>Digital Forensics</span><span>5 Inquiries</span></div>
       <a class="wm-item has-inlay" href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="mobile" data-svc-item="mobile">
         <span class="sm-inlay" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 6h4"/><circle cx="12" cy="18" r=".8"/></svg></span>
-        <span class="sm-it-txt"><b>Phone Analysis <span class="wm-badge">Core</span></b><small>iOS &amp; Android preservation, apps &amp; deleted artifact recovery.</small></span>
+        <span class="sm-it-txt"><b>Mobile Device Imaging &amp; Analysis <span class="wm-badge">Core</span></b><small>iOS &amp; Android preservation, apps &amp; deleted artifact recovery.</small></span>
       </a>
       <a class="wm-item has-inlay" href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="computer" data-svc-item="computer">
         <span class="sm-inlay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9H4V6z"/><path d="M2 18h20"/></svg></span>
-        <span class="sm-it-txt"><b>Computer Analysis</b><small>Mac &amp; Windows · HDDs, SSDs, M.2 NVMe &amp; external drives.</small></span>
+        <span class="sm-it-txt"><b>Computer Imaging &amp; Analysis</b><small>Mac &amp; Windows · HDDs, SSDs, M.2 NVMe &amp; external drives.</small></span>
       </a>
       <a class="wm-item has-inlay" href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="cloud" data-svc-item="cloud">
         <span class="sm-inlay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.6 3.8 3.8 0 0 0 7 18z"/></svg></span>
@@ -12385,8 +12603,8 @@ html[data-stone="future"] #dock #dockJumpBtn:hover #dockLocName{color:#3DF2E4!im
       <h4>Digital Forensics</h4>
       <a href="#home" data-go="home" data-dock-item="home">Home</a>
       <a href="#services" data-go="services" data-dock-item="services">Services · Explore Solutions</a>
-      <a href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="mobile" data-dock-item="evidence">Phone Analysis</a>
-      <a href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="computer" data-dock-item="argus">Computer Analysis</a>
+      <a href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="mobile" data-dock-item="evidence">Mobile Device Imaging &amp; Analysis</a>
+      <a href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="computer" data-dock-item="argus">Computer Imaging &amp; Analysis</a>
       <a href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="cloud">Cloud Account Analysis</a>
       <a href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="netdf">Network Analysis</a>
       <a href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="csli">Carrier Records &amp; CSLI</a>
@@ -12447,9 +12665,9 @@ html[data-stone="future"] #dock #dockJumpBtn:hover #dockLocName{color:#3DF2E4!im
     <svg class="dk-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 7.6 6 4.2l3.4 3.4"/></svg>
   </button>
   <div class="dk-ctrl-row">
-    <button class="nb" type="button" id="prevS" aria-label="Previous section" title="Previous section">‹</button>
+    <button class="nb" type="button" id="prevS" aria-label="Previous section" title="Previous section"><svg class="dk-arr-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8 12l7.5 7.5"/></svg></button>
+    <button class="nb" type="button" id="nextS" aria-label="Next section" title="Next section"><svg class="dk-arr-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 16 12l-7.5 7.5"/></svg></button>
     <span class="dk-sep is-nav-col" aria-hidden="true"></span>
-    <button class="nb" type="button" id="nextS" aria-label="Next section" title="Next section">›</button>
     <button type="button" id="motionToggleBtn" aria-pressed="false" title="Switch between smooth gallery motion and instant static navigation"><i class="mt-dot" aria-hidden="true"></i><span class="mt-lbl" id="motionToggleLbl">Motion</span></button>
     <button class="tour-btn" type="button" data-go="tour" aria-pressed="false" aria-label="Play guided tour" title="Play guided tour"><span class="ic" aria-hidden="true"></span><span class="tl">Tour</span></button>
   </div>
@@ -12470,8 +12688,8 @@ html[data-stone="future"] #dock #dockJumpBtn:hover #dockLocName{color:#3DF2E4!im
         </button>
       </div>
       <ul class="mnd-sub" id="mndSvcSub" hidden>
-        <li><a href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="mobile" data-svc-item="mobile"><b>Digital Forensics · Phone Analysis</b><small>iOS, Android &amp; deleted artifact recovery</small></a></li>
-        <li><a href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="computer" data-svc-item="computer"><b>Digital Forensics · Computer Analysis</b><small>Mac, Windows, HDDs, SSDs &amp; M.2 NVMe</small></a></li>
+        <li><a href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="mobile" data-svc-item="mobile"><b>Digital Forensics · Mobile Device Imaging &amp; Analysis</b><small>iOS, Android &amp; deleted artifact recovery</small></a></li>
+        <li><a href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="computer" data-svc-item="computer"><b>Digital Forensics · Computer Imaging &amp; Analysis</b><small>Mac, Windows, HDDs, SSDs &amp; M.2 NVMe</small></a></li>
         <li><a href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="cloud" data-svc-item="cloud"><b>Digital Forensics · Cloud Accounts</b><small>iCloud, Google, M365 &amp; authorized exports</small></a></li>
         <li><a href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="netdf" data-svc-item="netdf"><b>Digital Forensics · Network Analysis</b><small>Router logs, IP context &amp; access records</small></a></li>
         <li><a href="#services/digital-forensics" data-svc-sec="df" data-svc-focus="csli" data-svc-item="csli"><b>Digital Forensics · Carrier Records &amp; CSLI</b><small>Mobile CDRs, tower sectors &amp; UTC timelines</small></a></li>
@@ -12720,7 +12938,7 @@ html[data-stone="future"] #dock #dockJumpBtn:hover #dockLocName{color:#3DF2E4!im
         <div class="home-brief-choices" aria-label="Primary service choices">
           <button type="button" class="is-df" data-svc-sec="df">
             <b>Analyze digital evidence →</b>
-            <small>Phones, computers, cloud, networks &amp; carrier CSLI</small>
+            <small>Mobile devices, computers, cloud, networks &amp; carrier CSLI</small>
           </button>
           <button type="button" class="is-tscm" data-svc-sec="tscm">
             <b>Check for unauthorized surveillance →</b>
@@ -12733,9 +12951,10 @@ html[data-stone="future"] #dock #dockJumpBtn:hover #dockLocName{color:#3DF2E4!im
         </div>
         <p class="home-contact-sub">Schedule a Call · Zoom Meeting · In-Person Conference</p>
         <div class="home-explore-row">
-          <a class="home-agora-link" id="homeExploreLink" href="#services" data-go="services" aria-label="Explore Solutions — open the three-division Service Rotunda">
-            <svg class="hag-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="m15.2 8.8-2 5.2-5.2 2 2-5.2 5.2-2Z"/></svg>
+          <a class="home-agora-link is-bot-cue" id="homeExploreLink" href="#services" data-go="services" aria-label="Explore Solutions — open the three-division Service Agora">
+            <span class="hag-k">Service Agora</span>
             <span class="hag-gold">Explore Solutions</span>
+            <span class="hag-down" aria-hidden="true">↓</span>
           </a>
         </div>
         <div class="home-decals" aria-label="Hover or click either side to enter a service" hidden>
@@ -12755,6 +12974,7 @@ html[data-stone="future"] #dock #dockJumpBtn:hover #dockLocName{color:#3DF2E4!im
       <div class="home-edge-vig" id="homeEdgeVig" aria-hidden="true">
         <span class="hev-arc is-l"></span>
         <span class="hev-arc is-r"></span>
+        <span class="hev-arc is-b"></span>
       </div>
       <a class="home-edge-cue is-l" id="homeEdgeL" href="#team" data-go="team" data-about-view="pillars" aria-label="Go left to About Atlas and founding pillars">
         <i aria-hidden="true">←</i>
@@ -18943,17 +19163,17 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     {
       id:"df",roman:"I",num:"01",kick:"Left Wing · Digital Evidence",
       agoraHeadline:"Preserve & Analyze Digital Evidence",
-      agoraSub:"Phones, computers, cloud accounts, networks & carrier CSLI.",
+      agoraSub:"Mobile devices, computers, cloud accounts, networks & carrier CSLI.",
       title:"Digital Forensics",shortLbl:"Digital Forensics",ic:"dfPrint",forumIc:"dfPrint",
       statue:"assets/argus-cut.png",statueCls:"is-argus",statueAlt:"Marble statue of Argus holding a smartphone and laptop",
       paneLeft:false,
       partner:"Atlas Forensics",
       foot:"Evidence-room standards & custody live under Why Atlas.",footBtn:"Evidence Handling →",footAttr:'data-go="why-evidence"',
-      descCounsel:"Read-only preservation, manual artifact parsing, and competing-hypothesis review organized by inquiry type — phones, computers, cloud accounts, networks, and carrier records / CSLI.",
-      descCiv:"Careful, step-by-step preservation and review organized around what needs to be examined — phones, computers, cloud accounts, networks, and mobile carrier records — explained in plain English.",
+      descCounsel:"Read-only preservation, manual artifact parsing, and competing-hypothesis review organized by inquiry type — mobile devices, computers, cloud accounts, networks, and carrier records / CSLI.",
+      descCiv:"Careful, step-by-step preservation and review organized around what needs to be examined — mobile devices, computers, cloud accounts, networks, and mobile carrier records — explained in plain English.",
       items:[
         {
-          id:"mobile",ic:"phone",name:"Phone Analysis",short:"Phone",sub:"iOS & Android · Deleted artifact recovery",partner:"Atlas Forensics",tags:["criminal","civil"],sample:"sp-report",
+          id:"mobile",ic:"phone",name:"Mobile Device Imaging & Analysis",short:"Mobile Devices",sub:"iOS & Android · Deleted artifact recovery",partner:"Atlas Forensics",tags:["criminal","civil"],sample:"sp-report",
           attr:'data-stop-jump="2" data-set-track="df"',
           leadCiv:"Thorough preservation and review of iPhones and Android devices — protecting the original phone untouched while recovering messages, call logs, photos, and app activity, including deleted artifact recovery.",
           leadC:"Forensic preservation and manual database examination of iOS and Android handsets, messaging applications, system logs, and deleted artifact recovery.",
@@ -18992,7 +19212,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
           advCiv:"Thorough copy protecting the original device, manual review of messaging apps &amp; deleted database remnants, and clear explanation of why records appear or went missing."
         },
         {
-          id:"computer",ic:"laptop",name:"Computer Analysis",short:"Computer",sub:"Mac & Windows · HDD, SSD & M.2 NVMe",partner:"Atlas Forensics",tags:["criminal","civil"],sample:"sp-report",
+          id:"computer",ic:"laptop",name:"Computer Imaging & Analysis",short:"Computers",sub:"Mac & Windows · HDD, SSD & M.2 NVMe",partner:"Atlas Forensics",tags:["criminal","civil"],sample:"sp-report",
           attr:'data-stop-jump="1" data-set-track="df"',
           chips:["Mac (APFS)","Windows (NTFS)","HDDs","SSDs","M.2 NVMe","External Hard Drives","USB Media"],
           leadCiv:"Write-blocked forensic imaging and analysis covering HDDs, SSDs, M.2 drives, and external hard drives across both Mac and Windows systems — plus connected USB storage.",
@@ -20441,37 +20661,44 @@ function setPageLoader(on,msg){
   setTimeout(finish,7000);
 })();
 
-/* Top-corner radial vignettes on Home (#s0) — gradual continuous opacity fade-in as pointer nears left or right edge */
+/* Top-corner & bottom-center radial vignettes on Home (#s0) — gradual continuous opacity fade-in */
 (function initHomeEdgeVignette(){
-  var s0El=$("#s0"),elL=$("#homeEdgeL"),elR=$("#homeEdgeR");
-  function setEdgeProx(pl,pr,zone){
+  var s0El=$("#s0"),elL=$("#homeEdgeL"),elR=$("#homeEdgeR"),elB=$("#homeExploreLink");
+  function setEdgeProx(pl,pr,zone,pb){
     if(!s0El)return;
-    var cl=clamp(pl,0,1),cr=clamp(pr,0,1);
+    var cl=clamp(pl,0,1),cr=clamp(pr,0,1),cb=clamp(typeof pb==="number"?pb:0,0,1);
     s0El.style.setProperty("--prox-l",cl.toFixed(3));
     s0El.style.setProperty("--prox-r",cr.toFixed(3));
+    s0El.style.setProperty("--prox-b",cb.toFixed(3));
     s0El.setAttribute("data-home-zone",zone||"none");
     if(elL)elL.classList.toggle("is-near",cl>.82);
     if(elR)elR.classList.toggle("is-near",cr>.82);
+    if(elB)elB.classList.toggle("is-near",cb>.80);
   }
   doc.addEventListener("pointermove",function(e){
-    if(!desk()||A.c.v>=.35||A.asc.v>=.25||e.clientY<ENT){setEdgeProx(0,0,"none");return}
+    if(!desk()||A.c.v>=.35||A.asc.v>=.25||e.clientY<ENT){setEdgeProx(0,0,"none",0);return}
     var nx=e.clientX/Math.max(1,window.innerWidth);
     var ny=(e.clientY-ENT)/Math.max(1,window.innerHeight-ENT);
     var zone="none";
     if(nx<0.36)zone="left";
     else if(nx>0.64)zone="right";
-    else if(ny>0.54&&ny<0.90)zone="center";
+    else if(ny>0.52&&ny<0.94)zone="center";
     /* Gradual horizontal proximity starting softly at 42% from center -> full strength near outer edge; gently boosted toward top corner */
     var rawL=clamp((0.42-nx)/0.36,0,1);
     var rawR=clamp((nx-0.58)/0.36,0,1);
     var topBias=clamp(1.08-ny*0.24,0.82,1.08);
     var pl=clamp(rawL*rawL*(3-2*rawL)*topBias,0,1);
     var pr=clamp(rawR*rawR*(3-2*rawR)*topBias,0,1);
-    setEdgeProx(pl,pr,zone);
+    /* Bottom-center Explore Solutions gradual fade-in as mouse moves toward the bottom of Home */
+    var rawB=clamp((ny-0.42)/0.38,0,1);
+    var centerW=clamp(1-Math.abs(nx-0.5)/0.44,0.22,1);
+    var pb=clamp(rawB*rawB*(3-2*rawB)*centerW,0,1);
+    setEdgeProx(pl,pr,zone,pb);
   },{passive:true});
-  doc.addEventListener("pointerleave",function(){setEdgeProx(0,0,"none")},{passive:true});
-  if(elL){elL.addEventListener("focus",function(){setEdgeProx(1,0,"left")});elL.addEventListener("blur",function(){setEdgeProx(0,0,"none")})}
-  if(elR){elR.addEventListener("focus",function(){setEdgeProx(0,1,"right")});elR.addEventListener("blur",function(){setEdgeProx(0,0,"none")})}
+  doc.addEventListener("pointerleave",function(){setEdgeProx(0,0,"none",0)},{passive:true});
+  if(elL){elL.addEventListener("focus",function(){setEdgeProx(1,0,"left",0)});elL.addEventListener("blur",function(){setEdgeProx(0,0,"none",0)})}
+  if(elR){elR.addEventListener("focus",function(){setEdgeProx(0,1,"right",0)});elR.addEventListener("blur",function(){setEdgeProx(0,0,"none",0)})}
+  if(elB){elB.addEventListener("focus",function(){setEdgeProx(0,0,"center",1)});elB.addEventListener("blur",function(){setEdgeProx(0,0,"none",0)})}
   window.__setHomeEdgeProx=setEdgeProx;
 })();
 
