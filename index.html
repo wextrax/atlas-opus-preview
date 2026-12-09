@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-stone="carrara" class="sbar-off" data-audience="counsel">
+<html lang="en" data-stone="carrara" class="sbar-off resbar-off" data-audience="civilian">
 <head>
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 
@@ -9664,13 +9664,745 @@ html[data-stone="pentelic"] .ab-col-btn[aria-selected="true"]{
   background:#121822;color:#FFFFFF;border-color:#0075CC;box-shadow:inset 0 -2px 0 #008CFF;
 }
 
+/* =====================================================================
+   15 · OPUS v33 — STRICTLY SCOPED CLEANUP & UNIFIED FORUM SCENE
+        • Remove top viewport bar above #ent ribbon completely
+        • Frameless bottom #dock: [←] [Page Title] [→] | [▶/⏸] (no pill!)
+        • Home edge vignettes focused strictly on bottom-left & bottom-right
+        • Unified 3-statue Service Rotunda grid + in-place division focus panel
+          + top-left "Back to the Rotunda" vignette + top-right matter filter
+   ===================================================================== */
+
+/* 1) Remove top viewport navigation bar above the marble ribbon completely */
+html,html.resbar-off,html:not(.in-studio):not(.resbar-off){--sbar:0px!important}
+#resBar,#resShowBtn,#variantBar,#sbarShow{display:none!important;height:0!important;visibility:hidden!important;pointer-events:none!important}
+html:not(.in-studio):not(.resbar-off) #rig,html #rig{top:0!important}
+html:not(.in-studio):not(.resbar-off) body,body{padding-top:0!important}
+
+/* 2) Frameless bottom #dock — NO encapsulating pill/oval!
+      Exact elements: (←)  Page Title  (→)  |  (▶/⏸) */
+#dock{
+  height:auto!important;padding:0!important;gap:8px!important;bottom:14px!important;
+  border-radius:0!important;opacity:.88!important;
+  background:transparent!important;background-image:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  border:0!important;box-shadow:none!important;
+  transition:opacity .22s ease!important;
+}
+#dock::before{
+  /* Soft wide non-box ground shadow fade strictly for legibility over bright paper/stone */
+  content:"";position:absolute;left:-44px;right:-44px;top:-14px;bottom:-14px;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 68% 76% at 50% 62%,rgba(4,7,12,.72) 0%,rgba(4,7,12,.34) 48%,transparent 80%);
+}
+#dock:hover,#dock:focus-within,#dock:has(#dockJumpBtn[aria-expanded="true"]){
+  opacity:1!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#dock #atlasBackBtn,
+#dock #motionToggleBtn,
+#dock .dk-sep:not(.is-tour),
+#dock #stopN,
+#dock .tour-btn .tl{display:none!important}
+
+/* Big circular hitboxes on left/right arrows */
+#dock .nb{
+  width:46px!important;height:46px!important;border-radius:50%!important;padding:0!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  background:rgba(8,12,20,.26)!important;border:1px solid rgba(220,232,246,.22)!important;
+  color:rgba(244,248,254,.92)!important;font:400 24px/1 var(--sans)!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.95)!important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .15s ease!important;
+}
+#dock .nb:hover:not(:disabled),#dock .nb:focus-visible:not(:disabled){
+  background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.68)!important;
+  color:#FFFFFF!important;transform:scale(1.06)!important;outline:none!important;
+}
+#dock .nb:disabled{opacity:.24!important;border-color:rgba(220,232,246,.10)!important;cursor:default!important}
+
+/* Larger frameless current-page title (opens jump directory on click) */
+#dock #dockJumpBtn{
+  min-width:168px!important;height:46px!important;padding:0 16px!important;
+  border-radius:0!important;background:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;gap:9px!important;
+  justify-content:center!important;color:#FFFFFF!important;
+}
+#dock #dockJumpBtn:hover,#dock #dockJumpBtn:focus-visible,#dock #dockJumpBtn[aria-expanded="true"]{
+  background:transparent!important;border:0!important;outline:none!important;
+}
+#dock #dockJumpBtn:hover #dockLocName,#dock #dockJumpBtn:focus-visible #dockLocName{
+  color:#FFFFFF!important;letter-spacing:.17em!important;
+}
+#dock #dockLocName{
+  font:500 15px/1 var(--display)!important;letter-spacing:.14em!important;text-transform:uppercase!important;
+  color:rgba(244,248,254,.96)!important;max-width:260px!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.98),0 1px 4px rgba(0,0,0,1)!important;
+  transition:letter-spacing .2s ease,color .18s ease!important;
+}
+#dock .dk-chev{width:11px!important;height:11px!important;color:rgba(210,188,148,.82)!important;opacity:.85!important}
+
+/* Single vertical column separating arrows+title from Play/Pause toggle */
+#dock .dk-sep.is-tour{
+  display:block!important;width:2px!important;height:28px!important;margin:0 8px!important;
+  background:linear-gradient(180deg,transparent,rgba(222,234,248,.62) 22%,rgba(222,234,248,.62) 78%,transparent)!important;
+}
+
+/* Single big circular Play / Pause icon toggle (triangle when paused, twin bars when playing) */
+#dock .tour-btn{
+  width:46px!important;height:46px!important;padding:0!important;margin:0!important;
+  border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  background:rgba(8,12,20,.26)!important;border:1px solid rgba(220,232,246,.22)!important;
+  color:#FFFFFF!important;box-shadow:none!important;
+  transition:background .18s ease,border-color .18s ease,transform .15s ease!important;
+}
+#dock .tour-btn:hover,#dock .tour-btn:focus-visible{
+  background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.68)!important;
+  transform:scale(1.06)!important;outline:none!important;
+}
+#dock .tour-btn[aria-pressed="true"]{
+  background:rgba(255,255,255,.14)!important;border-color:rgba(214,190,142,.72)!important;
+}
+#dock .tour-btn .ic{
+  display:inline-block!important;width:0!important;height:0!important;margin-left:3px!important;
+  border-radius:0!important;background:none!important;
+  border-style:solid!important;border-width:7px 0 7px 12px!important;
+  border-color:transparent transparent transparent #FFFFFF!important;
+}
+#dock .tour-btn[aria-pressed="true"] .ic{
+  width:11px!important;height:14px!important;margin-left:0!important;
+  border-style:solid!important;border-width:0 3.2px 0 3.2px!important;
+  border-color:transparent #FFFFFF transparent #FFFFFF!important;
+}
+#dock .tour-btn .ic::before,#dock .tour-btn .ic::after{content:none!important;display:none!important}
+#dockJumpMenu{bottom:68px!important}
+@media (max-width:680px){
+  #dock .nb,#dock .tour-btn{width:40px!important;height:40px!important;font-size:20px!important}
+  #dock #dockJumpBtn{min-width:116px!important;padding:0 10px!important;height:40px!important}
+  #dock #dockLocName{font-size:12.5px!important;max-width:140px!important}
+  #dock .dk-sep.is-tour{height:22px!important;margin:0 4px!important}
+}
+
+/* 3) Home (#s0) edge vignettes focused strictly on BOTTOM-LEFT & BOTTOM-RIGHT corners (no top expansion!) */
+.home-edge-vig::before{content:none!important;display:none!important}
+.hev-arc.is-l{
+  opacity:calc(.24 + var(--prox-l,0) * .76)!important;
+  background:radial-gradient(ellipse 38% 40% at 0% 100%,
+    rgba(2,4,8,.92) 0%,rgba(2,4,8,.62) 38%,rgba(3,5,10,.20) 64%,transparent 84%)!important;
+}
+.hev-arc.is-r{
+  opacity:calc(.24 + var(--prox-r,0) * .76)!important;
+  background:radial-gradient(ellipse 38% 40% at 100% 100%,
+    rgba(2,4,8,.92) 0%,rgba(2,4,8,.62) 38%,rgba(3,5,10,.20) 64%,transparent 84%)!important;
+}
+.home-edge-cue{bottom:22px!important}
+
+/* 4) Visually hidden accessible heading utility inside #sServices (fixes stray top text shift) */
+#sServices .sr-only{
+  position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+  overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}
+
+/* 5) OPUS v34 — Home (#s0) large "Explore Services" + broad effortless mouse-over zones */
+@media (min-width:840px){
+  #s0 .half-zone.is-tscm{left:0;width:33vw}
+  #s0 .half-zone.is-df{right:0;width:33vw}
+  #s0 .half-zone.is-center-svc{
+    left:33vw;right:33vw;width:auto;top:56%;bottom:74px;z-index:3;
+  }
+}
+#s0 .home-agora-link{
+  gap:6px;padding:10px 26px;opacity:.80;
+  transition:opacity .28s ease,transform .28s ease;
+}
+#s0 .home-agora-link .hag-ic{width:20px;height:20px;opacity:.62}
+#s0 .home-agora-link .hag-gold{
+  font:500 clamp(24px,2.35vw,34px)/1.06 var(--display);letter-spacing:.14em;text-transform:uppercase;
+  color:#D4BC8B;
+  text-shadow:0 2px 22px rgba(0,0,0,.98),0 1px 4px rgba(0,0,0,1);
+}
+#s0 .home-agora-link:hover,#s0 .home-agora-link:focus-visible,#s0 .home-agora-link.is-zone-lit{
+  opacity:1;transform:translateY(-3px);
+}
+#s0 .home-agora-link.is-zone-lit .hag-ic{opacity:1;stroke:#EED8A8;transform:scale(1.1)}
+#s0 .home-agora-link.is-zone-lit .hag-gold{
+  color:#F0DAB0;letter-spacing:.17em;
+  text-shadow:0 2px 28px rgba(218,190,132,.46),0 2px 14px rgba(0,0,0,.98);
+}
+
+/* 6) Organic 3-Statue Service Rotunda (#sServices) — ZERO faint lines, ZERO box-bleeding lighting! */
+#sServices.flow{
+  padding:var(--ent,118px) 0 0!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  scroll-snap-type:none!important;
+  scroll-behavior:smooth;
+  background:
+    linear-gradient(180deg,rgba(5,8,14,.28) 0%,rgba(5,8,14,.03) 22%,rgba(5,8,14,.04) 68%,rgba(3,5,9,.72) 100%)!important;
+}
+#sServices .sh-wrap{
+  position:relative;width:100%;min-height:calc(var(--H,900px) - var(--ent,118px));
+  display:flex;flex-direction:column;overflow:visible!important;
+}
+#sServices.is-div-focused .sh-wrap{display:block!important;height:auto!important}
+/* Keep viewport-pinned Rotunda controls strictly hidden when leaving stop 10 */
+body:not(.on-rotunda) #sServices .ag-filter-float,
+body:not(.on-rotunda) #sServices .rot-back-vig,
+body:not(.on-rotunda) #sServices .rot-back-cue,
+body:not(.on-rotunda) #sServices .ag-top-return,
+body:not(.on-rotunda) #sServices .ag-motion-layer{
+  opacity:0!important;pointer-events:none!important;visibility:hidden!important;
+}
+/* Zero-height sticky HUD wrapper keeps top-left Back, top-center Hover Return, & top-right Filter pinned flush under #ent across ALL scroll offsets! */
+.ag-hud-sticky{
+  position:sticky;top:0;left:0;width:100%;height:0;overflow:visible;z-index:26;pointer-events:none;
+}
+.ag-hud-sticky button,.ag-hud-sticky .sh-filter{pointer-events:auto}
+/* Minimal floating top-right Matter Filter ONLY */
+.ag-filter-float{
+  position:absolute;top:16px;right:clamp(18px,2.4vw,36px);z-index:26;
+}
+/* Discreet top-left corner radial vignette + frameless "← Back to Services" label (Thread mode only) */
+.rot-back-vig{
+  position:absolute;left:0;top:0;width:400px;height:185px;z-index:22;pointer-events:none;
+  opacity:0;transition:opacity .28s ease;
+  background:radial-gradient(ellipse 84% 78% at 0% 0%,
+    rgba(2,4,8,.88) 0%,rgba(2,4,8,.52) 42%,rgba(3,5,10,.14) 68%,transparent 86%);
+}
+.rot-back-cue{
+  position:absolute;left:clamp(22px,2.8vw,44px);top:18px;z-index:26;
+  display:inline-flex;align-items:center;gap:10px;padding:6px 4px;cursor:pointer;
+  background:transparent;border:0;color:#F2F6FB;text-decoration:none;
+  opacity:0;pointer-events:none!important;transform:translateX(-6px);
+  text-shadow:0 2px 18px rgba(0,0,0,.98),0 1px 4px rgba(0,0,0,1);
+  transition:opacity .26s ease,transform .24s ease;
+}
+.rot-back-cue i{font-style:normal;font:400 19px/1 var(--display);color:rgba(224,236,248,.88);transition:transform .2s ease}
+.rot-back-cue span{display:flex;flex-direction:column;gap:2px;text-align:left}
+.rot-back-cue small{font:600 8px/1 var(--sans);letter-spacing:.20em;text-transform:uppercase;color:rgba(210,188,148,.90)}
+.rot-back-cue b{font:500 16px/1.08 var(--display);letter-spacing:.02em;color:#FFFFFF}
+#sServices.is-div-focused .rot-back-vig{opacity:calc(.34 + var(--rot-bk,0) * .66)}
+#sServices.is-div-focused .rot-back-cue{opacity:calc(.54 + var(--rot-bk,0) * .46);pointer-events:auto!important;transform:translateX(0)}
+#sServices.is-div-focused .rot-back-cue:hover,
+#sServices.is-div-focused .rot-back-cue:focus-visible{opacity:1!important;outline:none}
+#sServices.is-div-focused .rot-back-cue:hover i{transform:translateX(-4px)}
+
+/* Mouse-over Top Return Strip — hovering briefly smoothly glides back to Division Landing (ZERO box border!) */
+.ag-top-return{
+  position:absolute;top:0;left:50%;transform:translate(-50%,-10px);
+  width:min(520px,46vw);height:64px;z-index:25;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  background:radial-gradient(ellipse 76% 100% at 50% 0%,rgba(3,6,11,.88) 0%,rgba(3,6,11,.48) 54%,transparent 84%);
+  border:0;padding:6px 24px 12px;cursor:pointer;color:rgba(234,242,250,.88);
+  opacity:0;pointer-events:none!important;
+  text-shadow:0 2px 16px rgba(0,0,0,.98),0 1px 4px rgba(0,0,0,1);
+  transition:opacity .28s ease,transform .28s ease,color .2s ease;
+}
+.ag-top-return.is-visible{opacity:.78;pointer-events:auto!important;transform:translate(-50%,0)}
+.ag-top-return.is-visible:hover,
+.ag-top-return.is-visible:focus-visible,
+.ag-top-return.is-dwelling{opacity:1;color:#FFFFFF;outline:none}
+.ag-top-return .atr-inner{
+  display:inline-flex;align-items:center;gap:8px;
+  font:500 11.5px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;
+}
+.ag-top-return .atr-inner i{font-style:normal;font-size:14px;color:#D8BF8E;transition:transform .24s ease}
+.ag-top-return:hover .atr-inner i,.ag-top-return.is-dwelling .atr-inner i{transform:translateY(-3px)}
+.ag-top-return .atr-bar{
+  width:136px;height:2px;background:rgba(216,228,242,.20);overflow:hidden;border-radius:1px;
+}
+.ag-top-return .atr-bar i{
+  display:block;width:100%;height:100%;transform-origin:center;transform:scaleX(0);
+  background:linear-gradient(90deg,transparent,#6EC0FF,#FFFFFF,#6EC0FF,transparent);
+  transition:transform .16s ease-out;
+}
+html[data-stone="pentelic"] .ag-top-return .atr-bar i{
+  background:linear-gradient(90deg,transparent,#D8BF8E,#FFF4DD,#D8BF8E,transparent);
+}
+.ag-top-return.is-dwelling .atr-bar i{
+  transform:scaleX(1);transition:transform .52s linear;
+}
+
+/* 3-Statue Organic Open Space (ZERO faint divider lines, ZERO rectangular column lighting bleed!) */
+.ag-grid-scene{
+  position:relative;flex:1;width:100%;
+  height:calc(var(--H,900px) - var(--ent,118px));
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,28px);
+  padding:0 clamp(10px,2vw,32px);
+  align-items:stretch;overflow:hidden;
+  transition:opacity .32s ease,transform .36s ease;
+}
+/* Shared Parthenon marble floor ambient contact pool uniting all 3 statues organically */
+.ag-grid-scene::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:220px;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(ellipse 20% 24% at 50% 60%,rgba(0,0,0,.52) 0%,transparent 74%),
+    linear-gradient(180deg,transparent 0%,rgba(4,7,12,.38) 54%,rgba(3,5,9,.88) 100%);
+}
+.ag-grid-scene .ag3-col{
+  position:relative;z-index:1;padding:52px clamp(8px,1.2vw,18px) 0;
+  justify-content:flex-start;cursor:pointer;
+  border:0!important;background:transparent!important;
+  transition:opacity .34s ease,transform .34s ease;
+}
+/* Explicitly disable ALL faint vertical lines and ALL rectangular column spotlight boxes! */
+.ag-grid-scene .ag3-col::before,
+.ag-grid-scene .ag3-col::after,
+.ag-grid-scene .ag3-col + .ag3-col::after{
+  content:none!important;display:none!important;
+}
+/* Graceful organic figure focus: dim sibling content softly without tinting rectangular nave boxes */
+.ag-grid-scene[data-lit] .ag3-col{filter:none!important;opacity:.56}
+.ag-grid-scene[data-lit="tscm"] .ag3-col[data-cls-id="tscm"],
+.ag-grid-scene[data-lit="express"] .ag3-col[data-cls-id="express"],
+.ag-grid-scene[data-lit="df"] .ag3-col[data-cls-id="df"],
+.ag-grid-scene .ag3-col:hover,
+.ag-grid-scene .ag3-col:focus-within{
+  filter:none!important;opacity:1!important;
+}
+.ag-grid-scene .ag3-top{
+  margin-bottom:0;max-width:360px;min-height:106px;justify-content:flex-start;
+  background:none!important;padding:4px 8px 6px;
+  text-shadow:0 3px 22px rgba(0,0,0,.98),0 1px 6px rgba(0,0,0,1),0 0 38px rgba(0,0,0,.85);
+}
+/* Circular organic spatial light tightly sculpted behind each marble statue (ZERO clipped box edge!) */
+.ag3-halo{
+  position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.92);
+  width:min(84%,340px);aspect-ratio:1/1.25;border-radius:50%;
+  pointer-events:none;z-index:0;opacity:.16;
+  background:radial-gradient(closest-side,rgba(206,226,248,.34) 0%,rgba(128,182,238,.12) 48%,transparent 100%);
+  filter:blur(22px);
+  transition:opacity .42s ease,transform .46s ease;
+}
+html[data-stone="pentelic"] .ag3-halo{
+  background:radial-gradient(closest-side,rgba(238,222,188,.34) 0%,rgba(196,170,124,.12) 48%,transparent 100%);
+}
+.ag-grid-scene .ag3-col:hover .ag3-halo,
+.ag-grid-scene .ag3-col:focus-within .ag3-halo,
+.ag3-halo.is-focus{
+  opacity:.82;transform:translate(-50%,-50%) scale(1.06);
+}
+/* Unified floor plane, matched classical horizon & generous clearance above frameless #dock */
+.ag-grid-scene .ag3-fig{
+  position:relative;flex:1;width:100%;margin:0;
+  min-height:260px;max-height:none;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:130px;pointer-events:auto;cursor:pointer;
+}
+.ag-grid-scene .ag3-fig img{
+  position:relative;z-index:1;display:block;width:auto;max-width:94%;
+  height:clamp(260px,49vh,485px);
+  object-fit:contain;object-position:center bottom;
+  filter:saturate(.14) contrast(1.06) brightness(.94) drop-shadow(0 18px 34px rgba(0,0,0,.86));
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 84%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 84%,transparent 100%);
+  transition:filter .36s ease,transform .4s cubic-bezier(.22,.9,.26,1);
+}
+.ag-grid-scene .ag3-col[data-cls-id="tscm"] .ag3-fig img{height:clamp(270px,50vh,495px)}
+.ag-grid-scene .ag3-col[data-cls-id="df"] .ag3-fig img{height:clamp(265px,49vh,485px)}
+.ag-grid-scene .ag3-fig.is-hermes{padding-bottom:142px}
+.ag-grid-scene .ag3-fig.is-hermes img{
+  height:clamp(250px,46vh,445px);
+  mix-blend-mode:lighten;
+  filter:saturate(.14) contrast(1.22) brightness(.95);
+  -webkit-mask-image:radial-gradient(ellipse 64% 80% at 50% 48%,#000 54%,transparent 96%);
+  mask-image:radial-gradient(ellipse 64% 80% at 50% 48%,#000 54%,transparent 96%);
+}
+html[data-stone="pentelic"] .ag-grid-scene .ag3-fig img{
+  filter:saturate(.15) sepia(.085) contrast(1.06) brightness(.93) drop-shadow(0 18px 34px rgba(0,0,0,.86));
+}
+html[data-stone="pentelic"] .ag-grid-scene .ag3-fig.is-hermes img{
+  filter:saturate(.15) sepia(.085) contrast(1.22) brightness(.93);
+}
+.ag-grid-scene .ag3-col:hover .ag3-fig img{
+  filter:saturate(.18) contrast(1.08) brightness(1.09) drop-shadow(0 0 26px rgba(170,210,248,.22)) drop-shadow(0 20px 38px rgba(0,0,0,.92));
+  transform:translateY(-4px) scale(1.015);
+}
+html[data-stone="pentelic"] .ag-grid-scene .ag3-col:hover .ag3-fig img{
+  filter:saturate(.19) sepia(.085) contrast(1.08) brightness(1.08) drop-shadow(0 0 26px rgba(224,198,148,.24)) drop-shadow(0 20px 38px rgba(0,0,0,.92));
+}
+.ag-grid-scene .ag3-col:hover .ag3-fig.is-hermes img{
+  filter:saturate(.18) contrast(1.22) brightness(1.09);
+  transform:translateY(-4px) scale(1.015);
+}
+/* Service quick-picks cleanly elevated ABOVE the frameless #dock (zero overlap!) */
+.ag-grid-scene .ag3-bot{
+  position:absolute;left:0;right:0;bottom:92px;z-index:5;
+  padding:4px 10px 0;background:none!important;
+}
+.ag-grid-scene .ag3-sub{max-width:410px;gap:4px 10px}
+.ag-grid-scene .ag3-sic{
+  padding:5px 8px;border-radius:2px;
+  background:transparent;border:0;border-bottom:1.5px solid rgba(214,226,242,.18);
+  color:rgba(232,240,248,.86);
+  text-shadow:0 2px 12px rgba(0,0,0,.98),0 1px 3px rgba(0,0,0,1);
+}
+.ag-grid-scene .ag3-sic:hover,.ag-grid-scene .ag3-sic:focus-visible{
+  background:rgba(255,255,255,.09);border-bottom-color:#74C2FF;color:#FFFFFF;
+}
+.ag-grid-scene .ag3-sic.is-reserved{border-bottom-style:dashed;opacity:.72}
+
+/* Hide 3-column grid smoothly when a division sequential thread is active */
+#sServices.is-div-focused .ag-grid-scene{display:none}
+#sServices:not(.is-div-focused).flow{overflow-y:hidden!important}
+
+/* ── 7) MOTION-CONNECTED SCROLLABLE SERVICE THREADS (TSCM · EXPRESS · DIGITAL FORENSICS) ── */
+.ag-thread-shell{display:none;position:relative;width:100%}
+#sServices.is-div-focused .ag-thread-shell{display:block}
+
+/* Sticky GPU-animated SVG Motion-Graphics Conduit Layer reacting continuously to --thr-p scroll progress */
+.ag-mg-sticky{
+  position:sticky;top:0;left:0;width:100%;height:0;overflow:visible;z-index:0;pointer-events:none;
+}
+.ag-motion-layer{
+  position:absolute;left:0;right:0;top:0;height:calc(var(--H,900px) - var(--ent,118px));
+  pointer-events:none;overflow:hidden;opacity:.82;
+}
+.ag-mg-svg{width:100%;height:100%;display:block;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ag-mg-svg.is-tscm .mg-rings{
+  transform-box:fill-box;transform-origin:center;
+  transform:translate(300px,360px) rotate(calc(var(--thr-p,0) * 145deg)) scale(calc(0.92 + var(--thr-p,0) * 0.24));
+  transition:transform .08s linear;
+}
+.ag-mg-svg .mg-r1,.ag-mg-svg .mg-r2,.ag-mg-svg .mg-r3,.ag-mg-svg .mg-r4{
+  stroke:rgba(130,194,255,.14);stroke-width:1.1;stroke-dasharray:6 10;
+}
+.ag-mg-svg .mg-r2{stroke:rgba(216,192,146,.16);stroke-dasharray:none}
+.ag-mg-svg .mg-r3{stroke:rgba(130,194,255,.11);stroke-dasharray:18 14}
+.ag-mg-svg .mg-r4{stroke:rgba(216,230,248,.07)}
+.ag-mg-svg .mg-arc{
+  stroke:rgba(116,194,255,.46);stroke-width:2.2;
+  filter:drop-shadow(0 0 10px rgba(80,170,255,.45));
+}
+.ag-mg-svg .mg-arc.is-b{stroke:rgba(222,196,144,.38);stroke-width:1.6}
+.ag-mg-svg .mg-sweep{
+  stroke:rgba(128,202,255,.32);stroke-width:1.4;
+  animation:agSweepSpin 18s linear infinite;
+  transform-origin:0 0;
+}
+.ag-mg-svg .mg-wave{
+  stroke:rgba(116,194,255,.18);stroke-width:1.3;stroke-dasharray:14 10;
+  transform:translateX(calc(var(--thr-p,0) * -220px));
+}
+.ag-mg-svg .mg-wave.is-s{stroke:rgba(216,192,146,.16);transform:translateX(calc(var(--thr-p,0) * 160px))}
+.ag-mg-svg.is-express .mg-lane{
+  stroke:rgba(222,196,144,.22);stroke-width:1.4;stroke-dasharray:26 16;
+  stroke-dashoffset:calc(var(--thr-p,0) * -420);
+}
+.ag-mg-svg.is-express .mg-lane.is-b{stroke:rgba(130,194,255,.18);stroke-dashoffset:calc(var(--thr-p,0) * -580)}
+.ag-mg-svg.is-express .mg-lane.is-c{stroke:rgba(232,240,252,.11);stroke-dashoffset:calc(var(--thr-p,0) * -310)}
+.ag-mg-svg.is-express .mg-chev{
+  stroke:rgba(226,202,154,.30);stroke-width:2;
+  transform:translateX(calc(var(--thr-p,0) * 140px));
+  animation:agChevPulse 3.6s ease-in-out infinite;
+}
+.ag-mg-svg.is-express .mg-chev.is-b{animation-delay:.45s;opacity:.68}
+.ag-mg-svg.is-express .mg-chev.is-c{animation-delay:.9s;opacity:.42}
+.ag-mg-svg.is-express .mg-orbit{
+  stroke:rgba(222,196,144,.14);stroke-width:1.2;stroke-dasharray:8 14;
+  transform-origin:310px 340px;transform:rotate(calc(var(--thr-p,0) * 180deg));
+}
+.ag-mg-svg.is-df .mg-mesh{
+  transform:translate(880px,350px) rotate(calc(var(--thr-p,0) * -90deg)) scale(calc(0.94 + var(--thr-p,0) * 0.22));
+  transition:transform .08s linear;
+}
+.ag-mg-svg.is-df .mg-hex{stroke:rgba(116,194,255,.24);stroke-width:1.4}
+.ag-mg-svg.is-df .mg-hex.is-in{stroke:rgba(220,196,148,.22);stroke-dasharray:10 8}
+.ag-mg-svg.is-df .mg-trace{stroke:rgba(116,194,255,.14);stroke-width:1;stroke-dasharray:5 9}
+.ag-mg-svg.is-df .mg-node{fill:rgba(146,210,255,.68);filter:drop-shadow(0 0 8px rgba(80,170,255,.7))}
+.ag-mg-svg.is-df .mg-timeline{
+  stroke:rgba(116,194,255,.22);stroke-width:1.4;stroke-dasharray:12 8;
+  stroke-dashoffset:calc(var(--thr-p,0) * -280);
+}
+html[data-stone="pentelic"] .ag-mg-svg .mg-arc,
+html[data-stone="pentelic"] .ag-mg-svg .mg-hex,
+html[data-stone="pentelic"] .ag-mg-svg .mg-r1,
+html[data-stone="pentelic"] .ag-mg-svg .mg-wave{stroke:rgba(222,196,144,.32)}
+html[data-stone="pentelic"] .ag-mg-svg .mg-node{fill:rgba(232,208,158,.72)}
+@keyframes agSweepSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes agChevPulse{0%,100%{opacity:.16}50%{opacity:.58}}
+html.is-reduced-motion .ag-mg-svg *{animation:none!important;transition:none!important}
+
+.ag-thr-track{position:relative;z-index:2;width:100%;max-width:1360px;margin:0 auto;padding-bottom:64px}
+
+/* Top of Thread — Division Landing Hero */
+.ag-thr-hero{
+  position:relative;display:grid;
+  grid-template-columns:minmax(250px,36%) minmax(0,1fr);
+  gap:clamp(20px,3vw,52px);align-items:center;
+  min-height:calc(var(--H,900px) - var(--ent,118px));
+  padding:66px clamp(20px,3.2vw,52px) 136px;
+  animation:agFocusIn .32s ease;
+}
+.ag-thr-hero.is-statue-right{grid-template-columns:minmax(0,1fr) minmax(250px,36%)}
+@keyframes agFocusIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+html.is-reduced-motion .ag-thr-hero{animation:none!important}
+
+.ag-f-statue{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  height:min(68vh,600px);pointer-events:none;
+}
+.ag-f-statue .ag-f-ghost{
+  position:absolute;top:2%;left:50%;transform:translateX(-50%);
+  width:clamp(160px,15vw,220px);height:clamp(160px,15vw,220px);
+  opacity:.14;color:rgba(218,200,162,.9);pointer-events:none;
+}
+.ag-f-statue .ag-f-ghost svg{width:100%;height:100%;stroke:currentColor;stroke-width:.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ag-f-statue img{
+  position:relative;z-index:2;max-height:92%;max-width:100%;width:auto;object-fit:contain;object-position:center bottom;
+  filter:saturate(.16) contrast(1.07) brightness(1.02) drop-shadow(0 20px 38px rgba(0,0,0,.90));
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 84%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 84%,transparent 100%);
+}
+.ag-f-statue.is-hermes img{
+  mix-blend-mode:lighten;filter:saturate(.18) contrast(1.22) brightness(1.04);
+  -webkit-mask-image:radial-gradient(ellipse 66% 82% at 50% 48%,#000 56%,transparent 96%);
+  mask-image:radial-gradient(ellipse 66% 82% at 50% 48%,#000 56%,transparent 96%);
+}
+
+.ag-tl-copy{
+  display:flex;flex-direction:column;gap:14px;
+  text-shadow:0 2px 18px rgba(0,0,0,.96),0 1px 4px rgba(0,0,0,1);
+}
+.ag-tl-kick{font:700 9px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#D6BE8E}
+.ag-tl-copy h2{
+  margin:0;font:500 clamp(32px,3.2vw,48px)/1.04 var(--display);color:#FFFFFF;letter-spacing:-.015em;
+}
+.ag-tl-desc{margin:0;max-width:56ch;font:400 15.2px/1.55 var(--serif);color:#DCE6F2}
+.ag-tl-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px;
+}
+.ag-tl-card{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:3px;cursor:pointer;text-align:left;
+  background:rgba(7,12,20,.64);border:1px solid rgba(206,222,240,.22);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  color:#EEF4FA;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .2s ease;
+}
+.ag-tl-card:hover,.ag-tl-card:focus-visible{
+  background:rgba(16,26,42,.82);border-color:rgba(116,194,255,.62);
+  transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.48);outline:none;
+}
+html[data-stone="pentelic"] .ag-tl-card:hover,
+html[data-stone="pentelic"] .ag-tl-card:focus-visible{border-color:rgba(218,192,144,.68)}
+.ag-tl-card.is-reserved{border-style:dashed;opacity:.82}
+.ag-tl-card.is-dimmed{opacity:.34}
+.ag-tl-ic{
+  width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;
+  background:rgba(255,255,255,.06);border:1px solid rgba(214,226,242,.20);color:#8AC8FF;
+}
+html[data-stone="pentelic"] .ag-tl-ic{color:#E4CCA0}
+.ag-tl-ic svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ag-tl-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ag-tl-txt small{font:700 8px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#C8AF7E}
+.ag-tl-txt b{font:500 13.5px/1.2 var(--display);color:#FFFFFF;letter-spacing:.01em}
+.ag-tl-arr{color:rgba(210,224,240,.54);font-size:13px;transition:transform .18s ease,color .18s ease}
+.ag-tl-card:hover .ag-tl-arr{transform:translateY(2px);color:#FFFFFF}
+
+.ag-tl-scroll-cue{
+  align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center;gap:10px;
+  background:none;border:0;padding:6px 2px;cursor:pointer;
+  color:rgba(222,202,162,.88);font:600 9.5px/1 var(--sans);letter-spacing:.20em;text-transform:uppercase;
+  transition:color .2s ease;
+}
+.ag-tl-scroll-cue:hover,.ag-tl-scroll-cue:focus-visible{color:#FFFFFF;outline:none}
+.ag-tl-scroll-cue i{font-style:normal;font-size:14px;animation:agBobDown 2.2s ease-in-out infinite}
+@keyframes agBobDown{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+html.is-reduced-motion .ag-tl-scroll-cue i{animation:none!important}
+
+/* Luminous Motion-Graphics Connector Bridge linking consecutive service scenes */
+.ag-scene-bridge{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:78px;pointer-events:none;
+}
+.ag-scene-bridge .asb-stem{
+  width:1.5px;height:100%;
+  background:linear-gradient(180deg,transparent,rgba(116,194,255,.52) 48%,transparent);
+}
+html[data-stone="pentelic"] .ag-scene-bridge .asb-stem{
+  background:linear-gradient(180deg,transparent,rgba(218,192,144,.56) 48%,transparent);
+}
+.ag-scene-bridge .asb-dot{
+  position:absolute;top:0;width:5px;height:5px;border-radius:50%;
+  background:#A6D8FF;box-shadow:0 0 12px #49AEFF;
+  animation:agSparkDrop 2.6s ease-in-out infinite;
+}
+html[data-stone="pentelic"] .ag-scene-bridge .asb-dot{background:#F4DFB4;box-shadow:0 0 12px #D6B982}
+.ag-scene-bridge .asb-tag{
+  position:absolute;padding:3px 7px;border-radius:50%;
+  font:700 8.5px/1 var(--sans);letter-spacing:.08em;color:#D6BE8E;
+  background:rgba(5,9,15,.82);border:1px solid rgba(214,190,142,.36);
+}
+@keyframes agSparkDrop{0%{top:6%;opacity:0}25%{opacity:1}75%{opacity:1}100%{top:92%;opacity:0}}
+html.is-reduced-motion .ag-scene-bridge .asb-dot{animation:none!important;display:none}
+
+/* Full-Viewport Scrollable Sequential Service Scene */
+.ag-thr-scene{
+  position:relative;display:flex;flex-direction:column;justify-content:center;gap:18px;
+  min-height:calc(var(--H,900px) - var(--ent,118px));
+  padding:86px clamp(20px,3.2vw,52px) 158px;
+  opacity:calc(0.24 + var(--sp,1) * 0.76);
+  transform:translate3d(0,calc(var(--sy,0) * 26px),0) scale(calc(0.955 + var(--sp,1) * 0.045));
+  will-change:transform,opacity;
+  transition:opacity .14s linear;
+}
+html.is-reduced-motion .ag-thr-scene{opacity:1!important;transform:none!important}
+.ag-thr-scene.is-dimmed{opacity:.38!important}
+.ag-sc-grid{
+  display:grid;grid-template-columns:minmax(290px,.88fr) minmax(380px,1.16fr);
+  gap:clamp(22px,3.4vw,56px);align-items:center;
+}
+.ag-thr-scene.is-pane-left .ag-sc-grid{
+  grid-template-columns:minmax(380px,1.16fr) minmax(290px,.88fr);
+}
+.ag-sc-visual{
+  position:relative;display:flex;flex-direction:column;justify-content:center;gap:12px;
+  padding:28px 12px;min-height:340px;
+  text-shadow:0 2px 18px rgba(0,0,0,.98),0 1px 4px rgba(0,0,0,1);
+}
+.ag-sc-visual .sh-ghost-ic{
+  transform:translate(-50%,calc(-50% + var(--sy,0) * -42px)) scale(calc(.94 + var(--sp,1) * .08));
+  opacity:calc(.08 + var(--sp,1) * .16);
+}
+.ag-thr-scene:hover .ag-sc-visual .sh-ghost-ic,
+.ag-thr-scene.is-in-view .ag-sc-visual .sh-ghost-ic{
+  opacity:.26;
+}
+.ag-sc-head{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px}
+.ag-sc-num{
+  font:700 9.5px/1 var(--sans);letter-spacing:.20em;text-transform:uppercase;color:#C8AF7E;
+}
+.ag-sc-num i{font-style:normal;color:#FFFFFF;font-size:12px}
+.ag-sc-head h3{
+  margin:2px 0;font:500 clamp(26px,2.5vw,38px)/1.08 var(--display);color:#FFFFFF;letter-spacing:-.016em;
+}
+.ag-sc-lead{margin:4px 0 0;font:400 14.8px/1.55 var(--serif);color:#E2ECF6;max-width:48ch}
+.ag-sc-visual .sh-sub-feat{background:rgba(5,9,15,.62);backdrop-filter:blur(6px);margin-top:4px}
+
+/* Service Item Info Panel (3 Tabs: Capabilities · Procedure · Results) */
+.ag-sc-panel{
+  display:flex;flex-direction:column;gap:14px;padding:22px 24px;border-radius:3px;
+  background-image:linear-gradient(176deg,rgba(10,15,24,.84),rgba(5,8,14,.92)),var(--obsidian);
+  background-size:100% 100%,210% auto;background-repeat:no-repeat;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(206,222,240,.25);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 24px 48px rgba(0,0,0,.64);
+  color:#EEF4FA;
+}
+.ag-thr-scene.is-in-view .ag-sc-panel{border-color:rgba(130,194,255,.36)}
+html[data-stone="pentelic"] .ag-thr-scene.is-in-view .ag-sc-panel{border-color:rgba(214,190,142,.42)}
+.ag-fp-tabs{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  background:rgba(4,7,12,.76);border:1px solid rgba(206,222,240,.16);border-radius:2px;overflow:hidden;
+}
+.ag-fp-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding-top:10px;border-top:1px solid rgba(206,222,240,.14);
+}
+.ag-fp-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ag-sc-rail-next{display:flex;justify-content:center;margin-top:4px}
+.ag-sc-next{
+  background:none;border:0;padding:6px 14px;cursor:pointer;
+  font:600 9px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(216,228,242,.66);text-shadow:0 2px 12px rgba(0,0,0,.98);
+  transition:color .18s ease,transform .18s ease;
+}
+.ag-sc-next:hover,.ag-sc-next:focus-visible{color:#FFFFFF;transform:translateY(2px);outline:none}
+.ag-sc-next.is-top:hover{transform:translateY(-2px);color:#E8D2A2}
+
+/* ── 8) FLOATING SERVICE BUBBLE NAVIGATOR RIGHT ABOVE #dock / PLAY BUTTON ── */
+#dockSvcBubbles{
+  position:fixed;left:50%;bottom:70px;z-index:42;
+  transform:translate(-50%,12px) scale(.92);opacity:0;pointer-events:none;
+  transition:opacity .28s ease,transform .32s cubic-bezier(.22,.9,.26,1);
+}
+body.on-rotunda.has-svc-thread #dockSvcBubbles.is-open{
+  transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto;
+}
+body:not(.on-rotunda) #dockSvcBubbles{display:none!important}
+#dockSvcBubbles::before{
+  content:"";position:absolute;left:-28px;right:-28px;top:-10px;bottom:-10px;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 76% 84% at 50% 56%,rgba(3,6,11,.74) 0%,rgba(3,6,11,.28) 54%,transparent 84%);
+}
+.dsb-track{
+  position:relative;display:inline-flex;align-items:center;gap:10px;padding:2px 4px;
+}
+.dsb-line{
+  position:absolute;left:19px;right:19px;top:50%;height:2px;margin-top:-1px;
+  background:rgba(214,226,242,.20);pointer-events:none;z-index:0;border-radius:1px;overflow:hidden;
+}
+.dsb-line i{
+  display:block;width:100%;height:100%;transform-origin:left center;
+  transform:scaleX(var(--dsb-prog,0));
+  background:linear-gradient(90deg,#68BCFF,#C4E6FF);
+  transition:transform .34s cubic-bezier(.22,.9,.26,1);
+}
+html[data-stone="pentelic"] .dsb-line i{
+  background:linear-gradient(90deg,#C8AF7E,#F4DFB4);
+}
+.dsb-btn{
+  position:relative;z-index:1;width:36px;height:36px;padding:0;border-radius:50%;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(8,13,22,.82);border:1.5px solid rgba(214,226,242,.30);
+  color:rgba(218,230,244,.76);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  box-shadow:0 4px 14px rgba(0,0,0,.55);
+  transition:transform .2s cubic-bezier(.22,.9,.26,1),background .18s ease,border-color .18s ease,color .18s ease,box-shadow .22s ease;
+  animation:dsbPop .34s cubic-bezier(.22,1.15,.36,1) backwards;
+  animation-delay:calc(var(--bi,0) * 38ms);
+}
+.dsb-btn svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dsb-btn.is-hub{border-color:rgba(214,190,142,.44);color:#DFC89A}
+.dsb-btn.is-reserved{border-style:dashed}
+.dsb-btn.is-dimmed{opacity:.36}
+.dsb-btn.is-passed{
+  background:rgba(16,28,46,.88);border-color:rgba(116,194,255,.52);color:#BEE2FF;
+}
+html[data-stone="pentelic"] .dsb-btn.is-passed{
+  border-color:rgba(216,190,142,.56);color:#EFE0BE;
+}
+.dsb-btn.is-active{
+  transform:scale(1.18);
+  background:rgba(12,34,62,.96);border-color:#68BCFF;color:#FFFFFF;
+  box-shadow:0 0 0 4px rgba(73,174,255,.22),0 6px 20px rgba(0,0,0,.70);
+}
+html[data-stone="pentelic"] .dsb-btn.is-active{
+  background:rgba(46,36,20,.96);border-color:#E6CEA0;color:#FFFFFF;
+  box-shadow:0 0 0 4px rgba(214,190,142,.24),0 6px 20px rgba(0,0,0,.70);
+}
+.dsb-btn:hover,.dsb-btn:focus-visible{
+  transform:translateY(-3px) scale(1.16);border-color:#FFFFFF;color:#FFFFFF;outline:none;
+}
+.dsb-tip{
+  position:absolute;bottom:calc(100% + 9px);left:50%;transform:translate(-50%,4px);
+  white-space:nowrap;padding:4px 9px;border-radius:2px;pointer-events:none;
+  background:rgba(5,9,15,.92);border:1px solid rgba(214,226,242,.24);
+  font:600 8.8px/1.1 var(--sans);letter-spacing:.10em;text-transform:uppercase;color:#F4F8FE;
+  opacity:0;box-shadow:0 6px 18px rgba(0,0,0,.62);
+  transition:opacity .16s ease,transform .16s ease;
+}
+.dsb-btn:hover .dsb-tip,.dsb-btn:focus-visible .dsb-tip{opacity:1;transform:translate(-50%,0)}
+@keyframes dsbPop{from{opacity:0;transform:translateY(10px) scale(.62)}to{opacity:1;transform:translateY(0) scale(1)}}
+html.is-reduced-motion .dsb-btn{animation:none!important}
+
+/* Ensure Home -> Forum forward-advance animation renders crisp GPU layers */
+body.is-agora-walk #s0,
+body.is-agora-walk #sServices,
+body.is-agora-walk #bgNave{will-change:transform,opacity}
+
 @media (max-width:960px){
-  .ag3-stage{grid-template-columns:1fr;min-height:auto;gap:12px}
-  .ag3-col + .ag3-col::after{display:none}
-  .ag3-fig{min-height:190px;max-height:240px}
-  .ag3-fig img{height:210px}
-  .sh-svc-stage.is-forum .sh-stage-grid,
-  .sh-svc-stage.is-forum.is-pane-left .sh-stage-grid{grid-template-columns:1fr}
+  .ag-filter-float{position:relative;top:auto;right:auto;margin:12px 14px 0;display:flex;justify-content:flex-end}
+  .rot-back-cue{position:relative;top:auto;left:auto;margin:8px 14px 0}
+  .rot-back-vig,.ag-top-return{display:none!important}
+  #sServices:not(.is-div-focused).flow{overflow-y:auto!important}
+  .ag-grid-scene{grid-template-columns:1fr;height:auto;min-height:auto;overflow:visible;gap:20px}
+  .ag-grid-scene .ag3-col{padding:18px 14px 16px}
+  .ag-grid-scene .ag3-fig{min-height:200px;padding-bottom:12px}
+  .ag-grid-scene .ag3-fig img{height:220px!important}
+  .ag-grid-scene .ag3-bot{position:relative;bottom:auto;padding:8px 0 0}
+  .ag-thr-hero,.ag-thr-hero.is-statue-right{grid-template-columns:1fr;min-height:auto;padding:24px 14px 96px}
+  .ag-tl-grid{grid-template-columns:1fr}
+  .ag-f-statue{height:240px}
+  .ag-thr-scene{min-height:auto;padding:28px 14px 104px;opacity:1!important;transform:none!important}
+  .ag-sc-grid,.ag-thr-scene.is-pane-left .ag-sc-grid{grid-template-columns:1fr}
+  .ag-sc-visual{min-height:auto;padding:12px 4px}
+  .dsb-track{gap:6px}
+  .dsb-btn{width:32px;height:32px}
   .about-stage{position:relative;grid-template-columns:1fr;padding:24px 16px 36px}
   .ab-atlas-col{height:280px}
   .ab-pillars{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -9979,6 +10711,7 @@ html[data-stone="pentelic"] .ab-col-btn[aria-selected="true"]{
     </div>
   </div>
 </div>
+<div id="dockSvcBubbles" role="navigation" aria-label="Service pipeline quick navigator" hidden></div>
 <div id="dock" role="navigation" aria-label="Omnipresent site navigator">
   <button type="button" id="atlasBackBtn" disabled aria-label="Go back to previous section">← Back <small id="atlasBackLbl"></small></button>
   <span class="dk-sep" aria-hidden="true"></span>
@@ -10203,9 +10936,10 @@ html[data-stone="pentelic"] .ab-col-btn[aria-selected="true"]{
         <div class="hv-side is-l"></div>
         <div class="hv-side is-r"></div>
       </div>
-      <!-- Clicking left statue / left half opens About Us (lone Atlas & I–VI pillars); right statue / right half enters Atlas Agora (Services)! -->
+      <!-- Broad effortless hover/click zones — left enters About Atlas, lower-center & right enter Explore Services -->
       <button type="button" class="half-zone is-tscm" data-go="team" data-about-view="pillars" aria-label="About Atlas — what we stand for and our founding pillars"></button>
-      <button type="button" class="half-zone is-df" data-go="services" aria-label="Atlas Agora — explore all Atlas Forensics services"></button>
+      <button type="button" class="half-zone is-center-svc" data-go="services" aria-label="Explore Services — view all three Atlas Forensics divisions"></button>
+      <button type="button" class="half-zone is-df" data-go="services" aria-label="Explore Services — open the Service Rotunda"></button>
 
       <div class="hero">
         <img class="hero-emblem" src="assets/brand/atlas-a-emblem-blue.png" alt="Atlas Forensics emblem" width="403" height="276">
@@ -10229,10 +10963,9 @@ html[data-stone="pentelic"] .ab-col-btn[aria-selected="true"]{
         </div>
         <p class="home-contact-sub">Schedule a Call · Zoom Meeting · In-Person Conference</p>
         <div class="home-explore-row">
-          <a class="home-agora-link" href="#services" data-go="services" aria-label="Explore Services — enter Atlas Agora">
+          <a class="home-agora-link" id="homeExploreLink" href="#services" data-go="services" aria-label="Explore Services — open the three-division Service Rotunda">
             <svg class="hag-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="3"/></svg>
-            <span class="hag-lbl">Explore Services</span>
-            <span class="hag-gold">Atlas Agora</span>
+            <span class="hag-gold">Explore Services</span>
           </a>
         </div>
         <div class="home-decals" aria-label="Hover or click either side to enter a service" hidden>
@@ -10257,8 +10990,8 @@ html[data-stone="pentelic"] .ab-col-btn[aria-selected="true"]{
         <i aria-hidden="true">←</i>
         <span><small>Founding Pillars</small><b>About Atlas</b></span>
       </a>
-      <a class="home-edge-cue is-r" id="homeEdgeR" href="#services" data-go="services" aria-label="Go right to Services — Atlas Agora">
-        <span><small>Atlas Agora</small><b>Atlas Services</b></span>
+      <a class="home-edge-cue is-r" id="homeEdgeR" href="#services" data-go="services" aria-label="Go right to Explore Services">
+        <span><small>Three Divisions</small><b>Atlas Services</b></span>
         <i aria-hidden="true">→</i>
       </a>
 
@@ -11285,8 +12018,8 @@ var DIVS=[
    caveat:"Tool outputs are observations; qualified examiners draw and defend conclusions. Portal & MCP connections require role-scoped authorization.",cta:"Request Discovery Analysis",obj:"analyze",
    load:[["phone","Pre-analysis discovery","Read & briefed first"],["laptop","ARGUS software","Custom case workflows"],["graph","Attorney portal","Versioned · OAuth & MCP"],["code","Manual verification","Beyond push-button exports"]]},
   {id:"talos",track:"TSCM",title:"TSCM & Counter-Surveillance",emblem:"Talos · TSCM Division",short:"TSCM",plaque:"TSCM · Talos",status:"Proposed division",
-   img:"assets/talos-statue.jpg",cut:"assets/talos-cut.png",side:"L",Z:2600,X:-.44,face:[.54,.145],
-   alt:"Draped marble statue of Talos holding an unbranded carbon-fiber NLJD wand and a ruggedized dual-antenna RF spectrum analyzer",
+   img:"assets/talos-v2-statue.jpg",cut:"assets/talos-v2-cut.png",side:"L",Z:2600,X:-.44,face:[.54,.145],
+   alt:"Right-facing Carrara marble statue of Talos wearing monitoring headphones, holding an unbranded carbon-fiber NLJD wand and a ruggedized dual-antenna RF spectrum transceiver",
    body:"Physical and electronic counter-surveillance covering three dedicated environments right inside our TSCM track: Vehicle TSCM (trackers, OBD-II, harness), Residential TSCM (private homes & living areas), and Corporate TSCM (boardrooms, offices & chambers) — combining RF spectrum baselining, NLJD, thermal, and optical inspection.",
    caveat:"No inspection guarantees detection of every device. Reports state scope, method, and documented observations.",cta:"Request TSCM Consultation",obj:"tscm",
    load:[["probe","Vehicle TSCM","GPS, harness & cavities"],["spectrum","Residential TSCM","Homes & private rooms"],["wand","Corporate TSCM","Offices & boardrooms"],["thermal","NLJD & optical","Dormant hardware & lenses"]]},
@@ -12551,7 +13284,7 @@ var H=innerHeight,W=innerWidth,ENT=118;
 var rig=$("#rig"),stops=$$(".stop"),ent=$("#ent"),bgNave=$("#bgNave"),bgArc=$("#bgArc"),veil=$("#veil"),plaqueT=$("#plaqueT"),stopN=$("#stopN"),footCue=$("#footCue");
 var F=1400,D0=400,K=F+D0;
 function measure(){
-  var sb=(!root.classList.contains("in-studio")&&!root.classList.contains("sbar-off")&&desk())?32:0;
+  var sb=0;
   H=innerHeight-sb;W=innerWidth;root.style.setProperty("--H",H+"px");ENT=ent.offsetHeight||118;
   var WH=H-ENT;
   SPR.forEach(function(o){
@@ -12604,30 +13337,107 @@ function clearDesk(){
   setInert($("#recess"),"recess",false);
   inertState={};
 }
-var lastK=-1,rotScrollP=0,rotActiveBay="df";
+var lastK=-1,rotScrollP=0,rotActiveBay="df",rotFocusDepth=0;
+var agoraWalk={on:false,t:0,dir:1,raf:0};
+function applyAgoraWalkFrame(p){
+  /* Continuous forward-advance dolly between Home (k=0, p=0) and 3-Statue Forum (k=10, p=1) — ZERO intermediate stop flashes! */
+  var e=easeIO(clamp(p,0,1));
+  var s0=$("#s0"),sSvc=$("#sServices");
+  var sc=1.0389+e*0.1811; /* 1.0389 -> 1.22 deeper into the Parthenon nave */
+  var ny=-e*H*0.018;
+  bgNave.style.transform="translate3d(0,"+ny.toFixed(1)+"px,0) scale("+sc.toFixed(4)+")";
+  veil.style.opacity=(e*0.14).toFixed(3);
+  /* Hide all intermediate stops; cross-advance only Home (#s0) and Forum (#sServices) */
+  stops.forEach(function(st){
+    var sk=+st.getAttribute("data-k");
+    if(sk!==0&&sk!==10){st.style.opacity="0";st.style.visibility="hidden"}
+  });
+  if(s0){
+    var op0=clamp(1-e*2.05,0,1);
+    s0.style.visibility=op0<.01?"hidden":"visible";
+    s0.style.opacity=op0.toFixed(3);
+    s0.style.transform="scale("+(1+e*0.055).toFixed(4)+")";
+  }
+  if(sSvc){
+    var op1=clamp((e-0.30)/0.70,0,1);
+    sSvc.style.visibility=op1<.01?"hidden":"visible";
+    sSvc.style.opacity=op1.toFixed(3);
+    sSvc.style.transform="scale("+(0.88+e*0.12).toFixed(4)+")";
+  }
+  /* Part Home's foreground Atlas (left) & Argus (right) gently outward past the advancing camera */
+  for(var i=0;i<SPR.length;i++){
+    var o=SPR[i];
+    if(o.kind==="st"&&(o.stop===1||o.stop===2)){
+      var isL=(o.stop===1);
+      var sop=clamp(1-e*1.72,0,1);
+      if(sop<.01){if(o.vis){o.el.style.visibility="hidden";o.vis=false}continue}
+      var curImgEl=$("img:not(.atlas-ring-glow)",o.el),curSrc=curImgEl?(curImgEl.getAttribute("src")||""):"";
+      var isAtlasFig=curSrc.indexOf("atlas-cut")>=0;
+      var baseSc=isAtlasFig?1.07:.79;
+      var baseX=isL?W*.146:W*.868;
+      var outX=baseX+(isL?-1:1)*W*0.24*e;
+      var hYb=isAtlasFig?H*1.004:H*1.014;
+      if(!o.vis){o.el.style.visibility="visible";o.vis=true}
+      o.el.style.transform="translate3d("+(outX-o.w/2).toFixed(1)+"px,"+(hYb-o.h).toFixed(1)+"px,0) scale("+(baseSc*(1+e*0.16)).toFixed(4)+")";
+      o.el.style.setProperty("--sop",sop.toFixed(3));
+      o.el.style.setProperty("--sblur",(e*2.4).toFixed(1)+"px");
+    }else if(o.vis){
+      o.el.style.visibility="hidden";o.vis=false;
+    }
+  }
+}
+function runAgoraWalk(toForum,durMs){
+  if(agoraWalk.raf){cancelAnimationFrame(agoraWalk.raf);agoraWalk.raf=0}
+  var dur=durMs||860;
+  var fromP=toForum?0:1,toP=toForum?1:0;
+  agoraWalk.on=true;
+  body.classList.add("is-agora-walk");
+  body.classList.toggle("on-rotunda",toForum);
+  body.classList.toggle("on-home",!toForum);
+  var t0=performance.now();
+  return new Promise(function(res){
+    function step(now){
+      var f=clamp((now-t0)/dur,0,1);
+      var p=fromP+(toP-fromP)*f;
+      agoraWalk.t=p;
+      applyAgoraWalkFrame(p);
+      if(f<1){agoraWalk.raf=requestAnimationFrame(step)}
+      else{
+        agoraWalk.on=false;agoraWalk.raf=0;
+        body.classList.remove("is-agora-walk");
+        var dest=toForum?10:0;
+        A.c.v=dest;A.c.to=dest;A.c.mode=null;cT=dest;
+        render();
+        res();
+      }
+    }
+    agoraWalk.raf=requestAnimationFrame(step);
+  });
+}
 function render(){
   if(!desk()){clearDesk();updateNav(curStopMobile,false);return}
+  if(agoraWalk.on)return;
   var asc=A.asc.v,c=A.c.v,cam=camAt(c),up=asc>.5,k0=Math.round(c);
   root.style.setProperty("--asc",asc.toFixed(4));
   rig.style.transform="translate3d(0,"+((asc-1)*(H-ENT)).toFixed(2)+"px,0)";
 
-  /* background nave: slow colonnade zoom + parallax truck; inside The Service Rotunda (k=10),
-     lift the dark veil and pull the viewer visibly deeper down the Parthenon colonnade across the 3 bays! */
+  /* background nave: slow colonnade zoom + parallax truck; inside Service Rotunda (k=10),
+     keep the live Parthenon backdrop clear & pull deeper when entering a division! */
   var rotW=up?0:clamp(1-Math.abs(c-10)*1.35,0,1);
   var zN=cam.z/CAM[LAST].z;
   var baseScale=1.03+zN*.46;
-  var rotP=clamp(rotScrollP,0,1);
-  var rotScale=1.16+rotP*.46;
+  var rotScale=1.22+rotFocusDepth*(0.06+rotScrollP*0.20);
   var naveScale=baseScale*(1-rotW)+rotScale*rotW;
-  var rotShiftX=reduced()?0:((rotP-0.5)*-W*0.018);
-  var rotShiftY=rotP*-H*0.028;
-  var naveX=(-cam.x*W*.06)*(1-rotW)+rotShiftX*rotW;
-  var naveY=rotShiftY*rotW;
+  var rotPanX=rotFocusDepth*(rotActiveBay==="tscm"?W*0.018:rotActiveBay==="df"?-W*0.018:0)*(0.35+rotScrollP*0.65);
+  var naveX=(-cam.x*W*.06)*(1-rotW)+rotPanX*rotW;
+  var naveY=(-H*(0.018+rotFocusDepth*(0.012+rotScrollP*0.036)))*rotW;
   bgNave.style.transform="translate3d("+naveX.toFixed(1)+"px,"+naveY.toFixed(1)+"px,0) scale("+naveScale.toFixed(4)+")";
   if(bgArc)bgArc.style.opacity="0";
   var baseVeil=clamp((c-5.35)*1.5,0,1);
-  veil.style.opacity=(baseVeil*(1-rotW*0.84)).toFixed(3);
-  body.classList.toggle("on-rotunda",!up&&rotW>.55);
+  veil.style.opacity=(baseVeil*(1-rotW*(0.86-rotFocusDepth*rotScrollP*0.18))).toFixed(3);
+  var isOnRot=(!up&&rotW>.55);
+  body.classList.toggle("on-rotunda",isOnRot);
+  if(typeof window.__syncDockBubblesVis==="function")window.__syncDockBubblesVis(isOnRot);
 
   /* Home (#s0) subtle volumetric lighting stage (RESTORED UNMIRRORED POSES):
      LEFT  = Atlas (stop 1, armillary sphere) -> TSCM ("tscm")
@@ -12846,6 +13656,10 @@ function goStop(k,dur,forceAnim){
   var crossedAdv=(typeof triggerAtlasAdvBridge==="function")&&dur!==0&&triggerAtlasAdvBridge(fromK,k);
   var finishFocus=function(){if(typeof focusStopHeading==="function")focusStopHeading(k)};
   if(!forceAnim&&dist>1.05){
+    /* Natural forward/backward walk directly between Home (0) and the 3-Statue Service Rotunda (10)! */
+    if(!reduced()&&dur!==0&&((fromK===0&&k===10)||(fromK===10&&k===0))){
+      return runAgoraWalk(k===10,dur!==undefined?dur:860).then(function(){finishFocus()});
+    }
     /* Gentle non-sickening cross-dissolve for distant jumps (never a harsh blink, never dizzy corridor warp!) */
     var wEl=$("#world");
     if(!reduced()&&wEl&&dur!==0){
@@ -13750,7 +14564,7 @@ var HOME_TABS={
       armory:{badge:"TSCM · Equipment & Capabilities",kick:"TSCM · Talos Equipment & Capabilities",title:"Equipment & capabilities.",
         body:"Discreet fixture, outlet, HVAC, wiring and smart-device inspections using dedicated portable field instrumentation without disrupting the household.",
         chips:[["Dedicated kit","Portable RF & NLJD"],["Fixture checks","Lighting, power & trim"],["Network review","Rogue Wi-Fi / BLE"],["Discreet arrival","Plain-label logistics"]],
-        cut:"assets/talos-cut.png",fb:"assets/talos-statue.jpg",tmode:"residence",sample:"sp-tscm",sampleLbl:"Sample TSCM ↗",obj:"tscm",
+        cut:"assets/talos-v2-cut.png",fb:"assets/talos-v2-statue.jpg",tmode:"residence",sample:"sp-tscm",sampleLbl:"Sample TSCM ↗",obj:"tscm",
         note:"Proposed division (Talos). Instrumentation reflects planned baseline workflow."},
       vehicle:{badge:"TSCM · Vehicle Inspection",kick:"TSCM · Talos Chariot Inspection",title:"Vehicle tracker inspections.",
         body:"Systematic undercarriage, wheel-well, OBD-II, wiring harness, cabin cavity and RF/cellular emission checks for covert GPS or audio hardware.",
@@ -16044,12 +16858,12 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       id:"tscm",roman:"I",num:"01",kick:"Left Wing · Talos Counter-Surveillance",
       agoraHeadline:"Check for Unwanted Surveillance",
       title:"TSCM Inspections",shortLbl:"TSCM · Talos",ic:"tscmHead",
-      statue:"assets/talos-cut.png",statueAlt:"Marble statue of Talos counter-surveillance division",
+      statue:"assets/talos-v2-cut.png",statueAlt:"Right-facing marble statue of Talos wearing over-ear headphones and holding an unbranded NLJD wand and dual-antenna RF transceiver",
       paneLeft:true,
       partner:"Atlas Forensics · Talos Protocol",
       foot:"Observations only; no inspection guarantees detection.",footBtn:"Field Findings ↗",footAttr:'data-open-ff="empty"',
-      descCounsel:"Structured physical, RF, NLJD, optical, line, and network inspections documenting exact scope examined, observed anomalies in place, and technical limits.",
-      descCiv:"Discreet, thorough inspections looking for signs of unauthorized cameras, microphones, trackers, or monitoring — clearly documenting what was checked and observed.",
+      descCounsel:"Dedicated TSCM practice (core Atlas division) employing broadband RF spectrum analysis, non-linear junction detection (NLJD), thermal imaging, optical lens checks, line/conductor testing, and local network screening. Field leadership includes Phillip Jones (public profile notes Research Electronics International TSCM training; exact Atlas title, license numbers &amp; entity disclosures pending final launch verification). Documented observation reports state exact scope, methods, and limits.",
+      descCiv:"Dedicated counter-surveillance team checking for unauthorized cameras, microphones, trackers, or monitoring using broadband RF spectrum analyzers, non-linear junction detectors (NLJD), thermal and optical checks, and wiring/Wi-Fi inspections. Led in the field with Phillip Jones (trained in REI TSCM equipment &amp; methods; exact title and license numbers pending final launch publication) — clear written records of what was checked and observed.",
       items:[
         {
           id:"veh",ic:"car",name:"Vehicle TSCM",short:"Vehicle",partner:"Atlas Forensics · Talos",tags:["criminal","civil"],sample:"sp-tscm",
@@ -16215,6 +17029,37 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
           parCiv:"Checking the Wi-Fi password and connected device list.",
           advC:"Rogue access-point review, IoT/camera MAC inventory, DNS/forwarding audit &amp; suspicious outbound-beacon screening.",
           advCiv:"Checking your Wi-Fi, router settings, and every connected smart device for unfamiliar cameras, hidden hotspots, or remote-access rules."
+        },
+        {
+          id:"tscm_placeholder",ic:"tscmHead",name:"Additional TSCM Service",short:"Pending",partner:"Atlas Forensics · Talos · Placeholder",tags:["civil","criminal"],reserved:true,
+          attr:'data-stop-jump="3" data-set-track="tscm"',
+          leadCiv:"Reserved placeholder slot for an additional TSCM capability. Exact service name, scope, and procedures are pending review with Phillip Jones.",
+          leadC:"Reserved placeholder slot pending technical scope, naming, and operational confirmation with Phillip Jones.",
+          bulletsCiv:[
+            "<b>Status:</b> Placeholder service item — final title and description pending founder review with Phillip Jones.",
+            "<b>No Live Claims:</b> Scope, instrumentation, and deliverables will be added once confirmed."
+          ],
+          bulletsC:[
+            "<b>Status:</b> Placeholder slot pending review and technical approval with Phillip Jones.",
+            "<b>Publication Gate:</b> Exact methodology, deliverables, and boundaries will populate after confirmation."
+          ],
+          stepsCiv:[
+            ["01","Pending Definition","Service name and scope pending consultation with Phillip Jones."],
+            ["02","Internal Review","Technical workflow and documentation standards to be confirmed."],
+            ["03","Approval Gate","Will activate once written procedures are reviewed."],
+            ["04","Live Listing","Replaced with verified copy prior to public launch."]
+          ],
+          stepsC:[
+            ["01","Scope Confirmation","Pending consultation with Phillip Jones before publication."],
+            ["02","Protocol Alignment","Written procedures and limitations to be documented."],
+            ["03","Verification Gate","No unsupported capability claims published prior to approval."],
+            ["04","Release","Finalized copy inserted upon approval."]
+          ],
+          limit:"Placeholder entry only — pending review with Phillip Jones.",
+          parC:"Pending baseline confirmation with Phillip Jones.",
+          parCiv:"Pending confirmation — placeholder slot only.",
+          advC:"Reserved TSCM service slot; details will be published after consultation with Phillip Jones.",
+          advCiv:"Reserved TSCM service slot; final details pending review with Phillip Jones."
         }
       ]
     },
@@ -16525,232 +17370,429 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     if(!silent)toast(m==="civilian"?"Civilian mode active — plain-English explanations (saved locally).":"Attorney mode active — technical & court terminology (saved locally).");
   }
   function getCol(id){return SH_COLS.filter(function(c){return c.id===id})[0]||SH_COLS[2]}
-  function renderStageHtml(col,it,idx,total,isCiv){
-    var match=(curMatter==="all"||it.tags.indexOf(curMatter)>=0);
+  var focusedClass=null; /* null = 3-statue organic Rotunda; "tscm"|"express"|"df" = scrollable sequential service thread */
+  var activeSvcByClass={tscm:"veh",express:"records",df:"mobile"};
+  var activeThreadIdx=-1; /* -1 = Division landing hero (top of thread); 0..N-1 = sequential service item */
+  var topRetTimer=0,topRetCooldown=0,thrScrollRaf=0;
+
+  /* Division-tailored SVG motion-graphics layer that continuously responds to scroll (--thr-p) */
+  function buildMotionGraphicSvg(clsId){
+    if(clsId==="tscm"){
+      return '<svg class="ag-mg-svg is-tscm" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+        '<g class="mg-rings" transform="translate(300 360)">'+
+          '<circle class="mg-r1" r="140"/><circle class="mg-r2" r="240"/><circle class="mg-r3" r="355"/><circle class="mg-r4" r="470"/>'+
+          '<path class="mg-arc" d="M 0 -240 A 240 240 0 0 1 208 120"/>'+
+          '<path class="mg-arc is-b" d="M -310 -175 A 355 355 0 0 1 220 -278"/>'+
+          '<line class="mg-sweep" x1="0" y1="0" x2="355" y2="-165"/>'+
+        '</g>'+
+        '<path class="mg-wave" d="M0 540 Q180 480 360 540 T720 540 T1080 540 T1440 540"/>'+
+        '<path class="mg-wave is-s" d="M0 568 Q210 518 420 568 T840 568 T1260 568"/>'+
+      '</svg>';
+    }
+    if(clsId==="express"){
+      return '<svg class="ag-mg-svg is-express" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+        '<g class="mg-streams">'+
+          '<path class="mg-lane" d="M-80 540 L480 280 L1280 180"/>'+
+          '<path class="mg-lane is-b" d="M-80 610 L520 355 L1280 265"/>'+
+          '<path class="mg-lane is-c" d="M-80 465 L450 215 L1280 105"/>'+
+          '<path class="mg-chev" d="M250 250 L315 310 L250 370"/>'+
+          '<path class="mg-chev is-b" d="M315 250 L380 310 L315 370"/>'+
+          '<path class="mg-chev is-c" d="M380 250 L445 310 L380 370"/>'+
+        '</g>'+
+        '<circle class="mg-orbit" cx="310" cy="340" r="245"/>'+
+      '</svg>';
+    }
+    return '<svg class="ag-mg-svg is-df" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+      '<g class="mg-mesh" transform="translate(880 350)">'+
+        '<polygon class="mg-hex" points="0,-240 208,-120 208,120 0,240 -208,120 -208,-120"/>'+
+        '<polygon class="mg-hex is-in" points="0,-165 143,-82 143,82 0,165 -143,82 -143,-82"/>'+
+        '<circle class="mg-r2" r="320"/>'+
+        '<line class="mg-trace" x1="-208" y1="-120" x2="208" y2="120"/>'+
+        '<line class="mg-trace" x1="208" y1="-120" x2="-208" y2="120"/>'+
+        '<circle class="mg-node" cx="0" cy="-240" r="4"/><circle class="mg-node" cx="208" cy="-120" r="4"/>'+
+        '<circle class="mg-node" cx="208" cy="120" r="4"/><circle class="mg-node" cx="0" cy="240" r="4"/>'+
+        '<circle class="mg-node" cx="-208" cy="120" r="4"/><circle class="mg-node" cx="-208" cy="-120" r="4"/>'+
+      '</g>'+
+      '<path class="mg-timeline" d="M60 190 L280 190 L320 220 L560 220"/>'+
+    '</svg>';
+  }
+
+  function buildServicePanelTabsHtml(col,it,isCiv){
     var curTab=activeTabBySvc[it.id]||"overview";
-    var mtags=it.tags.map(function(t){return '<span class="sh-sl-pill">'+(t==="criminal"?"Criminal Defense":"Civil &amp; Family")+'</span>'}).join("");
     var destLbl=(col.id==="tscm"&&(it.id==="veh"||it.id==="res"||it.id==="corp"))?"Open TSCM Scene →":(col.id==="express"?"Open Partner Map →":"Full Service View →");
-    var subFeatHtml=it.subFeat
-      ?'<div class="sh-sub-feat">'+ic(it.subFeat.ic)+'<div><b>'+esc(it.subFeat.title)+'</b><small>'+esc(isCiv?it.subFeat.civ:it.subFeat.c)+'</small></div></div>'
-      :"";
-    var chipsHtml=it.chips
-      ?'<div class="sh-media-chips" aria-label="Supported platforms and drive formats">'+it.chips.map(function(ch){return '<span>'+esc(ch)+'</span>'}).join("")+'</div>'
-      :"";
     var bullets=(isCiv?it.bulletsCiv:it.bulletsC).map(function(b){return '<li>'+b+'</li>'}).join("");
     var steps=(isCiv?it.stepsCiv:it.stepsC).map(function(st){
       return '<li><span class="sp-n">Step '+esc(st[0])+'</span><b>'+st[1]+'</b><small>'+esc(st[2])+'</small></li>';
     }).join("");
-    var prevBtn=idx>0
-      ?'<button type="button" class="sh-sl-step" data-sh-jump-svc="'+col.items[idx-1].id+'">↑ '+esc(col.items[idx-1].short)+'</button>'
-      :'<button type="button" class="sh-sl-step" data-sh-top>↑ Atlas Agora</button>';
-    var nextBtn=idx<total-1
-      ?'<button type="button" class="sh-sl-step" data-sh-jump-svc="'+col.items[idx+1].id+'">↓ Next: '+esc(col.items[idx+1].short)+'</button>'
-      :'';
     var demoHtml=it.sample
       ?'<div class="sh-demo-row"><small>Preview an anonymized, redacted sample showing how findings and limits are documented.</small><button type="button" class="sh-demo-btn" data-read="'+it.sample+'">View Redacted Sample ▾</button></div>'
       :(it.reserved
-        ?'<div class="sh-demo-row"><small>Reserved placeholder — no sample work product or live booking until activated.</small></div>'
+        ?'<div class="sh-demo-row"><small>Placeholder slot — no sample work product or live booking until approved.</small></div>'
         :'<div class="sh-demo-row"><small>Coordinated via '+esc(it.partner)+' under separate engagement.</small><button type="button" class="sh-marble-btn is-sm" '+it.attr+'>Partner Details →</button></div>');
-    var numStr=(idx<9?"0":"")+(idx+1);
-    var totStr=(total<9?"0":"")+total;
-    var forumSide=
-      '<article class="sh-forum-backdrop">'+
-        '<div class="sh-ghost-ic" aria-hidden="true">'+ic(it.ic)+'</div>'+
-        '<span class="sh-sl-num">'+esc(col.title)+' · '+numStr+' / '+totStr+'</span>'+
-        '<h3 id="shSH_'+it.id+'">'+esc(it.name)+'</h3>'+
-        '<div class="sh-sl-meta"><span>'+esc(it.partner)+'</span>'+mtags+'</div>'+
-        '<p class="sh-sl-lead">'+(isCiv?it.leadCiv:it.leadC)+'</p>'+
-        subFeatHtml+
-        chipsHtml+
-        '<div class="sh-sl-acts">'+
-          '<button type="button" class="sh-marble-btn" '+it.attr+'>'+destLbl+'</button>'+
-          '<button type="button" class="sh-sl-step" data-go="retain" data-intake-ctx="'+esc(it.name)+'">Call / Zoom / Conference</button>'+
-          prevBtn+
-          nextBtn+
+    return '<div class="ag-sc-panel ag-fp-detail" data-pane-svc="'+it.id+'">'+
+      '<div class="ag-fp-tabs" role="tablist" aria-label="Details for '+esc(it.name)+'">'+
+        '<button type="button" class="sh-ptab" role="tab" data-ptab="overview" aria-selected="'+(curTab==="overview")+'">Capabilities</button>'+
+        '<button type="button" class="sh-ptab" role="tab" data-ptab="process" aria-selected="'+(curTab==="process")+'">Procedure</button>'+
+        '<button type="button" class="sh-ptab" role="tab" data-ptab="product" aria-selected="'+(curTab==="product")+'">Results</button>'+
+      '</div>'+
+      '<div class="sh-panel" role="tabpanel" data-panel="overview"'+(curTab==="overview"?"":" hidden")+'>'+
+        '<ul class="sh-ov-list">'+bullets+'</ul>'+
+        '<p class="sh-limit-note"><strong>Scope &amp; limits:</strong> '+esc(it.limit)+'</p>'+
+      '</div>'+
+      '<div class="sh-panel" role="tabpanel" data-panel="process"'+(curTab==="process"?"":" hidden")+'>'+
+        '<ol class="sh-proc-steps">'+steps+'</ol>'+
+        '<p class="sh-limit-note">Written procedures reference published guidance (SWGDE; NIST CFTT where applicable). Tool outputs are observations reviewed by qualified examiners.</p>'+
+      '</div>'+
+      '<div class="sh-panel" role="tabpanel" data-panel="product"'+(curTab==="product"?"":" hidden")+'>'+
+        '<div class="sh-dos-cmp">'+
+          '<div class="sh-dos-box"><strong>Industry Standard (Baseline)</strong><p>'+(isCiv?it.parCiv:it.parC)+'</p></div>'+
+          '<div class="sh-dos-box is-atlas"><strong>'+(it.reserved?"Status Note · Placeholder":"+ Atlas Beyond Baseline")+'</strong><p>'+(isCiv?it.advCiv:it.advC)+'</p></div>'+
         '</div>'+
-      '</article>';
-    var paneSide=
-      '<aside class="sh-info-pane" data-pane-svc="'+it.id+'" aria-label="'+esc(it.name)+' details">'+
-        '<div class="sh-pane-tabs" role="tablist" aria-label="Information view for '+esc(it.name)+'">'+
-          '<button type="button" class="sh-ptab" role="tab" data-ptab="overview" aria-selected="'+(curTab==="overview")+'">Overview</button>'+
-          '<button type="button" class="sh-ptab" role="tab" data-ptab="process" aria-selected="'+(curTab==="process")+'">Process &amp; Methodology</button>'+
-          '<button type="button" class="sh-ptab" role="tab" data-ptab="product" aria-selected="'+(curTab==="product")+'">Product &amp; Difference</button>'+
-        '</div>'+
-        '<div class="sh-pane-body">'+
-          '<div class="sh-panel" role="tabpanel" data-panel="overview"'+(curTab==="overview"?"":" hidden")+'>'+
-            '<h4>What This Service Covers</h4>'+
-            '<ul class="sh-ov-list">'+bullets+'</ul>'+
-            '<p class="sh-limit-note"><strong>Scope &amp; limits:</strong> '+esc(it.limit)+'</p>'+
-          '</div>'+
-          '<div class="sh-panel" role="tabpanel" data-panel="process"'+(curTab==="process"?"":" hidden")+'>'+
-            '<h4>How Atlas Performs This Work</h4>'+
-            '<ol class="sh-proc-steps">'+steps+'</ol>'+
-            '<p class="sh-limit-note">Written procedures reference published guidance (SWGDE; NIST CFTT where applicable). Tool outputs are treated as observations reviewed by qualified examiners.</p>'+
-          '</div>'+
-          '<div class="sh-panel" role="tabpanel" data-panel="product"'+(curTab==="product"?"":" hidden")+'>'+
-            '<h4>Point of Parity vs. Atlas Advantage</h4>'+
-            '<div class="sh-dos-cmp">'+
-              '<div class="sh-dos-box"><strong>Industry Standard (Baseline)</strong><p>'+(isCiv?it.parCiv:it.parC)+'</p></div>'+
-              '<div class="sh-dos-box is-atlas"><strong>'+(it.reserved?"Status Note · Deferred Slot":"+ Atlas Beyond Baseline")+'</strong><p>'+(isCiv?it.advCiv:it.advC)+'</p></div>'+
-            '</div>'+
-            demoHtml+
-          '</div>'+
-        '</div>'+
-      '</aside>';
-    return '<section class="sh-svc-stage is-forum'+(col.paneLeft?" is-pane-left":"")+(match?"":" is-dimmed")+(it.reserved?" is-reserved":"")+'" id="svcItem_'+it.id+'" data-svc-id="'+it.id+'" aria-labelledby="shSH_'+it.id+'">'+
-      '<div class="sh-stage-grid">'+(col.paneLeft?(paneSide+forumSide):(forumSide+paneSide))+'</div>'+
+        demoHtml+
+      '</div>'+
       '<div class="md-unravel" id="shInlineDossier_'+it.id+'" aria-live="polite"><div class="md-unravel-in"></div></div>'+
-    '</section>';
+      '<div class="ag-fp-foot">'+
+        '<div class="ag-fp-acts">'+
+          (it.reserved?'':'<button type="button" class="sh-marble-btn" '+it.attr+'>'+destLbl+'</button>')+
+          '<button type="button" class="sh-sl-step" data-go="retain" data-intake-ctx="'+esc(it.name)+'">Open a Case · Call / Zoom / Conference</button>'+
+        '</div>'+
+        '<button type="button" class="sh-marble-btn is-sm" '+col.footAttr+'>'+esc(col.footBtn)+'</button>'+
+      '</div>'+
+    '</div>';
   }
-  function syncRotundaChrome(){
-    var sEl=$("#sServices");if(!sEl)return;
-    var col=getCol(activeClass);
-    sEl.style.setProperty("--rot-p",clamp(rotScrollP,0,1).toFixed(4));
-    $$("#sServices .sh-bay-tab").forEach(function(b){
-      b.setAttribute("aria-current",b.getAttribute("data-sh-class")===activeClass?"true":"false");
-    });
-    $$("#sServices .ag3-col").forEach(function(c){
-      c.classList.toggle("is-active",c.getAttribute("data-cls-id")===activeClass);
-    });
-    $$("#sServices .sh-sub-icbtn").forEach(function(b){
-      b.setAttribute("aria-current",b.getAttribute("data-sh-jump-svc")===activeSvc?"true":"false");
-    });
-    $$("#sServices .sh-dr-btn").forEach(function(b){
-      b.setAttribute("aria-current",b.getAttribute("data-dr-key")===activeSvc?"true":"false");
-    });
-    var dl=$("#shDepthLbl");
-    if(dl){
-      if(activeSvc==="chooser")dl.textContent="AGORA";
-      else{
-        var pos=0;col.items.forEach(function(x,i){if(x.id===activeSvc)pos=i+1});
-        dl.textContent=pos+" / "+col.items.length;
-      }
-    }
-  }
-  function renderServicesHub(){
-    var host=$("#svcHubRoot");if(!host)return;
-    var isCiv=(root.getAttribute("data-audience")==="civilian");
-    var curCol=getCol(activeClass);
-    var tabsHtml=SH_COLS.map(function(col){
-      return '<button type="button" class="sh-bay-tab" data-sh-class="'+col.id+'" aria-current="'+(activeClass===col.id?"true":"false")+'">'+
-        ic(col.ic)+'<span class="sh-bt-num">'+col.roman+'</span><span>'+esc(col.shortLbl)+' ('+col.items.length+')</span>'+
-      '</button>';
-    }).join("");
-    var subStripHtml='<span class="sh-sub-lbl">'+esc(curCol.shortLbl)+':</span>'+curCol.items.map(function(it){
-      return '<button type="button" class="sh-sub-icbtn" data-sh-jump-svc="'+it.id+'" aria-current="'+(activeSvc===it.id?"true":"false")+'" title="Jump directly to '+esc(it.name)+'">'+
-        ic(it.ic)+'<span>'+esc(it.short)+'</span>'+
-      '</button>';
-    }).join("");
-    var railHtml='<button type="button" class="sh-dr-btn" data-dr-key="chooser" data-sh-top aria-current="'+(activeSvc==="chooser"?"true":"false")+'" title="Atlas Agora — All 3 Service Classes" aria-label="Scroll to Atlas Agora">'+ic("chooser")+'</button>'+
-      curCol.items.map(function(it,i){
-        return '<button type="button" class="sh-dr-btn" data-dr-key="'+it.id+'" data-sh-jump-svc="'+it.id+'" aria-current="'+(activeSvc===it.id?"true":"false")+'" title="'+(i+1)+'. '+esc(it.name)+'" aria-label="Jump to '+esc(it.name)+'">'+ic(it.ic)+'</button>';
-      }).join("");
 
-    /* 3-STATUE ATLAS AGORA FORUM (Left: TSCM / Talos · Center: Express Legal / Hermes · Right: DF / Argus) */
+  function renderDockBubbles(){
+    var bub=$("#dockSvcBubbles");if(!bub)return;
+    if(!focusedClass){
+      body.classList.remove("has-svc-thread");
+      bub.classList.remove("is-open");
+      bub.hidden=true;
+      bub.innerHTML="";
+      return;
+    }
+    var fCol=getCol(focusedClass);
+    var items=fCol.items;
+    var btns='<button type="button" class="dsb-btn is-hub'+(activeThreadIdx===-1?" is-active":" is-passed")+'" data-bubble-idx="-1" aria-label="'+esc(fCol.title)+' overview" title="'+esc(fCol.title)+' Landing" style="--bi:0" aria-current="'+(activeThreadIdx===-1?"step":"false")+'">'+
+      ic(fCol.ic)+'<span class="dsb-tip">'+esc(fCol.shortLbl)+' · Top</span>'+
+    '</button>';
+    items.forEach(function(it,idx){
+      var isAct=(activeThreadIdx===idx);
+      var isPass=(activeThreadIdx>idx);
+      var match=(curMatter==="all"||it.tags.indexOf(curMatter)>=0);
+      var numStr=(idx<9?"0":"")+(idx+1);
+      btns+='<button type="button" class="dsb-btn'+(isAct?" is-active":"")+(isPass?" is-passed":"")+(it.reserved?" is-reserved":"")+(match?"":" is-dimmed")+'" data-bubble-idx="'+idx+'" data-bubble-svc="'+it.id+'" aria-label="'+numStr+' · '+esc(it.name)+'" style="--bi:'+(idx+1)+'" aria-current="'+(isAct?"step":"false")+'">'+
+        ic(it.ic)+'<span class="dsb-tip">'+numStr+' · '+esc(it.short)+(it.reserved?(it.id==="process"?" (Reserved)":" (Placeholder)"):"")+'</span>'+
+      '</button>';
+    });
+    var denom=Math.max(1,items.length);
+    var prog=clamp((activeThreadIdx+1)/denom,0,1);
+    bub.setAttribute("data-cls",fCol.id);
+    bub.innerHTML='<div class="dsb-track" style="--dsb-prog:'+prog.toFixed(4)+'"><span class="dsb-line" aria-hidden="true"><i></i></span>'+btns+'</div>';
+    body.classList.add("has-svc-thread");
+    var isOnRot=body.classList.contains("on-rotunda");
+    bub.hidden=!isOnRot;
+    if(isOnRot)requestAnimationFrame(function(){bub.classList.add("is-open")});
+  }
+
+  function updateDockBubbleHighlights(){
+    var bub=$("#dockSvcBubbles");
+    if(!bub||!focusedClass)return;
+    var fCol=getCol(focusedClass);
+    var tr=$(".dsb-track",bub);
+    var prog=clamp((activeThreadIdx+1)/Math.max(1,fCol.items.length),0,1);
+    if(tr)tr.style.setProperty("--dsb-prog",prog.toFixed(4));
+    $$(".dsb-btn",bub).forEach(function(b){
+      var bi=+b.getAttribute("data-bubble-idx");
+      var isAct=(bi===activeThreadIdx);
+      var isPass=(bi<activeThreadIdx);
+      b.classList.toggle("is-active",isAct);
+      b.classList.toggle("is-passed",isPass);
+      b.setAttribute("aria-current",isAct?"step":"false");
+    });
+  }
+
+  window.__syncDockBubblesVis=function(isOnRot){
+    var bub=$("#dockSvcBubbles");if(!bub)return;
+    var show=!!(isOnRot&&focusedClass);
+    bub.hidden=!show;
+    bub.classList.toggle("is-open",show);
+  };
+
+  function cancelTopReturnDwell(){
+    if(topRetTimer){clearTimeout(topRetTimer);topRetTimer=0}
+    var tz=$("#agTopReturnZone");
+    if(tz)tz.classList.remove("is-dwelling");
+  }
+
+  function scrollToThreadIdx(idx,instant){
+    var sEl=$("#sServices");if(!sEl||!focusedClass)return;
+    cancelTopReturnDwell();
+    var target=sEl.querySelector('[data-thread-idx="'+idx+'"]');
+    var topY=target?Math.max(0,target.offsetTop):0;
+    if(idx===-1){topY=0;topRetCooldown=Date.now()+900}
+    var beh=(instant||reduced())?"auto":"smooth";
+    sEl.scrollTo({top:topY,behavior:beh});
+    activeThreadIdx=idx;
+    var fCol=getCol(focusedClass);
+    if(idx>=0&&fCol.items[idx]){
+      activeSvcByClass[fCol.id]=fCol.items[idx].id;
+      activeSvc=fCol.items[idx].id;
+    }else{
+      activeSvc="landing";
+    }
+    updateDockBubbleHighlights();
+    syncThreadScroll();
+  }
+
+  function syncThreadScroll(){
+    var sEl=$("#sServices");
+    if(!sEl||!focusedClass){
+      rotScrollP=0;
+      return;
+    }
+    var maxSc=Math.max(1,sEl.scrollHeight-sEl.clientHeight);
+    var p=clamp(sEl.scrollTop/maxSc,0,1);
+    rotScrollP=p;
+    var thr=$("#agThreadStage");
+    if(thr)thr.style.setProperty("--thr-p",p.toFixed(4));
+    var mg=$("#agMotionLayer");
+    if(mg)mg.style.setProperty("--thr-p",p.toFixed(4));
+
+    /* Compute each sequential scene's smooth centeredness (--sp: 0..1, --sy: -1..1) & active bubble index */
+    var vh=Math.max(300,sEl.clientHeight);
+    var viewMid=sEl.scrollTop+vh*0.5;
+    var secs=$$("[data-thread-idx]",sEl);
+    var bestIdx=-1,bestDist=1e9;
+    secs.forEach(function(sec){
+      var idx=+sec.getAttribute("data-thread-idx");
+      var mid=sec.offsetTop+sec.offsetHeight*0.5;
+      var norm=(mid-viewMid)/Math.max(260,vh*0.85);
+      var clampedN=clamp(norm,-1.25,1.25);
+      var vis=clamp(1-Math.abs(clampedN)*0.85,0,1);
+      sec.style.setProperty("--sy",clampedN.toFixed(3));
+      sec.style.setProperty("--sp",vis.toFixed(3));
+      var d=Math.abs(mid-viewMid);
+      if(d<bestDist){bestDist=d;bestIdx=idx}
+    });
+    if(sEl.scrollTop<vh*0.32)bestIdx=-1;
+    if(bestIdx!==activeThreadIdx){
+      activeThreadIdx=bestIdx;
+      var fCol=getCol(focusedClass);
+      if(bestIdx>=0&&fCol.items[bestIdx]){
+        activeSvcByClass[fCol.id]=fCol.items[bestIdx].id;
+        activeSvc=fCol.items[bestIdx].id;
+      }else{
+        activeSvc="landing";
+      }
+      updateDockBubbleHighlights();
+    }
+    secs.forEach(function(sec){
+      sec.classList.toggle("is-in-view",+sec.getAttribute("data-thread-idx")===activeThreadIdx);
+    });
+    var tz=$("#agTopReturnZone");
+    var showTopRet=(activeThreadIdx>=0&&sEl.scrollTop>vh*0.35);
+    if(tz){
+      tz.classList.toggle("is-visible",showTopRet);
+      tz.setAttribute("aria-hidden",showTopRet?"false":"true");
+      if(!showTopRet)cancelTopReturnDwell();
+    }
+    if(desk()&&Math.abs(A.c.v-10)<.5&&!agoraWalk.on)render();
+  }
+
+  function renderServicesHub(jumpToIdx){
+    var host=$("#svcHubRoot"),sEl=$("#sServices");if(!host)return;
+    var isCiv=(root.getAttribute("data-audience")==="civilian");
+    if(sEl){
+      sEl.classList.toggle("is-div-focused",!!focusedClass);
+      sEl.setAttribute("data-thread",focusedClass||"grid");
+    }
+    rotFocusDepth=focusedClass?1:0;
+    rotActiveBay=focusedClass||"df";
+    if(!focusedClass){rotScrollP=0;activeThreadIdx=-1;cancelTopReturnDwell()}
+
+    /* 3-Statue Organic Service Rotunda (ZERO vertical divider lines, ZERO rectangular lighting boxes!) */
     var agoraCols=SH_COLS.map(function(col){
-      var isAct=(col.id===activeClass);
       var subBtns=col.items.map(function(it){
         var match=(curMatter==="all"||it.tags.indexOf(curMatter)>=0);
-        return '<button type="button" class="ag3-sic'+(match?"":" is-dimmed")+(it.reserved?" is-reserved":"")+'" data-sh-pick-cls="'+col.id+'" data-sh-pick-svc="'+it.id+'" title="Jump directly to '+esc(it.name)+'">'+
+        return '<button type="button" class="ag3-sic'+(match?"":" is-dimmed")+(it.reserved?" is-reserved":"")+'" data-sh-pick-cls="'+col.id+'" data-sh-pick-svc="'+it.id+'" title="'+esc(it.name)+'">'+
           ic(it.ic)+'<span>'+esc(it.short)+'</span>'+
         '</button>';
       }).join("");
-      return '<div class="ag3-col'+(isAct?" is-active":"")+'" data-cls-id="'+col.id+'">'+
-        '<button type="button" class="ag3-col-btn" data-sh-class-go="'+col.id+'">'+
+      return '<div class="ag3-col" data-cls-id="'+col.id+'" data-sh-open-div="'+col.id+'">'+
+        '<button type="button" class="ag3-col-btn" data-sh-open-div="'+col.id+'">'+
           '<div class="ag3-top">'+
             '<span class="ag3-ghost-emblem" aria-hidden="true">'+ic(col.ic)+'</span>'+
-            '<span class="ag3-kick">'+esc(col.kick)+'</span>'+
+            '<span class="ag3-kick">'+esc(col.title)+'</span>'+
             '<h3>'+esc(col.agoraHeadline)+'</h3>'+
-            '<span class="ag3-sublbl">'+esc(col.title)+' · '+col.items.length+' '+(col.items.length===1?"service":"services")+'</span>'+
           '</div>'+
         '</button>'+
-        '<div class="ag3-fig'+(col.statueCls?" "+col.statueCls:"")+'" data-sh-class-go="'+col.id+'" style="pointer-events:auto;cursor:pointer">'+
+        '<div class="ag3-fig'+(col.statueCls?" "+col.statueCls:"")+'" data-sh-open-div="'+col.id+'">'+
+          '<span class="ag3-halo" aria-hidden="true"></span>'+
           '<img src="'+col.statue+'" alt="'+esc(col.statueAlt)+'" loading="eager">'+
         '</div>'+
         '<div class="ag3-bot">'+
-          '<div class="ag3-sub" role="group" aria-label="'+esc(col.title)+' direct service icons">'+subBtns+'</div>'+
-          '<button type="button" class="ag3-seq-cue" data-sh-class-go="'+col.id+'">↓ Scroll '+esc(col.shortLbl)+' Sequentially</button>'+
+          '<div class="ag3-sub" role="group" aria-label="'+esc(col.title)+' services">'+subBtns+'</div>'+
         '</div>'+
       '</div>';
     }).join("");
 
-    var stagesHtml=curCol.items.map(function(it,idx){
-      return renderStageHtml(curCol,it,idx,curCol.items.length,isCiv);
-    }).join("");
-    var otherCols=SH_COLS.filter(function(c){return c.id!==curCol.id});
-    var handoffBtns=otherCols.map(function(oc){
-      return '<button type="button" class="sh-seq-btn" data-sh-class-go="'+oc.id+'">'+ic(oc.ic)+'<span>Switch to '+esc(oc.title)+' ('+oc.items.length+') →</span></button>';
-    }).join("");
+    /* Scrollable Motion-Connected Division Thread (Top Landing + N Sequential Service Scenes) */
+    var threadHtml="";
+    var fColRef=null;
+    if(focusedClass){
+      var fCol=getCol(focusedClass);
+      fColRef=fCol;
+      activeClass=fCol.id;
+      var statueRight=(fCol.id==="df"); /* Argus on right; Talos & Hermes on left */
+      var tot=fCol.items.length;
+      var totStr=(tot<10?"0":"")+tot;
 
+      /* Selectable service grid on the Division Landing (top of the thread) */
+      var landingCards=fCol.items.map(function(it,idx){
+        var match=(curMatter==="all"||it.tags.indexOf(curMatter)>=0);
+        var numStr=(idx<9?"0":"")+(idx+1);
+        return '<button type="button" class="ag-tl-card'+(match?"":" is-dimmed")+(it.reserved?" is-reserved":"")+'" data-thread-jump="'+idx+'">'+
+          '<span class="ag-tl-ic" aria-hidden="true">'+ic(it.ic)+'</span>'+
+          '<span class="ag-tl-txt"><small>'+numStr+(it.reserved?(it.id==="process"?" · Reserved":" · Placeholder"):"")+'</small><b>'+esc(it.name)+'</b></span>'+
+          '<span class="ag-tl-arr" aria-hidden="true">↓</span>'+
+        '</button>';
+      }).join("");
+
+      var landingStatue='<div class="ag-f-statue'+(fCol.statueCls?" "+fCol.statueCls:"")+'" aria-hidden="true">'+
+        '<span class="ag3-halo is-focus" aria-hidden="true"></span>'+
+        '<div class="ag-f-ghost">'+ic(fCol.ic)+'</div>'+
+        '<img src="'+fCol.statue+'" alt="">'+
+      '</div>';
+      var landingCopy='<div class="ag-tl-copy">'+
+        '<span class="ag-tl-kick">'+esc(fCol.partner)+'</span>'+
+        '<h2 id="shTitle">'+esc(fCol.title)+'</h2>'+
+        '<p class="ag-tl-desc">'+(isCiv?fCol.descCiv:fCol.descCounsel)+'</p>'+
+        '<div class="ag-tl-grid" role="group" aria-label="Jump to a service in '+esc(fCol.title)+'">'+landingCards+'</div>'+
+        '<button type="button" class="ag-tl-scroll-cue" data-thread-jump="0">'+
+          '<span>Scroll to walk all '+tot+' services</span><i aria-hidden="true">↓</i>'+
+        '</button>'+
+      '</div>';
+
+      var landingSec='<section class="ag-thr-hero'+(statueRight?' is-statue-right':'')+' is-in-view" data-thread-idx="-1" aria-label="'+esc(fCol.title)+' landing">'+
+        (statueRight?(landingCopy+landingStatue):(landingStatue+landingCopy))+
+      '</section>';
+
+      /* Sequential scrollable service items connected by animated light-filament bridges */
+      var seqSecs=fCol.items.map(function(it,idx){
+        var numStr=(idx<9?"0":"")+(idx+1);
+        var match=(curMatter==="all"||it.tags.indexOf(curMatter)>=0);
+        var mtags=it.tags.map(function(t){return '<span class="sh-sl-pill">'+(t==="criminal"?"Criminal Defense":"Civil &amp; Family")+'</span>'}).join("");
+        var subFeatHtml=it.subFeat
+          ?'<div class="sh-sub-feat">'+ic(it.subFeat.ic)+'<div><b>'+esc(it.subFeat.title)+'</b><small>'+esc(isCiv?it.subFeat.civ:it.subFeat.c)+'</small></div></div>'
+          :"";
+        var chipsHtml=it.chips
+          ?'<div class="sh-media-chips" aria-label="Supported platforms and drive formats">'+it.chips.map(function(ch){return '<span>'+esc(ch)+'</span>'}).join("")+'</div>'
+          :"";
+        var isPaneLeft=statueRight; /* DF: pane left, ghost icon right; TSCM/Express: ghost icon left, pane right */
+        var ghostCol='<div class="ag-sc-visual">'+
+          '<div class="sh-ghost-ic" aria-hidden="true">'+ic(it.ic)+'</div>'+
+          '<div class="ag-sc-head">'+
+            '<span class="ag-sc-num"><i>'+numStr+'</i> / '+totStr+' · '+esc(fCol.shortLbl)+(it.reserved?(it.id==="process"?' · Reserved':' · Placeholder'):'')+'</span>'+
+            '<h3>'+esc(it.name)+'</h3>'+
+            '<div class="sh-sl-meta"><span>'+esc(it.partner)+'</span>'+mtags+'</div>'+
+            '<p class="ag-sc-lead">'+(isCiv?it.leadCiv:it.leadC)+'</p>'+
+            subFeatHtml+chipsHtml+
+          '</div>'+
+        '</div>';
+        var panelCol=buildServicePanelTabsHtml(fCol,it,isCiv);
+        var nextBtn=(idx<tot-1)
+          ?'<button type="button" class="ag-sc-next" data-thread-jump="'+(idx+1)+'">Next · '+esc(fCol.items[idx+1].short)+' ↓</button>'
+          :'<button type="button" class="ag-sc-next is-top" data-thread-jump="-1">↑ Return to '+esc(fCol.shortLbl)+' Landing</button>';
+        var bridge='<div class="ag-scene-bridge" aria-hidden="true"><span class="asb-stem"></span><span class="asb-dot"></span><span class="asb-tag">'+numStr+'</span></div>';
+        return bridge+
+          '<article class="ag-thr-scene'+(isPaneLeft?' is-pane-left':'')+(match?'':' is-dimmed')+(it.reserved?' is-reserved':'')+'" data-thread-idx="'+idx+'" data-thread-svc="'+it.id+'" aria-label="'+esc(it.name)+'">'+
+            '<div class="ag-sc-grid">'+(isPaneLeft?(panelCol+ghostCol):(ghostCol+panelCol))+'</div>'+
+            '<div class="ag-sc-rail-next">'+nextBtn+'</div>'+
+          '</article>';
+      }).join("");
+
+      threadHtml=
+        '<div class="ag-mg-sticky" aria-hidden="true"><div class="ag-motion-layer" id="agMotionLayer" data-cls="'+fCol.id+'" style="--thr-p:0">'+buildMotionGraphicSvg(fCol.id)+'</div></div>'+
+        '<div class="ag-thr-track" id="agThreadStage" data-cls="'+fCol.id+'" style="--thr-p:0">'+landingSec+seqSecs+'</div>';
+    }
+
+    var retLbl=fColRef?("Back to "+fColRef.shortLbl+" Landing"):"Back to Division Landing";
+    var hudMarkup=
+      '<div class="ag-hud-sticky">'+
+        '<div class="rot-back-vig" aria-hidden="true"></div>'+
+        '<button type="button" class="rot-back-cue" id="rotBackCue" data-sh-back-rotunda aria-label="Back to all services">'+
+          '<i aria-hidden="true">←</i><span><small>All Divisions</small><b>Back to Services</b></span>'+
+        '</button>'+
+        '<button type="button" class="ag-top-return" id="agTopReturnZone" data-thread-jump="-1" aria-hidden="true" aria-label="'+esc(retLbl)+'">'+
+          '<span class="atr-inner"><i aria-hidden="true">↑</i><span>'+esc(retLbl)+'</span></span>'+
+          '<span class="atr-bar" aria-hidden="true"><i></i></span>'+
+        '</button>'+
+        '<div class="ag-filter-float">'+
+          '<div class="sh-filter" role="group" aria-label="Filter services by matter type">'+
+            '<button type="button" data-sh-matter="all" aria-pressed="'+(curMatter==="all")+'">All Matters</button>'+
+            '<button type="button" data-sh-matter="criminal" aria-pressed="'+(curMatter==="criminal")+'">Criminal Defense</button>'+
+            '<button type="button" data-sh-matter="civil" aria-pressed="'+(curMatter==="civil")+'">Civil &amp; Family</button>'+
+          '</div>'+
+        '</div>'+
+      '</div>';
+    if(focusedClass){threadHtml=hudMarkup+threadHtml}
     host.innerHTML=
-      '<div class="sh-rotunda-bg" aria-hidden="true"></div>'+
-      '<header class="sh-sticky-bar">'+
-        '<div class="sh-sticky-in">'+
-          '<div class="sh-sticky-row">'+
-            '<div class="sh-brand-grp">'+
-              '<h2 id="shTitle">Atlas Agora</h2>'+
-              '<span class="sh-sub-hint">'+(isCiv?"Plain-English view":"Attorney / legal view")+' · Select a class to scroll sequentially, or click any service icon directly.</span>'+
-            '</div>'+
-            '<div class="sh-sticky-right">'+
-              '<div class="sh-trio" role="navigation" aria-label="Our Services, Process and Difference">'+
-                '<button type="button" class="sh-trio-btn" aria-current="true" data-sh-top><svg viewBox="0 0 24 24"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg><b>Our Services</b></button>'+
-                '<button type="button" class="sh-marble-btn is-sm" data-go="why-methodology"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h6M8 17h4"/></svg>Our Process →</button>'+
-                '<button type="button" class="sh-marble-btn is-sm" data-go="why"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-2.9 8.4-7 10-4.1-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Our Difference →</button>'+
-              '</div>'+
-              '<div class="sh-filter" role="group" aria-label="Filter services by matter type">'+
-                '<button type="button" data-sh-matter="all" aria-pressed="'+(curMatter==="all")+'">All Matters</button>'+
-                '<button type="button" data-sh-matter="criminal" aria-pressed="'+(curMatter==="criminal")+'">Criminal Defense</button>'+
-                '<button type="button" data-sh-matter="civil" aria-pressed="'+(curMatter==="civil")+'">Civil &amp; Family</button>'+
-              '</div>'+
-            '</div>'+
-          '</div>'+
-          '<div class="sh-sticky-row is-sub">'+
-            '<div class="sh-bay-tabs" role="navigation" aria-label="Three service classes">'+tabsHtml+'</div>'+
-            '<div class="sh-sub-strip" role="navigation" aria-label="Direct service jump icons">'+subStripHtml+'</div>'+
-          '</div>'+
-        '</div>'+
-      '</header>'+
-      '<nav class="sh-depth-rail" aria-label="Service sequence navigation">'+
-        '<div class="sh-dr-track"><span class="sh-dr-line" aria-hidden="true"><span class="sh-dr-fill"></span></span>'+railHtml+'</div>'+
-        '<span class="sh-dr-lbl" id="shDepthLbl">AGORA</span>'+
-      '</nav>'+
-      '<div class="sh-track">'+
-        '<section class="sh-chooser is-agora" id="shChooser" aria-label="Atlas Agora — three service classes">'+
-          '<div class="ag3-head-whisper">'+
-            '<span class="ag3-title-tag">The Service Rotunda · Hover Any Figure to Illuminate</span>'+
-            '<div class="sh-key-hint" aria-hidden="true"><span><i class="k-t"></i>Switches view here</span><span><i class="k-m"></i>Opens full page</span></div>'+
-          '</div>'+
-          '<div class="ag3-stage" id="ag3Stage">'+agoraCols+'</div>'+
-        '</section>'+
-        '<div class="sh-seq-band" id="svcSec_'+curCol.id+'" data-active-class="'+curCol.id+'">'+
-          '<div class="sh-seq-hdr">'+
-            '<div><b>'+esc(curCol.title)+' · '+curCol.items.length+' Services in Sequence</b><br><span>Scroll down to walk through each service, or switch tabs inside any information pane without moving the camera.</span></div>'+
-            '<button type="button" class="sh-marble-btn is-sm" '+curCol.footAttr+'>'+esc(curCol.footBtn)+'</button>'+
-          '</div>'+
-          stagesHtml+
-          '<div class="sh-class-handoff">'+
-            '<button type="button" class="sh-sl-step" data-sh-top>↑ Back to Atlas Agora</button>'+
-            '<div class="sh-ch-btns">'+handoffBtns+'</div>'+
-          '</div>'+
-        '</div>'+
-        '<div class="home-express" id="rotundaExpressStrip" aria-label="Express Legal Services coordinated via independent strategic partners">'+
-          '<div class="he-k"><i aria-hidden="true"></i><span>Express Legal Services · Coordinated Via Independent Strategic Partners</span><i aria-hidden="true"></i></div>'+
-          '<div class="he-cols">'+
-            '<a class="he-item" href="#partners" data-go="partners" data-partner-focus="1"><span class="he-ic" aria-hidden="true">'+ic("docClock")+'</span><b>Records Retrieval</b><small>Guardian Legal Solutions</small></a>'+
-            '<a class="he-item" href="#partners" data-go="partners" data-partner-focus="2"><span class="he-ic" aria-hidden="true">'+ic("magnifier")+'</span><b>Field Investigation</b><small>Principled Investigations Group</small></a>'+
-            '<a class="he-item is-res" href="#partners" data-go="partners" data-partner-focus="3"><span class="he-ic" aria-hidden="true">'+ic("runningMan")+'</span><b>Process Service &amp; Evidence Retrieval</b><small>Hermes · Reserved Slot</small></a>'+
-          '</div>'+
-          '<p class="he-note">Independent partner entities (referral scopes pending formal approval). Atlas does not provide legal advice or representation.</p>'+
-        '</div>'+
-      '</div>';
-    syncRotundaChrome();
+      (focusedClass?'':'<h2 id="shTitle" class="sr-only">Explore Services — Three Divisions</h2>'+hudMarkup)+
+      '<div class="ag-grid-scene" id="ag3Stage" aria-label="Three divisions of Atlas Forensics">'+agoraCols+'</div>'+
+      '<div class="ag-thread-shell" id="agFocusStage">'+threadHtml+'</div>';
+
+    /* Bind mouse-over dwell return at top of TSCM / Express / DF threads */
+    var tz=$("#agTopReturnZone");
+    if(tz){
+      tz.addEventListener("pointerenter",function(){
+        if(!focusedClass||activeThreadIdx<0||Date.now()<topRetCooldown)return;
+        if(!tz.classList.contains("is-visible"))return;
+        cancelTopReturnDwell();
+        tz.classList.add("is-dwelling");
+        topRetTimer=setTimeout(function(){
+          topRetTimer=0;
+          if(focusedClass&&activeThreadIdx>=0)scrollToThreadIdx(-1,false);
+        },520);
+      });
+      tz.addEventListener("pointerleave",cancelTopReturnDwell);
+    }
+
+    renderDockBubbles();
+    if(focusedClass&&typeof jumpToIdx==="number"&&jumpToIdx>=0){
+      activeThreadIdx=jumpToIdx;
+      requestAnimationFrame(function(){scrollToThreadIdx(jumpToIdx,false)});
+    }else if(focusedClass){
+      activeThreadIdx=-1;
+      if(sEl)sEl.scrollTop=0;
+      requestAnimationFrame(syncThreadScroll);
+    }
+    if(desk()&&Math.abs(A.c.v-10)<1.0)render();
   }
-  /* Volumetric overhead lighting spotlight strictly on Atlas Agora 3-statue stage */
+
+  function swapFocusedService(svcId){
+    if(!focusedClass)return;
+    var fCol=getCol(focusedClass);
+    var idx=-1;
+    fCol.items.forEach(function(x,i){if(x.id===svcId)idx=i});
+    if(idx<0)return;
+    scrollToThreadIdx(idx,false);
+  }
+
+  /* Bind continuous scroll-linked motion graphics on #sServices */
+  var sSvcScrollEl=$("#sServices");
+  if(sSvcScrollEl){
+    sSvcScrollEl.addEventListener("scroll",function(){
+      if(!focusedClass)return;
+      if(thrScrollRaf)return;
+      thrScrollRaf=requestAnimationFrame(function(){thrScrollRaf=0;syncThreadScroll()});
+    },{passive:true});
+  }
+
+  /* Organic statue illumination strictly on the 3-statue Rotunda (NO box seams!) */
   doc.addEventListener("pointerover",function(e){
     var col=e.target.closest&&e.target.closest("#ag3Stage .ag3-col");
     var stg=$("#ag3Stage");
-    if(!stg)return;
-    if(col)stg.setAttribute("data-lit",col.getAttribute("data-cls-id"));
+    if(stg&&col)stg.setAttribute("data-lit",col.getAttribute("data-cls-id"));
   });
   doc.addEventListener("pointerout",function(e){
     var stg=$("#ag3Stage");if(!stg)return;
@@ -16758,41 +17800,65 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       stg.removeAttribute("data-lit");
     }
   });
-  function scrollRotundaToEl(el){
-    if(!el)return;
+
+  /* Subtle top-left corner vignette proximity fade for "← Back to Services" */
+  doc.addEventListener("pointermove",function(e){
     var sEl=$("#sServices");
-    if(sEl&&desk()){
-      var barH=($(".sh-sticky-bar",sEl)&&$(".sh-sticky-bar",sEl).offsetHeight)||84;
-      var targetTop=Math.max(0,el.offsetTop-barH-8);
-      if(reduced()){sEl.scrollTop=targetTop;readRotundaScroll()}
-      else{sEl.scrollTo({top:targetTop,behavior:"smooth"})}
-    }else{
-      el.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
-    }
-  }
-  function selectClassAndScroll(clsId,svcId,scrollToFirst){
-    var col=getCol(clsId);
-    var changed=(activeClass!==col.id);
-    activeClass=col.id;
-    rotActiveBay=col.id;
-    var targetSvc=svcId||(scrollToFirst?col.items[0].id:"");
-    if(targetSvc)activeSvc=targetSvc;
-    if(changed)renderServicesHub();
-    else syncRotundaChrome();
-    if(targetSvc){
-      var el=doc.getElementById("svcItem_"+targetSvc);
-      if(el){setTimeout(function(){scrollRotundaToEl(el)},changed?20:0)}
-    }
-  }
+    if(!desk()||!sEl||!focusedClass||Math.abs(A.c.v-10)>=.5){if(sEl)sEl.style.setProperty("--rot-bk","0");return}
+    var relY=Math.max(0,e.clientY-ENT);
+    var px=clamp((360-e.clientX)/280,0,1);
+    var py=clamp((190-relY)/150,0,1);
+    var p=px*py;
+    sEl.style.setProperty("--rot-bk",(p*p*(3-2*p)).toFixed(3));
+  },{passive:true});
+
   doc.addEventListener("click",function(e){
     var ab=e.target.closest("[data-aud-set]");
     if(ab){setAudience(ab.getAttribute("data-aud-set"),false);return}
     var fm=e.target.closest("[data-sh-matter]");
-    if(fm){curMatter=fm.getAttribute("data-sh-matter");renderServicesHub();return}
+    if(fm){
+      curMatter=fm.getAttribute("data-sh-matter");
+      var keepIdx=focusedClass?activeThreadIdx:undefined;
+      renderServicesHub(keepIdx);
+      return;
+    }
+    var back=e.target.closest("[data-sh-back-rotunda]");
+    if(back){e.preventDefault();focusedClass=null;activeThreadIdx=-1;activeSvc="chooser";var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;renderServicesHub();return}
+    var bBtn=e.target.closest("#dockSvcBubbles [data-bubble-idx]");
+    if(bBtn){
+      e.preventDefault();
+      var bi=+bBtn.getAttribute("data-bubble-idx");
+      scrollToThreadIdx(bi,false);
+      return;
+    }
+    var tj=e.target.closest("#sServices [data-thread-jump]");
+    if(tj){
+      e.preventDefault();
+      var ti=+tj.getAttribute("data-thread-jump");
+      scrollToThreadIdx(ti,false);
+      return;
+    }
+    var pick=e.target.closest("[data-sh-pick-svc]");
+    if(pick){
+      e.preventDefault();e.stopPropagation();
+      var cid=pick.getAttribute("data-sh-pick-cls"),sid=pick.getAttribute("data-sh-pick-svc");
+      var cObj=getCol(cid);
+      var sIdx=0;cObj.items.forEach(function(x,i){if(x.id===sid)sIdx=i});
+      focusedClass=cid;activeSvcByClass[cid]=sid;activeSvc=sid;
+      renderServicesHub(sIdx);return;
+    }
+    var openD=e.target.closest("[data-sh-open-div]");
+    if(openD){
+      e.preventDefault();
+      var dc=openD.getAttribute("data-sh-open-div");
+      focusedClass=dc;activeThreadIdx=-1;activeSvc="landing";
+      var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;
+      renderServicesHub(-1);return;
+    }
     var pt=e.target.closest("#sServices .sh-ptab[data-ptab]");
     if(pt){
       e.preventDefault();
-      var pane=pt.closest(".sh-info-pane");if(!pane)return;
+      var pane=pt.closest("[data-pane-svc]");if(!pane)return;
       var tabKey=pt.getAttribute("data-ptab");
       var svcKey=pane.getAttribute("data-pane-svc");
       if(svcKey)activeTabBySvc[svcKey]=tabKey;
@@ -16800,90 +17866,40 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       $$(".sh-panel",pane).forEach(function(p){p.hidden=(p.getAttribute("data-panel")!==tabKey)});
       return;
     }
-    var pick=e.target.closest("[data-sh-pick-svc]");
-    if(pick){
-      e.preventDefault();e.stopPropagation();
-      selectClassAndScroll(pick.getAttribute("data-sh-pick-cls"),pick.getAttribute("data-sh-pick-svc"),true);
-      return;
-    }
-    var cgo=e.target.closest("[data-sh-class-go]");
-    if(cgo){
-      e.preventDefault();
-      selectClassAndScroll(cgo.getAttribute("data-sh-class-go"),"",true);
-      return;
-    }
-    var ctab=e.target.closest("[data-sh-class]");
-    if(ctab){
-      e.preventDefault();
-      selectClassAndScroll(ctab.getAttribute("data-sh-class"),"",true);
-      return;
-    }
-    var jsvc=e.target.closest("[data-sh-jump-svc]");
-    if(jsvc){
-      e.preventDefault();
-      var sid=jsvc.getAttribute("data-sh-jump-svc");
-      activeSvc=sid;syncRotundaChrome();
-      scrollRotundaToEl(doc.getElementById("svcItem_"+sid));
-      return;
-    }
-    var stopTop=e.target.closest("[data-sh-top]");
-    if(stopTop){
-      e.preventDefault();
-      activeSvc="chooser";
-      var sEl=$("#sServices");
-      if(sEl&&desk()){
-        if(reduced()){sEl.scrollTop=0;readRotundaScroll()}
-        else sEl.scrollTo({top:0,behavior:"smooth"});
-      }else{
-        var ch=$("#shChooser");if(ch)ch.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
-      }
-      syncRotundaChrome();
-      return;
-    }
     var smp=e.target.closest("#sServices [data-read]");
     if(smp){e.preventDefault();e.stopPropagation();unravelSpecimenInline(smp.getAttribute("data-read"),smp);return}
   },true);
 
-  /* Scroll-driven deeper push into the Parthenon nave (#bgNave) across sequential services */
-  var sSvcEl=$("#sServices"),rotRaf=0;
-  function readRotundaScroll(){
-    rotRaf=0;
-    if(!sSvcEl)return;
-    var maxS=Math.max(1,sSvcEl.scrollHeight-sSvcEl.clientHeight);
-    rotScrollP=clamp(sSvcEl.scrollTop/maxS,0,1);
-    var viewMid=sSvcEl.scrollTop+sSvcEl.clientHeight*0.42;
-    var col=getCol(activeClass);
-    var best="chooser",bestDist=Infinity;
-    var chEl=doc.getElementById("shChooser");
-    if(chEl){bestDist=Math.abs((chEl.offsetTop+chEl.offsetHeight*0.5)-viewMid)}
-    col.items.forEach(function(it){
-      var b=doc.getElementById("svcItem_"+it.id);if(!b)return;
-      var dist=Math.abs((b.offsetTop+b.offsetHeight*0.5)-viewMid);
-      if(dist<bestDist){bestDist=dist;best=it.id}
-    });
-    activeSvc=best;
-    rotActiveBay=activeClass;
-    syncRotundaChrome();
-    if(desk()&&Math.abs(A.c.v-10)<1.0)render();
-  }
-  if(sSvcEl){
-    sSvcEl.addEventListener("scroll",function(){
-      if(!rotRaf)rotRaf=requestAnimationFrame(readRotundaScroll);
-    },{passive:true});
-  }
+  doc.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&focusedClass&&Math.round(A.c.v)===10&&!modalOpen()){
+      if(activeThreadIdx>=0){scrollToThreadIdx(-1,false)}
+      else{focusedClass=null;activeThreadIdx=-1;activeSvc="chooser";renderServicesHub()}
+    }
+  });
+
   window.__scrollSvcSec=function(clsId,svcId){
-    selectClassAndScroll(clsId||"df",svcId||"",true);
+    var col=getCol(clsId||"df");
+    focusedClass=col.id;
+    var sIdx=-1;
+    if(svcId){
+      activeSvcByClass[col.id]=svcId;
+      col.items.forEach(function(x,i){if(x.id===svcId)sIdx=i});
+    }
+    activeSvc=sIdx>=0?col.items[sIdx].id:"landing";
+    renderServicesHub(sIdx);
   };
   window.__rotundaState=function(){
-    var sEl=$("#sServices");
+    var bub=$("#dockSvcBubbles"),tz=$("#agTopReturnZone");
     return {
-      activeClass:activeClass,
+      focusedClass:focusedClass,
+      activeClass:focusedClass||"grid",
       activeSvc:activeSvc,
+      activeThreadIdx:activeThreadIdx,
+      scrollP:Number(rotScrollP.toFixed(3)),
+      bubblesVisible:!!(bub&&!bub.hidden&&bub.classList.contains("is-open")),
+      bubbleCount:bub?$$(".dsb-btn",bub).length:0,
+      topReturnVisible:!!(tz&&tz.classList.contains("is-visible")),
       audience:root.getAttribute("data-audience"),
-      progress:+rotScrollP.toFixed(4),
-      scrollTop:sEl?Math.round(sEl.scrollTop):0,
-      scrollHeight:sEl?sEl.scrollHeight:0,
-      clientHeight:sEl?sEl.clientHeight:0,
       naveTransform:bgNave?bgNave.style.transform:"",
       veilOpacity:veil?parseFloat(veil.style.opacity||"0"):0,
       onRotunda:body.classList.contains("on-rotunda"),
@@ -17046,8 +18062,8 @@ function unravelSpecimenInline(key,opener){
   var host=null;
   if(opener&&opener.closest){
     if(opener.closest("#sServices")){
-      var stgEl=opener.closest(".sh-svc-stage");
-      host=(stgEl&&$(".md-unravel",stgEl))||$("#sServices .md-unravel");
+      var paneEl=opener.closest(".ag-sc-panel,.ag-fp-detail");
+      host=(paneEl&&$(".md-unravel",paneEl))||$("#shInlineDossier_focus")||$("#sServices .md-unravel");
     }
     else if(opener.closest("#s6"))host=$("#aaInlineDossier");
     else if(opener.closest("#sWhyProof"))host=$("#wpInlineDossier");
@@ -17099,27 +18115,36 @@ function setPageLoader(on,msg){
   setTimeout(finish,7000);
 })();
 
-/* Smooth continuous expanded-circle radial vignette & frameless typography fade on Home (#s0) */
+/* Broad effortless section hover highlights & bottom-corner radial vignettes on Home (#s0) */
 (function initHomeEdgeVignette(){
-  var s0El=$("#s0"),elL=$("#homeEdgeL"),elR=$("#homeEdgeR");
-  function setEdgeProx(pl,pr){
+  var s0El=$("#s0"),elL=$("#homeEdgeL"),elR=$("#homeEdgeR"),elC=$("#homeExploreLink");
+  function setEdgeProx(pl,pr,zone){
     if(!s0El)return;
     s0El.style.setProperty("--prox-l",clamp(pl,0,1).toFixed(3));
     s0El.style.setProperty("--prox-r",clamp(pr,0,1).toFixed(3));
-    if(elL)elL.classList.toggle("is-near",pl>.72);
-    if(elR)elR.classList.toggle("is-near",pr>.72);
+    s0El.setAttribute("data-home-zone",zone||"none");
+    if(elL)elL.classList.toggle("is-near",pl>.48||zone==="left");
+    if(elR)elR.classList.toggle("is-near",pr>.48||zone==="right");
+    if(elC)elC.classList.toggle("is-zone-lit",zone==="center");
   }
   doc.addEventListener("pointermove",function(e){
-    if(!desk()||A.c.v>=.35||A.asc.v>=.25){setEdgeProx(0,0);return}
+    if(!desk()||A.c.v>=.35||A.asc.v>=.25||e.clientY<ENT){setEdgeProx(0,0,"none");return}
     var nx=e.clientX/Math.max(1,window.innerWidth);
-    /* Dissipates gently inside the central expanded circle and intensifies smoothly toward left/right edges */
-    var pl=clamp((0.36-nx)/0.28,0,1);
-    var pr=clamp((nx-0.64)/0.28,0,1);
-    setEdgeProx(pl*pl*(3-2*pl),pr*pr*(3-2*pr));
+    var ny=e.clientY/Math.max(1,window.innerHeight);
+    var zone="none";
+    if(nx<0.33)zone="left";
+    else if(nx>0.67)zone="right";
+    else if(ny>0.58&&ny<0.90)zone="center";
+    /* Smooth radial corner intensity — stays focused strictly on bottom-left / bottom-right corners (no top darkening) */
+    var botW=clamp((ny-0.28)/0.56,0.35,1);
+    var pl=zone==="left"?clamp((0.36-nx)/0.24,0.42,1)*botW:clamp((0.36-nx)/0.28,0,1)*botW;
+    var pr=zone==="right"?clamp((nx-0.64)/0.24,0.42,1)*botW:clamp((nx-0.64)/0.28,0,1)*botW;
+    setEdgeProx(pl*pl*(3-2*pl),pr*pr*(3-2*pr),zone);
   },{passive:true});
-  doc.addEventListener("pointerleave",function(){setEdgeProx(0,0)},{passive:true});
-  if(elL){elL.addEventListener("focus",function(){setEdgeProx(1,0)});elL.addEventListener("blur",function(){setEdgeProx(0,0)})}
-  if(elR){elR.addEventListener("focus",function(){setEdgeProx(0,1)});elR.addEventListener("blur",function(){setEdgeProx(0,0)})}
+  doc.addEventListener("pointerleave",function(){setEdgeProx(0,0,"none")},{passive:true});
+  if(elL){elL.addEventListener("focus",function(){setEdgeProx(1,0,"left")});elL.addEventListener("blur",function(){setEdgeProx(0,0,"none")})}
+  if(elR){elR.addEventListener("focus",function(){setEdgeProx(0,1,"right")});elR.addEventListener("blur",function(){setEdgeProx(0,0,"none")})}
+  if(elC){elC.addEventListener("focus",function(){setEdgeProx(0,0,"center")});elC.addEventListener("blur",function(){setEdgeProx(0,0,"none")})}
   window.__setHomeEdgeProx=setEdgeProx;
 })();
 
