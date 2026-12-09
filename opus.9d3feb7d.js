@@ -1095,7 +1095,7 @@ function renderDocPreview(){
       warnHtml+
       '<div class="dp-court">'+hl(f.court,"COURT / JURISDICTION")+'</div>'+briefBanner+
       '<div class="dp-cap">'+
-        '<div><strong>IN RE / MATTER CAPTION</strong><br>Counsel: '+((f.attorney||(briefState&&briefState.attorney))?'<span class="dp-hl">'+esc(f.attorney||briefState.attorney)+'</span>':'<span class="dp-hl is-empty">[Confirm filing attorney]</span>')+'<br>Outcome: '+esc(b.t)+'</div>'+
+        '<div><strong>IN RE / MATTER CAPTION</strong>'+((!BUNDLE_OCR_FIELDS||((BUNDLE_OCR_FIELDS[curBundleIdx]||[]).indexOf("attorney")>=0))?('<br>Counsel: '+(f.attorney?'<span class="dp-hl">'+esc(f.attorney)+'</span>':'<span class="dp-hl is-empty">[Confirm filing attorney]</span>')):'')+'<br>Outcome: '+esc(b.t)+'</div>'+
         '<div class="dp-case"><strong>Docket / Case No.</strong><br>'+hl(f.caseNo,"CASE NO.")+'<br><strong>Filing Date:</strong> '+hl(f.docDate,"YYYY-MM-DD AD")+'<br><strong>Trial Setting:</strong> '+hl(f.trialDate,"MISSING — NOT INVENTED")+'</div>'+
       '</div>'+
       '<h4>DRAFT (NOT FILED) · '+esc(docName)+'</h4>'+
@@ -1189,7 +1189,7 @@ var BUNDLE_OCR_FIELDS={
   0:["attorney","court","caseNo","docDate","trialDate"],
   1:["attorney","court","caseNo","docDate","trialDate"],
   2:["attorney","caseNo","docDate"],
-  3:["attorney","court","caseNo","docDate"],
+  3:["court","caseNo","docDate"],
   4:["attorney","court","caseNo","trialDate"],
   5:["attorney","court","caseNo","trialDate"],
   6:["attorney","court","caseNo","docDate","trialDate"]
@@ -1314,8 +1314,8 @@ function renderOcrResult(label,modeNote,fields,rawText,imgUrl,meta){
   if(ocrState&&ocrState.imgUrl&&ocrState.imgUrl!==imgUrl){try{URL.revokeObjectURL(ocrState.imgUrl)}catch(e){}}
   meta=meta||{};
   var prov=Object.assign({},meta.provenance||{});
-  var attVal=fields.attorney||(briefState&&briefState.attorney)||"";
-  if(attVal&&!prov.attorney)prov.attorney=(briefState&&briefState.attorney===attVal)?"Reused from Step 3":"Matched in local document";
+  var attVal=fields.attorney||"";
+  if(attVal&&!prov.attorney)prov.attorney="Matched in local document";
   var badgeCls=meta.badgeCls||"is-manual";
   var sourceBadge=meta.sourceBadge||"Local OCR";
   var conf=meta.conflict?{field:meta.conflict.field,prompt:meta.conflict.prompt,options:meta.conflict.options,resolved:!!meta.conflict.resolved,chosen:meta.conflict.chosen||""}:null;
@@ -2654,21 +2654,13 @@ function renderJsStep3(){
   jsFollowupEl.innerHTML=
     '<button type="button" class="jsf-back" data-js-back-funding="1">← Change Funding Type</button>'+
     '<div class="jsf-k">Step 3 of 3 · <span class="jsf-matter-lbl">'+esc(mLbl)+'</span> · '+esc(tLbl)+'</div>'+
-    '<h3 class="jsf-title">Attorney &amp; matter needs</h3>'+
-    '<label class="jsf-field" for="jsfAttName">'+
-      '<span>Attorney</span>'+
-      '<input type="text" id="jsfAttName" value="'+esc(briefState.attorney||"")+'" placeholder="Filing attorney name (optional — prefills draft locally)" autocomplete="off">'+
-    '</label>'+
-    '<div class="jsf-needs-lbl">Select all needs that pertain</div>'+
+    '<h3 class="jsf-title">What do you need prepared?</h3>'+
+    '<div class="jsf-needs-lbl">Select all that pertain — all draft fields are entered on the next page</div>'+
     '<div class="jsf-needs" role="group" aria-label="Pertinent case resource needs">'+rowsHtml+'</div>'+
     '<div class="jsf-next-wrap" id="jsfNextWrap"'+(sel.length?"":" hidden")+'>'+
       '<button type="button" class="ed-pri-btn jsf-continue" data-js-prepare="1">Prepare '+sel.length+(sel.length===1?' Suggested Packet →':' Suggested Packets →')+'</button>'+
     '</div>'+
     '<span class="js-ram jsf-ram">Held strictly in browser memory · zero upload or storage</span>';
-  var inp=$("#jsfAttName",jsFollowupEl);
-  if(inp){
-    inp.addEventListener("input",function(){briefState.attorney=inp.value.trim()});
-  }
 }
 function resetJsToStep1(){
   if(!justiceStageEl)return;
@@ -2803,8 +2795,6 @@ if(justiceStageEl){
     var prep=e.target.closest&&e.target.closest("[data-js-prepare]");
     if(prep&&briefState.selectedNeeds.length){
       clearTimeout(jsTimer);
-      var inpEl=$("#jsfAttName",jsFollowupEl);
-      if(inpEl)briefState.attorney=inpEl.value.trim();
       briefState.selectedNeeds.sort(function(a,b){return a-b});
       var firstB=briefState.selectedNeeds[0];
       briefState.goalIdx=firstB;briefState.step=3;briefState.balanced=true;
@@ -2815,7 +2805,7 @@ if(justiceStageEl){
       if(jsBeamBar)jsBeamBar.style.setProperty("--jtilt","0deg");
       s8El.classList.add("has-preview");
       s8El.classList.add("triage-min");
-      if(typeof ensureOcrState==="function"){ensureOcrState();if(briefState.attorney){ocrState.fields.attorney=briefState.attorney;ocrState.provenance.attorney="Reused from Step 3"}}
+      if(typeof ensureOcrState==="function")ensureOcrState();
       showBundle(firstB);
       if(typeof renderDocPreview==="function")renderDocPreview();
       if(reduced())setCounselStage("work");
@@ -7166,7 +7156,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
             items:[
               {id:"back-case",lbl:"Change Case Type",ic:"express",active:false,attrs:'data-dpn-reset-matter="1"'},
               {id:"back-fund",lbl:"Change Funding Type",ic:"pillars",active:false,attrs:'data-dpn-back-funding="1"'},
-              {id:"needs",lbl:"Attorney & Needs",ic:"doc",tone:briefState.track==="retained"?"tscm":"df",active:true,attrs:'aria-disabled="true"'}
+              {id:"needs",lbl:"Matter Needs",ic:"doc",tone:briefState.track==="retained"?"tscm":"df",active:true,attrs:'aria-disabled="true"'}
             ]
           };
         }
