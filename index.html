@@ -11744,16 +11744,8 @@ html[data-stone="pentelic"] .ag-tl-panel.is-marble-dossier{
   background-image:var(--grain),linear-gradient(178deg,rgba(247,244,238,.82),rgba(229,223,212,.76)),var(--carrara-v)!important;
 }
 
-/* 6) 3-Era Toggle (B.C.E. | A.D. | FUTURE) inside #ent & #mobileNavDrawer */
-#ent .era-sw.is-3era{
-  width:62px!important;height:54px!important;display:inline-flex;flex-direction:column;
-  border-radius:2px;overflow:hidden;
-}
-#ent .era-sw.is-3era button{
-  flex:1;padding:0 4px!important;font:700 7.8px/1 var(--sans)!important;letter-spacing:.09em!important;
-  white-space:nowrap;transform:none!important;
-}
-#ent .era-sw.is-3era button[data-stone-set="future"][aria-pressed="true"]{
+/* 6) 2-Era Toggle (B.C.E. [default Carrara] | A.D. [high-tech obsidian & dark teal]) inside #ent */
+#ent .era-sw button[data-stone-set="future"][aria-pressed="true"]{
   background:linear-gradient(180deg,#0A1C1C,#061213)!important;color:#3DF0E2!important;
   text-shadow:0 0 8px rgba(28,224,210,.65)!important;
 }
@@ -12530,9 +12522,8 @@ html[data-stone="future"] #dock #dockJumpBtn:hover #dockLocName{color:#3DF2E4!im
       <button type="button" data-aud-set="civilian" aria-pressed="false" title="Civilian / Plain-English mode">Civilian</button>
     </span>
     <span class="mnd-era" role="group" aria-label="Era colorway">
-      <button type="button" data-stone-set="carrara" aria-pressed="true">A.D.</button>
-      <button type="button" data-stone-set="pentelic" aria-pressed="false">B.C.E.</button>
-      <button type="button" data-stone-set="future" aria-pressed="false">Future</button>
+      <button type="button" data-stone-set="carrara" aria-pressed="true">B.C.E.</button>
+      <button type="button" data-stone-set="future" aria-pressed="false">A.D.</button>
     </span>
     <button type="button" class="mnd-cta" data-go="retain" aria-controls="intake">Open a Case</button>
   </div>
@@ -12607,10 +12598,9 @@ html[data-stone="future"] #dock #dockJumpBtn:hover #dockLocName{color:#3DF2E4!im
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
           </button>
         </span>
-        <span class="era-sw is-3era" role="group" aria-label="Era colorway: A.D., B.C.E., or Future (hotkey C)">
-          <button type="button" data-stone-set="pentelic" aria-pressed="false" title="B.C.E. — Soft muted Pentelic classical marble (hotkey C)">B.C.E.</button>
-          <button type="button" data-stone-set="carrara" aria-pressed="true" title="A.D. (2027) — Crisp cool Carrara silver-white marble (hotkey C)">A.D.</button>
-          <button type="button" data-stone-set="future" aria-pressed="false" title="FUTURE — Inverted high-tech obsidian black marble &amp; dark-teal Parthenon (hotkey C)">FUTURE</button>
+        <span class="era-sw" role="group" aria-label="Era colorway: B.C.E. or A.D. (hotkey C)">
+          <button type="button" data-stone-set="carrara" aria-pressed="true" title="B.C.E. (Default) — Classical cool Carrara silver-white marble (hotkey C)">B.C.E.</button>
+          <button type="button" data-stone-set="future" aria-pressed="false" title="A.D. — High-tech obsidian black marble &amp; dark-teal Parthenon (hotkey C)">A.D.</button>
         </span>
         <span class="keywell sm"><button class="key" type="button" data-go="retain" aria-controls="intake" aria-expanded="false"><i aria-hidden="true"></i>Open a Case</button></span>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileNavDrawer" id="menuBtn"><i aria-hidden="true"></i>Menu</button>
@@ -16755,9 +16745,10 @@ $$(".hd-side").forEach(function(el){
   el.addEventListener("blur",function(){prox.tpl=prox.tpr=0;kickProx()});
 });
 
-/* Colorway switcher: B.C.E. (Pentelic) <-> A.D. (default, Carrara) <-> FUTURE (High-Tech Ashy-Obsidian & Dark Teal) */
+/* Colorway switcher: B.C.E. (default, Cool Carrara Marble = "carrara") <-> A.D. (High-Tech Obsidian & Dark Teal = "future") */
 function setStone(mode,fromParent){
-  if(mode!=="pentelic"&&mode!=="carrara"&&mode!=="future")return;
+  if(mode==="pentelic")mode="carrara";
+  if(mode!=="carrara"&&mode!=="future")return;
   root.setAttribute("data-stone",mode);
   $$("[data-stone-set]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-stone-set")===mode?"true":"false")});
   drawSpectrum(performance.now());
@@ -17002,10 +16993,9 @@ doc.addEventListener("keydown",function(e){
   if(e.key==="c"||e.key==="C"){
     e.preventDefault();
     var curSt=root.getAttribute("data-stone")||"carrara";
-    var next=curSt==="carrara"?"pentelic":curSt==="pentelic"?"future":"carrara";
+    var next=curSt==="future"?"carrara":"future";
     setStone(next);
-    var lblMap={pentelic:"Era: B.C.E. · Soft Pentelic Marble",carrara:"Era: A.D. · Cool Carrara Marble",future:"Era: FUTURE · High-Tech Obsidian & Dark Teal Parthenon"};
-    toast(lblMap[next]);
+    toast(next==="future"?"Era: A.D. · High-Tech Obsidian & Dark Teal Parthenon":"Era: B.C.E. · Cool Carrara Marble");
   }else if(e.key==="["){e.preventDefault();cyclePageVariant(-1)}
   else if(e.key==="]"){e.preventDefault();cyclePageVariant(1)}
 });
