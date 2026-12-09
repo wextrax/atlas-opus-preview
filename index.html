@@ -10833,6 +10833,142 @@ body.in-team #recess::after{
   .ab-row-key{border-right:0;border-bottom:1px solid rgba(214,190,142,.24)}
 }
 
+/* =====================================================================
+   17 · OPUS v37 — DIGITIZED HOLOGRAPHIC / MATRIX-STYLE WIREFRAME
+        PRELOADING & BEAM-IN ARCHITECTURE (BACKGROUND NAVE + FIGURES)
+   ===================================================================== */
+#wfBgOverlay{
+  position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;
+  opacity:0;visibility:hidden;
+  background:radial-gradient(ellipse 68% 64% at 50% 46%,rgba(8,22,40,.92) 0%,rgba(2,5,10,.99) 82%);
+  transition:opacity .52s ease,visibility 0s linear .52s;
+}
+html.is-bg-loading #wfBgOverlay,
+html.is-wf-preview #wfBgOverlay{
+  opacity:1;visibility:visible;transition:opacity .16s ease,visibility 0s linear 0s;
+}
+/* Brief holographic architectural pulse behind the high-res nave when beaming into a division landing */
+body.is-wf-beam #wfBgOverlay{
+  visibility:visible;background:transparent;
+  animation:wfBgFlash .82s ease-out forwards;
+}
+@keyframes wfBgFlash{0%{opacity:.58}45%{opacity:.34}100%{opacity:0}}
+.wf-nave-svg{
+  position:absolute;inset:0;width:100%;height:100%;display:block;fill:none;
+}
+.wf-grid-floor line,.wf-grid-ceil line{
+  stroke:rgba(92,184,255,.32);stroke-width:1;stroke-dasharray:6 5;
+}
+.wf-cols rect{stroke:rgba(128,206,255,.46);stroke-width:1.2}
+.wf-cols line{stroke:rgba(128,206,255,.22);stroke-width:.85;stroke-dasharray:8 6}
+.wf-cols .wf-node{stroke:#8AD2FF;stroke-width:1.5;fill:rgba(72,174,255,.18)}
+.wf-rain text{
+  fill:rgba(124,208,255,.36);
+  animation:wfRainFall 5.2s linear infinite;
+}
+.wf-rain text:nth-child(2n){animation-duration:6.6s;fill:rgba(218,196,148,.28)}
+.wf-rain text:nth-child(3n){animation-duration:4.4s;animation-delay:-1.8s}
+.wf-bg-beam{
+  position:absolute;left:0;right:0;top:-4%;height:3px;
+  background:linear-gradient(90deg,transparent 0%,rgba(96,192,255,.25) 18%,#A6DEFF 50%,rgba(96,192,255,.25) 82%,transparent 100%);
+  box-shadow:0 0 28px 6px rgba(72,174,255,.46);
+  animation:wfScanDown 2.2s linear infinite;
+}
+/* Division-aware color tint when beaming into TSCM / Express / DF */
+#sServices[data-thread="tscm"] ~ #wfBgOverlay .wf-cols rect,
+body.on-rotunda:has(#sServices[data-thread="tscm"]) #wfBgOverlay .wf-cols rect{stroke:rgba(238,192,108,.46)}
+body.on-rotunda:has(#sServices[data-thread="tscm"]) #wfBgOverlay .wf-grid-floor line{stroke:rgba(232,178,86,.30)}
+body.on-rotunda:has(#sServices[data-thread="express"]) #wfBgOverlay .wf-cols rect{stroke:rgba(236,244,255,.48)}
+body.on-rotunda:has(#sServices[data-thread="express"]) #wfBgOverlay .wf-grid-floor line{stroke:rgba(220,234,252,.32)}
+html[data-stone="pentelic"] .wf-cols rect{stroke:rgba(228,202,150,.48)}
+html[data-stone="pentelic"] .wf-grid-floor line,
+html[data-stone="pentelic"] .wf-grid-ceil line{stroke:rgba(216,188,136,.30)}
+html[data-stone="pentelic"] .wf-bg-beam{
+  background:linear-gradient(90deg,transparent,#F4DFB4,transparent);
+  box-shadow:0 0 26px 5px rgba(214,186,128,.45);
+}
+
+/* Sculptural Holographic Figure Wireframe Overlay (inside .ag3-fig & .ag-f-statue) */
+.ag-wf-fig{
+  position:absolute;inset:6% 4% 0;z-index:4;pointer-events:none;
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;visibility:hidden;overflow:hidden;
+  --wf-col:#72C2FF;--wf-glow:rgba(72,174,255,.55);
+  transition:opacity .38s ease,visibility 0s linear .38s;
+}
+.ag-wf-fig[data-cls="tscm"]{--wf-col:#ECC274;--wf-glow:rgba(232,172,78,.56)}
+.ag-wf-fig[data-cls="express"]{--wf-col:#E2EEFF;--wf-glow:rgba(224,238,255,.58)}
+.ag-wf-fig[data-cls="df"]{--wf-col:#6EC0FF;--wf-glow:rgba(72,174,255,.58)}
+.ag-wf-fig svg{
+  width:auto;height:min(92%,640px);max-width:96%;display:block;fill:none;
+  stroke:var(--wf-col);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 8px var(--wf-glow));
+}
+.ag-wf-fig .wfm-rib{stroke-dasharray:5 4;opacity:.72;stroke-width:1.05}
+.ag-wf-fig .wfm-axis{stroke-dasharray:3 6;opacity:.46;stroke-width:.9}
+.ag-wf-fig .wfm-sig{stroke:#FFFFFF;stroke-width:1.6;opacity:.92}
+.ag-wf-fig .wfm-stream text{
+  stroke:none;fill:var(--wf-col);opacity:.48;
+  animation:wfRainFall 3.6s linear infinite;
+}
+.ag-wf-fig .wfm-stream text:nth-child(2){animation-duration:4.5s;animation-delay:-1.2s}
+.ag-wf-fig .wfm-stream text:nth-child(3){animation-duration:3.1s;animation-delay:-2.1s}
+.ag-wf-scan{
+  position:absolute;left:12%;right:12%;top:-2%;height:2.5px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--wf-col),#FFFFFF,var(--wf-col),transparent);
+  box-shadow:0 0 22px 4px var(--wf-glow);
+}
+.ag-wf-tag{
+  position:absolute;bottom:22%;left:50%;transform:translateX(-50%);
+  font:600 9px/1 ui-monospace,Consolas,monospace;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--wf-col);white-space:nowrap;opacity:.82;
+  text-shadow:0 0 12px var(--wf-glow),0 2px 6px rgba(0,0,0,.95);
+}
+/* Active while image is preloading over network OR in wireframe preview mode */
+.is-img-loading > .ag-wf-fig{
+  opacity:1;visibility:visible;transition:opacity .12s ease,visibility 0s linear 0s;
+}
+.is-img-loading > .ag-wf-fig .ag-wf-scan{animation:wfScanDown 1.7s linear infinite}
+.is-img-loading > img{opacity:0!important}
+/* Holographic Matrix-style Beam-In Materialization when entering a Division Landing! */
+.is-beaming > .ag-wf-fig{
+  visibility:visible;
+  animation:wfFigFade .92s cubic-bezier(.22,.9,.26,1) forwards;
+}
+.is-beaming > .ag-wf-fig .ag-wf-scan{
+  animation:wfBeamSweep .84s cubic-bezier(.22,.85,.32,1) forwards;
+}
+.is-beaming > img{
+  animation:wfMatReveal .84s cubic-bezier(.22,.85,.32,1) forwards;
+}
+@keyframes wfRainFall{
+  0%{transform:translateY(-28px);opacity:.15}
+  20%{opacity:.55}
+  80%{opacity:.50}
+  100%{transform:translateY(110px);opacity:.08}
+}
+@keyframes wfScanDown{
+  0%{top:-4%;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:102%;opacity:0}
+}
+@keyframes wfBeamSweep{
+  0%{top:2%;opacity:1}85%{opacity:1}100%{top:96%;opacity:0}
+}
+@keyframes wfFigFade{
+  0%{opacity:.95}55%{opacity:.55}100%{opacity:0;visibility:hidden}
+}
+@keyframes wfMatReveal{
+  0%{clip-path:inset(0 0 98% 0);filter:brightness(1.45) contrast(1.18) saturate(.25)}
+  82%{clip-path:inset(0 0 4% 0);filter:brightness(1.12) contrast(1.08) saturate(.18)}
+  100%{clip-path:inset(0 0 0% 0)}
+}
+html.is-reduced-motion #wfBgOverlay,
+html.is-reduced-motion .ag-wf-fig,
+html.is-reduced-motion .is-beaming > img{animation:none!important;transition:none!important}
+html.is-reduced-motion .wf-rain text,
+html.is-reduced-motion .ag-wf-fig .wfm-stream text,
+html.is-reduced-motion .wf-bg-beam,
+html.is-reduced-motion .ag-wf-scan{animation:none!important}
+
 @media (max-width:960px){
   .ag-filter-float{position:relative;top:auto;right:auto;margin:12px 14px 0;display:flex;justify-content:flex-end}
   .rot-back-cue{position:relative;top:auto;left:auto;margin:8px 14px 0}
@@ -11373,6 +11509,52 @@ body.in-team #recess::after{
   <main id="world">
     <div id="walk" aria-hidden="true">
       <div class="bgl" id="bgNave"></div>
+      <!-- Matrix / holographic architectural wireframe preloader for the Parthenon nave backdrop -->
+      <div id="wfBgOverlay" aria-hidden="true">
+        <svg class="wf-nave-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <g class="wf-grid-floor">
+            <line x1="720" y1="410" x2="-120" y2="900"/><line x1="720" y1="410" x2="120" y2="900"/>
+            <line x1="720" y1="410" x2="340" y2="900"/><line x1="720" y1="410" x2="530" y2="900"/>
+            <line x1="720" y1="410" x2="720" y2="900"/><line x1="720" y1="410" x2="910" y2="900"/>
+            <line x1="720" y1="410" x2="1100" y2="900"/><line x1="720" y1="410" x2="1320" y2="900"/>
+            <line x1="720" y1="410" x2="1560" y2="900"/>
+            <line x1="510" y1="530" x2="930" y2="530"/><line x1="410" y1="585" x2="1030" y2="585"/>
+            <line x1="290" y1="650" x2="1150" y2="650"/><line x1="150" y1="728" x2="1290" y2="728"/>
+            <line x1="-20" y1="822" x2="1460" y2="822"/>
+          </g>
+          <g class="wf-grid-ceil">
+            <line x1="720" y1="410" x2="0" y2="110"/><line x1="720" y1="410" x2="360" y2="110"/>
+            <line x1="720" y1="410" x2="720" y2="110"/><line x1="720" y1="410" x2="1080" y2="110"/>
+            <line x1="720" y1="410" x2="1440" y2="110"/>
+            <line x1="240" y1="190" x2="1200" y2="190"/><line x1="420" y1="268" x2="1020" y2="268"/>
+            <line x1="535" y1="322" x2="905" y2="322"/>
+          </g>
+          <g class="wf-cols">
+            <!-- Left receding fluted Doric wireframe columns -->
+            <rect x="64" y="128" width="88" height="712"/><line x1="86" y1="128" x2="86" y2="840"/><line x1="108" y1="128" x2="108" y2="840"/><line x1="130" y1="128" x2="130" y2="840"/>
+            <rect x="236" y="182" width="64" height="546"/><line x1="257" y1="182" x2="257" y2="728"/><line x1="279" y1="182" x2="279" y2="728"/>
+            <rect x="372" y="236" width="46" height="414"/><line x1="395" y1="236" x2="395" y2="650"/>
+            <rect x="478" y="286" width="32" height="299"/><line x1="494" y1="286" x2="494" y2="585"/>
+            <!-- Right receding fluted Doric wireframe columns -->
+            <rect x="1288" y="128" width="88" height="712"/><line x1="1310" y1="128" x2="1310" y2="840"/><line x1="1332" y1="128" x2="1332" y2="840"/><line x1="1354" y1="128" x2="1354" y2="840"/>
+            <rect x="1140" y="182" width="64" height="546"/><line x1="1161" y1="182" x2="1161" y2="728"/><line x1="1183" y1="182" x2="1183" y2="728"/>
+            <rect x="1022" y="236" width="46" height="414"/><line x1="1045" y1="236" x2="1045" y2="650"/>
+            <rect x="930" y="286" width="32" height="299"/><line x1="946" y1="286" x2="946" y2="585"/>
+            <!-- Inner sanctuary portal frame -->
+            <rect x="572" y="330" width="296" height="200"/>
+            <circle cx="720" cy="410" r="14" class="wf-node"/>
+          </g>
+          <g class="wf-rain" font-family="ui-monospace,Consolas,monospace" font-size="11" letter-spacing="2">
+            <text x="116" y="140">01<tspan x="116" dy="22">A7</tspan><tspan x="116" dy="22">F4</tspan><tspan x="116" dy="22">9C</tspan><tspan x="116" dy="22">0E</tspan><tspan x="116" dy="22">3B</tspan><tspan x="116" dy="22">81</tspan><tspan x="116" dy="22">D2</tspan></text>
+            <text x="322" y="210">7E<tspan x="322" dy="20">19</tspan><tspan x="322" dy="20">C0</tspan><tspan x="322" dy="20">5A</tspan><tspan x="322" dy="20">44</tspan><tspan x="322" dy="20">B6</tspan><tspan x="322" dy="20">01</tspan></text>
+            <text x="615" y="160">FF<tspan x="615" dy="21">02</tspan><tspan x="615" dy="21">8D</tspan><tspan x="615" dy="21">6B</tspan><tspan x="615" dy="21">A1</tspan><tspan x="615" dy="21">3F</tspan></text>
+            <text x="818" y="240">4C<tspan x="818" dy="21">E9</tspan><tspan x="818" dy="21">10</tspan><tspan x="818" dy="21">7A</tspan><tspan x="818" dy="21">D8</tspan><tspan x="818" dy="21">25</tspan></text>
+            <text x="1108" y="175">B3<tspan x="1108" dy="20">0A</tspan><tspan x="1108" dy="20">61</tspan><tspan x="1108" dy="20">F0</tspan><tspan x="1108" dy="20">9E</tspan><tspan x="1108" dy="20">54</tspan><tspan x="1108" dy="20">C7</tspan></text>
+            <text x="1318" y="150">2D<tspan x="1318" dy="22">88</tspan><tspan x="1318" dy="22">0F</tspan><tspan x="1318" dy="22">E1</tspan><tspan x="1318" dy="22">73</tspan><tspan x="1318" dy="22">49</tspan><tspan x="1318" dy="22">AB</tspan></text>
+          </g>
+        </svg>
+        <span class="wf-bg-beam"></span>
+      </div>
       <div id="homeRays" data-ray="none">
         <div class="ray-side is-l"></div>
         <div class="ray-side is-r"></div>
@@ -17849,6 +18031,106 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
   var activeThreadIdx=-1; /* -1 = Division landing hero (top of thread); 0..N-1 = sequential service item */
   var topRetTimer=0,topRetCooldown=0,thrScrollRaf=0;
 
+  /* Sculptural digitized holographic wireframe SVGs for preloading & Matrix-style beam-in */
+  function buildStatueWireframeSvg(clsId){
+    var bodyMesh="";
+    if(clsId==="tscm"){
+      /* Talos turned right: headphones, torso lattice, dual-antenna RF unit & diagonal NLJD wand/paddle */
+      bodyMesh=
+        '<ellipse cx="148" cy="72" rx="34" ry="42"/>'+
+        '<path d="M112 64a38 38 0 0 1 72 0"/><rect x="104" y="54" width="14" height="32" rx="6"/>'+
+        '<path d="M126 112c-42 12-62 34-66 86l-10 156 18 118h148l16-148-10-128c-6-48-28-72-64-84"/>'+
+        '<ellipse cx="144" cy="182" rx="64" ry="18" class="wfm-rib"/>'+
+        '<ellipse cx="142" cy="242" rx="62" ry="16" class="wfm-rib"/>'+
+        '<ellipse cx="144" cy="304" rx="60" ry="16" class="wfm-rib"/>'+
+        '<ellipse cx="144" cy="368" rx="64" ry="17" class="wfm-rib"/>'+
+        '<line x1="144" y1="112" x2="144" y2="466" class="wfm-axis"/>'+
+        '<line x1="108" y1="126" x2="96" y2="466" class="wfm-axis"/>'+
+        '<line x1="180" y1="126" x2="192" y2="466" class="wfm-axis"/>'+
+        '<rect x="184" y="218" width="46" height="72" rx="4" transform="rotate(14 207 254)"/>'+
+        '<line x1="208" y1="222" x2="224" y2="168"/><line x1="224" y1="226" x2="244" y2="174"/>'+
+        '<path d="M192 248l8-6 6 10 8-14 6 8" class="wfm-sig"/>'+
+        '<path d="M40 318l216 112" stroke-width="2.2"/><ellipse cx="268" cy="436" rx="36" ry="11"/>';
+    }else if(clsId==="express"){
+      /* Lady Justice: blindfolded classical head, raised precision balance scales & portfolio */
+      bodyMesh=
+        '<ellipse cx="176" cy="76" rx="32" ry="40"/>'+
+        '<path d="M144 68h64M144 80h64" class="wfm-sig"/>'+
+        '<path d="M148 118c-34 10-58 26-72 64l-14 14v12l26-6 20-26-4 294h148l16-148-10-138c-6-40-30-56-62-66"/>'+
+        '<ellipse cx="174" cy="186" rx="66" ry="17" class="wfm-rib"/>'+
+        '<ellipse cx="174" cy="248" rx="62" ry="16" class="wfm-rib"/>'+
+        '<ellipse cx="174" cy="312" rx="66" ry="17" class="wfm-rib"/>'+
+        '<ellipse cx="174" cy="378" rx="70" ry="18" class="wfm-rib"/>'+
+        '<line x1="176" y1="116" x2="176" y2="466" class="wfm-axis"/>'+
+        '<line x1="138" y1="128" x2="132" y2="466" class="wfm-axis"/>'+
+        '<line x1="212" y1="128" x2="218" y2="466" class="wfm-axis"/>'+
+        /* Precision balance scales */
+        '<line x1="94" y1="86" x2="94" y2="176" stroke-width="2"/>'+
+        '<line x1="36" y1="176" x2="152" y2="176" stroke-width="2"/>'+
+        '<path d="M36 176l-20 116h40Z M152 176l-20 116h40Z" class="wfm-rib"/>'+
+        '<ellipse cx="36" cy="296" rx="26" ry="7"/><ellipse cx="152" cy="296" rx="26" ry="7"/>'+
+        /* Matte portfolio */
+        '<rect x="218" y="246" width="38" height="92" rx="2" transform="rotate(-12 237 292)"/>';
+    }else{
+      /* Argus turned left: raised hand with smartphone, draped lattice & laptop outline */
+      bodyMesh=
+        '<ellipse cx="172" cy="76" rx="34" ry="42"/>'+
+        '<path d="M142 118c-36 12-56 36-62 84l-18 112 20 156h154l16-146-8-126c-6-48-28-68-60-80"/>'+
+        '<ellipse cx="172" cy="186" rx="64" ry="18" class="wfm-rib"/>'+
+        '<ellipse cx="172" cy="248" rx="64" ry="16" class="wfm-rib"/>'+
+        '<ellipse cx="172" cy="312" rx="68" ry="17" class="wfm-rib"/>'+
+        '<ellipse cx="172" cy="378" rx="70" ry="18" class="wfm-rib"/>'+
+        '<line x1="172" y1="118" x2="172" y2="466" class="wfm-axis"/>'+
+        '<line x1="136" y1="130" x2="128" y2="466" class="wfm-axis"/>'+
+        '<line x1="208" y1="130" x2="216" y2="466" class="wfm-axis"/>'+
+        /* Smartphone */
+        '<rect x="46" y="184" width="28" height="54" rx="4" transform="rotate(-18 60 211)" class="wfm-sig"/>'+
+        /* Laptop */
+        '<rect x="132" y="302" width="124" height="86" rx="3" transform="rotate(6 194 345)"/>'+
+        '<path d="M180 360l14-28 14 28M185 352h18" class="wfm-sig"/>';
+    }
+    return '<div class="ag-wf-fig" data-cls="'+clsId+'" aria-hidden="true">'+
+      '<svg viewBox="0 0 320 480" preserveAspectRatio="xMidYMax meet">'+
+        '<g class="wfm-stream" font-family="ui-monospace,Consolas,monospace" font-size="9">'+
+          '<text x="24" y="60">01<tspan x="24" dy="18">F4</tspan><tspan x="24" dy="18">9A</tspan><tspan x="24" dy="18">2C</tspan><tspan x="24" dy="18">80</tspan><tspan x="24" dy="18">D1</tspan><tspan x="24" dy="18">4E</tspan></text>'+
+          '<text x="152" y="28">7B<tspan x="152" dy="18">00</tspan><tspan x="152" dy="18">E3</tspan><tspan x="152" dy="18">59</tspan><tspan x="152" dy="18">A4</tspan><tspan x="152" dy="18">1F</tspan></text>'+
+          '<text x="274" y="84">C6<tspan x="274" dy="18">31</tspan><tspan x="274" dy="18">8D</tspan><tspan x="274" dy="18">0A</tspan><tspan x="274" dy="18">F9</tspan><tspan x="274" dy="18">62</tspan></text>'+
+        '</g>'+
+        '<g class="wfm-geo">'+bodyMesh+'</g>'+
+      '</svg>'+
+      '<span class="ag-wf-scan"></span>'+
+      '<span class="ag-wf-tag">SYNC // '+clsId.toUpperCase()+' MESH</span>'+
+    '</div>';
+  }
+
+  function wireStatuePreloaders(scope,triggerBeam){
+    $$(".ag3-fig,.ag-f-statue",scope).forEach(function(box){
+      var img=$("img",box);if(!img)return;
+      var runBeam=function(){
+        box.classList.remove("is-img-loading");
+        if(triggerBeam&&!reduced()&&!root.classList.contains("is-wf-preview")){
+          box.classList.remove("is-beaming");
+          void box.offsetWidth;
+          box.classList.add("is-beaming");
+          setTimeout(function(){box.classList.remove("is-beaming")},960);
+        }
+      };
+      if(img.complete&&img.naturalWidth>0){runBeam()}
+      else{
+        box.classList.add("is-img-loading");
+        img.addEventListener("load",runBeam,{once:true});
+        img.addEventListener("error",function(){box.classList.remove("is-img-loading")},{once:true});
+      }
+    });
+    if(triggerBeam&&!reduced()&&!root.classList.contains("is-wf-preview")){
+      body.classList.remove("is-wf-beam");
+      void body.offsetWidth;
+      body.classList.add("is-wf-beam");
+      clearTimeout(window.__wfBeamT);
+      window.__wfBeamT=setTimeout(function(){body.classList.remove("is-wf-beam")},820);
+    }
+  }
+
   /* Division-tailored SVG motion-graphics layer that continuously responds to scroll (--thr-p) */
   function buildMotionGraphicSvg(clsId){
     if(clsId==="tscm"){
@@ -18100,6 +18382,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       return '<div class="ag3-col" data-cls-id="'+col.id+'" data-sh-open-div="'+col.id+'">'+
         '<div class="ag3-fig'+(col.statueCls?" "+col.statueCls:"")+'" data-sh-open-div="'+col.id+'">'+
           '<span class="ag3-halo" aria-hidden="true"></span>'+
+          buildStatueWireframeSvg(col.id)+
           '<img src="'+col.statue+'" alt="'+esc(col.statueAlt)+'" loading="eager">'+
         '</div>'+
         '<button type="button" class="ag3-col-btn" data-sh-open-div="'+col.id+'">'+
@@ -18135,9 +18418,10 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         '</button>';
       }).join("");
 
-      var landingStatue='<div class="ag-f-statue'+(fCol.statueCls?" "+fCol.statueCls:"")+'" aria-hidden="true">'+
+      var landingStatue='<div class="ag-f-statue'+(fCol.statueCls?" "+fCol.statueCls:"")+'" data-cls="'+fCol.id+'" aria-hidden="true">'+
         '<span class="ag3-halo is-focus" aria-hidden="true"></span>'+
         '<div class="ag-f-ghost">'+ic(fCol.ic)+'</div>'+
+        buildStatueWireframeSvg(fCol.id)+
         '<img src="'+fCol.statue+'" alt="">'+
       '</div>';
       var landingCopy='<div class="ag-tl-copy ag-tl-panel" role="region" aria-label="'+esc(fCol.title)+' overview and services">'+
@@ -18234,7 +18518,9 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       tz.addEventListener("pointerleave",cancelTopReturnDwell);
     }
 
+    activeThreadIdx=(focusedClass&&typeof jumpToIdx==="number"&&jumpToIdx>=0)?jumpToIdx:-1;
     renderDockBubbles();
+    wireStatuePreloaders(host,!!focusedClass&&!(typeof jumpToIdx==="number"&&jumpToIdx>=0));
     if(focusedClass&&typeof jumpToIdx==="number"&&jumpToIdx>=0){
       activeThreadIdx=jumpToIdx;
       requestAnimationFrame(function(){scrollToThreadIdx(jumpToIdx,false)});
@@ -18355,6 +18641,20 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     }
   });
 
+  window.__demoWireframe=function(mode){
+    var m=mode||"off";
+    root.classList.toggle("is-wf-preview",m==="preload");
+    root.classList.toggle("is-bg-loading",m==="preload");
+    $$("#sServices .ag3-fig, #sServices .ag-f-statue").forEach(function(b){
+      b.classList.toggle("is-img-loading",m==="preload");
+      b.classList.remove("is-beaming");
+    });
+    if(m==="beam"){
+      var host=$("#svcHubRoot");
+      if(host)wireStatuePreloaders(host,true);
+    }
+    return {mode:m,bgLoading:root.classList.contains("is-bg-loading"),wfPreview:root.classList.contains("is-wf-preview")};
+  };
   window.__exitRotundaStep=function(){
     if(!focusedClass)return false;
     if(activeThreadIdx>=0){scrollToThreadIdx(-1,false);return true}
