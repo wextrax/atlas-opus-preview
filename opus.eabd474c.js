@@ -548,75 +548,75 @@ function renderWhyAtlas(){
     {
       n:"Stage 01 · Intake",t:"Intake & Logistics",sub:"First contact through evidence arrival",
       std:isCiv
-        ?["Long intake forms asking the same details twice","Client ships devices independently at their own risk","Manual follow-up to confirm receipt"]
-        :["Static intake packets re-keyed by hand","Counsel manages shipping labels & property-room calls","Limited visibility while devices are in transit"],
+        ?["Written intake sheet confirming scope and permission","Standard shipping or in-person device drop-off","Written confirmation once your item arrives"]
+        :["Formal engagement, conflict check, and written scope authorization","Standard courier shipping or scheduled evidence drop-off","Written receipt logging item arrival and basic identifiers"],
       adv:isCiv
-        ?["<b>Expedited retrieval via Hermes courier service</b> (planned reserved sister offering; direct Atlas pickup &amp; clerk coordination handled today)","<b>Document-first start:</b> Share what you already have — never answer the same question twice","<b>Flexible consultation:</b> Schedule a <b>phone call, Zoom meeting, or in-person conference</b>"]
-        :["<b>Expedited Hermes courier retrieval</b> (reserved sister offering — direct Atlas pickup &amp; property-room scheduling coordinated today)","<b>Document-first prefill:</b> Drafts matter setup from existing orders or discovery without redundant entry","<b>End-to-end logistics:</b> Single point of coordination for large discovery intake &amp; clerk handoffs"],
+        ?["<b>Expedited retrieval via Hermes courier service</b> (planned reserved sister offering; direct Atlas pickup &amp; clerk coordination handled today)","<b>Document-first intake:</b> Share what you already have so we prefill details instead of asking twice","<b>Flexible consultation:</b> Schedule a <b>phone call, Zoom meeting, or in-person conference</b>"]
+        :["<b>Expedited Hermes courier retrieval</b> (reserved sister offering — direct Atlas pickup &amp; property-room scheduling coordinated today)","<b>Document-first prefill:</b> Pulls caption and matter details from existing orders or discovery locally to reduce re-entry","<b>Ready-to-file packet templates &amp; scheduling:</b> Motion/funding drafts paired with call, Zoom, or in-person logistics coordination"],
       note:"Hermes Process Service & Evidence Retrieval is a reserved sister entry point — not yet active independently.",
       act:"Logistics →",go:"conveniences"
     },
     {
       n:"Stage 02 · Evidence",t:"Preservation & Chain of Custody",sub:"Protecting evidentiary integrity",
       std:isCiv
-        ?["Single drop-off receipt slip","Limited record of who handled the device when","Basic storage without tamper tracking"]
-        :["Single paper intake receipt","Minimal enclosure or environmental condition notes","Static log only updated at final return"],
+        ?["Documented intake receipt and item labeling","Signed chain-of-custody tracking across transfers","Locked physical storage while work is underway"]
+        :["Standardized evidence receipt, labeling, and serial capture","Signed chain-of-custody record documenting transfers","Access-controlled physical evidence storage through return"],
       adv:isCiv
-        ?["<b>Original device untouched:</b> Hardware write-blocked, read-only copies preserve data safely","<b>Digital fingerprint checks (SHA-256):</b> Proves our working copy matches what arrived","<b>Signed handoff log:</b> Tamper-evident seals, RF shielding pouches &amp; logged vault access"]
-        :["<b>Write-blocked SHA-256 verification:</b> Cryptographic integrity logged at acquisition, load &amp; delivery","<b>Protective storage protocol:</b> Tamper-evident seals, Faraday shielding &amp; controlled vault draft","<b>Auditable chain of custody:</b> Every physical &amp; courier handoff timestamped and signed on demand"],
+        ?["<b>Hardware write-blocked copies + SHA-256 checks:</b> Proves our working copy matches your original bit for bit while leaving your device untouched","<b>Enhanced protective handling:</b> Tamper-evident seals, RF shielding pouches, and dry/wet storage options","<b>Timestamped handoff visibility:</b> Every sealed transfer photographed and available to review on request"]
+        :["<b>End-to-end SHA-256 verification:</b> Cryptographic hashes recorded at acquisition, working-copy load, and delivery","<b>Protective storage protocol:</b> Tamper-evident seals, Faraday/RF isolation, nitrile handling where appropriate &amp; controlled dry/wet storage draft","<b>Auditable on-demand custody trail:</b> Timestamped physical and courier logs ready for stipulation or foundation"],
       act:"Evidence Handling →",go:"why-evidence"
     },
     {
       n:"Stage 03 · Forensics",t:"Analysis & Methodology",sub:"Mobile, Mac & Windows drives, TSCM",
       std:isCiv
-        ?["Push-button software printout taken at face value","Quick keyword scan with missing context","Little explanation of deleted or missing records"]
-        :["Commercial extraction dump exported without deep review","Keyword hits without cross-source corroboration","Assumes automated tool labels are final conclusions"],
+        ?["Established forensic extraction software for active data","Targeted search across key dates, contacts, or terms","Automated identification of flagged deleted items"]
+        :["Validated commercial forensic acquisition &amp; parsing tools","Scoped artifact and keyword examination aligned to instructions","Standard deleted-record flagging and timestamp inventory"],
       adv:isCiv
-        ?["<b>Mobile extraction &amp; deleted artifact recovery:</b> Checks why texts vanished (deleted vs. app auto-clear vs. update)","<b>Mac &amp; Windows drives covered:</b> HDDs, SSDs, M.2 NVMe &amp; external hard drives examined carefully","<b>Honest limits &amp; other explanations:</b> We look for what else could explain an artifact, not just one theory"]
-        :["<b>Raw SQLite WAL &amp; freelist parsing:</b> Validated scripts separate user deletion from retention cleanup or OS re-sync","<b>Full Mac &amp; Windows media coverage:</b> APFS/NTFS imaging across HDDs, SSDs, M.2 NVMe &amp; external drives","<b>Competing-hypothesis testing:</b> Discovery read first; tool outputs treated strictly as observations"],
+        ?["<b>Manual deleted-artifact review:</b> Looks beneath automated flags to explain whether items were deleted by a user, cleared by an app, or changed by an update","<b>Full Mac &amp; Windows storage coverage:</b> HDDs, SSDs, M.2 NVMe &amp; external hard drives examined alongside handsets","<b>Alternative-explanation check:</b> Tests other realistic causes so conclusions reflect the full context"]
+        :["<b>Raw SQLite WAL &amp; freelist verification:</b> Custom scripts and manual parsing distinguish user deletion from retention cleanup or OS re-sync","<b>Full Mac &amp; Windows media coverage:</b> APFS/NTFS imaging across HDDs, SSDs, M.2 NVMe &amp; external drives","<b>Competing-hypothesis testing:</b> Pre-analysis discovery review (or blinded review on request); tool outputs documented strictly as observations"],
       act:"Methodology →",go:"why-methodology"
     },
     {
       n:"Stage 04 · Readiness",t:"Research, Training & Peer Review",sub:"Keeping pace with modern threats",
       std:isCiv
-        ?["Wait for vendor software updates only","Single examiner review with no second check","Generic checklists for new phones or apps"]
-        :["Periodic annual tool update; reactive to new OS builds","Limited internal technical verification","Static training cadence disconnected from new threats"],
+        ?["Current, licensed forensic software and updated tools","Ongoing continuing technical education for examiners","Written examination notes supporting the report"]
+        :["Maintained, version-documented forensic toolchains","Continuing professional education and vendor certifications","Contemporaneous bench notes preserved for reproducibility"],
       adv:isCiv
-        ?["<b>Ongoing threat-vector research:</b> Studying new apps, devices &amp; covert surveillance hardware continuously","<b>Consistent technical training:</b> Regular hands-on team training across emerging tools &amp; updates","<b>Independent second look:</b> Qualified peer review before findings are finalized"]
-        :["<b>Active internal threat-vector research:</b> Tracking undocumented artifacts &amp; emerging surveillance platforms","<b>Recurring structured training:</b> Consistent technical readiness aligned to current OS &amp; RF environments","<b>Documented peer verification:</b> Reproducible notes and technical review prior to issuance"],
-      act:"Atlas Agora →",go:"services"
+        ?["<b>Active threat-vector research:</b> Ongoing internal study of new apps, OS changes &amp; covert surveillance hardware","<b>Recurring structured team training:</b> Regular hands-on drills across emerging devices and RF environments","<b>Independent peer review:</b> A second qualified examiner reviews material findings before delivery"]
+        :["<b>Ongoing internal threat-vector research:</b> Tracking undocumented application artifacts &amp; emerging surveillance hardware ahead of live matters","<b>Consistent structured training cadence:</b> Recurring hands-on readiness mapped to modern OS architectures &amp; RF environments","<b>Documented technical peer review:</b> Independent second-examiner verification of reproducible notes prior to release"],
+      act:"Explore Solutions →",go:"services"
     },
     {
       n:"Stage 05 · Delivery",t:"Reports, Exhibits & Case Status",sub:"Clarity for counsel, client & jury",
       std:isCiv
-        ?["Dense technical PDF sent only at the very end","Repeated emails or calls just to ask for an update","Hard-to-read spreadsheets without plain explanations"]
-        :["Unformatted raw export delivered at case close","Status trapped in scattered email threads","Heavy technical prose requiring translation for court"],
+        ?["Written summary report of examination results","Supporting tables of relevant messages, files, or logs","Status updates from the team at key milestones"]
+        :["Formal written technical examination report","Structured artifact appendices and export schedules","Milestone correspondence via email or phone"],
       adv:isCiv
-        ?["<b>Plain-English written reports:</b> Separates verified facts from gaps and clearly states limits","<b>Easy-to-follow visual timelines:</b> Clean charts that make dates, calls &amp; locations make sense","<b>Status on demand:</b> Logged updates &amp; courteous opt-in alerts (quiet by default for discreet matters)"]
-        :["<b>Source-linked standardized reports:</b> Traceable artifact citations paired with explicit methodological limits","<b>Modular jury demonstratives:</b> Clear visual exhibits ready for mediation, motions &amp; trial","<b>On-demand ARGUS status:</b> Timestamped updates, courier CoC logs &amp; role-scoped access"],
+        ?["<b>Dual-clarity plain-English writing:</b> Separates verified observations from gaps and spells out clear limits","<b>Visual timelines &amp; custom exhibits:</b> Easy-to-follow sequences tailored only to the questions that matter","<b>On-demand case status:</b> Logged progress checks &amp; opt-in alerts (quiet by default for discreet matters)"]
+        :["<b>Source-linked modular reports:</b> Traceable artifact citations, explicit methodological limits &amp; zero unnecessary filler modules","<b>Court &amp; jury-ready demonstratives:</b> Customizable 3D timelines, CSLI sector maps, message threads &amp; comparison views","<b>ARGUS portal visibility:</b> Timestamped milestones, custody logs &amp; role-scoped access without chasing status emails"],
       act:"Reports & Exhibits →",go:"why-reports"
     },
     {
       n:"Stage 06 · Testimony",t:"Testimony & Trial Prep",sub:"Built to hold up under pressure",cls:"is-testimony",
       std:isCiv
-        ?["Minimal time scheduled to prepare before a hearing","Hard-to-follow technical jargon on the witness stand","Unprepared for aggressive questioning by the other side"]
-        :["Subpoena appearance after brief unilateral file review","Rigid or limited pre-trial consultation windows","Reactive posture under hostile cross-examination"],
+        ?["Examiner availability for hearings, depositions, and trial","Pre-hearing coordination call with your attorney","Objective, factual explanation of technical findings"]
+        :["Qualified expert availability for deposition and courtroom testimony","Pre-testimony consultation reviewing scope and direct topics","Objective, non-advocacy testimony grounded in examination records"],
       adv:isCiv
-        ?["<b>Flexible trial-prep scheduling:</b> Meet <b>in person or via Zoom</b> with your attorney to prepare for both <b>direct and cross-examination</b>","<b>Independent cross-examination preparation:</b> We independently anticipate and prepare for the <b>most tenacious cross-examination from opposing counsel</b> before entering the courtroom","<b>Plain, calm courtroom clarity:</b> Honest, objective explanations grounded strictly in verifiable evidence","<b>Organized exhibit readiness:</b> Clear visual handouts and source records aligned ahead of your hearing"]
-        :["<b>Flexible in-person or Zoom trial prep:</b> Dedicated direct- and cross-examination preparation scheduled around counsel’s calendar","<b>Independent cross-examination preparation:</b> We publicly commit to independently anticipating and preparing for the <b>most tenacious cross-examination from opposing counsel</b> — stress-testing our own assumptions, tool limits, error boundaries &amp; alternative hypotheses ahead of trial","<b>Objective, non-advocacy testimony:</b> Defensible answers separating verified observations from opinion, stating limits candidly","<b>Demonstrative &amp; record alignment:</b> Source-cited timelines, foundation checklists &amp; exhibit references ready before testimony"],
+        ?["<b>Flexible trial-prep scheduling:</b> Meet <b>in person or via Zoom</b> with your attorney for both <b>direct and cross-examination</b>","<b>Independent cross-examination prep:</b> We independently anticipate and prepare for the <b>most tenacious cross-examination from opposing counsel</b> ahead of court","<b>Aligned courtroom exhibits:</b> Plain, source-backed visual handouts organized well ahead of your hearing date"]
+        :["<b>Flexible in-person or Zoom trial prep:</b> Dedicated direct- and cross-examination sessions scheduled around counsel’s calendar","<b>Independent cross-examination preparation:</b> We publicly commit to independently anticipating and preparing for the <b>most tenacious cross-examination from opposing counsel</b> — stress-testing assumptions, tool limits, error boundaries &amp; alternative hypotheses before testimony","<b>Foundation &amp; exhibit alignment:</b> Source-cited timelines, qualification packages &amp; foundation checklists prepared proactively"],
       act:"Attorney Resources →",go:"counsel"
     }
   ];
   stage.innerHTML=
     '<div class="aa-shell">'+
-      '<div class="aa-zone" id="aaParityZone" role="region" aria-label="Six-stage comparison: Industry Standard versus Atlas Advantage">'+
+      '<div class="aa-zone" id="aaParityZone" role="region" aria-label="Six-stage comparison: Industry standard boxes checked at Atlas plus where Atlas goes further">'+
         '<div class="aa-zone-hd">'+
           '<div>'+
-            '<div class="kick">Points of Parity · Six Expected Stages</div>'+
-            '<h3>Industry Standard vs. Atlas Advantage</h3>'+
+            '<div class="kick">Subgroup II · Atlas Standard Operating Procedures · Six Expected Stages</div>'+
+            '<h3>Every Industry-Standard Box Checked — Plus Where Atlas Goes Further</h3>'+
             '<p>'+(isCiv
-              ?"What a typical provider delivers compared with how Atlas handles every stage — from first pickup through courtroom testimony."
-              :"Expected forensic &amp; testimony baseline alongside the concrete, repeatable steps Atlas executes at each stage of an engagement.")+'</p>'+
+              ?"Good forensic and investigative work starts with proven professional standards. Atlas includes every standard step on the left, then adds the practical pluses on the right."
+              :"Every engagement meets the respected forensic and testimony baseline on the left — with additive operational, analytical, and trial-prep pluses on the right.")+'</p>'+
           '</div>'+
           '<button type="button" class="aa-ledger-btn" data-open-parity="1">Expand Full 8×8 Ledger ▾</button>'+
         '</div>'+
@@ -625,10 +625,10 @@ function renderWhyAtlas(){
           rows.map(function(r){
             return '<article class="aa-pcard'+(r.cls?" "+r.cls:"")+'">'+
               '<div class="aa-stage"><span>'+esc(r.n)+'</span><b>'+esc(r.t)+'</b><small>'+esc(r.sub)+'</small></div>'+
-              '<div class="aa-std"><span class="aa-col-tag">Industry Standard</span><ul>'+r.std.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div>'+
-              '<div class="aa-arr" aria-hidden="true">→</div>'+
+              '<div class="aa-std"><span class="aa-col-tag is-parity"><i aria-hidden="true">✓</i> Industry Standard · Included at Atlas</span><ul>'+r.std.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div>'+
+              '<div class="aa-arr" aria-hidden="true">+</div>'+
               '<div class="aa-adv">'+
-                '<div class="aa-adv-top"><strong>+ Atlas Advantage</strong><button type="button" class="aa-adv-lnk" data-go="'+r.go+'">'+esc(r.act)+'</button></div>'+
+                '<div class="aa-adv-top"><strong>+ Atlas Pluses</strong><button type="button" class="aa-adv-lnk" data-go="'+r.go+'">'+esc(r.act)+'</button></div>'+
                 '<ul>'+r.adv.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>'+
                 (r.note?'<p class="aa-adv-note">'+esc(r.note)+'</p>':"")+
               '</div>'+
@@ -737,6 +737,7 @@ function buildPins(){
 function setTscmMode(mode){
   if(!TSCM_MODES[mode])return;
   curMode=mode;
+  if(typeof window.__syncDockLocNodes==="function")window.__syncDockLocNodes();
   var m=TSCM_MODES[mode];
   STATIONS=m.stations;
   sweepPlate.setAttribute("data-mode",mode);
@@ -909,6 +910,7 @@ objsEl.innerHTML=BUNDLE_GROUPS.map(function(grp){
 function showBundle(i){
   curBundleIdx=i;
   $$("button",objsEl).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-b")==String(i)?"true":"false")});
+  if(typeof window.__syncDockLocNodes==="function")window.__syncDockLocNodes();
   var b=BUNDLES[i],chk=getChecks(i);
   var selCount=chk.filter(Boolean).length;
   packetEl.innerHTML=
@@ -1774,7 +1776,7 @@ function render(){
         o.el.style.zIndex=String(focused?29500:(lit?28600:28000));
         continue;
       }
-      if(o.stop===2){
+      if(o.stop===2&&c>=.49&&c<3.6&&cT>=1&&cT<=5){
         var rImgEl=$("img:not(.atlas-ring-glow)",o.el);
         var origArg=rImgEl&&rImgEl.getAttribute("data-argus-src");
         if(origArg&&(rImgEl.getAttribute("src")||"").indexOf("argus-cut")<0)rImgEl.setAttribute("src",origArg);
@@ -1920,13 +1922,8 @@ function updateNav(k,up){
   if(dLocEl&&typeof labelForHash==="function"&&typeof hashForStop==="function"){
     dLocEl.textContent=up?"Founders’ Frieze":(isAboutView?"About Us":labelForHash(hashForStop(k,false)));
   }
-  /* Keep bottom ubiquitous page nodes synced to current page */
-  var pnKey=isAboutView?"team":(STOPROUTE[k]==="partners"?"partners":rt);
-  $$("#dockPageNodes .dpn-btn").forEach(function(b){
-    var on=b.getAttribute("data-pn-rt")===pnKey;
-    b.classList.toggle("is-active",on);
-    b.setAttribute("aria-current",on?"page":"false");
-  });
+  /* Context-aware bottom location bubbles (shows locations ON the active page — never mirrors the top ribbon!) */
+  if(typeof window.__syncDockLocNodes==="function")window.__syncDockLocNodes(k,up,isAboutView,activeChild);
   var dkKey=up?"team":k===0?"home":k===10?"services":k===1?"evidence":k===2?"argus":k===3?"tscm":k===4?"custody":k===5?"discreet":k===6?"why":k===8?(curMode||"room"):k===9?"counsel":k===11?"partners":k===12?"portal":k===15?(activeChild==="evidence"?"why-evidence":activeChild):"";
   $$("#dockJumpMenu [data-dock-item]").forEach(function(el){
     if(dkKey&&el.getAttribute("data-dock-item")===dkKey)el.setAttribute("aria-current","page");
@@ -2419,6 +2416,7 @@ function setCounselStage(stage){
     if(jsTitleEl)jsTitleEl.textContent="How is this matter retained?";
     if(jsSubEl)jsSubEl.textContent="Approach either wing to narrow directly to the packets you need — or skip straight to all seven bundles.";
   }
+  if(typeof window.__syncDockLocNodes==="function")window.__syncDockLocNodes();
 }
 if(justiceStageEl){
   /* Gradual photosensitivity-safe ambient wing lighting on hover/focus (zero flicker debounce) */
@@ -2427,6 +2425,7 @@ if(justiceStageEl){
     if(jsLitT){clearTimeout(jsLitT);jsLitT=0}
     if(side)justiceStageEl.setAttribute("data-js-lit",side);
     else justiceStageEl.removeAttribute("data-js-lit");
+    if(typeof window.__syncCounselBubLit==="function")window.__syncCounselBubLit(side);
   }
   justiceStageEl.addEventListener("pointerover",function(e){
     var btn=e.target.closest&&e.target.closest("[data-js-track]");
@@ -2548,7 +2547,7 @@ var navStack=[],navPos=0;
 var atlasBackBtn=$("#atlasBackBtn"),atlasBackLbl=$("#atlasBackLbl");
 function labelForHash(h){
   var s=String(h||"#home").replace(/^#\/?/,"").toLowerCase().split("?")[0];
-  var map={home:"Home",services:"Services","services/evidence":"Evidence","services/argus":"Analysis","services/tscm":"TSCM","services/custody":"Custody","services/discreet":"Discreet","services/tscm-vehicle":"Vehicle TSCM","services/tscm-residential":"Residential TSCM","services/tscm-corporate":"Corporate TSCM","services/tscm-armory":"Equipment & Capabilities",why:"Atlas Advantage","why/methodology":"Methodology","why/evidence":"Evidence Handling","why/proof":"Evidence Handling","why/reports":"Reports & Exhibits","why/jury":"Jury Comparison","why/portal":"Client Portal","why/argus":"Client Portal",argus:"Client Portal",conveniences:"Logistics",team:"About Us","team/frieze":"Founders’ Frieze","team/olympus":"Mount Olympus",olympus:"Mount Olympus",coin:"Coin Registry",counsel:"Attorney Resources",partners:"Strategic Partners"};
+  var map={home:"Home",services:"Services","services/evidence":"Evidence","services/argus":"Analysis","services/tscm":"TSCM","services/custody":"Custody","services/discreet":"Discreet","services/tscm-vehicle":"Vehicle TSCM","services/tscm-residential":"Residential TSCM","services/tscm-corporate":"Corporate TSCM","services/tscm-armory":"Equipment & Capabilities",why:"Atlas Advantage","why/methodology":"Methodology","why/evidence":"Evidence Handling","why/proof":"Evidence Handling","why/reports":"Reports & Exhibits","why/jury":"Jury Comparison","why/portal":"Custom Software","why/argus":"Custom Software",argus:"Custom Software",conveniences:"Logistics",team:"About Us","team/frieze":"Founders’ Frieze","team/olympus":"Mount Olympus",olympus:"Mount Olympus",coin:"Coin Registry",counsel:"Attorney Resources",partners:"Strategic Partners"};
   return map[s]||"Previous";
 }
 function syncBackBtn(){
@@ -3027,7 +3026,7 @@ function stepHomeSubTab(side,dir){
 }
 function restoreNativeHomeSprites(){
   swapHomeSprite("tscm",HOME_TABS.tscm.defCut,HOME_TABS.tscm.defFb);
-  swapHomeSprite("df",HOME_TABS.df.defCut,HOME_TABS.df.defFb);
+  swapHomeSprite("df","assets/justice-cut.webp","assets/justice-statue.webp");
 }
 setHomeSubTab("df","mobile",false);
 setHomeSubTab("tscm","room",false);
@@ -6028,6 +6027,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       bub.classList.remove("is-open");
       bub.hidden=true;
       bub.innerHTML="";
+      if(typeof window.__syncDockLocNodes==="function")window.__syncDockLocNodes();
       return;
     }
     var fCol=getCol(focusedClass);
@@ -6046,6 +6046,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     bub.setAttribute("data-cls",fCol.id);
     bub.innerHTML='<div class="dsb-track"><span class="dsb-line" aria-hidden="true"></span>'+btns+'</div>';
     body.classList.add("has-svc-thread");
+    if(typeof window.__syncDockLocNodes==="function")window.__syncDockLocNodes();
     var isOnRot=body.classList.contains("on-rotunda");
     bub.hidden=!isOnRot;
     if(isOnRot)requestAnimationFrame(function(){bub.classList.add("is-open")});
@@ -6381,15 +6382,288 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       if(agLitClearT){clearTimeout(agLitClearT);agLitClearT=0}
       var nextLit=col.getAttribute("data-cls-id");
       if(stg.getAttribute("data-lit")!==nextLit)stg.setAttribute("data-lit",nextLit);
+      if(typeof window.__syncAgoraBubLit==="function")window.__syncAgoraBubLit(nextLit);
     }
   });
   doc.addEventListener("pointerout",function(e){
     var stg=$("#ag3Stage");if(!stg)return;
     if(e.target.closest&&e.target.closest("#ag3Stage")&&(!e.relatedTarget||!stg.contains(e.relatedTarget))){
       if(agLitClearT)clearTimeout(agLitClearT);
-      agLitClearT=setTimeout(function(){agLitClearT=0;var s=$("#ag3Stage");if(s)s.removeAttribute("data-lit")},75);
+      agLitClearT=setTimeout(function(){agLitClearT=0;var s=$("#ag3Stage");if(s)s.removeAttribute("data-lit");if(typeof window.__syncAgoraBubLit==="function")window.__syncAgoraBubLit(null)},75);
     }
   });
+
+  /* ── v43 · Context-Aware Bottom Location Bubbles (#dockPageNodes) ──
+     Represents locations ON the active page instead of mirroring the top marble ribbon. */
+  var DPN_IC={
+    df:'<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>',
+    tscm:'<path d="M16.2 7.8a6 6 0 0 1 0 8.5M19.1 4.9a10 10 0 0 1 0 14.1M4.9 19.1a10 10 0 0 1 0-14.1M7.8 16.2a6 6 0 0 1 0-8.5"/><circle cx="12" cy="12" r="2"/>',
+    express:'<path d="M12 3v18M5 7h14M8 21h8M5 7l-2.5 5.5a2.7 2.7 0 0 0 5 0L5 7zM19 7l-2.5 5.5a2.7 2.7 0 0 0 5 0L19 7z"/>',
+    shield:'<path d="M12 3l8 4v6c0 5-3.4 7.7-8 9-4.6-1.3-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/>',
+    compare:'<path d="M12 4v16M4 7h5M4 12h5M4 17h5M15 7h5M15 12h5M15 17h5"/>',
+    doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+    grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+    lock:'<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.3"/>',
+    eye:'<path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>',
+    pillars:'<path d="M4 7h16M6 10v9M10 10v9M14 10v9M18 10v9M3 20h18M12 3 4 7h16Z"/>',
+    busts:'<circle cx="12" cy="8" r="3"/><circle cx="5.5" cy="9.5" r="2.2"/><circle cx="18.5" cy="9.5" r="2.2"/><path d="M7.5 19a4.5 4.5 0 0 1 9 0M2.5 19a3.2 3.2 0 0 1 4.5-2.9M21.5 19a3.2 3.2 0 0 0-4.5-2.9"/>',
+    car:'<path d="M5 11l2-5h10l2 5M3 11h18v6H3v-6z"/><circle cx="7.5" cy="14" r="1.2"/><circle cx="16.5" cy="14" r="1.2"/><path d="M5 17v2M19 17v2"/>',
+    home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/>',
+    bldg:'<path d="M4 21V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v16M2 21h20M9 8h1M14 8h1M9 12h1M14 12h1M10 21v-4h4v4"/>',
+    partners:'<circle cx="9" cy="12" r="4.2"/><circle cx="15" cy="12" r="4.2"/>',
+    coin:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/>',
+    peak:'<path d="M3 19l6-11 4 6 3-4 5 9H3z"/>'
+  };
+  var dpnSig="",dpnWhyBand="hero",dpnWhyRaf=0;
+  function whyRelTop(s6,el){
+    return Math.max(0,Math.round(s6.scrollTop+el.getBoundingClientRect().top-s6.getBoundingClientRect().top));
+  }
+  function getWhyActiveBand(){
+    var s6=$("#s6");if(!s6)return "hero";
+    var defs=[
+      {id:"hero",el:$(".why-hero-zone",s6)},
+      {id:"parity",el:$("#aaParityZone",s6)},
+      {id:"samples",el:$("#aaLibraryZone",s6)},
+      {id:"sections",el:$(".why-hub-grid",s6)}
+    ];
+    if(s6.scrollTop<80)return "hero";
+    var mid=s6.scrollTop+s6.clientHeight*0.36,best="hero",bestD=1e9;
+    for(var i=0;i<defs.length;i++){
+      if(!defs[i].el)continue;
+      var top=whyRelTop(s6,defs[i].el),d=Math.abs((top+Math.min(defs[i].el.offsetHeight*0.25,140))-mid);
+      if(d<bestD){bestD=d;best=defs[i].id}
+    }
+    return best;
+  }
+  function buildDockLocSpec(k,up,isAbout,whyChild){
+    if(k===10){
+      if(focusedClass)return null; /* Division thread uses #dockSvcBubbles for its service scenes */
+      var litStg=$("#ag3Stage"),litId=litStg?litStg.getAttribute("data-lit"):null;
+      return {
+        key:"agora",
+        label:"Service divisions",
+        items:[
+          {id:"df",lbl:"Digital Forensics",ic:"df",tone:"df",active:litId==="df",attrs:'data-sh-open-div="df" data-dpn-ag="df"'},
+          {id:"tscm",lbl:"TSCM",ic:"tscm",tone:"tscm",active:litId==="tscm",attrs:'data-sh-open-div="tscm" data-dpn-ag="tscm"'},
+          {id:"express",lbl:"Express Legal Services",ic:"express",tone:"express",active:litId==="express",attrs:'data-sh-open-div="express" data-dpn-ag="express"'}
+        ]
+      };
+    }
+    if(k===0&&(isAbout||up)){
+      return {
+        key:"about",
+        label:"About Us sections",
+        items:[
+          {id:"pillars",lbl:"What We Stand For",ic:"pillars",active:!up,attrs:'data-about-view="pillars"'},
+          {id:"frieze",lbl:"Founders\u2019 Frieze",ic:"busts",active:!!up,attrs:'data-about-view="frieze"'}
+        ]
+      };
+    }
+    if(k===6){
+      var bId=dpnWhyBand||getWhyActiveBand();
+      return {
+        key:"why-bands",
+        label:"Why Atlas sections on this page",
+        items:[
+          {id:"hero",lbl:"Atlas Advantage",ic:"shield",active:bId==="hero",attrs:'data-dpn-why=".why-hero-zone"'},
+          {id:"parity",lbl:"Standard Operating Procedures",ic:"compare",active:bId==="parity",attrs:'data-dpn-why="#aaParityZone"'},
+          {id:"samples",lbl:"Redacted Samples",ic:"doc",active:bId==="samples",attrs:'data-dpn-why="#aaLibraryZone"'},
+          {id:"sections",lbl:"Custom Software & Accessibility",ic:"eye",active:bId==="sections",attrs:'data-dpn-why=".why-hub-grid"'}
+        ]
+      };
+    }
+    if(k===12){
+      return {
+        key:"why-software",
+        label:"Why Atlas pages",
+        items:[
+          {id:"overview",lbl:"Atlas Advantage & SOPs",ic:"shield",active:false,attrs:'data-go="why"'},
+          {id:"software",lbl:"Custom Software & Accessibility",ic:"eye",active:true,attrs:'data-go="why-portal"'}
+        ]
+      };
+    }
+    if(k===15){
+      var wc=whyChild||"evidence";
+      return {
+        key:"why-sub",
+        label:"Why Atlas sub-pages",
+        items:[
+          {id:"methodology",lbl:"Methodology",ic:"clock",active:wc==="methodology",attrs:'data-go="why-methodology"'},
+          {id:"evidence",lbl:"Evidence Handling",ic:"lock",active:wc==="evidence",attrs:'data-go="why-evidence"'},
+          {id:"reporting",lbl:"Reports & Exhibits",ic:"doc",active:wc==="reporting",attrs:'data-go="why-reports"'},
+          {id:"portal",lbl:"ARGUS Portal",ic:"eye",active:false,attrs:'data-go="why-portal"'}
+        ]
+      };
+    }
+    if(k===8){
+      var cm=typeof curMode==="string"?curMode:"vehicle";
+      return {
+        key:"tscm-modes",
+        label:"TSCM inspection scenes",
+        items:[
+          {id:"vehicle",lbl:"Vehicle TSCM",ic:"car",tone:"tscm",active:cm==="vehicle",attrs:'data-tmode-jump="vehicle"'},
+          {id:"residence",lbl:"Residential TSCM",ic:"home",tone:"tscm",active:cm==="residence",attrs:'data-tmode-jump="residence"'},
+          {id:"room",lbl:"Corporate TSCM",ic:"bldg",tone:"tscm",active:cm==="room",attrs:'data-tmode-jump="room"'},
+          {id:"armory",lbl:"Equipment & Capabilities",ic:"tscm",tone:"tscm",active:cm==="armory",attrs:'data-tmode-jump="armory"'}
+        ]
+      };
+    }
+    if(k===9){
+      var stg=s8El?s8El.getAttribute("data-stage"):"weigh";
+      if(stg==="weigh"){
+        var jsL=justiceStageEl?justiceStageEl.getAttribute("data-js-lit"):null;
+        return {
+          key:"counsel-weigh",
+          label:"Attorney intake wings",
+          items:[
+            {id:"appointed",lbl:"Court-Appointed",ic:"pillars",tone:"df",active:jsL==="left"||briefState.track==="appointed",attrs:'data-dpn-track="appointed"'},
+            {id:"retained",lbl:"Privately Retained",ic:"doc",tone:"tscm",active:jsL==="right"||briefState.track==="retained",attrs:'data-dpn-track="retained"'},
+            {id:"all",lbl:"All 7 Bundles",ic:"grid",tone:"express",active:false,attrs:'data-dpn-skip="1"'}
+          ]
+        };
+      }
+      var bi=typeof curBundleIdx==="number"?curBundleIdx:0;
+      var grpId=bi<=2?"g1":(bi<=5?"g2":"g3");
+      return {
+        key:"counsel-work",
+        label:"Attorney packet groups",
+        items:[
+          {id:"weigh",lbl:"Weigh the Matter",ic:"express",active:false,attrs:'data-dpn-weigh="1"'},
+          {id:"g1",lbl:"Appointment & Engagement",ic:"pillars",active:grpId==="g1",attrs:'data-dpn-bundle="0"'},
+          {id:"g2",lbl:"Evidence & Testimony",ic:"lock",active:grpId==="g2",attrs:'data-dpn-bundle="3"'},
+          {id:"g3",lbl:"Targeted Draft",ic:"doc",active:grpId==="g3",attrs:'data-dpn-bundle="6"'}
+        ]
+      };
+    }
+    if(k===11||k===13||k===14){
+      return {
+        key:"partners-cluster",
+        label:"Partners and community pages",
+        items:[
+          {id:"partners",lbl:"Strategic Partners",ic:"partners",active:k===11,attrs:'data-go="partners"'},
+          {id:"coin",lbl:"Atlas Coin",ic:"coin",active:k===13,attrs:'data-go="coin"'},
+          {id:"olympus",lbl:"Mount Olympus",ic:"peak",active:k===14,attrs:'data-go="olympus"'}
+        ]
+      };
+    }
+    return null; /* Home & single-screen stops stay clean without duplicating the top ribbon */
+  }
+  function syncDockLocNodes(kArg,upArg,abArg,wcArg){
+    var host=$("#dockPageNodes");if(!host)return;
+    var k=(typeof kArg==="number")?kArg:(desk()?Math.round(A.c.v):curStopMobile);
+    var up=(typeof upArg==="boolean")?upArg:(A.asc.v>.5);
+    var isAb=(typeof abArg==="boolean")?abArg:(k===0&&!up&&body.classList.contains("in-about-tenets"));
+    var wc=wcArg||(root.getAttribute("data-v-why-proof")||"evidence");
+    var spec=buildDockLocSpec(k,up,isAb,wc);
+    if(!spec||!spec.items.length){
+      host.hidden=true;
+      host.removeAttribute("data-loc-key");
+      dpnSig="";
+      return;
+    }
+    host.hidden=false;
+    host.setAttribute("aria-label",spec.label);
+    host.setAttribute("data-loc-key",spec.key);
+    var sig=spec.key+":"+spec.items.map(function(x){return x.id}).join(",");
+    var track=$(".dpn-track",host);
+    if(sig!==dpnSig&&track){
+      dpnSig=sig;
+      track.innerHTML='<span class="dpn-line" aria-hidden="true"></span>'+spec.items.map(function(it){
+        return '<button type="button" class="dpn-btn'+(it.active?" is-active":"")+'" data-dpn-id="'+it.id+'"'+(it.tone?' data-tone="'+it.tone+'"':'')+' '+it.attrs+' aria-label="'+esc(it.lbl)+'" aria-current="'+(it.active?"location":"false")+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+(DPN_IC[it.ic]||DPN_IC.grid)+'</svg><span class="dsb-tip">'+esc(it.lbl)+'</span></button>';
+      }).join("");
+    }else{
+      spec.items.forEach(function(it){
+        var b=host.querySelector('[data-dpn-id="'+it.id+'"]');
+        if(!b)return;
+        b.classList.toggle("is-active",!!it.active);
+        b.setAttribute("aria-current",it.active?"location":"false");
+      });
+    }
+  }
+  window.__syncDockLocNodes=syncDockLocNodes;
+  window.__syncAgoraBubLit=function(clsId){
+    var host=$("#dockPageNodes");
+    if(!host||host.getAttribute("data-loc-key")!=="agora")return;
+    $$(".dpn-btn",host).forEach(function(b){
+      var on=!!clsId&&b.getAttribute("data-dpn-ag")===clsId;
+      b.classList.toggle("is-active",on);
+      b.setAttribute("aria-current",on?"location":"false");
+    });
+  };
+  window.__syncCounselBubLit=function(side){
+    var host=$("#dockPageNodes");
+    if(!host||host.getAttribute("data-loc-key")!=="counsel-weigh")return;
+    var activeId=side==="left"?"appointed":(side==="right"?"retained":(briefState.track||null));
+    $$(".dpn-btn",host).forEach(function(b){
+      var on=!!activeId&&b.getAttribute("data-dpn-track")===activeId;
+      b.classList.toggle("is-active",on);
+      b.setAttribute("aria-current",on?"location":"false");
+    });
+  };
+  var dpnHost=$("#dockPageNodes");
+  if(dpnHost){
+    dpnHost.addEventListener("pointerover",function(e){
+      var ag=e.target.closest&&e.target.closest("[data-dpn-ag]");
+      if(ag){
+        var id=ag.getAttribute("data-dpn-ag"),stg=$("#ag3Stage");
+        if(agLitClearT){clearTimeout(agLitClearT);agLitClearT=0}
+        if(stg)stg.setAttribute("data-lit",id);
+        window.__syncAgoraBubLit(id);
+        return;
+      }
+      var ct=e.target.closest&&e.target.closest("[data-dpn-track]");
+      if(ct&&justiceStageEl){
+        var sd=ct.getAttribute("data-dpn-track")==="appointed"?"left":"right";
+        justiceStageEl.setAttribute("data-js-lit",sd);
+        window.__syncCounselBubLit(sd);
+      }
+    });
+    dpnHost.addEventListener("pointerout",function(e){
+      if(e.relatedTarget&&dpnHost.contains(e.relatedTarget))return;
+      if(dpnHost.getAttribute("data-loc-key")==="agora"){
+        var stg=$("#ag3Stage");if(stg)stg.removeAttribute("data-lit");
+        window.__syncAgoraBubLit(null);
+      }else if(dpnHost.getAttribute("data-loc-key")==="counsel-weigh"&&justiceStageEl){
+        var trk=briefState.track;
+        if(trk)justiceStageEl.setAttribute("data-js-lit",trk==="appointed"?"left":"right");
+        else justiceStageEl.removeAttribute("data-js-lit");
+        window.__syncCounselBubLit(trk==="appointed"?"left":(trk==="retained"?"right":null));
+      }
+    });
+    dpnHost.addEventListener("click",function(e){
+      var wb=e.target.closest&&e.target.closest("[data-dpn-why]");
+      if(wb){
+        var sel=wb.getAttribute("data-dpn-why"),s6=$("#s6"),t=s6?s6.querySelector(sel):null;
+        if(s6&&t){
+          var destY=(sel===".why-hero-zone")?0:Math.max(0,whyRelTop(s6,t)-ENT-18);
+          s6.scrollTo({top:destY,behavior:reduced()?"auto":"smooth"});
+          dpnWhyBand=wb.getAttribute("data-dpn-id")||getWhyActiveBand();
+          syncDockLocNodes();
+        }
+        return;
+      }
+      var ct=e.target.closest&&e.target.closest("[data-dpn-track]");
+      if(ct){var pan=$('#justiceStage [data-js-track="'+ct.getAttribute("data-dpn-track")+'"]');if(pan)pan.click();return}
+      if(e.target.closest&&e.target.closest("[data-dpn-skip]")){var sk=$("#jsSkip");if(sk)sk.click();return}
+      if(e.target.closest&&e.target.closest("[data-dpn-weigh]")){setCounselStage("weigh");return}
+      var gb=e.target.closest&&e.target.closest("[data-dpn-bundle]");
+      if(gb){showBundle(+gb.getAttribute("data-dpn-bundle"));return}
+    });
+  }
+  var s6ScrollEl=$("#s6");
+  if(s6ScrollEl){
+    s6ScrollEl.addEventListener("scroll",function(){
+      if(dpnWhyRaf)return;
+      dpnWhyRaf=requestAnimationFrame(function(){
+        dpnWhyRaf=0;
+        var nb=getWhyActiveBand();
+        if(nb!==dpnWhyBand){dpnWhyBand=nb;syncDockLocNodes()}
+      });
+    },{passive:true});
+  }
+  syncDockLocNodes();
 
   /* Subtle top-left corner vignette proximity fade for "← Back to Services" */
   doc.addEventListener("pointermove",function(e){
@@ -6403,6 +6677,22 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
   },{passive:true});
 
   doc.addEventListener("click",function(e){
+    var sopLnk=e.target.closest&&e.target.closest("[data-go-why-sop]");
+    if(sopLnk){
+      e.preventDefault();
+      var wm=$("#whyMenu");if(wm)wm.hidden=true;
+      var goScroll=function(){
+        var s6=$("#s6"),t=s6?$("#aaParityZone",s6):null;
+        if(s6&&t){
+          s6.scrollTo({top:Math.max(0,whyRelTop(s6,t)-ENT-18),behavior:reduced()?"auto":"smooth"});
+          dpnWhyBand="parity";syncDockLocNodes();
+        }
+      };
+      if(desk()&&Math.round(A.c.v)!==6){goStop(6).then(goScroll)}
+      else if(!desk()){var tM=$("#aaParityZone");if(tM)tM.scrollIntoView({behavior:reduced()?"auto":"smooth"})}
+      else goScroll();
+      return;
+    }
     var ab=e.target.closest("[data-aud-set]");
     if(ab){setAudience(ab.getAttribute("data-aud-set"),false);return}
     var back=e.target.closest("[data-sh-back-rotunda]");
