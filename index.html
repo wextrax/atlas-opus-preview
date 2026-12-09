@@ -11280,57 +11280,113 @@ html.is-reduced-motion .wff-tri{animation:none!important;transform:none!importan
 .js-skip.is-argus-link:hover{background:rgba(0,140,255,.18)!important;color:#FFFFFF!important;border-color:#008CFF!important;transform:none!important}
 
 /* 6) Subtle Downward-Angled Overhead Corner Lighting on 3-Statue Rotunda
-      (Replaces bright centered behind-statue orbs — illuminates corners softly & adjusts shadows!) */
+      Matched 6-function filter lists across rest / dimmed / lit so CSS interpolates SILKY SMOOTHLY
+      with ZERO discrete snap, ZERO strobe/flash — symmetric gradual fade IN and fade OUT! */
 .ag-grid-scene .ag3-halo{
   position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;
   width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;
-  transform:none!important;filter:none!important;opacity:.16!important;
+  transform:none!important;filter:none!important;opacity:.14!important;will-change:opacity;
   -webkit-mask-image:radial-gradient(ellipse 92% 84% at 50% 18%,#000 32%,transparent 86%)!important;
   mask-image:radial-gradient(ellipse 92% 84% at 50% 18%,#000 32%,transparent 86%)!important;
-  transition:opacity .38s ease!important;
+  transition:opacity 1.05s cubic-bezier(.25,.46,.45,.94)!important;
 }
 /* TSCM (left): subtle warm amber-gold emitting softly DOWN from top-left corner */
 .ag-grid-scene .ag3-col[data-cls-id="tscm"] .ag3-halo{
   background:radial-gradient(ellipse 86% 68% at 10% -4%,
-    rgba(238,180,78,.28) 0%,rgba(210,144,48,.11) 42%,transparent 76%)!important;
+    rgba(238,180,78,.26) 0%,rgba(210,144,48,.10) 42%,transparent 76%)!important;
   -webkit-mask-image:radial-gradient(ellipse 94% 86% at 12% 0%,#000 34%,transparent 82%)!important;
   mask-image:radial-gradient(ellipse 94% 86% at 12% 0%,#000 34%,transparent 82%)!important;
 }
 /* Express Legal (center): subtle alabaster white skylight emitting softly DOWN from top center */
 .ag-grid-scene .ag3-col[data-cls-id="express"] .ag3-halo{
   background:radial-gradient(ellipse 76% 62% at 50% -4%,
-    rgba(246,250,255,.24) 0%,rgba(218,228,242,.09) 42%,transparent 74%)!important;
+    rgba(246,250,255,.22) 0%,rgba(218,228,242,.08) 42%,transparent 74%)!important;
 }
 /* Digital Forensics (right): subtle Atlas electric blue (#008CFF) emitting softly DOWN from top-right corner */
 .ag-grid-scene .ag3-col[data-cls-id="df"] .ag3-halo{
   background:radial-gradient(ellipse 86% 68% at 90% -4%,
-    rgba(0,140,255,.32) 0%,rgba(0,140,255,.12) 42%,transparent 76%)!important;
+    rgba(0,140,255,.30) 0%,rgba(0,140,255,.11) 42%,transparent 76%)!important;
   -webkit-mask-image:radial-gradient(ellipse 94% 86% at 88% 0%,#000 34%,transparent 82%)!important;
   mask-image:radial-gradient(ellipse 94% 86% at 88% 0%,#000 34%,transparent 82%)!important;
 }
 .ag-grid-scene[data-lit="tscm"] .ag3-col[data-cls-id="tscm"] .ag3-halo,
 .ag-grid-scene[data-lit="express"] .ag3-col[data-cls-id="express"] .ag3-halo,
-.ag-grid-scene[data-lit="df"] .ag3-col[data-cls-id="df"] .ag3-halo,
-.ag-grid-scene .ag3-col:hover .ag3-halo{opacity:.88!important;transform:none!important}
-/* Subtle directional rim & cast-shadow shift directly on each marble sculpture (never hyper-aggressive!) */
-.ag-grid-scene[data-lit="tscm"] .ag3-col[data-cls-id="tscm"] .ag3-fig img,
-.ag-grid-scene .ag3-col[data-cls-id="tscm"]:hover .ag3-fig img{
-  filter:saturate(.18) sepia(.08) contrast(1.07) brightness(1.05)
+.ag-grid-scene[data-lit="df"] .ag3-col[data-cls-id="df"] .ag3-halo{opacity:.86!important;transform:none!important}
+
+/* EXACT 6-token filter pipeline: saturate() sepia() contrast() brightness() drop-shadow(rim) drop-shadow(cast)
+   Identical function order & count in REST, DIMMED, and LIT states => 100% smooth gradual museum-dimmer fade! */
+.ag-grid-scene .ag3-col .ag3-fig img{
+  will-change:filter;
+  transition:filter .95s cubic-bezier(.25,.46,.45,.94)!important;
+}
+.ag-grid-scene .ag3-col[data-cls-id="tscm"] .ag3-fig img{
+  filter:saturate(.14) sepia(0) contrast(1.06) brightness(.93)
+    drop-shadow(0px 0px 14px rgba(238,180,78,0))
+    drop-shadow(0px 18px 32px rgba(0,0,0,.86))!important;
+}
+.ag-grid-scene .ag3-col[data-cls-id="express"] .ag3-fig.is-justice img{
+  filter:saturate(.08) sepia(0) contrast(1.06) brightness(.93)
+    drop-shadow(0px 0px 14px rgba(244,248,255,0))
+    drop-shadow(0px 18px 32px rgba(0,0,0,.86))!important;
+}
+.ag-grid-scene .ag3-col[data-cls-id="df"] .ag3-fig img{
+  filter:saturate(.14) sepia(0) contrast(1.06) brightness(.93)
+    drop-shadow(0px 0px 14px rgba(0,140,255,0))
+    drop-shadow(0px 18px 32px rgba(0,0,0,.86))!important;
+}
+/* Gentle sibling shadow softening when another statue is hovered (brightness .74, never harsh strobe drop!) */
+.ag-grid-scene[data-lit] .ag3-col[data-cls-id="tscm"] .ag3-fig img{
+  filter:saturate(.11) sepia(0) contrast(1.04) brightness(.72)
+    drop-shadow(0px 0px 14px rgba(238,180,78,0))
+    drop-shadow(0px 18px 32px rgba(0,0,0,.88))!important;
+}
+.ag-grid-scene[data-lit] .ag3-col[data-cls-id="express"] .ag3-fig.is-justice img{
+  filter:saturate(.06) sepia(0) contrast(1.04) brightness(.72)
+    drop-shadow(0px 0px 14px rgba(244,248,255,0))
+    drop-shadow(0px 18px 32px rgba(0,0,0,.88))!important;
+}
+.ag-grid-scene[data-lit] .ag3-col[data-cls-id="df"] .ag3-fig img{
+  filter:saturate(.11) sepia(0) contrast(1.04) brightness(.72)
+    drop-shadow(0px 0px 14px rgba(0,140,255,0))
+    drop-shadow(0px 18px 32px rgba(0,0,0,.88))!important;
+}
+/* Soft gradual directional highlight on the active statue (fades smoothly IN and smoothly back OUT!) */
+.ag-grid-scene[data-lit="tscm"] .ag3-col[data-cls-id="tscm"] .ag3-fig img{
+  filter:saturate(.18) sepia(.07) contrast(1.07) brightness(1.04)
     drop-shadow(-8px -10px 18px rgba(238,180,78,.22))
-    drop-shadow(14px 20px 34px rgba(0,0,0,.92))!important;
+    drop-shadow(12px 20px 34px rgba(0,0,0,.92))!important;
 }
-.ag-grid-scene[data-lit="express"] .ag3-col[data-cls-id="express"] .ag3-fig.is-justice img,
-.ag-grid-scene .ag3-col[data-cls-id="express"]:hover .ag3-fig.is-justice img{
-  filter:saturate(.06) contrast(1.07) brightness(1.06)
-    drop-shadow(0 -10px 18px rgba(244,248,255,.20))
-    drop-shadow(0 22px 34px rgba(0,0,0,.92))!important;
+.ag-grid-scene[data-lit="express"] .ag3-col[data-cls-id="express"] .ag3-fig.is-justice img{
+  filter:saturate(.06) sepia(0) contrast(1.07) brightness(1.05)
+    drop-shadow(0px -10px 18px rgba(244,248,255,.20))
+    drop-shadow(0px 22px 34px rgba(0,0,0,.92))!important;
 }
-.ag-grid-scene[data-lit="df"] .ag3-col[data-cls-id="df"] .ag3-fig img,
-.ag-grid-scene .ag3-col[data-cls-id="df"]:hover .ag3-fig img{
-  filter:saturate(.18) contrast(1.08) brightness(1.05)
-    drop-shadow(8px -10px 18px rgba(0,140,255,.28))
-    drop-shadow(-14px 20px 34px rgba(0,0,0,.92))!important;
+.ag-grid-scene[data-lit="df"] .ag3-col[data-cls-id="df"] .ag3-fig img{
+  filter:saturate(.18) sepia(0) contrast(1.08) brightness(1.04)
+    drop-shadow(8px -10px 18px rgba(0,140,255,.26))
+    drop-shadow(-12px 20px 34px rgba(0,0,0,.92))!important;
 }
+/* Gradual symmetric heading, icon, corner vignette, edge strip & beam-in fades (photosensitivity-safe — zero flashes!) */
+.ag-grid-scene .ag3-top{transition:opacity .82s cubic-bezier(.25,.46,.45,.94)!important}
+.ag-grid-scene[data-lit] .ag3-col .ag3-top{opacity:.58}
+.ag-grid-scene .ag3-ghost-emblem{transition:opacity .48s ease,color .65s ease,filter .65s ease!important}
+.hz-ic{transition:opacity .52s ease!important}
+.hev-arc.is-l,.hev-arc.is-r{transition:opacity .58s ease!important}
+#edgeQuadNav .eq-zone{transition:opacity .55s ease,color .35s ease!important}
+.rot-back-vig,.rot-back-cue{transition:opacity .55s ease!important}
+.ag-top-return{transition:opacity .55s ease,transform .45s ease,color .35s ease!important}
+#dock .nb,#dock .tour-btn,#dock #dockLocName{transition:color .38s ease,text-shadow .42s ease,filter .42s ease,opacity .38s ease!important}
+.dsb-btn,.ag-tl-card,.ag-sig-btn{transition:background .34s ease,border-color .34s ease,color .34s ease,box-shadow .42s ease!important}
+/* Soften division beam-in so there is NO bright flash spike */
+@keyframes wfBgFlash{0%{opacity:0}25%{opacity:.30}100%{opacity:0}}
+body.is-wf-beam #wfBgOverlay{animation:wfBgFlash 1.25s ease-in-out forwards!important}
+@keyframes wfMatReveal{
+  0%{clip-path:inset(0 0 98% 0);opacity:.82}
+  100%{clip-path:inset(0 0 0% 0);opacity:1}
+}
+.is-beaming > img{animation:wfMatReveal 1.05s cubic-bezier(.25,.46,.45,.94) forwards!important}
+.is-beaming > .ag-wf-fig{animation:wfFigFade 1.15s cubic-bezier(.25,.46,.45,.94) forwards!important}
+.is-beaming > .ag-wf-fig .ag-wf-scan{animation:wfBeamSweep 1.05s cubic-bezier(.25,.46,.45,.94) forwards!important}
 
 @media (max-width:960px){
   .ag-filter-float{position:relative;top:auto;right:auto;margin:12px 14px 0;display:flex;justify-content:flex-end}
@@ -18959,16 +19015,22 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     },{passive:true});
   }
 
-  /* Organic statue illumination strictly on the 3-statue Rotunda (NO box seams!) */
+  /* Organic statue illumination strictly on the 3-statue Rotunda — debounced mouse-leave prevents seam flicker! */
+  var agLitClearT=0;
   doc.addEventListener("pointerover",function(e){
     var col=e.target.closest&&e.target.closest("#ag3Stage .ag3-col");
     var stg=$("#ag3Stage");
-    if(stg&&col)stg.setAttribute("data-lit",col.getAttribute("data-cls-id"));
+    if(stg&&col){
+      if(agLitClearT){clearTimeout(agLitClearT);agLitClearT=0}
+      var nextLit=col.getAttribute("data-cls-id");
+      if(stg.getAttribute("data-lit")!==nextLit)stg.setAttribute("data-lit",nextLit);
+    }
   });
   doc.addEventListener("pointerout",function(e){
     var stg=$("#ag3Stage");if(!stg)return;
     if(e.target.closest&&e.target.closest("#ag3Stage")&&(!e.relatedTarget||!stg.contains(e.relatedTarget))){
-      stg.removeAttribute("data-lit");
+      if(agLitClearT)clearTimeout(agLitClearT);
+      agLitClearT=setTimeout(function(){agLitClearT=0;var s=$("#ag3Stage");if(s)s.removeAttribute("data-lit")},75);
     }
   });
 
