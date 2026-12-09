@@ -9936,8 +9936,8 @@ html[data-stone="pentelic"] .ag-top-return .atr-bar i{
     linear-gradient(180deg,transparent 0%,rgba(4,7,12,.38) 54%,rgba(3,5,9,.88) 100%);
 }
 .ag-grid-scene .ag3-col{
-  position:relative;z-index:1;padding:52px clamp(8px,1.2vw,18px) 0;
-  justify-content:flex-start;cursor:pointer;
+  position:relative;z-index:1;padding:46px clamp(6px,1vw,14px) 0;
+  justify-content:flex-start;cursor:pointer;overflow:visible;
   border:0!important;background:transparent!important;
   transition:opacity .34s ease,transform .34s ease;
 }
@@ -9947,14 +9947,22 @@ html[data-stone="pentelic"] .ag-top-return .atr-bar i{
 .ag-grid-scene .ag3-col + .ag3-col::after{
   content:none!important;display:none!important;
 }
-/* Graceful organic figure focus: dim sibling content softly without tinting rectangular nave boxes */
-.ag-grid-scene[data-lit] .ag3-col{filter:none!important;opacity:.56}
-.ag-grid-scene[data-lit="tscm"] .ag3-col[data-cls-id="tscm"],
-.ag-grid-scene[data-lit="express"] .ag3-col[data-cls-id="express"],
-.ag-grid-scene[data-lit="df"] .ag3-col[data-cls-id="df"],
-.ag-grid-scene .ag3-col:hover,
-.ag-grid-scene .ag3-col:focus-within{
-  filter:none!important;opacity:1!important;
+/* Graceful organic figure focus: dim sibling statues with brightness ONLY so marble stays 100% solid opaque stone (never see-through!) */
+.ag-grid-scene[data-lit] .ag3-col{filter:none!important;opacity:1!important}
+.ag-grid-scene[data-lit] .ag3-col .ag3-top{opacity:.48;transition:opacity .32s ease}
+.ag-grid-scene[data-lit] .ag3-col .ag3-fig img{filter:saturate(.10) contrast(1.04) brightness(.52) drop-shadow(0 18px 34px rgba(0,0,0,.86))}
+.ag-grid-scene[data-lit] .ag3-col .ag3-fig.is-hermes img{filter:saturate(.10) contrast(1.18) brightness(.50)}
+.ag-grid-scene[data-lit="tscm"] .ag3-col[data-cls-id="tscm"] .ag3-top,
+.ag-grid-scene[data-lit="express"] .ag3-col[data-cls-id="express"] .ag3-top,
+.ag-grid-scene[data-lit="df"] .ag3-col[data-cls-id="df"] .ag3-top,
+.ag-grid-scene .ag3-col:hover .ag3-top,
+.ag-grid-scene .ag3-col:focus-within .ag3-top{opacity:1!important}
+.ag-grid-scene[data-lit="tscm"] .ag3-col[data-cls-id="tscm"] .ag3-fig img,
+.ag-grid-scene[data-lit="df"] .ag3-col[data-cls-id="df"] .ag3-fig img{
+  filter:saturate(.18) contrast(1.08) brightness(1.06) drop-shadow(0 0 24px rgba(170,210,248,.18)) drop-shadow(0 20px 38px rgba(0,0,0,.92));
+}
+.ag-grid-scene[data-lit="express"] .ag3-col[data-cls-id="express"] .ag3-fig.is-hermes img{
+  filter:saturate(.18) contrast(1.22) brightness(1.08);
 }
 .ag-grid-scene .ag3-top{
   margin-bottom:0;max-width:360px;min-height:106px;justify-content:flex-start;
@@ -9978,31 +9986,40 @@ html[data-stone="pentelic"] .ag3-halo{
 .ag3-halo.is-focus{
   opacity:.82;transform:translate(-50%,-50%) scale(1.06);
 }
-/* Unified floor plane, matched classical horizon & generous clearance above frameless #dock */
+/* Dramatic close-up museum framing across all 3 statues (service icons live in a clean grid inside each info panel!) */
 .ag-grid-scene .ag3-fig{
   position:relative;flex:1;width:100%;margin:0;
-  min-height:260px;max-height:none;
+  min-height:360px;max-height:none;overflow:visible;
   display:flex;align-items:flex-end;justify-content:center;
-  padding-bottom:130px;pointer-events:auto;cursor:pointer;
+  padding-bottom:0;pointer-events:auto;cursor:pointer;
 }
 .ag-grid-scene .ag3-fig img{
-  position:relative;z-index:1;display:block;width:auto;max-width:94%;
-  height:clamp(260px,49vh,485px);
+  position:relative;z-index:1;display:block;width:auto;max-width:none!important;max-height:none!important;
+  height:clamp(500px,78vh,740px);margin-bottom:-48px;
   object-fit:contain;object-position:center bottom;
-  filter:saturate(.14) contrast(1.06) brightness(.94) drop-shadow(0 18px 34px rgba(0,0,0,.86));
+  filter:saturate(.14) contrast(1.06) brightness(.95) drop-shadow(0 18px 34px rgba(0,0,0,.86));
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 84%,transparent 100%);
   mask-image:linear-gradient(180deg,#000 0%,#000 84%,transparent 100%);
   transition:filter .36s ease,transform .4s cubic-bezier(.22,.9,.26,1);
 }
-.ag-grid-scene .ag3-col[data-cls-id="tscm"] .ag3-fig img{height:clamp(270px,50vh,495px)}
-.ag-grid-scene .ag3-col[data-cls-id="df"] .ag3-fig img{height:clamp(265px,49vh,485px)}
-.ag-grid-scene .ag3-fig.is-hermes{padding-bottom:142px}
+/* Talos v2 (full-body cutout): monumental close-up matching Argus's exact head scale & eye-line; NLJD wand & paddle 100% framed! */
+.ag-grid-scene .ag3-col[data-cls-id="tscm"] .ag3-fig img{
+  height:clamp(640px,87vh,820px);margin-bottom:-188px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 76%,transparent 96%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 76%,transparent 96%);
+}
+/* Argus (thigh-up cutout): matched head size & eye-line to Talos */
+.ag-grid-scene .ag3-col[data-cls-id="df"] .ag3-fig img{
+  height:clamp(490px,69vh,650px);margin-bottom:-36px;
+}
+/* Hermes dashing (center): monumental mid-nave close-up framing matching side eye-line */
+.ag-grid-scene .ag3-fig.is-hermes{padding-bottom:0}
 .ag-grid-scene .ag3-fig.is-hermes img{
-  height:clamp(250px,46vh,445px);
+  height:clamp(590px,82vh,775px);margin-bottom:-162px;
   mix-blend-mode:lighten;
   filter:saturate(.14) contrast(1.22) brightness(.95);
-  -webkit-mask-image:radial-gradient(ellipse 64% 80% at 50% 48%,#000 54%,transparent 96%);
-  mask-image:radial-gradient(ellipse 64% 80% at 50% 48%,#000 54%,transparent 96%);
+  -webkit-mask-image:radial-gradient(ellipse 68% 76% at 50% 45%,#000 50%,transparent 94%);
+  mask-image:radial-gradient(ellipse 68% 76% at 50% 45%,#000 50%,transparent 94%);
 }
 html[data-stone="pentelic"] .ag-grid-scene .ag3-fig img{
   filter:saturate(.15) sepia(.085) contrast(1.06) brightness(.93) drop-shadow(0 18px 34px rgba(0,0,0,.86));
@@ -10121,34 +10138,55 @@ html.is-reduced-motion .ag-mg-svg *{animation:none!important;transition:none!imp
 
 .ag-thr-track{position:relative;z-index:2;width:100%;max-width:1360px;margin:0 auto;padding-bottom:64px}
 
-/* Top of Thread — Division Landing Hero */
+/* Top of Thread — Monumental Close-Up Statue + Smoked-Glass Information Panel w/ Selectable Icon Grid */
 .ag-thr-hero{
   position:relative;display:grid;
-  grid-template-columns:minmax(250px,36%) minmax(0,1fr);
-  gap:clamp(20px,3vw,52px);align-items:center;
-  min-height:calc(var(--H,900px) - var(--ent,118px));
-  padding:66px clamp(20px,3.2vw,52px) 136px;
+  grid-template-columns:minmax(360px,45%) minmax(0,1fr);
+  gap:clamp(18px,2.8vw,46px);align-items:center;
+  height:calc(var(--H,900px) - var(--ent,118px));
+  min-height:620px;overflow:hidden;
+  padding:42px clamp(20px,3vw,48px) 112px;
   animation:agFocusIn .32s ease;
 }
-.ag-thr-hero.is-statue-right{grid-template-columns:minmax(0,1fr) minmax(250px,36%)}
+.ag-thr-hero.is-statue-right{grid-template-columns:minmax(0,1fr) minmax(360px,45%)}
 @keyframes agFocusIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 html.is-reduced-motion .ag-thr-hero{animation:none!important}
 
 .ag-f-statue{
-  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-  height:min(68vh,600px);pointer-events:none;
+  position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  height:calc(100% + 112px);margin-bottom:-112px;pointer-events:none;overflow:visible;
 }
 .ag-f-statue .ag-f-ghost{
-  position:absolute;top:2%;left:50%;transform:translateX(-50%);
-  width:clamp(160px,15vw,220px);height:clamp(160px,15vw,220px);
-  opacity:.14;color:rgba(218,200,162,.9);pointer-events:none;
+  position:absolute;top:4%;left:50%;transform:translateX(-50%);
+  width:clamp(180px,18vw,260px);height:clamp(180px,18vw,260px);
+  opacity:.12;color:rgba(218,200,162,.9);pointer-events:none;
 }
 .ag-f-statue .ag-f-ghost svg{width:100%;height:100%;stroke:currentColor;stroke-width:.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .ag-f-statue img{
-  position:relative;z-index:2;max-height:92%;max-width:100%;width:auto;object-fit:contain;object-position:center bottom;
-  filter:saturate(.16) contrast(1.07) brightness(1.02) drop-shadow(0 20px 38px rgba(0,0,0,.90));
+  position:relative;z-index:2;max-height:none!important;max-width:none!important;width:auto;
+  height:clamp(620px,96vh,890px);margin-bottom:-140px;transform:translateX(-26px);
+  object-fit:contain;object-position:center bottom;
+  filter:saturate(.16) contrast(1.07) brightness(1.03) drop-shadow(0 20px 38px rgba(0,0,0,.92));
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 97%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 97%);
+}
+.ag-thr-hero.is-statue-right .ag-f-statue img{
+  /* Argus thigh-up cutout matched closely to Talos head scale */
+  height:clamp(540px,84vh,800px);margin-bottom:-42px;transform:none;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 84%,transparent 100%);
   mask-image:linear-gradient(180deg,#000 0%,#000 84%,transparent 100%);
+}
+.ag-f-statue.is-hermes img{
+  height:clamp(600px,94vh,880px);margin-bottom:-148px;transform:none;
+}
+/* Smoked-glass information panel framing the Division Landing copy & selectable service icon grid */
+.ag-tl-panel{
+  position:relative;z-index:3;padding:24px 26px 20px;border-radius:3px;
+  background-image:linear-gradient(176deg,rgba(10,15,24,.80),rgba(5,8,14,.90)),var(--obsidian);
+  background-size:100% 100%,210% auto;background-repeat:no-repeat;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(206,222,240,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 24px 48px rgba(0,0,0,.62);
 }
 .ag-f-statue.is-hermes img{
   mix-blend-mode:lighten;filter:saturate(.18) contrast(1.22) brightness(1.04);
@@ -10287,6 +10325,37 @@ html.is-reduced-motion .ag-thr-scene{opacity:1!important;transform:none!importan
 }
 .ag-thr-scene.is-in-view .ag-sc-panel{border-color:rgba(130,194,255,.36)}
 html[data-stone="pentelic"] .ag-thr-scene.is-in-view .ag-sc-panel{border-color:rgba(214,190,142,.42)}
+/* Balanced selectable service icon grid right inside every sequential service info panel (zero orphan tiles!) */
+.ag-sc-icon-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+  padding-bottom:10px;border-bottom:1px solid rgba(206,222,240,.14);
+}
+#agThreadStage[data-cls="df"] .ag-sc-icon-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.ag-sig-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:34px;padding:6px 8px;border-radius:2px;cursor:pointer;
+  background:rgba(255,255,255,.04);border:1px solid rgba(206,222,240,.18);
+  color:#C4D4E6;font:600 9.2px/1.1 var(--sans);letter-spacing:.06em;text-transform:uppercase;
+  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .14s ease;
+}
+.ag-sig-btn svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.8}
+.ag-sig-btn:hover,.ag-sig-btn:focus-visible{
+  background:rgba(255,255,255,.11);border-color:rgba(206,222,240,.50);color:#FFFFFF;outline:none;
+}
+.ag-sig-btn.is-current{
+  background:rgba(16,42,74,.78);border-color:#5CB8FF;color:#FFFFFF;
+  box-shadow:inset 0 -2px 0 #008CFF;
+}
+.ag-sig-btn.is-current svg{opacity:1;color:#80C8FF}
+html[data-stone="pentelic"] .ag-sig-btn.is-current{
+  background:rgba(48,38,22,.82);border-color:#D8BF8E;box-shadow:inset 0 -2px 0 #C2A87C;
+}
+html[data-stone="pentelic"] .ag-sig-btn.is-current svg{color:#F0DAB0}
+.ag-sig-btn.is-reserved{border-style:dashed;opacity:.76}
+.ag-sig-btn.is-dimmed{opacity:.30}
+
 .ag-fp-tabs{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   background:rgba(4,7,12,.76);border:1px solid rgba(206,222,240,.16);border-radius:2px;overflow:hidden;
@@ -10392,12 +10461,14 @@ body.is-agora-walk #bgNave{will-change:transform,opacity}
   #sServices:not(.is-div-focused).flow{overflow-y:auto!important}
   .ag-grid-scene{grid-template-columns:1fr;height:auto;min-height:auto;overflow:visible;gap:20px}
   .ag-grid-scene .ag3-col{padding:18px 14px 16px}
-  .ag-grid-scene .ag3-fig{min-height:200px;padding-bottom:12px}
-  .ag-grid-scene .ag3-fig img{height:220px!important}
-  .ag-grid-scene .ag3-bot{position:relative;bottom:auto;padding:8px 0 0}
-  .ag-thr-hero,.ag-thr-hero.is-statue-right{grid-template-columns:1fr;min-height:auto;padding:24px 14px 96px}
+  .ag-grid-scene .ag3-fig{min-height:220px;padding-bottom:0}
+  .ag-grid-scene .ag3-fig img{height:300px!important;max-width:100%!important;margin-bottom:-24px!important}
+  .ag-thr-hero,.ag-thr-hero.is-statue-right{grid-template-columns:1fr;height:auto;min-height:auto;overflow:visible;padding:24px 14px 96px}
+  .ag-tl-panel{padding:18px 16px}
   .ag-tl-grid{grid-template-columns:1fr}
-  .ag-f-statue{height:240px}
+  .ag-f-statue{height:290px;margin-bottom:0;overflow:hidden}
+  .ag-f-statue img{height:360px!important;margin-bottom:-54px!important}
+  .ag-sc-icon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ag-thr-scene{min-height:auto;padding:28px 14px 104px;opacity:1!important;transform:none!important}
   .ag-sc-grid,.ag-thr-scene.is-pane-left .ag-sc-grid{grid-template-columns:1fr}
   .ag-sc-visual{min-height:auto;padding:12px 4px}
@@ -17417,9 +17488,18 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     '</svg>';
   }
 
-  function buildServicePanelTabsHtml(col,it,isCiv){
+  function buildServicePanelTabsHtml(col,it,isCiv,activeIdx){
     var curTab=activeTabBySvc[it.id]||"overview";
     var destLbl=(col.id==="tscm"&&(it.id==="veh"||it.id==="res"||it.id==="corp"))?"Open TSCM Scene →":(col.id==="express"?"Open Partner Map →":"Full Service View →");
+    var iconGridHtml='<div class="ag-sc-icon-grid" role="group" aria-label="All '+esc(col.title)+' services">'+
+      col.items.map(function(si,sIdx){
+        var isCur=(sIdx===activeIdx);
+        var match=(curMatter==="all"||si.tags.indexOf(curMatter)>=0);
+        return '<button type="button" class="ag-sig-btn'+(isCur?' is-current':'')+(match?'':' is-dimmed')+(si.reserved?' is-reserved':'')+'" data-thread-jump="'+sIdx+'" aria-pressed="'+(isCur?'true':'false')+'" title="'+esc(si.name)+'">'+
+          ic(si.ic)+'<span>'+esc(si.short)+'</span>'+
+        '</button>';
+      }).join("")+
+    '</div>';
     var bullets=(isCiv?it.bulletsCiv:it.bulletsC).map(function(b){return '<li>'+b+'</li>'}).join("");
     var steps=(isCiv?it.stepsCiv:it.stepsC).map(function(st){
       return '<li><span class="sp-n">Step '+esc(st[0])+'</span><b>'+st[1]+'</b><small>'+esc(st[2])+'</small></li>';
@@ -17430,6 +17510,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         ?'<div class="sh-demo-row"><small>Placeholder slot — no sample work product or live booking until approved.</small></div>'
         :'<div class="sh-demo-row"><small>Coordinated via '+esc(it.partner)+' under separate engagement.</small><button type="button" class="sh-marble-btn is-sm" '+it.attr+'>Partner Details →</button></div>');
     return '<div class="ag-sc-panel ag-fp-detail" data-pane-svc="'+it.id+'">'+
+      iconGridHtml+
       '<div class="ag-fp-tabs" role="tablist" aria-label="Details for '+esc(it.name)+'">'+
         '<button type="button" class="sh-ptab" role="tab" data-ptab="overview" aria-selected="'+(curTab==="overview")+'">Capabilities</button>'+
         '<button type="button" class="sh-ptab" role="tab" data-ptab="process" aria-selected="'+(curTab==="process")+'">Procedure</button>'+
@@ -17610,14 +17691,8 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     rotActiveBay=focusedClass||"df";
     if(!focusedClass){rotScrollP=0;activeThreadIdx=-1;cancelTopReturnDwell()}
 
-    /* 3-Statue Organic Service Rotunda (ZERO vertical divider lines, ZERO rectangular lighting boxes!) */
+    /* 3-Statue Organic Service Rotunda — dramatic close-up framing (service icon grid lives cleanly inside each division's info panel!) */
     var agoraCols=SH_COLS.map(function(col){
-      var subBtns=col.items.map(function(it){
-        var match=(curMatter==="all"||it.tags.indexOf(curMatter)>=0);
-        return '<button type="button" class="ag3-sic'+(match?"":" is-dimmed")+(it.reserved?" is-reserved":"")+'" data-sh-pick-cls="'+col.id+'" data-sh-pick-svc="'+it.id+'" title="'+esc(it.name)+'">'+
-          ic(it.ic)+'<span>'+esc(it.short)+'</span>'+
-        '</button>';
-      }).join("");
       return '<div class="ag3-col" data-cls-id="'+col.id+'" data-sh-open-div="'+col.id+'">'+
         '<button type="button" class="ag3-col-btn" data-sh-open-div="'+col.id+'">'+
           '<div class="ag3-top">'+
@@ -17629,9 +17704,6 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         '<div class="ag3-fig'+(col.statueCls?" "+col.statueCls:"")+'" data-sh-open-div="'+col.id+'">'+
           '<span class="ag3-halo" aria-hidden="true"></span>'+
           '<img src="'+col.statue+'" alt="'+esc(col.statueAlt)+'" loading="eager">'+
-        '</div>'+
-        '<div class="ag3-bot">'+
-          '<div class="ag3-sub" role="group" aria-label="'+esc(col.title)+' services">'+subBtns+'</div>'+
         '</div>'+
       '</div>';
     }).join("");
@@ -17663,11 +17735,11 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         '<div class="ag-f-ghost">'+ic(fCol.ic)+'</div>'+
         '<img src="'+fCol.statue+'" alt="">'+
       '</div>';
-      var landingCopy='<div class="ag-tl-copy">'+
+      var landingCopy='<div class="ag-tl-copy ag-tl-panel" role="region" aria-label="'+esc(fCol.title)+' overview and services">'+
         '<span class="ag-tl-kick">'+esc(fCol.partner)+'</span>'+
         '<h2 id="shTitle">'+esc(fCol.title)+'</h2>'+
         '<p class="ag-tl-desc">'+(isCiv?fCol.descCiv:fCol.descCounsel)+'</p>'+
-        '<div class="ag-tl-grid" role="group" aria-label="Jump to a service in '+esc(fCol.title)+'">'+landingCards+'</div>'+
+        '<div class="ag-tl-grid" role="group" aria-label="Select a service icon in '+esc(fCol.title)+'">'+landingCards+'</div>'+
         '<button type="button" class="ag-tl-scroll-cue" data-thread-jump="0">'+
           '<span>Scroll to walk all '+tot+' services</span><i aria-hidden="true">↓</i>'+
         '</button>'+
@@ -17699,7 +17771,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
             subFeatHtml+chipsHtml+
           '</div>'+
         '</div>';
-        var panelCol=buildServicePanelTabsHtml(fCol,it,isCiv);
+        var panelCol=buildServicePanelTabsHtml(fCol,it,isCiv,idx);
         var nextBtn=(idx<tot-1)
           ?'<button type="button" class="ag-sc-next" data-thread-jump="'+(idx+1)+'">Next · '+esc(fCol.items[idx+1].short)+' ↓</button>'
           :'<button type="button" class="ag-sc-next is-top" data-thread-jump="-1">↑ Return to '+esc(fCol.shortLbl)+' Landing</button>';
