@@ -183,9 +183,17 @@ var BUNDLES=[
   {t:"Request Supplemental Funds",items:["Supplemental funding motion","Proposed supplemental order","Revised scope","Justification addendum","Revised estimate"]},
   {t:"Retain Atlas Privately",items:["Engagement agreement","Scope of work","Fee schedule","Examiner CV","Conflict-check confirmation"]},
   {t:"Transfer & Submit Evidence",items:["Evidence submission guide","Preservation guidance","Custody transfer instructions","Consent / authorization form","Courier scheduling"]},
-  {t:"Designate Expert Witness",items:["Current CV","Qualifications & areas of expertise","Verified testimony history","Rate schedule","Draft designation language"]},
-  {t:"Establish Method Reliability",items:["Evidence stewardship statement","Methodology summary","Quality-assurance process","Tool validation statement","Laboratory profile"]},
-  {t:"Draft Single Document",items:["Motion, order, scope, justification, CV or credentials — choose one","Prefilled only from authorized details","Uncertain fields flagged for counsel"]}
+  {t:"Designate Expert Witness",items:["Current CV","Qualifications & areas of expertise","Verified testimony history","Rate schedule","Draft designation / disclosure language"]},
+  {t:"Establish Method Reliability",items:["Evidence stewardship statement","Methodology summary","Quality-assurance & peer-review process","Tool validation statement (SWGDE / NIST CFTT)","Laboratory profile"]},
+  {t:"Draft Single Document",items:["Motion, order, subpoena rider, declaration, or CV — choose one","Prefilled only from authorized details","Uncertain fields flagged for counsel"]},
+  {t:"Motion to Compel Forensic Discovery",items:["Motion to compel native files & raw forensic extractions","Proposed order compelling production","Technical affidavit: why screenshots & PDFs omit metadata and logs","Discovery deficiency checklist (native containers, SHA-256 hash logs, SQLite WAL, CDR/CSLI, cloud returns)","Meet-and-confer technical request letter"]},
+  {t:"Preservation & Litigation Hold",items:["Litigation hold & preservation notice (devices, cloud, carrier, NVR video)","Motion & proposed order to preserve electronic evidence","Device, account & log-retention inventory worksheet","Third-party / carrier preservation request guide"]},
+  {t:"Independent Inspection & ESI Protocol",items:["Motion for independent forensic inspection & mirror imaging","Proposed stipulated ESI & forensic inspection protocol order","Agreed protective order & privilege / keyword-filtering rider","Property-room or on-site forensic imaging transfer order"]},
+  {t:"Subpoena & Third-Party Records Rider",items:["Technical production exhibit (native format, UTC timestamps, IP/session logs, CSLI sectors)","Custodial business-records authenticity declaration template","Carrier & cloud return completeness checklist"]},
+  {t:"Opposing Lab Audit & Rebuttal Support",items:["Motion to exclude or limit unvalidated forensic output (technical support draft)","Technical rebuttal declaration (validation, hash/custody gaps & artifact limits)","Cross-examination technical issue outline (tool version, raw DB/WAL checks, error limits)","Request for bench notes, audit logs, extraction logs & tool versions"]},
+  {t:"TSCM Device Custody & Police Handoff",items:["In-situ photography & safe-removal preservation protocol","Recovered-hardware chain-of-custody record (tracker, SIM/microSD, camera, audio unit)","Examiner declaration of discovery (scope, observed placement & limits — no attribution)","Law-enforcement referral & evidence transfer receipt template"]},
+  {t:"TSCM Tracker / SIM Subpoena Rider",items:["Technical exhibit for carrier subpoena (IMEI, ICCID/SIM, IMSI, activation, billing, IP & location logs)","Technical exhibit for vendor / cloud platform subpoena (serial/MAC, bound account, access logs)","Preservation notice to halt carrier & platform log rotation","Recovered-device identifier worksheet (serial, FCC ID, IMEI, ICCID, MAC, power source)"]},
+  {t:"TSCM TRO & Protective Order Packet",items:["Examiner factual declaration (RF, NLJD, thermal & optical observations — legal conclusions for court)","Redacted photo & floor-plan / vehicle-diagram exhibit template","Scope & detection-limitations notice for the court","Follow-up inspection & ongoing custody addendum"]}
 ];
 
 var CODES={AC:"Attorney–client privileged communication",WP:"Attorney work product",PII:"Personal identifying information — minimized",CID:"Case identifier withheld",VIC:"Protected-person identity (discreet)",LOC:"Security-sensitive location detail",SER:"Device serial — minimized"};
@@ -274,8 +282,8 @@ var OBJECTIVES=[
 
 /* the sixteen stops of the walk — plain-English names for the plaque (12=ARGUS, 13=Coin, 14=Mount Olympus, 15=Why Atlas Evidence & Exhibits) */
 var LAST=15;
-var STOPNAME=["Home","Services · Acquisition","Services · Analysis","Services · TSCM","Services · Custody","Services · Discreet","Atlas Advantage","Atlas Advantage · Logistics","TSCM Inspections","Attorney Resources","Services","Strategic Partners","ARGUS Client Portal","Got an Atlas Coin?","Mount Olympus","Atlas Advantage · Details"];
-var STOPROUTE=["home","services","services","services","services","services","why","conveniences","sweeps","counsel","services","partners","argus","coin","olympus","why-proof"];
+var STOPNAME=["Home","Why Atlas · Acquisition","Digital Forensics · Analysis","TSCM Overview","Why Atlas · Chain of Custody","Why Atlas · Discreet Matters","Atlas Operating Procedures","Logistics","TSCM Inspections","Attorney Resources","Divisions","Strategic Partners","Atlas Advantage","Home","About Us","Operating Procedures · Details"];
+var STOPROUTE=["home","why","services","services","why","why","why","why","services","counsel","services","services","why","home","team","why-proof"];
 /* camera path through the Parthenon (z = depth, x = gentle truck toward each statue) */
 var CAM=[{z:300,x:0},{z:1000,x:-.2},{z:1060,x:.2},{z:2200,x:-.2},{z:3400,x:.2},{z:4600,x:-.2},{z:5900,x:0},{z:6500,x:0},{z:7200,x:0},{z:8400,x:0},{z:9600,x:0},{z:10800,x:0},{z:12000,x:0},{z:13200,x:0},{z:14400,x:0},{z:15600,x:0}];
 
@@ -302,7 +310,8 @@ function redact(s){
   });
 }
 function plaqueFor(k){
-  if(k>=1&&k<=5){var g=DIVS[k-1];return 'Services · '+k+' of 5 <em>—</em> '+esc(g.plaque)}
+  var walkIdx=k===1?1:k===4?2:k===5?3:0;
+  if(walkIdx){var g=DIVS[k-1];return 'Why Atlas · Protocol '+walkIdx+' of 3 <em>—</em> '+esc(g.plaque)}
   return esc(STOPNAME[k]);
 }
 
@@ -310,20 +319,30 @@ function plaqueFor(k){
    Services — panels, medallions, walk sprites
 --------------------------------------------------------------------- */
 var medalsEl=$("#medallions"),spritesEl=$("#sprites");
-/* Snake-pattern service walk: start Left (TSCM -> Vehicle/Residential/Corporate -> DF -> Why Atlas)
-   or start Right (DF -> TSCM -> Vehicle/Residential/Corporate -> Why Atlas) */
+/* Slim A1 linear walkthrough: Home -> Divisions -> Operating Procedures -> I. Acquisition -> II. Custody -> III. Discreet -> Atlas Advantage -> Attorney Resources */
 var snakeTrack="df";
 var SNAKE_ORDER={
-  df:[
-    {k:0},{k:10},{k:1},{k:2},{k:4},{k:5},
-    {k:3},{k:8,tm:"vehicle"},{k:8,tm:"residence"},{k:8,tm:"room"},
-    {k:6},{k:15},{k:7},{k:12},{k:9},{k:11},{k:13},{k:14}
+  df:[{k:0},{k:10},{k:6},{k:1},{k:4},{k:5},{k:12},{k:9}],
+  tscm:[{k:0},{k:10},{k:6},{k:1},{k:4},{k:5},{k:12},{k:9}]
+};
+var LOADOUT_ELAB={
+  atlas:[
+    {tag:"Bare media & systems",text:"Every bare drive and computer is imaged across Mac, Windows, and Linux (HDD, SSD, M.2 NVMe, and external media) through a hardware write-blocker so timestamps and unallocated regions stay untouched."},
+    {tag:"Large productions",text:"Multi-terabyte discovery exports, law-enforcement extractions, and cloud archives are ingested onto isolated case storage and hashed with SHA-256 at intake so every reviewed file matches what you delivered."},
+    {tag:"Serialized sealing",text:"Each physical item receives a photographed intake condition note and tamper-evident seal number linked to an opaque case identifier before moving to restricted storage."},
+    {tag:"End-to-end logistics",text:"Coordinated courier pickup, counsel-office drop-off, and property-room / law-enforcement scheduling are handled with written transfer receipts — merging intake logistics right into acquisition."}
   ],
-  tscm:[
-    {k:0},{k:10},
-    {k:3},{k:8,tm:"vehicle"},{k:8,tm:"residence"},{k:8,tm:"room"},
-    {k:1},{k:2},{k:4},{k:5},
-    {k:6},{k:15},{k:7},{k:12},{k:9},{k:11},{k:13},{k:14}
+  themis:[
+    {tag:"RF isolation",text:"Wireless handsets enter an RF-shielded Faraday pouch tagged strictly with an opaque barcode identifier — blocking remote-wipe signals and incoming sync traffic without exposing personal names on the exterior bag."},
+    {tag:"Hardware bus guard",text:"Every bare drive connects through a dedicated hardware write-blocker before imaging begins, allowing read-only sector access without changing timestamps, mount counters, or unallocated space on original media."},
+    {tag:"Restricted storage",text:"Original media rests inside access-controlled physical storage while analysis happens strictly on encrypted, matter-isolated working copies — never commingled across cases or separate entities."},
+    {tag:"SHA-256 verified",text:"Each handoff records UTC timestamp, releasing and receiving personnel, serialized seal condition, and matching SHA-256 cryptographic hashes across acquisition, working-copy load, and return."}
+  ],
+  soteria:[
+    {tag:"Concept · planned",text:"Proposed hardened loaner-handset program designed for safety-sensitive transitions while a personal phone undergoes authorized preservation. Subject to engagement scope and legal authority."},
+    {tag:"Signal isolation",text:"RF-shielded Faraday pouch provided for controlled transport or staging so isolated devices cannot transmit location telemetry or receive destructive remote commands during transit."},
+    {tag:"Account hygiene",text:"Hardware security key option supporting safer post-review credential rotation once counsel or an advocate confirms the client has safe independent access."},
+    {tag:"Client-set schedule",text:"You designate safe call windows, approved channels, and neutral billing descriptors — zero unsolicited follow-up emails or branded voicemails; safety planning always remains with qualified advocates."}
   ]
 };
 function snakeIdxFor(k,tm){
@@ -362,28 +381,7 @@ function goSnakeNode(node,dur,forceAnim){
   }
   return goStop(node.k,dur,forceAnim).then(function(){syncSnakePills()});
 }
-function svcRailHtml(curK,activeTm){
-  var tm=curK===8?(activeTm||(typeof curMode!=="undefined"?curMode:"vehicle")):"";
-  var sLbl=snakeTrack==="tscm"?"TSCM → DF":"DF → TSCM";
-  var dfGrp='<span class="sr-grp"><span class="sr-lbl">DF</span>'+
-      '<button type="button" data-stop-jump="1" data-set-track="df"'+(curK===1?' aria-current="step"':'')+'>Evidence</button>'+
-      '<button type="button" data-stop-jump="2" data-set-track="df"'+(curK===2?' aria-current="step"':'')+'>Analysis</button>'+
-      '<button type="button" data-stop-jump="4" data-set-track="df"'+(curK===4?' aria-current="step"':'')+'>Custody</button>'+
-    '</span>';
-  var tscmGrp='<span class="sr-grp"><span class="sr-lbl">TSCM</span>'+
-      '<button type="button" data-stop-jump="3" data-set-track="tscm"'+(curK===3?' aria-current="step"':'')+'>Overview</button>'+
-      '<button type="button" data-tmode-jump="vehicle"'+(tm==="vehicle"?' aria-current="step"':'')+'>Vehicle</button>'+
-      '<button type="button" data-tmode-jump="residence"'+(tm==="residence"?' aria-current="step"':'')+'>Residential</button>'+
-      '<button type="button" data-tmode-jump="room"'+(tm==="room"?' aria-current="step"':'')+'>Corporate</button>'+
-    '</span>';
-  return '<nav class="svc-rail" aria-label="Segmented service tracks (snake walk)">'+
-    (snakeTrack==="tscm"?tscmGrp+dfGrp:dfGrp+tscmGrp)+
-    '<span class="sr-grp"><span class="sr-lbl">Both</span>'+
-      '<button type="button" data-stop-jump="5"'+(curK===5?' aria-current="step"':'')+'>Discreet</button>'+
-    '</span>'+
-    '<button type="button" class="sr-snake" data-snake-flip="1" title="Snake scroll order: '+sLbl+' → Why Atlas (click to reverse starting side)">'+sLbl+'</button>'+
-  '</nav>';
-}
+function svcRailHtml(){return ""}
 var SVC_SAMPLE={
   atlas:[["sp-custody","Sample: Custody Log ↗"]],
   argus:[["sp-report","Sample: Exam Report ↗"],["sp-decl","Sample: Declaration ↗"]],
@@ -408,8 +406,10 @@ DIVS.forEach(function(g,i){
       '<h2 id="svcT'+k+'">'+esc(g.title)+'</h2>'+
       '<p class="emb">'+esc(g.emblem)+'</p>'+
       '<p class="body">'+esc(g.body)+'</p>'+
-      '<div class="loadout"><div class="lo-h"><span class="kick">What You Receive</span><span class="n">deliverables</span></div><ul>'+
-        g.load.map(function(l){return '<li><span class="ico">'+icon(l[0])+'</span><b>'+esc(l[1])+'</b><small>'+esc(l[2])+'</small></li>'}).join("")+'</ul></div>'+
+      '<div class="loadout" data-lo-div="'+g.id+'"><div class="lo-h"><span class="kick">What You Receive</span><span class="n">select any tile for detail</span></div><ul>'+
+        g.load.map(function(l,li){return '<li class="'+(li===0?'is-m1-on':'')+'" data-lo-idx="'+li+'" role="button" tabindex="0" aria-pressed="'+(li===0?'true':'false')+'"><span class="m1-dot" aria-hidden="true"></span><span class="ico">'+icon(l[0])+'</span><b>'+esc(l[1])+'</b><small>'+esc(l[2])+'</small></li>'}).join("")+'</ul>'+
+        (function(){var elList=LOADOUT_ELAB[g.id];var firstE=elList&&elList[0];return '<div class="lo-elab m1-elab" aria-live="polite"><div><span class="m1e-k">'+esc(g.short)+' · Detail 01</span><h4 class="m1e-t">'+esc(g.load[0][1])+'</h4><p class="m1e-p">'+esc(firstE?firstE.text:g.load[0][2])+'</p></div><span class="m1e-tag">'+esc(firstE?firstE.tag:("1 of "+g.load.length))+'</span></div>'})()+
+      '</div>'+
       '<p class="caveat">'+esc(g.caveat)+'</p>'+
       '<div class="acts"><button class="act" type="button" data-go="retain" data-obj="'+g.obj+'">'+esc(g.cta)+'</button>'+tscmExtra+'</div>'+
     '</div>';
@@ -554,7 +554,7 @@ function renderWhyAtlas(){
         ?["<b>Expedited retrieval via Hermes courier service</b> (reserved sister offering; direct Atlas pickup &amp; scheduling coordinated today)","<b>Document-first intake:</b> Share an existing document to prefill basic details locally instead of re-entering information twice","<b>Flexible consultation format:</b> Schedule a phone call, Zoom meeting, or in-person conference"]
         :["<b>Expedited retrieval via Hermes courier service</b> (reserved sister offering — direct Atlas pickup &amp; property-room coordination handled today)","<b>Document-first local prefill:</b> Extracts caption and matter details from existing orders or discovery in browser memory to reduce duplicate entry","<b>Ready-to-file draft templates &amp; flexible scheduling:</b> Starting motion, funding, and transfer drafts paired with phone, Zoom, or in-person coordination"],
       note:"Hermes Process Service & Evidence Retrieval is a reserved sister entry point — not yet active independently.",
-      act:"Logistics →",go:"conveniences"
+      act:"I · Acquisition & Logistics →",attr:'data-stop-jump="1"'
     },
     {
       n:"02",t:"Preservation & Chain of Custody",sub:"Protecting evidentiary integrity through return",
@@ -564,7 +564,7 @@ function renderWhyAtlas(){
       adv:isCiv
         ?["<b>Multi-stage SHA-256 verification:</b> Checks recorded at acquisition, working-copy load, and delivery to confirm identical copies","<b>Protective handling controls:</b> Tamper-evident seals, RF-shielding pouches, and dry/wet storage options when appropriate","<b>Sealed handoff log in Themis</b> <em>(tentative name)</em>: Photograph-backed transfer records available to review on request"]
         :["<b>Multi-stage SHA-256 verification:</b> Cryptographic digests logged at acquisition, working-copy load, and production","<b>Protective storage protocol:</b> Tamper-evident seals, Faraday/RF isolation, nitrile handling where warranted &amp; controlled dry/wet storage","<b>Auditable handoff trail in Themis</b> <em>(tentative internal name)</em>: Timestamped physical and courier logs prepared for stipulation or foundation"],
-      act:"Evidence Handling →",go:"why-evidence"
+      act:"II · Chain of Custody →",attr:'data-stop-jump="4"'
     },
     {
       n:"03",t:"Analysis & Methodology",sub:"Mobile, computer media, cloud, network & TSCM",
@@ -574,7 +574,7 @@ function renderWhyAtlas(){
       adv:isCiv
         ?["<b>Manual verification beneath automated flags:</b> Checks deeper database structures to clarify whether items were removed by a user, cleared by an app, or altered by an update","<b>Broad computer &amp; drive coverage:</b> Mac and Windows HDDs, SSDs, M.2 NVMe &amp; external drives reviewed alongside phones, accounts, and carrier logs","<b>Alternative-explanation checks:</b> Evaluates other realistic technical causes so findings stay grounded in full context"]
         :["<b>Manual raw artifact verification:</b> SQLite WAL and freelist inspection paired with targeted scripts to help distinguish user deletion from retention cleanup or OS re-sync","<b>Unified Mac &amp; Windows media coverage:</b> APFS/NTFS examination across HDDs, SSDs, M.2 NVMe &amp; external drives alongside mobile, cloud, network &amp; CSLI","<b>Competing-hypothesis review:</b> Pre-analysis discovery context (or blinded review on request); tool outputs documented strictly as observations"],
-      act:"Methodology →",go:"why-methodology"
+      act:"Equipment & Armory ↓",attr:'data-aa-scroll="whyArmoryBand"'
     },
     {
       n:"04",t:"Reports, Exhibits & Demonstratives",sub:"Written findings & courtroom visual records",
@@ -584,8 +584,8 @@ function renderWhyAtlas(){
       adv:isCiv
         ?["<b>Plain-English modular format:</b> Separates verified observations from gaps and states limits clearly without unnecessary technical filler","<b>Tailored visual timelines &amp; exhibits:</b> Clear chronological sequences built strictly around the factual questions in your matter"]
         :["<b>Source-linked modular reports:</b> Traceable artifact citations, explicit methodological limits, and scoped sections tailored to the issues in dispute","<b>Custom court &amp; jury demonstratives:</b> Source-backed visual timelines, CSLI sector-coverage maps, message threads &amp; comparison graphics"],
-      note:'Separate from formal deliverables, routine logged case status and opt-in correspondence live in the <a href="#why/portal" data-go="why-portal" class="aa-jump-chip">ARGUS Case Management Portal ↗</a>',
-      act:"Reports & Exhibits →",go:"why-reports"
+      note:"Separate from formal deliverables, routine logged case status and opt-in correspondence are maintained independently.",
+      act:"Redacted Sample Library ↓",attr:'data-aa-scroll="aaLibraryZone"'
     },
     {
       n:"05",t:"Expert Testimony & Trial Prep",sub:"Broad duties supporting effective assistance of counsel",cls:"is-testimony",
@@ -595,7 +595,7 @@ function renderWhyAtlas(){
       adv:isCiv
         ?["<b>Flexible trial-prep scheduling:</b> Dedicated sessions held in person or via Zoom for both direct and cross-examination","<b>Independent cross-examination preparation:</b> We independently anticipate and prepare for the most tenacious cross-examination from opposing counsel ahead of court","<b>Aligned courtroom exhibits:</b> Plain, source-backed visual handouts organized in advance of your hearing date"]
         :["<b>Flexible in-person or Zoom trial prep:</b> Direct- and cross-examination preparation sessions scheduled around counsel’s calendar","<b>Independent cross-examination preparation:</b> We publicly commit to independently anticipating and preparing for the most tenacious cross-examination from opposing counsel — testing assumptions, tool boundaries, and alternative explanations ahead of testimony","<b>Foundation &amp; qualification alignment:</b> Source-cited timelines, qualification materials, and foundation checklists prepared in advance"],
-      act:"Attorney Resources →",go:"counsel"
+      act:"III · Discreet Matters →",attr:'data-stop-jump="5"'
     }
   ];
   var libVols=[
@@ -671,7 +671,7 @@ function renderWhyAtlas(){
         '<div class="aa-cards is-3col" role="rowgroup">'+
           rows.map(function(r){
             return '<article class="aa-pcard is-3col'+(r.cls?" "+r.cls:"")+'" role="row">'+
-              '<div class="aa-stage" role="rowheader"><span>Stage '+esc(r.n)+'</span><b>'+esc(r.t)+'</b><small>'+esc(r.sub)+'</small><button type="button" class="aa-stage-lnk" data-go="'+r.go+'">'+esc(r.act)+'</button></div>'+
+              '<div class="aa-stage" role="rowheader"><span>Stage '+esc(r.n)+'</span><b>'+esc(r.t)+'</b><small>'+esc(r.sub)+'</small><button type="button" class="aa-stage-lnk" '+(r.attr||('data-go="'+r.go+'"'))+'>'+esc(r.act)+'</button></div>'+
               '<div class="aa-std" role="cell"><span class="aa-mob-lbl">Industry Standard</span><ul>'+r.std.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div>'+
               '<div class="aa-adv" role="cell"><span class="aa-mob-lbl is-adv">Atlas Advantage</span><ul>'+r.adv.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>'+
                 (r.note?'<p class="aa-adv-note">'+r.note+'</p>':"")+
@@ -985,7 +985,151 @@ if("IntersectionObserver" in window){new IntersectionObserver(function(en){specV
    Attorney Resources
 --------------------------------------------------------------------- */
 var objsEl=$("#objs"),packetEl=$("#packet"),s8El=$("#s8"),docPreviewEl=$("#docPreview");
-var curBundleIdx=0,bundleChecks={},ocrState=null,previewTab=0;
+var curBundleIdx=0,selectedBundles=[0],bundleChecks={},ocrState=null,previewTab=0,lastCompAnchor=0,softLockPending=null,REQUIRED_OCR_KEYS=["attorney","court","caseNo","docDate"];
+function getActiveBundles(){
+  if(typeof briefState!=="undefined"&&(!briefState.matter||!briefState.track))return [];
+  var seen={},out=[];
+  (selectedBundles||[]).forEach(function(bi){
+    if(typeof bi==="number"&&BUNDLES[bi]&&!seen[bi]){seen[bi]=true;out.push(bi)}
+  });
+  out.sort(function(a,b){return a-b});
+  return out;
+}
+function getAllFlatComponents(){
+  var out=[];
+  getActiveBundles().forEach(function(bi){
+    var b=BUNDLES[bi],chk=getChecks(bi);
+    b.items.forEach(function(name,idx){
+      out.push({b:bi,idx:idx,name:name,bundleTitle:b.t,checked:!!chk[idx]});
+    });
+  });
+  return out;
+}
+function getSelectedDocEntries(){
+  return getAllFlatComponents().filter(function(en){return en.checked});
+}
+function getAllDocCount(){
+  return getActiveBundles().reduce(function(sum,bi){return sum+BUNDLES[bi].items.length},0);
+}
+function getActiveFieldKeys(){
+  var activeB=getActiveBundles();
+  var canon=["attorney","court","caseNo","docDate","trialDate","opposingParty","devicesScope","carrierVendor","deviceIds","incidentDate"];
+  if(!activeB.length)return [];
+  var out=[];
+  canon.forEach(function(ck){
+    if(activeB.some(function(bi){return (typeof BUNDLE_OCR_FIELDS==="undefined"||!BUNDLE_OCR_FIELDS[bi]||BUNDLE_OCR_FIELDS[bi].indexOf(ck)>=0)}))out.push(ck);
+  });
+  return out;
+}
+function getFieldStats(){
+  var keys=getActiveFieldKeys();
+  var fields=(ocrState&&ocrState.fields)||{};
+  var prov=(ocrState&&ocrState.provenance)||{};
+  var filled=0,prefilled=0,reqTotal=0,reqFilled=0,missingReq=[];
+  keys.forEach(function(k){
+    var v=String(fields[k]||"").trim();
+    var isReq=REQUIRED_OCR_KEYS.indexOf(k)>=0;
+    if(isReq)reqTotal++;
+    if(v){
+      filled++;
+      if(isReq)reqFilled++;
+      if(prov[k])prefilled++;
+    }else if(isReq){
+      missingReq.push(k);
+    }
+  });
+  return {keys:keys,total:keys.length,filled:filled,prefilled:prefilled,reqTotal:reqTotal,reqFilled:reqFilled,missingReq:missingReq};
+}
+function hasLoadedFileOrData(){
+  var st=getFieldStats();
+  return !!(st.filled>0||(ocrState&&(ocrState.rawText||ocrState.imgUrl||(ocrState.sourceBadge&&ocrState.sourceBadge!=="Live draft"&&ocrState.sourceBadge!=="Local memory"))));
+}
+function updateFieldCounter(){
+  var st=getFieldStats();
+  var cntEl=$("#pfCounterTxt"),subEl=$("#pfCounterSub"),barEl=$("#pfMeterFill"),clrAll=$("#ocrClear"),subBtn=$("#pfSubmitBtn"),fsEl=$("#ocrFileStatus"),rmBtn=$("#ocrWipeTop");
+  var pct=st.total?Math.round((st.filled/st.total)*100):0;
+  if(cntEl){
+    cntEl.textContent=st.filled+" of "+st.total+" filled";
+    cntEl.classList.toggle("is-complete",st.total>0&&st.reqFilled===st.reqTotal);
+  }
+  if(subEl){
+    var parts=[];
+    if(st.reqTotal)parts.push(st.reqFilled+"/"+st.reqTotal+" required");
+    if(st.prefilled)parts.push(st.prefilled+" pre-filled");
+    subEl.textContent=parts.join(" · ");
+  }
+  if(barEl){
+    barEl.style.width=pct+"%";
+    barEl.classList.toggle("is-complete",st.total>0&&st.reqFilled===st.reqTotal);
+  }
+  if(clrAll){
+    clrAll.disabled=!hasLoadedFileOrData();
+  }
+  var hasFile=!!(ocrState&&(ocrState.rawText||ocrState.imgUrl||(ocrState.sourceBadge&&ocrState.sourceBadge!=="Live draft"&&ocrState.sourceBadge!=="Local memory")));
+  if(fsEl){
+    fsEl.textContent=hasFile?(ocrState.label||"Loaded in RAM"):"Optional · RAM only";
+    fsEl.classList.toggle("is-loaded",hasFile);
+  }
+  if(rmBtn)rmBtn.disabled=!hasFile;
+  var fields=(ocrState&&ocrState.fields)||{};
+  $$(".ed-pf-row[data-pf-key]",ocrOut).forEach(function(row){
+    var k=row.getAttribute("data-pf-key");
+    var hasV=!!String(fields[k]||"").trim();
+    var oneBtn=$(".ed-pf-one-clr",row);
+    if(oneBtn)oneBtn.disabled=!hasV;
+    if(hasV)row.classList.remove("is-missing-req");
+  });
+  var selDocs=getSelectedDocEntries().length;
+  if(subBtn){
+    subBtn.textContent="Submit Selected ("+selDocs+")";
+    subBtn.disabled=selDocs===0;
+  }
+  renderSoftLockBanner();
+  if(typeof window.__syncDockPos==="function")window.__syncDockPos();
+}
+function renderSoftLockBanner(){
+  var box=$("#pfSoftLock");
+  if(!box)return;
+  if(!softLockPending){box.hidden=true;box.innerHTML="";return}
+  var st=getFieldStats();
+  if(!st.missingReq.length){
+    softLockPending=null;
+    box.hidden=true;box.innerHTML="";
+    return;
+  }
+  var labels=st.missingReq.map(function(k){return (typeof OCR_FIELD_META!=="undefined"&&OCR_FIELD_META[k])?OCR_FIELD_META[k].lbl:k});
+  var actLbl=softLockPending==="export"?"Export Anyway →":"Submit Anyway →";
+  box.hidden=false;
+  box.innerHTML=
+    '<div class="pf-sl-msg"><strong>'+st.missingReq.length+' required '+(st.missingReq.length===1?'field is':'fields are')+' still blank:</strong> '+esc(labels.join(", ").replace(/\.+$/,""))+'.</div>'+
+    '<div class="pf-sl-acts">'+
+      '<button type="button" class="pf-sl-btn" data-sl-focus="'+esc(st.missingReq[0])+'">Jump to First Blank</button>'+
+      '<button type="button" class="pf-sl-btn is-go" data-sl-proceed="'+esc(softLockPending)+'">'+actLbl+'</button>'+
+      '<button type="button" class="pf-sl-x" data-sl-dismiss="1" aria-label="Dismiss reminder">✕</button>'+
+    '</div>';
+}
+function checkRequiredSoftLock(action,onProceed){
+  var st=getFieldStats();
+  if(st.missingReq.length){
+    softLockPending=action;
+    $$(".ed-pf-row[data-pf-key]",ocrOut).forEach(function(row){
+      var k=row.getAttribute("data-pf-key");
+      row.classList.toggle("is-missing-req",st.missingReq.indexOf(k)>=0);
+    });
+    renderSoftLockBanner();
+    var firstInp=ocrOut&&$('input[data-ocr-f="'+st.missingReq[0]+'"]',ocrOut);
+    if(firstInp){
+      var sc=$(".ed-pf-scroll",ocrOut);
+      if(sc&&firstInp.closest(".ed-pf-row"))firstInp.closest(".ed-pf-row").scrollIntoView({behavior:reduced()?"auto":"smooth",block:"nearest"});
+      firstInp.focus();
+    }
+    return false;
+  }
+  softLockPending=null;
+  renderSoftLockBanner();
+  onProceed();
+  return true;
+}
 function getChecks(i){
   var len=BUNDLES[i].items.length;
   if(!bundleChecks[i]||bundleChecks[i].length!==len){
@@ -995,134 +1139,445 @@ function getChecks(i){
 }
 var BUNDLE_GROUPS=[
   {label:"Appointment & Engagement",meta:"01–03",ids:[0,1,2]},
-  {label:"Evidence & Testimony",meta:"04–06",ids:[3,4,5]},
-  {label:"Targeted Draft",meta:"07",ids:[6]}
+  {label:"Digital Forensics · Discovery",meta:"04–08",ids:[7,8,9,10,3]},
+  {label:"Testimony & Rebuttal",meta:"09–11",ids:[4,5,11]},
+  {label:"TSCM Litigation Support",meta:"12–14",ids:[12,13,14]},
+  {label:"Targeted Draft",meta:"15",ids:[6]}
 ];
 objsEl.innerHTML=BUNDLE_GROUPS.map(function(grp){
   var rows=grp.ids.map(function(i){
     var b=BUNDLES[i];
     if(!b)return "";
-    return '<li data-b-row="'+i+'"><button type="button" class="ed-row-btn" aria-pressed="'+(i===0)+'" data-b="'+i+'"><span class="ed-ic n">0'+(i+1)+'</span><span class="ed-row-txt"><b>'+esc(b.t)+'</b><small>'+b.items.length+' items in bundle</small></span><span class="ed-arr" aria-hidden="true">→</span></button></li>';
+    return '<li data-b-row="'+i+'" class="cm-b-row'+(i===0?' is-selected is-focused':'')+'">'+
+      '<input type="checkbox" class="cm-b-cb" data-b-chk="'+i+'" aria-label="Select '+esc(b.t)+' bundle"'+(i===0?' checked':'')+'>'+
+      '<button type="button" class="ed-row-btn" aria-pressed="'+(i===0)+'" data-b="'+i+'">'+
+        '<span class="ed-row-txt"><b>'+esc(b.t)+'</b><small>'+b.items.length+' files</small></span>'+
+      '</button>'+
+    '</li>';
   }).join("");
   return '<li class="objs-grp-hd" aria-hidden="true"><span>'+esc(grp.label)+'</span><i>'+esc(grp.meta)+'</i></li>'+rows;
 }).join("");
-function showBundle(i){
-  curBundleIdx=i;
-  $$("button",objsEl).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-b")==String(i)?"true":"false")});
-  if(typeof window.__syncDockLocNodes==="function")window.__syncDockLocNodes();
-  var b=BUNDLES[i],chk=getChecks(i);
-  var selCount=chk.filter(Boolean).length;
-  packetEl.innerHTML=
-    '<div class="pk-h"><span>Candidate Packet · '+esc(b.t)+'</span>'+
-      '<span class="pk-meta"><b>'+selCount+' of '+b.items.length+' selected</b> · '+
-        '<button type="button" class="pk-mini" data-pk-all="1">All</button> / '+
-        '<button type="button" class="pk-mini" data-pk-all="0">None</button>'+
-      '</span>'+
-    '</div>'+
-    '<ul class="pk-list">'+b.items.map(function(x,idx){
-      var on=!!chk[idx];
-      return '<li><label class="pk-chk'+(on?"":" is-off")+'"><input type="checkbox" data-pk-idx="'+idx+'"'+(on?" checked":"")+'><span>'+esc(x)+'</span></label></li>';
-    }).join("")+'</ul>'+
-    '<div class="pk-acts">'+
-      '<button class="pk-btn" type="button" data-go="retain" data-obj="counsel">Request Selected ('+selCount+')</button>'+
-      '<button class="pk-btn is-ed-sec" type="button" id="pkPreviewBtn">'+(s8El&&s8El.classList.contains("has-preview")?"Hide Preview":"Show Preview")+'</button>'+
-      '<span>Drafts are optional starting templates — edit as little or as much as you like before export or filing.</span>'+
-    '</div>';
-  if(typeof renderOcrFieldsForBundle==="function")renderOcrFieldsForBundle();
-  if(s8El&&s8El.classList.contains("has-preview"))renderDocPreview();
+function syncBundleRailUi(){
+  var hasMatter=!!(typeof briefState!=="undefined"&&briefState.matter);
+  var hasTrack=!!(hasMatter&&typeof briefState!=="undefined"&&briefState.track);
+  var active=hasTrack?getActiveBundles():[];
+  var hasBundles=active.length>0;
+
+  var s2=$("#cmStep2"),s3=$("#cmStep3"),s4=$("#cmStep4"),s5=$("#cmStep5");
+  if(s2){s2.classList.toggle("is-locked",!hasMatter);s2.setAttribute("aria-disabled",hasMatter?"false":"true");$$("button",s2).forEach(function(b){b.disabled=!hasMatter})}
+  if(s3){s3.classList.toggle("is-locked",!hasTrack);s3.setAttribute("aria-disabled",hasTrack?"false":"true");$$("button,input",s3).forEach(function(el){el.disabled=!hasTrack})}
+  if(s4){s4.classList.toggle("is-locked",!hasBundles);s4.setAttribute("aria-disabled",hasBundles?"false":"true")}
+  if(s5){s5.classList.toggle("is-locked",!hasBundles);s5.setAttribute("aria-disabled",hasBundles?"false":"true");$("#ocrPick")&&($("#ocrPick").disabled=!hasBundles);$("#ocrDemo")&&($("#ocrDemo").disabled=!hasBundles)}
+
+  var st1=$("#cmSt1"),st2=$("#cmSt2");
+  if(st1)st1.textContent=hasMatter?(briefState.matter==="civil"?"Civil":"Criminal"):"Choose one";
+  if(st2)st2.textContent=!hasMatter?"Step 1 first":(hasTrack?(briefState.track==="retained"?"Retained":"Appointed"):"Choose one");
+
+  $$("#cmMatterPills [data-cm-matter]").forEach(function(btn){
+    btn.setAttribute("aria-pressed",(hasMatter&&briefState.matter===btn.getAttribute("data-cm-matter"))?"true":"false");
+  });
+  $$("#cmTrackPills [data-cm-track]").forEach(function(btn){
+    btn.setAttribute("aria-pressed",(hasTrack&&briefState.track===btn.getAttribute("data-cm-track"))?"true":"false");
+  });
+  $$("li[data-b-row]",objsEl).forEach(function(li){
+    var bi=+li.getAttribute("data-b-row");
+    var isSel=active.indexOf(bi)>=0;
+    var isFoc=(bi===curBundleIdx&&isSel);
+    li.classList.toggle("is-selected",isSel);
+    li.classList.toggle("is-focused",isFoc);
+    var cb=$("input[data-b-chk]",li);if(cb)cb.checked=isSel;
+    var btn=$("button[data-b]",li);if(btn)btn.setAttribute("aria-pressed",isSel?"true":"false");
+  });
+  var visRows=$$("li[data-b-row]:not(.is-excluded)",objsEl).length;
+  var expSpan=$("#cmExpandTab span");
+  if(expSpan)expSpan.textContent=hasTrack?("Packets ("+active.length+"/"+visRows+")"):"Packets";
 }
+function ensureDefaultDraftPreview(){
+  if(!ocrState){
+    ocrState={label:"Blank draft template",sourceBadge:"Live draft",provenance:{},conflict:null,seen:{},reviewed:true,modeNote:"Drop a document on the left to prefill fields automatically, or click any component to preview its draft.",fields:{attorney:(typeof briefState!=="undefined"&&briefState&&briefState.attorney)||"",court:"",caseNo:"",docDate:"",trialDate:"",opposingParty:"",devicesScope:"",carrierVendor:"",deviceIds:"",incidentDate:""},rawText:"",imgUrl:null};
+  }
+  if(s8El)s8El.classList.add("has-preview","triage-min");
+}
+function renderPacketChecklist(){
+  var active=getActiveBundles();
+  var flat=getAllFlatComponents();
+  var entries=flat.filter(function(en){return en.checked});
+  var totalFiles=flat.length;
+  var selCount=entries.length;
+  if(!active.length){
+    var whyTxt=(typeof briefState!=="undefined"&&!briefState.matter)?"Step 1 first":((typeof briefState!=="undefined"&&!briefState.track)?"Step 2 first":"Select a bundle");
+    packetEl.innerHTML=
+      '<div class="cm-step-hd"><span class="cm-step-n">04</span><span class="cm-step-t">Bundle Components</span><i class="cm-step-st">'+whyTxt+'</i></div>'+
+      '<p class="pk-empty-msg">Select one or more bundles above to choose individual components.</p>';
+    updateFieldCounter();
+    return;
+  }
+  var curEntry=(previewTab>=0&&previewTab<entries.length)?entries[previewTab]:(entries[0]||null);
+  var isMulti=active.length>1;
+  var flatIdx=0;
+  var listHtml=active.map(function(bi){
+    var b=BUNDLES[bi],chk=getChecks(bi);
+    var bOn=chk.filter(Boolean).length;
+    var grpNum=(bi+1)<10?("0"+(bi+1)):String(bi+1);
+    var grpHd=isMulti?('<li class="pk-grp-hd" aria-hidden="true"><span>'+grpNum+' · '+esc(b.t)+'</span><i>'+bOn+'/'+b.items.length+'</i></li>'):"";
+    var rows=b.items.map(function(x,idx){
+      var on=!!chk[idx];
+      var isPrev=!!(curEntry&&curEntry.b===bi&&curEntry.idx===idx);
+      var myFlat=flatIdx++;
+      return '<li class="pk-doc-row'+(isPrev?" is-previewing":"")+(on?" is-checked":" is-off")+'" data-flat-idx="'+myFlat+'" data-pk-b="'+bi+'" data-pk-idx="'+idx+'">'+
+        '<input type="checkbox" class="pk-doc-cb" data-flat-idx="'+myFlat+'" data-pk-b="'+bi+'" data-pk-idx="'+idx+'" aria-label="Include '+esc(x)+'"'+(on?" checked":"")+'>'+
+        '<button type="button" class="pk-doc-btn" data-flat-idx="'+myFlat+'" data-pk-b="'+bi+'" data-pk-idx="'+idx+'" data-pk-preview="1" aria-current="'+(isPrev?"true":"false")+'">'+
+          '<span>'+esc(x)+'</span>'+
+          (isPrev?'<i class="pk-prev-cue" aria-hidden="true">Viewing</i>':'')+
+        '</button>'+
+      '</li>';
+    }).join("");
+    return grpHd+rows;
+  }).join("");
+  packetEl.innerHTML=
+    '<div class="cm-step-hd">'+
+      '<span class="cm-step-n">04</span>'+
+      '<span class="cm-step-t">Components</span>'+
+      '<span class="pk-hdr-tools"><b class="pk-cnt">'+selCount+'/'+totalFiles+'</b><button type="button" class="pk-mini" data-pk-all="1">Select All</button><span class="pk-sep" aria-hidden="true">·</span><button type="button" class="pk-mini is-clr" data-pk-all="0">Clear All</button></span>'+
+    '</div>'+
+    '<div class="pk-select-box" id="pkSelectBox" role="listbox" aria-multiselectable="true" aria-label="Bundle components (Shift-click, Ctrl or Cmd-click, or drag box to select)">'+
+      '<ul class="pk-list">'+listHtml+'</ul>'+
+      '<div class="pk-marquee" id="pkMarquee" hidden aria-hidden="true"></div>'+
+    '</div>'+
+    '<div class="pk-box-hint">Click to preview · Shift, Ctrl/Cmd, or drag box to select</div>';
+  updateFieldCounter();
+}
+function showBundle(i,opts){
+  opts=opts||{};
+  if(typeof i==="number"&&BUNDLES[i]){
+    curBundleIdx=i;
+    if(!opts.keepMulti)selectedBundles=[i];
+    else if(!opts.allowEmpty&&selectedBundles.indexOf(i)<0)selectedBundles.push(i);
+  }
+  syncBundleRailUi();
+  if(typeof window.__syncDockLocNodes==="function")window.__syncDockLocNodes();
+  ensureDefaultDraftPreview();
+  if(typeof renderOcrFieldsForBundle==="function")renderOcrFieldsForBundle();
+  renderPacketChecklist();
+  renderDocPreview();
+}
+/* Desktop selection semantics inside Bundle Components box: checkbox toggle, plain click preview, Shift-click range, Cmd/Ctrl-click toggle, & drag marquee box-select */
 packetEl.addEventListener("change",function(e){
   var cb=e.target.closest("input[data-pk-idx]");
   if(!cb)return;
-  var chk=getChecks(curBundleIdx);
-  chk[+cb.getAttribute("data-pk-idx")]=!!cb.checked;
-  showBundle(curBundleIdx);
+  var bi=+cb.getAttribute("data-pk-b");
+  var idx=+cb.getAttribute("data-pk-idx");
+  var fIdx=+cb.getAttribute("data-flat-idx");
+  var chk=getChecks(bi);
+  chk[idx]=!!cb.checked;
+  lastCompAnchor=fIdx;
+  var entries=getSelectedDocEntries();
+  if(chk[idx]){
+    var found=entries.findIndex(function(en){return en.b===bi&&en.idx===idx});
+    if(found>=0)previewTab=found;
+  }else if(previewTab>=entries.length){
+    previewTab=Math.max(0,entries.length-1);
+  }
+  renderPacketChecklist();
+  renderDocPreview();
+});
+var pkMarqState=null,pkSuppressClick=false;
+packetEl.addEventListener("mousedown",function(e){
+  if(e.button!==0)return;
+  var box=e.target.closest("#pkSelectBox");
+  if(!box||e.target.closest("input[data-pk-idx]"))return;
+  var br=box.getBoundingClientRect();
+  pkMarqState={
+    box:box,
+    startX:e.clientX-br.left+box.scrollLeft,
+    startY:e.clientY-br.top+box.scrollTop,
+    curX:e.clientX-br.left+box.scrollLeft,
+    curY:e.clientY-br.top+box.scrollTop,
+    active:false,
+    additive:!!(e.shiftKey||e.metaKey||e.ctrlKey),
+    hitFlats:[]
+  };
+});
+doc.addEventListener("mousemove",function(e){
+  if(!pkMarqState)return;
+  var box=pkMarqState.box;
+  var br=box.getBoundingClientRect();
+  pkMarqState.curX=clamp(e.clientX-br.left+box.scrollLeft,0,box.scrollWidth);
+  pkMarqState.curY=clamp(e.clientY-br.top+box.scrollTop,0,box.scrollHeight);
+  var dx=Math.abs(pkMarqState.curX-pkMarqState.startX),dy=Math.abs(pkMarqState.curY-pkMarqState.startY);
+  if(!pkMarqState.active&&(dx>5||dy>5)){
+    pkMarqState.active=true;
+    box.classList.add("is-box-selecting");
+  }
+  if(!pkMarqState.active)return;
+  e.preventDefault();
+  var x1=Math.min(pkMarqState.startX,pkMarqState.curX),x2=Math.max(pkMarqState.startX,pkMarqState.curX);
+  var y1=Math.min(pkMarqState.startY,pkMarqState.curY),y2=Math.max(pkMarqState.startY,pkMarqState.curY);
+  var mq=$("#pkMarquee",box);
+  if(mq){
+    mq.hidden=false;
+    mq.style.left=x1+"px";mq.style.top=y1+"px";
+    mq.style.width=Math.max(2,x2-x1)+"px";mq.style.height=Math.max(2,y2-y1)+"px";
+  }
+  var hits=[];
+  $$(".pk-doc-row[data-flat-idx]",box).forEach(function(row){
+    var rr=row.getBoundingClientRect();
+    var ry1=rr.top-br.top+box.scrollTop,ry2=rr.bottom-br.top+box.scrollTop;
+    var rx1=rr.left-br.left+box.scrollLeft,rx2=rr.right-br.left+box.scrollLeft;
+    var hit=!(rx2<x1||rx1>x2||ry2<y1||ry1>y2);
+    row.classList.toggle("is-marquee-hit",hit);
+    if(hit)hits.push({b:+row.getAttribute("data-pk-b"),idx:+row.getAttribute("data-pk-idx"),flat:+row.getAttribute("data-flat-idx")});
+  });
+  pkMarqState.hitFlats=hits;
+});
+doc.addEventListener("mouseup",function(){
+  if(!pkMarqState)return;
+  var st=pkMarqState;
+  pkMarqState=null;
+  st.box.classList.remove("is-box-selecting");
+  var mq=$("#pkMarquee",st.box);if(mq)mq.hidden=true;
+  if(!st.active)return;
+  pkSuppressClick=true;
+  setTimeout(function(){pkSuppressClick=false},40);
+  if(st.hitFlats.length){
+    if(!st.additive){
+      getActiveBundles().forEach(function(bi){
+        bundleChecks[bi]=BUNDLES[bi].items.map(function(){return false});
+      });
+    }
+    st.hitFlats.forEach(function(h){getChecks(h.b)[h.idx]=true});
+    lastCompAnchor=st.hitFlats[st.hitFlats.length-1].flat;
+    var first=st.hitFlats[0];
+    var entries=getSelectedDocEntries();
+    var found=entries.findIndex(function(en){return en.b===first.b&&en.idx===first.idx});
+    previewTab=found>=0?found:0;
+    renderPacketChecklist();
+    renderDocPreview();
+  }else{
+    $$(".is-marquee-hit",st.box).forEach(function(r){r.classList.remove("is-marquee-hit")});
+  }
 });
 packetEl.addEventListener("click",function(e){
+  if(pkSuppressClick){e.preventDefault();return}
   var all=e.target.closest("[data-pk-all]");
   if(all){
     var v=all.getAttribute("data-pk-all")==="1";
-    bundleChecks[curBundleIdx]=BUNDLES[curBundleIdx].items.map(function(){return v});
-    showBundle(curBundleIdx);return;
+    getActiveBundles().forEach(function(bi){
+      bundleChecks[bi]=BUNDLES[bi].items.map(function(){return v});
+    });
+    previewTab=0;
+    renderPacketChecklist();
+    renderDocPreview();
+    return;
   }
-  if(e.target.closest("#pkPreviewBtn")){
-    if(s8El.classList.contains("has-preview")){
-      s8El.classList.remove("has-preview");showBundle(curBundleIdx);
+  var pv=e.target.closest("[data-pk-preview]");
+  if(pv){
+    e.preventDefault();
+    var bi=+pv.getAttribute("data-pk-b");
+    var idx=+pv.getAttribute("data-pk-idx");
+    var fIdx=+pv.getAttribute("data-flat-idx");
+    var flat=getAllFlatComponents();
+    if(e.shiftKey&&flat.length){
+      var lo=Math.min(clamp(lastCompAnchor,0,flat.length-1),fIdx);
+      var hi=Math.max(clamp(lastCompAnchor,0,flat.length-1),fIdx);
+      if(!(e.metaKey||e.ctrlKey)){
+        getActiveBundles().forEach(function(bId){bundleChecks[bId]=BUNDLES[bId].items.map(function(){return false})});
+      }
+      for(var r=lo;r<=hi;r++){getChecks(flat[r].b)[flat[r].idx]=true}
+    }else if(e.metaKey||e.ctrlKey){
+      var chkT=getChecks(bi);
+      chkT[idx]=!chkT[idx];
+      lastCompAnchor=fIdx;
     }else{
-      if(!ocrState)ocrState={label:"Blank draft template",sourceBadge:"Blank template",reviewed:true,modeNote:"No document uploaded yet — drop a file above or click Try Fictional Demo to prefill.",fields:{attorney:(briefState&&briefState.attorney)||"",court:"",caseNo:"",docDate:"",trialDate:""},rawText:"",imgUrl:null};
-      previewTab=0;s8El.classList.add("has-preview");renderDocPreview();showBundle(curBundleIdx);
+      var chkP=getChecks(bi);
+      if(!chkP[idx])chkP[idx]=true;
+      lastCompAnchor=fIdx;
     }
+    var entries=getSelectedDocEntries();
+    var found=entries.findIndex(function(en){return en.b===bi&&en.idx===idx});
+    if(found>=0)previewTab=found;
+    else if(previewTab>=entries.length)previewTab=Math.max(0,entries.length-1);
+    curBundleIdx=bi;
+    syncBundleRailUi();
+    ensureDefaultDraftPreview();
+    renderPacketChecklist();
+    renderDocPreview();
+    return;
   }
 });
 showBundle(0);
-objsEl.addEventListener("click",function(e){var b=e.target.closest("button[data-b]");if(b){previewTab=0;showBundle(+b.getAttribute("data-b"))}});
+objsEl.addEventListener("change",function(e){
+  var cb=e.target.closest("input[data-b-chk]");
+  if(!cb)return;
+  var bi=+cb.getAttribute("data-b-chk");
+  var pos=selectedBundles.indexOf(bi);
+  if(cb.checked&&pos<0){
+    selectedBundles.push(bi);
+    selectedBundles.sort(function(a,b){return a-b});
+    curBundleIdx=bi;
+  }else if(!cb.checked&&pos>=0){
+    selectedBundles.splice(pos,1);
+    if(curBundleIdx===bi)curBundleIdx=selectedBundles.length?selectedBundles[0]:bi;
+  }
+  var entries=getSelectedDocEntries();
+  if(cb.checked){
+    var firstIdx=entries.findIndex(function(en){return en.b===bi});
+    if(firstIdx>=0)previewTab=firstIdx;
+  }else if(previewTab>=entries.length){
+    previewTab=0;
+  }
+  showBundle(curBundleIdx,{keepMulti:true,allowEmpty:true});
+  if(typeof applyTrackFilter==="function")applyTrackFilter();
+});
+objsEl.addEventListener("click",function(e){
+  if(e.target.closest("input[data-b-chk]"))return;
+  var b=e.target.closest("button[data-b]");
+  if(!b)return;
+  var bi=+b.getAttribute("data-b");
+  if(e.metaKey||e.ctrlKey){
+    var pos=selectedBundles.indexOf(bi);
+    if(pos>=0)selectedBundles.splice(pos,1);
+    else{selectedBundles.push(bi);selectedBundles.sort(function(a,b){return a-b});curBundleIdx=bi}
+    showBundle(curBundleIdx,{keepMulti:true,allowEmpty:true});
+    if(typeof applyTrackFilter==="function")applyTrackFilter();
+    return;
+  }
+  var active=getActiveBundles();
+  if(active.length>1&&active.indexOf(bi)>=0){
+    curBundleIdx=bi;
+    var entries=getSelectedDocEntries();
+    var fi=entries.findIndex(function(en){return en.b===bi});
+    previewTab=fi>=0?fi:0;
+    syncBundleRailUi();
+    renderPacketChecklist();
+    renderDocPreview();
+  }else{
+    previewTab=0;
+    showBundle(bi);
+    if(typeof applyTrackFilter==="function")applyTrackFilter();
+  }
+});
+var cmRailBodyEl=$("#cmRailBody");
+if(cmRailBodyEl){
+  cmRailBodyEl.addEventListener("click",function(e){
+    var mp=e.target.closest("[data-cm-matter]");
+    var tp=e.target.closest("[data-cm-track]");
+    if(!mp&&!tp)return;
+    briefState.selectedNeeds=[];
+    softLockPending=null;
+    if(mp){
+      var mv=mp.getAttribute("data-cm-matter");
+      var wasSame=(briefState.matter===mv);
+      briefState.matter=wasSame?null:mv;
+      if(!briefState.matter){briefState.track=null;selectedBundles=[]}
+    }
+    if(tp){
+      if(!briefState.matter)return;
+      var tv=tp.getAttribute("data-cm-track");
+      var wasSameT=(briefState.track===tv);
+      briefState.track=wasSameT?null:tv;
+      if(!briefState.track)selectedBundles=[];
+    }
+    if(typeof applyTrackFilter==="function")applyTrackFilter(true);
+  });
+}
+var cmResetStepsBtn=$("#cmResetSteps");
+if(cmResetStepsBtn){
+  cmResetStepsBtn.addEventListener("click",function(){
+    briefState.matter=null;briefState.track=null;briefState.selectedNeeds=[];
+    selectedBundles=[];previewTab=0;softLockPending=null;
+    if(objsEl)objsEl.scrollTop=0;
+    if(cmRailBodyEl)cmRailBodyEl.scrollTop=0;
+    if(typeof applyTrackFilter==="function")applyTrackFilter(true);
+  });
+}
 function renderDocPreview(){
   if(!docPreviewEl||!ocrState)return;
-  var b=BUNDLES[curBundleIdx],chk=getChecks(curBundleIdx);
-  var selItems=b.items.filter(function(_,idx){return !!chk[idx]});
+  var active=getActiveBundles();
+  var entries=getSelectedDocEntries();
+  var totalFiles=getAllDocCount();
   var hasSource=!!(ocrState.rawText||ocrState.imgUrl);
-  var totalTabs=selItems.length+(hasSource?1:0);
+  var totalTabs=entries.length+(hasSource?1:0);
   if(previewTab>=totalTabs)previewTab=0;
   var f=ocrState.fields||{court:"",caseNo:"",docDate:"",trialDate:""};
   var prov=ocrState.provenance||{};
   var conf=ocrState.conflict||null;
   var hasUnresolved=!!(conf&&!conf.resolved);
   var briefBanner="";
-  if(typeof briefState!=="undefined"&&briefState&&(briefState.track||briefState.scopes.length||briefState.timing)){
+  if(typeof briefState!=="undefined"&&briefState&&(briefState.matter||briefState.track||briefState.scopes.length||briefState.timing)){
     var bParts=[];
+    if(briefState.matter==="civil")bParts.push("Civil Case");
+    else if(briefState.matter==="criminal")bParts.push("Criminal Defense");
     if(briefState.track==="appointed")bParts.push("Funding: Court-Appointed");
     else if(briefState.track==="retained")bParts.push("Funding: Privately Retained");
+    if(active.length>1)bParts.push(active.length+" Packets Combined");
     if(briefState.scopes.length)bParts.push("Scope: "+briefState.scopes.join(", "));
-    if(briefState.timing)bParts.push("Timing: "+briefState.timing);
     if(bParts.length)briefBanner='<div class="dp-brief-strip">'+esc(bParts.join(" · "))+'</div>';
   }
   function hl(val,ph){return val?'<span class="dp-hl">'+esc(val)+'</span>':'<span class="dp-hl is-empty">['+esc(ph)+' — enter or confirm]</span>'}
-  var tabHtml=selItems.map(function(name,idx){
-    var shortN=name.length>22?name.slice(0,20)+"…":name;
-    return '<button type="button" role="tab" data-dpt="'+idx+'" aria-selected="'+(previewTab===idx)+'">'+esc(shortN)+'</button>';
-  }).join("")+(hasSource?'<button type="button" role="tab" data-dpt="'+selItems.length+'" aria-selected="'+(previewTab===selItems.length)+'">Source Text</button>':"");
+  var tabHtml=entries.map(function(en,idx){
+    var shortN=en.name.length>22?en.name.slice(0,20)+"…":en.name;
+    return '<button type="button" role="tab" data-dpt="'+idx+'" aria-selected="'+(previewTab===idx)+'" title="'+esc(en.bundleTitle+' — '+en.name)+'">'+esc(shortN)+'</button>';
+  }).join("")+(hasSource?'<button type="button" role="tab" data-dpt="'+entries.length+'" aria-selected="'+(previewTab===entries.length)+'">Source Text</button>':"");
   var bodyHtml="";
-  if(hasSource&&previewTab===selItems.length){
+  if(hasSource&&previewTab===entries.length){
     bodyHtml='<h4>Local Source Preview · RAM Only</h4>'+
-      '<p style="text-align:center;font-family:var(--sans);font-size:10.5px;color:#5a564f">Held strictly in browser memory. Revoked when you click Wipe Memory.</p>'+
+      '<p style="text-align:center;font-family:var(--sans);font-size:10.5px;color:#5a564f">Held strictly in browser memory. Revoked when you click Wipe.</p>'+
       (ocrState.imgUrl?'<img class="dp-src-img" src="'+ocrState.imgUrl+'" alt="Local uploaded image preview">':'<pre class="dp-src-pre">'+esc(ocrState.rawText.slice(0,2400))+'</pre>');
-  }else if(selItems.length===0){
-    bodyHtml='<p style="text-align:center;padding:40px 12px;color:#5a564f;font-family:var(--sans)">Check one or more items in the Candidate Packet on the left to preview the draft.</p>';
+  }else if(entries.length===0){
+    bodyHtml='<p style="text-align:center;padding:40px 16px;color:#5a564f;font-family:var(--sans)">Select one or more Ready-to-File Packets and check eligible files to preview the live draft.</p>';
   }else{
-    var docName=selItems[previewTab];
-    var warnHtml=hasUnresolved?'<div class="dp-warn">Action required before export: conflicting Cause No. detected across pages ('+esc(conf.options[0].val)+' vs. '+esc(conf.options[1].val)+'). Select the verified value on the left.</div>':"";
+    var curEn=entries[previewTab]||entries[0];
+    var docName=curEn.name;
+    var showAtt=!BUNDLE_OCR_FIELDS||active.some(function(bi){return (BUNDLE_OCR_FIELDS[bi]||[]).indexOf("attorney")>=0});
+    var warnHtml=hasUnresolved?'<div class="dp-warn">Action required before export: conflicting Cause No. detected across pages ('+esc(conf.options[0].val)+' vs. '+esc(conf.options[1].val)+'). Select the verified value in the fields column.</div>':"";
+    var extraMeta=[];
+    if(f.opposingParty)extraMeta.push("<strong>Opposing Party / Counsel:</strong> "+hl(f.opposingParty,""));
+    if(f.devicesScope)extraMeta.push("<strong>Devices / Site in Scope:</strong> "+hl(f.devicesScope,""));
+    if(f.carrierVendor)extraMeta.push("<strong>Carrier / Platform / Recipient:</strong> "+hl(f.carrierVendor,""));
+    if(f.deviceIds)extraMeta.push("<strong>Device Identifiers:</strong> "+hl(f.deviceIds,""));
+    if(f.incidentDate)extraMeta.push("<strong>Inspection / Seizure Date:</strong> "+hl(f.incidentDate,""));
+    var extraMetaHtml=extraMeta.length?('<p style="font-size:11.5px;border-left:2px solid #9ab3cc;padding-left:9px;margin:8px 0 10px">'+extraMeta.join("<br>")+'</p>'):"";
+    var isTscmDoc=(curEn.b>=12&&curEn.b<=14);
+    var methodNotice=isTscmDoc
+      ?"This template records observed physical, RF, NLJD, thermal, or optical conditions within the inspected scope and window only. No inspection guarantees the absence of every device; attribution and legal conclusions remain strictly with counsel, law enforcement, or the court."
+      :"Written procedures reference published guidance (SWGDE; NIST CFTT). Atlas Forensics outputs are documented observations subject to examiner review and counsel’s independent legal judgment.";
     bodyHtml=
       warnHtml+
       '<div class="dp-court">'+hl(f.court,"COURT / JURISDICTION")+'</div>'+briefBanner+
       '<div class="dp-cap">'+
-        '<div><strong>IN RE / MATTER CAPTION</strong>'+((!BUNDLE_OCR_FIELDS||((BUNDLE_OCR_FIELDS[curBundleIdx]||[]).indexOf("attorney")>=0))?('<br>Counsel: '+(f.attorney?'<span class="dp-hl">'+esc(f.attorney)+'</span>':'<span class="dp-hl is-empty">[Confirm filing attorney]</span>')):'')+'<br>Outcome: '+esc(b.t)+'</div>'+
+        '<div><strong>IN RE / MATTER CAPTION</strong>'+(showAtt?('<br>Counsel: '+(f.attorney?'<span class="dp-hl">'+esc(f.attorney)+'</span>':'<span class="dp-hl is-empty">[Confirm filing attorney]</span>')):'')+'<br>Packet: '+esc(curEn.bundleTitle)+'</div>'+
         '<div class="dp-case"><strong>Docket / Case No.</strong><br>'+hl(f.caseNo,"CASE NO.")+'<br><strong>Filing Date:</strong> '+hl(f.docDate,"YYYY-MM-DD AD")+'<br><strong>Trial Setting:</strong> '+hl(f.trialDate,"MISSING — NOT INVENTED")+'</div>'+
       '</div>'+
       '<h4>DRAFT (NOT FILED) · '+esc(docName)+'</h4>'+
-      '<p>COMES NOW counsel of record, requesting independent technical forensic assistance from <strong>Atlas Forensics</strong> in connection with '+hl(f.caseNo,"CASE NO.")+'. This template is a starting draft adapted from prior matters — not a court-approved form and not a guarantee of funding. Highlighted or blank fields require counsel verification prior to signing or filing.</p>'+
-      '<p><strong>Included in this packet ('+selItems.length+' of '+b.items.length+' checked):</strong></p>'+
-      '<ul>'+selItems.map(function(nm){return '<li>'+esc(nm)+(nm===docName?' <strong>(viewing)</strong>':'')+'</li>'}).join("")+'</ul>'+
+      extraMetaHtml+
+      '<p>COMES NOW counsel of record, submitting this draft template prepared with technical specifications from <strong>Atlas Forensics</strong> in connection with '+hl(f.caseNo,"CASE NO.")+'. This document is a starting template adapted for counsel review — <strong>not legal advice, not a court-approved form, and no guarantee of ruling or funding.</strong> Verify all jurisdiction-specific rules and highlighted fields before signing or filing.</p>'+
+      '<p><strong>Included in this draft set ('+entries.length+' of '+totalFiles+' checked):</strong></p>'+
+      '<ul>'+entries.map(function(en,ei){return '<li>'+(active.length>1?('<em>'+esc(en.bundleTitle)+':</em> '):'')+esc(en.name)+(ei===previewTab?' <strong>(viewing)</strong>':'')+'</li>'}).join("")+'</ul>'+
       '<p><strong>Extraction &amp; Provenance:</strong> '+esc(ocrState.sourceBadge||"Manual entry")+(prov.caseNo?' · Cause No. source: '+esc(prov.caseNo):'')+'</p>'+
-      '<p><strong>Method &amp; Scope Notice:</strong> Written procedures reference published guidance (SWGDE; NIST CFTT). Atlas Forensics outputs are documented observations subject to examiner review and counsel’s independent legal judgment.</p>'+
+      '<p><strong>Method &amp; Scope Notice:</strong> '+methodNotice+'</p>'+
       '<p style="margin-top:16px;border-top:1px solid #cbc5ba;padding-top:8px;font-family:var(--sans);font-size:10.5px;color:#5a564f">Respectfully submitted, ____________________________ &nbsp;·&nbsp; Date: '+hl(f.docDate,"CONFIRM DATE")+'</p>';
   }
   docPreviewEl.innerHTML=
-    '<div class="dp-bar"><span class="dp-tag">Local Draft · '+esc(ocrState.label||ocrState.name||"Draft")+'</span><span style="display:inline-flex;gap:6px;align-items:center"><button type="button" class="dp-export-btn" id="dpExport" title="Save draft packet locally to your own computer — never filed or uploaded">Export Draft (.html)</button><button type="button" id="dpWipe" title="Clear local preview and fields from memory">✕ Wipe</button><button type="button" id="dpClose">Close ✕</button></span></div>'+
+    '<div class="dp-bar"><span class="dp-tag">Local Draft · '+esc(ocrState.label||ocrState.name||"Draft")+'</span><span style="display:inline-flex;gap:6px;align-items:center;flex:none"><button type="button" class="dp-export-btn" id="dpExport" title="Save draft packet locally to your own computer — never filed or uploaded">Export Draft (.html)</button><button type="button" id="dpWipe" title="Clear local preview and fields from memory">✕ Wipe</button><button type="button" id="dpClose">Close ✕</button></span></div>'+
     '<div class="dp-tabs" role="tablist">'+tabHtml+'</div>'+
     '<div class="dp-sheet">'+bodyHtml+'</div>'+
-    '<div class="dp-foot"><span>Local saved copy only · never auto-filed · preview draft</span><span>'+selItems.length+' checked</span></div>';
+    '<div class="dp-foot"><span>Local draft only · never auto-filed</span><span>'+entries.length+' checked</span></div>';
 }
 function exportLocalDraftHtml(){
   if(!ocrState)return;
-  var b=BUNDLES[curBundleIdx],chk=getChecks(curBundleIdx),sel=b.items.filter(function(_,i){return !!chk[i]});
+  var active=getActiveBundles();
+  var entries=getSelectedDocEntries();
+  var titleTxt=active.length===1?BUNDLES[active[0]].t:(active.length?("Combined Ready-to-File Packets ("+active.length+")"):"Ready-to-File Packets");
   var f=ocrState.fields||{};
-  var out='<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DRAFT Packet - '+esc(b.t)+'</title>'+
+  var out='<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DRAFT Packet - '+esc(titleTxt)+'</title>'+
     '<style>body{font-family:Georgia,serif;max-width:760px;margin:40px auto;padding:0 20px;color:#111;line-height:1.55}.warn{border:2px solid #900;background:#fff4f4;padding:10px 14px;font-family:system-ui,sans-serif;font-size:12px;margin-bottom:20px}h1,h2{font-family:system-ui,sans-serif}.meta{display:flex;justify-content:space-between;border-top:1px solid #444;border-bottom:1px solid #444;padding:10px 0;margin:16px 0;font-size:14px}</style></head><body>'+
     '<div class="warn"><strong>DRAFT — NOT FILED · COUNSEL REVIEW REQUIRED.</strong> Local user-saved copy exported in browser memory. Never auto-filed or transmitted by Atlas Forensics. Verify every field before signing.</div>'+
-    '<h1>'+esc(b.t)+'</h1>'+
-    '<div class="meta"><div><strong>Court:</strong> '+esc(f.court||"[CONFIRM COURT]")+'<br><strong>Filing Counsel:</strong> [CONFIRM COUNSEL]</div>'+
+    '<h1>'+esc(titleTxt)+'</h1>'+
+    '<div class="meta"><div><strong>Court:</strong> '+esc(f.court||"[CONFIRM COURT]")+'<br><strong>Filing Counsel:</strong> '+esc(f.attorney||"[CONFIRM COUNSEL]")+'</div>'+
     '<div><strong>Cause / Docket No.:</strong> '+esc(f.caseNo||"[CONFIRM CAUSE NO.]")+'<br><strong>Filing Date:</strong> '+esc(f.docDate||"[CONFIRM DATE]")+'<br><strong>Trial Setting:</strong> '+esc(f.trialDate||"[MISSING — ENTER MANUALLY]")+'</div></div>'+
-    '<h2>Selected Packet Documents ('+sel.length+')</h2><ul>'+sel.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'+
+    ((f.opposingParty||f.devicesScope||f.carrierVendor||f.deviceIds||f.incidentDate)?('<p style="font-size:13px;background:#f6f7f9;border-left:3px solid #356;padding:8px 12px">'+[f.opposingParty?'<strong>Opposing Party / Counsel:</strong> '+esc(f.opposingParty):'',f.devicesScope?'<strong>Devices / Site in Scope:</strong> '+esc(f.devicesScope):'',f.carrierVendor?'<strong>Carrier / Platform:</strong> '+esc(f.carrierVendor):'',f.deviceIds?'<strong>Device Identifiers:</strong> '+esc(f.deviceIds):'',f.incidentDate?'<strong>Inspection / Seizure Date:</strong> '+esc(f.incidentDate):''].filter(Boolean).join('<br>')+'</p>'):'')+
+    '<h2>Selected Packet Documents ('+entries.length+')</h2><ul>'+entries.map(function(en){return '<li>'+(active.length>1?('<strong>'+esc(en.bundleTitle)+':</strong> '):'')+esc(en.name)+'</li>'}).join("")+'</ul>'+
     '<p><strong>Extraction status:</strong> '+esc(ocrState.sourceBadge||"Manual entry")+'</p>'+
     '<p style="font-size:12px;color:#444;margin-top:28px">Template adapted from prior matters; not a court-approved form and no guarantee of funding. Atlas Forensics · Est. 2027 AD.</p></body></html>';
   try{
@@ -1135,21 +1590,31 @@ function exportLocalDraftHtml(){
 }
 if(docPreviewEl){
   docPreviewEl.addEventListener("click",function(e){
-    var tb=e.target.closest("[data-dpt]");if(tb){previewTab=+tb.getAttribute("data-dpt");renderDocPreview();return}
-    if(e.target.closest("#dpExport")){exportLocalDraftHtml();return}
-    if(e.target.closest("#dpClose")){s8El.classList.remove("has-preview");showBundle(curBundleIdx);return}
-    if(e.target.closest("#dpWipe")){wipeOcrState()}
+    var tb=e.target.closest("[data-dpt]");
+    if(tb){
+      previewTab=+tb.getAttribute("data-dpt");
+      renderPacketChecklist();
+      renderDocPreview();
+      return;
+    }
+    if(e.target.closest("#dpExport")){
+      checkRequiredSoftLock("export",function(){exportLocalDraftHtml()});
+      return;
+    }
+    if(e.target.closest("#dpClose")){s8El.classList.remove("has-preview");showBundle(curBundleIdx,{keepMulti:true,allowEmpty:true});return}
+    if(e.target.closest("#dpWipe")){
+      if(briefState)briefState.attorney="";
+      wipeOcrState();
+    }
   });
 }
 function wipeOcrState(){
   if(ocrState&&ocrState.imgUrl){try{URL.revokeObjectURL(ocrState.imgUrl)}catch(e){}}
-  ocrState=null;previewTab=0;
-  if(ocrOut){ocrOut.innerHTML="";ocrOut.className="ocr-out"}
+  ocrState=null;previewTab=0;softLockPending=null;
   if(ocrInput)ocrInput.value="";
-  if(s8El)s8El.classList.remove("has-preview");
-  if(docPreviewEl)docPreviewEl.innerHTML="";
   var wt=$("#ocrWipeTop");if(wt)wt.disabled=true;
-  showBundle(curBundleIdx);
+  ensureDefaultDraftPreview();
+  showBundle(curBundleIdx,{keepMulti:true,allowEmpty:true});
 }
 /* Redacted samples drawer (also linked per-service directly on Stops 1–5 & 7) */
 function openSamplesDrawer(opener){
@@ -1188,27 +1653,48 @@ function extractLocalFields(text){
 var BUNDLE_OCR_FIELDS={
   0:["attorney","court","caseNo","docDate","trialDate"],
   1:["attorney","court","caseNo","docDate","trialDate"],
-  2:["attorney","caseNo","docDate"],
-  3:["court","caseNo","docDate"],
-  4:["attorney","court","caseNo","trialDate"],
-  5:["attorney","court","caseNo","trialDate"],
-  6:["attorney","court","caseNo","docDate","trialDate"]
+  2:["attorney","caseNo","docDate","devicesScope"],
+  3:["attorney","court","caseNo","docDate","devicesScope"],
+  4:["attorney","court","caseNo","docDate","trialDate"],
+  5:["attorney","court","caseNo","docDate","trialDate"],
+  6:["attorney","court","caseNo","docDate","trialDate","devicesScope"],
+  7:["attorney","court","caseNo","docDate","trialDate","opposingParty","devicesScope"],
+  8:["attorney","court","caseNo","docDate","opposingParty","devicesScope","carrierVendor"],
+  9:["attorney","court","caseNo","docDate","trialDate","opposingParty","devicesScope"],
+  10:["attorney","court","caseNo","docDate","opposingParty","carrierVendor","devicesScope"],
+  11:["attorney","court","caseNo","docDate","trialDate","opposingParty","devicesScope"],
+  12:["attorney","court","caseNo","docDate","incidentDate","devicesScope","deviceIds"],
+  13:["attorney","court","caseNo","docDate","carrierVendor","deviceIds","incidentDate"],
+  14:["attorney","court","caseNo","docDate","opposingParty","incidentDate","devicesScope"]
 };
 var OCR_FIELD_META={
   attorney:{lbl:"Filing Attorney",ph:"Enter or confirm counsel",emptyTag:"missing"},
   court:{lbl:"Court / Venue",ph:"Enter or confirm",emptyTag:"missing"},
   caseNo:{lbl:"Cause / Docket No.",ph:"Enter or confirm",emptyTag:"missing"},
   docDate:{lbl:"Filing Date",ph:"YYYY-MM-DD",emptyTag:"missing"},
-  trialDate:{lbl:"Trial Setting Date",ph:"Not found — never invented",emptyTag:"missing · left blank"}
+  trialDate:{lbl:"Trial / Hearing Date",ph:"Optional — never invented",emptyTag:"missing · left blank"},
+  opposingParty:{lbl:"Opposing Party / Counsel",ph:"State, opposing party, or counsel of record",emptyTag:"optional"},
+  devicesScope:{lbl:"Devices / Accounts / Site in Scope",ph:"e.g., seized handset, cloud account, vehicle, office suite",emptyTag:"optional"},
+  carrierVendor:{lbl:"Carrier / Platform / Recipient",ph:"e.g., wireless carrier, tracker vendor, cloud host",emptyTag:"optional"},
+  deviceIds:{lbl:"Device Identifiers (Serial / IMEI / SIM / MAC)",ph:"Recorded from physical inspection label or receipt",emptyTag:"optional"},
+  incidentDate:{lbl:"Inspection / Seizure Date",ph:"YYYY-MM-DD",emptyTag:"optional"}
 };
 var BUNDLE_SUGGESTED_FILES={
-  0:"Helpful files to drop in from discovery: indictment or charging instrument, appointment order, scheduling order, or discovery cover sheet.",
-  1:"Helpful files to drop in from discovery: prior funding order, supplemental discovery transmittal log, exhibit list, or revised scheduling order.",
-  2:"Helpful files to drop in: notice of appearance, complaint or petition header, or internal matter intake memo.",
-  3:"Helpful files to drop in from discovery: property-room voucher/inventory, search-warrant return, or prior chain-of-custody receipt.",
-  4:"Helpful files to drop in from discovery: docket control / trial scheduling order, caption page, or expert-disclosure deadline notice.",
-  5:"Helpful files to drop in from discovery: opposing report cover sheet, reliability hearing notice, or motion-deadline order.",
-  6:"Helpful files to drop in: any court order, caption page, or discovery cover sheet with court, cause number, and dates."
+  0:"Helpful files: indictment or charging instrument, appointment order, scheduling order, or discovery cover sheet.",
+  1:"Helpful files: prior funding order, supplemental discovery transmittal log, or revised scheduling order.",
+  2:"Helpful files: notice of appearance, complaint or petition header, or intake sheet.",
+  3:"Helpful files: property-room voucher, search-warrant return, or prior chain-of-custody receipt.",
+  4:"Helpful files: docket control / scheduling order, caption page, or expert-disclosure deadline notice.",
+  5:"Helpful files: opposing report cover sheet, reliability hearing notice, or motion-deadline order.",
+  6:"Helpful files: any court order, caption page, or discovery cover sheet.",
+  7:"Helpful files: incomplete discovery log, PDF/screenshot dump cover sheet, prior request for production, or search-warrant return.",
+  8:"Helpful files: incident timeline, complaint/petition header, carrier account notice, or device inventory list.",
+  9:"Helpful files: Rule 34 / discovery inspection request, protective order draft, or property-room evidence list.",
+  10:"Helpful files: partial call detail records, subpoena caption, warrant affidavit, or cloud account header.",
+  11:"Helpful files: opposing lab extraction report cover sheet, examiner CV, or chain-of-custody log.",
+  12:"Helpful files: redacted TSCM inspection summary, photo index, or police incident/report number sheet.",
+  13:"Helpful files: hardware label photo notes (IMEI, ICCID/SIM, FCC ID, MAC, serial) or carrier lookup note.",
+  14:"Helpful files: TSCM inspection summary, site/vehicle diagram notes, or protective-order petition caption."
 };
 function ensureOcrState(){
   if(!ocrState){
@@ -1221,47 +1707,85 @@ function syncPacketGenButtons(){/* Non-blocking: counsel may print, preview, and
 function renderOcrFieldsForBundle(){
   if(!ocrOut)return;
   ensureOcrState();
-  var keys=BUNDLE_OCR_FIELDS[curBundleIdx]||["attorney","court","caseNo","docDate","trialDate"];
-  var bTitle=(BUNDLES[curBundleIdx]&&BUNDLES[curBundleIdx].t)||"Selected Packet";
+  var activeB=getActiveBundles();
+  var keys=getActiveFieldKeys();
+  if(!activeB.length){
+    var lockMsg=(typeof briefState!=="undefined"&&!briefState.matter)?"Step 1 · Choose Civil or Criminal on the left to unlock funding options.":((typeof briefState!=="undefined"&&!briefState.track)?"Step 2 · Choose Retained or Appointed on the left to unlock applicable bundles.":"Step 3 · Select one or more applicable bundles on the left to display required fields.");
+    ocrOut.className="ocr-out is-on is-ed-fields is-fields-locked";
+    ocrOut.innerHTML=
+      '<div class="ed-pf-hd">'+
+        '<div class="ed-pf-hd-main"><span class="ed-pf-k">Packet Fields</span><span class="pf-counter-txt" id="pfCounterTxt">0 of 0 filled</span></div>'+
+        '<button type="button" class="ed-pf-clr" id="ocrClear" disabled>Clear All</button>'+
+      '</div>'+
+      '<div class="ed-pf-scroll is-empty"><p class="ed-pf-lock-msg">'+esc(lockMsg)+'</p></div>';
+    var fsLock=$("#ocrFileStatus");if(fsLock){fsLock.textContent="Select a bundle";fsLock.classList.remove("is-loaded")}
+    if(typeof window.__syncDockPos==="function")window.__syncDockPos();
+    return;
+  }
+  var bTitle=activeB.length===1?((BUNDLES[activeB[0]]&&BUNDLES[activeB[0]].t)||"Selected Packet"):(activeB.length+" Bundles Combined");
   var fields=ocrState.fields||{},prov=ocrState.provenance||{},conf=ocrState.conflict||null,seen=ocrState.seen||{};
   if(!fields.attorney&&briefState&&briefState.attorney){
     fields.attorney=briefState.attorney;
-    if(!prov.attorney)prov.attorney="Reused from Step 3";
+    if(!prov.attorney)prov.attorney="Reused from matter";
   }
   var sfEl=$("#ocrSuggFiles");
   if(sfEl)sfEl.textContent=BUNDLE_SUGGESTED_FILES[curBundleIdx]||BUNDLE_SUGGESTED_FILES[6];
-  var anyVal=keys.some(function(k){return !!(fields[k]&&String(fields[k]).trim())});
-  var hasDoc=!!(anyVal||ocrState.rawText||ocrState.imgUrl||ocrState.sourceBadge!=="Local memory");
   var confRelevant=!!(conf&&keys.indexOf(conf.field)>=0);
   var confHtml="";
   if(confRelevant){
     confHtml='<div class="ocr-conflict'+(conf.resolved?" is-resolved":"")+'" id="ocrConfBox">'+
-      '<strong>'+(conf.resolved?"Selected value (optional check): ":"Two values detected (optional pick): ")+'</strong>'+esc(conf.prompt)+
+      '<strong>'+(conf.resolved?"Selected value (optional check): ":"Two values detected (choose one): ")+'</strong>'+esc(conf.prompt)+
       '<div class="ocr-conf-btns">'+conf.options.map(function(op,idx){
         return '<button type="button" data-conf-pick="'+idx+'" aria-pressed="'+(conf.resolved&&conf.chosen===op.val?"true":"false")+'">'+esc(op.val)+' <span style="opacity:.74">('+esc(op.src)+')</span></button>';
       }).join("")+'</div></div>';
   }
-  var fieldsHtml=keys.map(function(k){
-    var m=OCR_FIELD_META[k]||{lbl:k,ph:"Optional — leave blank or enter value",emptyTag:""};
+  var fieldsHtml=keys.map(function(k,idx){
+    var m=OCR_FIELD_META[k]||{lbl:k,ph:"Enter value",emptyTag:""};
     var val=fields[k]||"";
     var src=prov[k]||"";
-    var isOcr=!!(val&&src&&src.indexOf("Step 3")<0);
-    var needsLook=!seen[k];
-    var badge=(confRelevant&&conf.field===k&&!conf.resolved)?"2 values found":(isOcr?"OCR pre-filled":(val&&src?"reused":(needsLook?"review":"")));
-    return '<label class="ed-pf-row'+(needsLook?' is-needs-look':' is-seen')+(isOcr?' is-ocr-fill':'')+'" data-pf-key="'+k+'">'+
-      '<span class="ed-pf-top"><b>'+esc(m.lbl)+'</b>'+(badge?'<i>'+esc(badge)+'</i>':'')+'</span>'+
-      '<input type="text" data-ocr-f="'+k+'" value="'+esc(val)+'" placeholder="'+esc(m.ph)+'" autocomplete="off">'+
-      (src?'<small>'+esc(src)+'</small>':'')+
-    '</label>';
+    var isOcr=!!(val&&src&&src.indexOf("Reused")<0&&src.indexOf("Step")<0);
+    var isReq=REQUIRED_OCR_KEYS.indexOf(k)>=0;
+    var needsLook=!seen[k]&&!val;
+    var isMiss=!!(softLockPending&&isReq&&!String(val).trim());
+    var badge=(confRelevant&&conf.field===k&&!conf.resolved)?"2 values":(isOcr?"Pre-filled":(val&&src?"Reused":(isReq?"Required":"Optional")));
+    var badgeCls=(confRelevant&&conf.field===k&&!conf.resolved)?"is-warn":(isOcr?"is-ocr":(isReq?"is-req":"is-opt"));
+var seqNum=(idx+1)<10?("0"+(idx+1)):String(idx+1);
+    return '<div class="ed-pf-row'+(needsLook?' is-needs-look':' is-seen')+(isOcr?' is-ocr-fill':'')+(isMiss?' is-missing-req':'')+'" data-pf-key="'+k+'">'+
+      '<div class="ed-pf-top">'+
+        '<label class="ed-pf-lbl" for="pfInp_'+k+'"><span class="ed-pf-seq">'+seqNum+'</span><b>'+esc(m.lbl)+'</b></label>'+
+        '<i class="ed-pf-badge '+badgeCls+'">'+esc(badge)+'</i>'+
+      '</div>'+
+      '<div class="ed-pf-inp-wrap">'+
+        '<input type="text" id="pfInp_'+k+'" data-ocr-f="'+k+'" value="'+esc(val)+'" placeholder="'+esc(m.ph)+'" autocomplete="off"'+((isReq)?' aria-required="true"':'')+'>'+
+        '<button type="button" class="ed-pf-one-clr" data-clr-field="'+k+'" title="Clear only '+esc(m.lbl)+'" aria-label="Clear '+esc(m.lbl)+'"'+(String(val).trim()?'':' disabled')+'>Clear</button>'+
+      '</div>'+
+      (src?'<small class="ed-pf-src">'+esc(src)+'</small>':'')+
+    '</div>';
   }).join("");
   ocrOut.className="ocr-out is-on is-ed-fields";
   ocrOut.innerHTML=
     '<div class="ed-pf-hd">'+
-      '<div><span class="ed-pf-k">Fields · '+esc(bTitle)+'</span><p>Highlighted rows haven’t been checked yet — hover, Tab through, or edit anytime. Nothing blocks preview or printing.</p></div>'+
-      (hasDoc?'<button type="button" class="ed-pf-clr" id="ocrClear">Clear All</button>':'')+
+      '<div class="ed-pf-hd-main">'+
+        '<span class="ed-pf-k">Fields · '+esc(bTitle)+'</span>'+
+        '<div class="pf-counter-row">'+
+          '<span class="pf-counter-txt" id="pfCounterTxt">0 of '+keys.length+' filled</span>'+
+          '<span class="pf-counter-sub" id="pfCounterSub"></span>'+
+        '</div>'+
+        '<div class="pf-meter" aria-hidden="true"><i id="pfMeterFill"></i></div>'+
+      '</div>'+
+      '<button type="button" class="ed-pf-clr" id="ocrClear" title="Clear every field and remove any pre-filled file">Clear All</button>'+
     '</div>'+
-    confHtml+
-    '<div class="ed-pf-stack">'+fieldsHtml+'</div>';
+    '<div class="ed-pf-scroll">'+
+      confHtml+
+      '<div class="ed-pf-stack">'+fieldsHtml+'</div>'+
+    '</div>'+
+    '<div class="ed-pf-foot">'+
+      '<div class="pf-softlock" id="pfSoftLock" role="alert" aria-live="assertive" hidden></div>'+
+      '<div class="pf-foot-bar">'+
+        '<span class="pf-foot-note">Shared fields fill once across selected bundles.</span>'+
+        '<button type="button" class="pk-btn" id="pfSubmitBtn">Submit Selected (0)</button>'+
+      '</div>'+
+    '</div>';
   $$(".ed-pf-row[data-pf-key]",ocrOut).forEach(function(row){
     var rk=row.getAttribute("data-pf-key");
     var markSeen=function(){
@@ -1282,11 +1806,31 @@ function renderOcrFieldsForBundle(){
       var rw=inp.closest(".ed-pf-row");
       if(rw){rw.classList.remove("is-needs-look");rw.classList.add("is-seen")}
       if(k==="attorney"&&briefState)briefState.attorney=inp.value.trim();
+      if(!inp.value.trim()&&ocrState.provenance&&ocrState.provenance[k]){
+        delete ocrState.provenance[k];
+        var se=rw&&$(".ed-pf-src",rw);if(se)se.remove();
+        if(rw)rw.classList.remove("is-ocr-fill");
+      }
       if(ocrState.conflict&&ocrState.conflict.field===k&&inp.value.trim()){
         ocrState.conflict.resolved=true;ocrState.conflict.chosen=inp.value.trim();
         var cb=$("#ocrConfBox");if(cb)cb.classList.add("is-resolved");
       }
+      updateFieldCounter();
       renderDocPreview();
+    });
+  });
+  $$("[data-clr-field]",ocrOut).forEach(function(btn){
+    btn.addEventListener("click",function(){
+      ensureOcrState();
+      var k=btn.getAttribute("data-clr-field");
+      ocrState.fields[k]="";
+      if(ocrState.provenance&&ocrState.provenance[k])delete ocrState.provenance[k];
+      if(k==="attorney"&&briefState)briefState.attorney="";
+      if(ocrState.conflict&&ocrState.conflict.field===k){ocrState.conflict.resolved=false;ocrState.conflict.chosen=""}
+      renderOcrFieldsForBundle();
+      renderDocPreview();
+      var inp=$('input[data-ocr-f="'+k+'"]',ocrOut);
+      if(inp)inp.focus();
     });
   });
   $$("[data-conf-pick]",ocrOut).forEach(function(btn){
@@ -1305,10 +1849,40 @@ function renderOcrFieldsForBundle(){
   if(clr)clr.addEventListener("click",function(){
     if(briefState)briefState.attorney="";
     wipeOcrState();
-    ensureOcrState();
-    renderOcrFieldsForBundle();
-    renderDocPreview();
   });
+  var subBtn=$("#pfSubmitBtn",ocrOut);
+  if(subBtn)subBtn.addEventListener("click",function(){
+    checkRequiredSoftLock("submit",function(){
+      if(typeof openRetainModal==="function")openRetainModal("counsel",subBtn);
+      else{var navR=doc.querySelector('[data-go="retain"]');if(navR)navR.click()}
+    });
+  });
+  var slBox=$("#pfSoftLock",ocrOut);
+  if(slBox)slBox.addEventListener("click",function(e){
+    var fc=e.target.closest("[data-sl-focus]");
+    if(fc){
+      var k=fc.getAttribute("data-sl-focus");
+      var inp=$('input[data-ocr-f="'+k+'"]',ocrOut);
+      if(inp){inp.closest(".ed-pf-row").scrollIntoView({behavior:reduced()?"auto":"smooth",block:"nearest"});inp.focus()}
+      return;
+    }
+    var pr=e.target.closest("[data-sl-proceed]");
+    if(pr){
+      var act=pr.getAttribute("data-sl-proceed");
+      softLockPending=null;
+      $$(".is-missing-req",ocrOut).forEach(function(r){r.classList.remove("is-missing-req")});
+      renderSoftLockBanner();
+      if(act==="export")exportLocalDraftHtml();
+      else if(typeof openRetainModal==="function")openRetainModal("counsel",subBtn);
+      else{var navR=doc.querySelector('[data-go="retain"]');if(navR)navR.click()}
+      return;
+    }
+    if(e.target.closest("[data-sl-dismiss]")){
+      softLockPending=null;
+      renderSoftLockBanner();
+    }
+  });
+  updateFieldCounter();
 }
 function renderOcrResult(label,modeNote,fields,rawText,imgUrl,meta){
   if(ocrState&&ocrState.imgUrl&&ocrState.imgUrl!==imgUrl){try{URL.revokeObjectURL(ocrState.imgUrl)}catch(e){}}
@@ -1323,7 +1897,7 @@ function renderOcrResult(label,modeNote,fields,rawText,imgUrl,meta){
   var wt=$("#ocrWipeTop");if(wt)wt.disabled=false;
   previewTab=0;
   if(s8El)s8El.classList.add("has-preview");
-  showBundle(curBundleIdx);
+  showBundle(curBundleIdx,{keepMulti:true,allowEmpty:true});
   renderDocPreview();
 }
 function runFictionalPacketDemo(){
@@ -1637,6 +2211,7 @@ doc.addEventListener("pointerenter",function(e){
   else if(el.matches('#navTeamLi,#homeEdgeL,[data-go="team"]'))hydrateLazyImgs($("#recess"));
   else if(el.matches('[data-go="partners"]'))hydrateLazyImgs($("#s10"));
 },true);
+var navStepDir=0;
 function enterAboutTenets(instant){
   hydrateLazyImgs($("#recess"));
   stopGesture();
@@ -1654,8 +2229,26 @@ function enterAboutTenets(instant){
     render();
     return tween(A.asc,0,instant?0:1060).then(function(){updateNav(0,false)});
   }
+  /* Entering About Us from ANY non-Home page: cross-glide DIRECTLY into Atlas + Pillars without flashing Home! */
+  var fromK=Math.round(A.c.v);
   if(Math.abs(A.c.v)>.05){
-    return goStop(0,instant?0:620).then(function(){return animateAboutTenets(true,instant?0:740)});
+    aboutTenets=true;aboutAnim.v=1;aboutAnim.to=1;
+    if(aboutAnim.raf){cancelAnimationFrame(aboutAnim.raf);aboutAnim.raf=0}
+    root.style.setProperty("--ab","1");
+    body.classList.add("in-about-tenets");
+    if(apEl)apEl.removeAttribute("aria-hidden");
+    if(instant||reduced()){
+      cT=0;A.c.v=0;A.c.to=0;A.c.mode=null;
+      render();updateNav(0,false);
+      return Promise.resolve();
+    }
+    return runPageGlide(fromK,0,640,navStepDir||1).then(function(){
+      aboutTenets=true;aboutAnim.v=1;aboutAnim.to=1;
+      root.style.setProperty("--ab","1");
+      body.classList.add("in-about-tenets");
+      if(apEl)apEl.removeAttribute("aria-hidden");
+      render();updateNav(0,false);
+    });
   }
   return animateAboutTenets(true,instant?0:780);
 }
@@ -1808,14 +2401,16 @@ function cancelPageGlide(){
   pageGlide.on=false;
   body.classList.remove("is-page-glide");
 }
-function runPageGlide(fromK,toK,durMs){
+function runPageGlide(fromK,toK,durMs,dirOverride){
   cancelPageGlide();
   if(agoraWalk.raf){cancelAnimationFrame(agoraWalk.raf);agoraWalk.raf=0;agoraWalk.on=false;body.classList.remove("is-agora-walk")}
-  var dur=durMs||660;
+  var dur=durMs||640;
   var fromEl=stops.filter(function(st){return +st.getAttribute("data-k")===fromK})[0];
   var toEl=stops.filter(function(st){return +st.getAttribute("data-k")===toK})[0];
   if(!fromEl||!toEl||fromK===toK){A.c.v=toK;A.c.to=toK;cT=toK;render();return Promise.resolve()}
-  var dir=toK>fromK?1:-1;
+  var seqFrom=snakeIdxFor(fromK),seqTo=snakeIdxFor(toK);
+  var dir=dirOverride?(dirOverride<0?-1:1):(navStepDir?(navStepDir<0?-1:1):(seqTo!==seqFrom?(seqTo>seqFrom?1:-1):(toK>fromK?1:-1)));
+  navStepDir=0;
   var pFrom=navePoseFor(fromK,false),pTo=navePoseFor(toK,false);
   pageGlide.on=true;
   body.classList.add("is-page-glide");
@@ -2045,10 +2640,9 @@ function render(){
     setInert(st,"st"+k,up||k!==k0);
   });
 
-  /* quick-jump full BlackOps service bar on Services 1–5 (hidden cleanly on Home via body.on-home) */
-  var mo=up?0:((c>.52&&c<5.45)?clamp(Math.min((c-.52)*3,(5.45-c)*3),0,1):0);
-  medalsEl.style.opacity=mo.toFixed(3);medalsEl.style.visibility=mo<.01?"hidden":"visible";
-  setInert(medalsEl,"medals",mo<.5);
+  /* Legacy multi-service medal switcher hidden so site-wide navigation stays strictly Ribbon, Search, and Back/Forward */
+  medalsEl.style.opacity="0";medalsEl.style.visibility="hidden";
+  setInert(medalsEl,"medals",true);
   footCue.style.opacity=up?0:clamp(1-c*2,0,1).toFixed(3);
   $("#plaque").classList.toggle("is-home",!up&&c<.35);
 
@@ -2062,9 +2656,10 @@ function render(){
     $("#nextS").title="Next section ("+dispN+" of "+dispTot+")";
     var dLoc=$("#dockLocName");
     if(dLoc)dLoc.textContent=up?"About Us":labelForHash(hashForStop(k0,false));
-    $("#prevS").disabled=k0===0&&!up;$("#nextS").disabled=k0===LAST&&!up;
+    $("#prevS").disabled=dispN<=1&&!up;$("#nextS").disabled=dispN>=dispTot&&!up;
     $$(".medal",medalsEl).forEach(function(m){var on=+m.getAttribute("data-k")===k0;m.setAttribute("aria-checked",on?"true":"false");m.tabIndex=on||(k0<1||k0>5)&&m.getAttribute("data-k")==="1"?0:-1});
     updateNav(k0,up);
+    if(typeof syncBackBtn==="function")syncBackBtn();
     if(typeof syncVariantBar==="function")syncVariantBar();
     if(reduced()!==lastRM){lastRM=reduced();tourButtons()}
   }
@@ -2079,8 +2674,9 @@ function updateNav(k,up){
   var rt=isAboutView?"team":STOPROUTE[k]||"home";
   /* Why Atlas owns Overview, Evidence, Reports, Packets, ARGUS & Logistics; Our Team owns Recess & Mount Olympus */
   if(rt==="conveniences"||rt==="why-proof"||rt==="argus")rt="why";
-  if(rt==="sweeps")rt="services";
-  if(rt==="coin"||rt==="olympus"||rt==="partners")rt="team";
+  if(rt==="sweeps"||rt==="partners"||k===11)rt="services";
+  if(k===1||k===4||k===5)rt="why";
+  if(rt==="coin"||rt==="olympus")rt="home";
   $$(".nav a").forEach(function(a){if(a.getAttribute("data-go")===rt)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   $$("#mobileNavDrawer .mnd-link").forEach(function(a){if(a.getAttribute("data-go")===rt)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   var mwr=$("#mndWhyRow");if(mwr)mwr.classList.toggle("is-active",rt==="why");
@@ -2096,7 +2692,7 @@ function updateNav(k,up){
     if(activeSvc&&el.getAttribute("data-svc-item")===activeSvc)el.setAttribute("aria-current","page");
     else el.removeAttribute("aria-current");
   });
-  var activeChild=k===6?"overview":k===7?"conveniences":k===12?"portal":k===15?(window.__getWhyProofSec?window.__getWhyProofSec():"evidence"):"";
+  var activeChild=k===6?"overview":k===1?"acq":k===4?"custody":k===5?"discreet":k===7?"conveniences":k===12?"portal":k===15?(window.__getWhyProofSec?window.__getWhyProofSec():"evidence"):"";
   if(activeChild==="jury")activeChild="reporting";
   $$("[data-why-item]").forEach(function(el){
     if(activeChild&&el.getAttribute("data-why-item")===activeChild)el.setAttribute("aria-current","page");
@@ -2115,6 +2711,7 @@ function updateNav(k,up){
     if(dkKey&&el.getAttribute("data-dock-item")===dkKey)el.setAttribute("aria-current","page");
     else el.removeAttribute("aria-current");
   });
+  if(typeof syncBackBtn==="function")syncBackBtn();
 }
 
 function stopGesture(){gBase=null;clearTimeout(idleT)}
@@ -2123,7 +2720,8 @@ function goStop(k,dur,forceAnim){
   var fromK=Math.round(A.c.v);
   k=clamp(Math.round(k),0,LAST);stopGesture();
   hydrateForStop(k);
-  if(k!==0&&(aboutTenets||aboutAnim.v>.01)){
+  var fromAbout=!!(k!==0&&(aboutTenets||aboutAnim.v>.01));
+  if(fromAbout&&!(!reduced()&&dur!==0&&!forceAnim)){
     aboutTenets=false;aboutAnim.v=0;aboutAnim.to=0;
     if(aboutAnim.raf){cancelAnimationFrame(aboutAnim.raf);aboutAnim.raf=0}
     root.style.setProperty("--ab","0");
@@ -2146,20 +2744,35 @@ function goStop(k,dur,forceAnim){
   var dist=Math.abs(k-A.c.v);cT=k;
   if(dist<.005)return tween(A.c,k,0);
   var crossedAdv=(typeof triggerAtlasAdvBridge==="function")&&dur!==0&&triggerAtlasAdvBridge(fromK,k);
-  var finishFocus=function(){if(typeof focusStopHeading==="function")focusStopHeading(k)};
+  var finishFocus=function(){
+    if(fromAbout){
+      aboutTenets=false;aboutAnim.v=0;aboutAnim.to=0;
+      root.style.setProperty("--ab","0");
+      body.classList.remove("in-about-tenets","is-about-glide");
+      var apClr2=$("#aboutPillarStage");if(apClr2)apClr2.setAttribute("aria-hidden","true");
+      render();
+    }
+    if(typeof focusStopHeading==="function")focusStopHeading(k);
+  };
   if(!forceAnim&&dist>1.05){
     /* Natural forward/backward walk directly between Home (0) and the 3-Statue Service Rotunda (10)! */
-    if(!reduced()&&dur!==0&&((fromK===0&&k===10)||(fromK===10&&k===0))){
+    if(!reduced()&&dur!==0&&!fromAbout&&((fromK===0&&k===10)||(fromK===10&&k===0))){
+      navStepDir=0;
       return runAgoraWalk(k===10,dur!==undefined?dur:860).then(function(){finishFocus()});
     }
-    /* Smooth depth/lateral glide transition between EVERY pair of non-adjacent pages (no abrupt blink!) */
+    /* Smooth bidirectional depth/lateral glide transition between EVERY pair of non-adjacent pages (no abrupt blink!) */
     if(!reduced()&&dur!==0){
-      return runPageGlide(fromK,k,dur!==undefined?dur:660).then(function(){finishFocus()});
+      return runPageGlide(fromK,k,dur!==undefined?dur:620).then(function(){finishFocus()});
     }
-    return tween(A.c,k,0).then(function(){if(crossedAdv)finishFocus()});
+    return tween(A.c,k,0).then(function(){if(fromAbout||crossedAdv)finishFocus()});
   }
-  var dMs=dur!==undefined?dur:(crossedAdv?620:1180);
-  return tween(A.c,k,dMs).then(function(){if(crossedAdv)finishFocus()});
+  /* Also honor explicit bidirectional glide for 1-index jumps when stepping across reorganized walk nodes */
+  if(!forceAnim&&!reduced()&&dur!==0&&fromAbout){
+    return runPageGlide(fromK,k,dur!==undefined?dur:620).then(function(){finishFocus()});
+  }
+  navStepDir=0;
+  var dMs=dur!==undefined?dur:(crossedAdv?620:880);
+  return tween(A.c,k,dMs).then(function(){if(fromAbout||crossedAdv)finishFocus()});
 }
 function ascend(){return ascendToFrieze(1100)}
 function descend(toHome){
@@ -2412,29 +3025,47 @@ $("#nextS").addEventListener("click",function(){stopTour();keyStep(1)});
 var scaleTriageEl=$("#scaleTriage"),cmFilterLbl=$("#cmFilterLbl"),cmTriageBtn=$("#cmTriageBtn");
 var briefState={step:1,matter:null,track:null,attorney:"",selectedNeeds:[],goalIdx:null,scopes:[],timing:"Routine",balanced:false};
 var TRACK_BUNDLES={
-  appointed:[0,1,3,4,5,6], /* Court-Appointed: dims private retention */
-  retained:[2,3,4,5,6]     /* Privately Retained: dims court-funding motions */
+  appointed:[0,1,7,8,9,10,3,4,5,11,12,13,14,6], /* Court-Appointed: excludes private retention */
+  retained:[2,7,8,9,10,3,4,5,11,12,13,14,6]    /* Privately Retained: excludes court-funding motions */
 };
 var GOAL_OPTS={
   appointed:[
     {b:0,t:"Initial Funding Order",s:"Motion, proposed order & scope"},
     {b:1,t:"Supplemental Funds",s:"Expanded scope & revised estimate"},
+    {b:7,t:"Motion to Compel Discovery",s:"Native files, raw images, hash & WAL logs"},
+    {b:8,t:"Preservation & Litigation Hold",s:"Prevent wiping, reset or log purge"},
+    {b:9,t:"Independent Inspection & ESI",s:"Mirror imaging & privilege protocol"},
+    {b:10,t:"Subpoena / Third-Party Rider",s:"Carrier, cloud & Rule 902 templates"},
     {b:3,t:"Transfer Evidence",s:"Pickup, seals & authorization"},
-    {b:4,t:"Designate Expert",s:"CV, testimony list & language"},
+    {b:4,t:"Designate Expert",s:"CV, testimony list & disclosure draft"},
     {b:5,t:"Establish Reliability",s:"Method, QA & validation brief"},
+    {b:11,t:"Opposing Lab Audit & Rebuttal",s:"Bench notes, validation & exclusion draft"},
+    {b:12,t:"TSCM Custody & Police Handoff",s:"Recovered device log & discovery decl."},
+    {b:13,t:"TSCM Tracker / SIM Subpoena",s:"IMEI, ICCID & vendor attribution rider"},
+    {b:14,t:"TSCM TRO / Protective Order",s:"Factual declaration & redacted exhibits"},
     {b:6,t:"Single Document",s:"Choose one targeted draft"}
   ],
   retained:[
     {b:2,t:"Retain Privately",s:"Engagement letter & fee schedule"},
+    {b:7,t:"Motion to Compel Discovery",s:"Native files, raw images, hash & WAL logs"},
+    {b:8,t:"Preservation & Litigation Hold",s:"Prevent wiping, reset or log purge"},
+    {b:9,t:"Independent Inspection & ESI",s:"Mirror imaging & privilege protocol"},
+    {b:10,t:"Subpoena / Third-Party Rider",s:"Carrier, cloud & Rule 902 templates"},
     {b:3,t:"Transfer Evidence",s:"Pickup, seals & authorization"},
-    {b:4,t:"Designate Expert",s:"CV, testimony list & language"},
+    {b:4,t:"Designate Expert",s:"CV, testimony list & disclosure draft"},
     {b:5,t:"Establish Reliability",s:"Method, QA & validation brief"},
+    {b:11,t:"Opposing Lab Audit & Rebuttal",s:"Bench notes, validation & exclusion draft"},
+    {b:12,t:"TSCM Custody & Police Handoff",s:"Recovered device log & discovery decl."},
+    {b:13,t:"TSCM Tracker / SIM Subpoena",s:"IMEI, ICCID & vendor attribution rider"},
+    {b:14,t:"TSCM TRO / Protective Order",s:"Factual declaration & redacted exhibits"},
     {b:6,t:"Single Document",s:"Choose one targeted draft"}
   ],
   all:[
     {b:0,t:"Appoint & Fund Expert",s:"Court-appointed defense"},
     {b:2,t:"Retain Privately",s:"Retained / civil / corporate"},
-    {b:3,t:"Transfer Evidence",s:"Preservation & hand-off"},
+    {b:7,t:"Motion to Compel Discovery",s:"Native extractions & hash logs"},
+    {b:8,t:"Preservation & Litigation Hold",s:"Devices, cloud, carrier & NVR"},
+    {b:12,t:"TSCM Custody & Police Handoff",s:"Recovered device preservation"},
     {b:4,t:"Designate Expert",s:"CV & designation draft"}
   ]
 };
@@ -2451,31 +3082,49 @@ function computeScaleTilt(){
   }
   return +base.toFixed(1);
 }
-function applyTrackFilter(){
+function applyTrackFilter(pruneSelection){
   var hasNeeds=(briefState.selectedNeeds&&briefState.selectedNeeds.length>0);
-  var allowed=hasNeeds?briefState.selectedNeeds:(briefState.track?TRACK_BUNDLES[briefState.track]:null);
+  var allowed=hasNeeds?briefState.selectedNeeds:(briefState.track?TRACK_BUNDLES[briefState.track]:(briefState.matter==="civil"?[2,3,4,5,6]:null));
+  var visibleIds=[];
   $$("#objs li[data-b-row]").forEach(function(li){
-    var btn=$("button",li),bi=btn?+btn.getAttribute("data-b"):-1;
+    var btn=$("button[data-b]",li),bi=btn?+btn.getAttribute("data-b"):-1;
     var ok=!allowed||allowed.indexOf(bi)>=0;
     li.classList.toggle("is-excluded",!ok);
     li.classList.toggle("is-dimmed",false);
+    if(ok&&bi>=0)visibleIds.push(bi);
   });
-  $$("#objs li.ed-grp-li").forEach(function(gh){
+  $$("#objs li.objs-grp-hd").forEach(function(gh){
     var nxt=gh.nextElementSibling,anyVis=false;
-    while(nxt&&!nxt.classList.contains("ed-grp-li")){
+    while(nxt&&!nxt.classList.contains("objs-grp-hd")){
       if(nxt.matches("[data-b-row]")&&!nxt.classList.contains("is-excluded")){anyVis=true;break}
       nxt=nxt.nextElementSibling;
     }
     gh.hidden=!anyVis;
   });
+  if(pruneSelection){
+    if(!briefState.matter||!briefState.track){
+      selectedBundles=[];
+    }else{
+      selectedBundles=selectedBundles.filter(function(bi){return visibleIds.indexOf(bi)>=0});
+      if(!selectedBundles.length&&visibleIds.length){
+        selectedBundles=[visibleIds[0]];
+        curBundleIdx=visibleIds[0];
+      }else if(selectedBundles.length&&selectedBundles.indexOf(curBundleIdx)<0){
+        curBundleIdx=selectedBundles[0];
+      }
+    }
+    previewTab=0;
+    showBundle(curBundleIdx,{keepMulti:true,allowEmpty:true});
+  }else if(typeof syncBundleRailUi==="function"){
+    syncBundleRailUi();
+  }
   if(cmFilterLbl){
-    var parts=[];
-    if(briefState.matter)parts.push(briefState.matter==="civil"?"Civil Case":"Criminal Defense");
-    if(briefState.track)parts.push(briefState.track==="appointed"?"Court-Appointed":"Privately Retained");
-    if(briefState.attorney)parts.push(briefState.attorney);
-    var cnt=allowed?allowed.length:7;
-    parts.push(cnt+(cnt===1?" Suggested Packet":" Suggested Packets"));
-    cmFilterLbl.textContent=parts.join(" · ");
+    if(!briefState.matter||!briefState.track){
+      cmFilterLbl.textContent=!briefState.matter?"Step 1 first":"Step 2 first";
+    }else{
+      var selCnt=getActiveBundles().length;
+      cmFilterLbl.textContent=selCnt+" of "+visibleIds.length+" selected";
+    }
   }
 }
 function renderScaleTriage(){
@@ -2679,7 +3328,10 @@ function resetJsToStep1(){
   if(jsTitleEl)jsTitleEl.textContent="Is this a civil case or a criminal defense case?";
   if(jsSubEl)jsSubEl.textContent="Pre-fill ready-to-file motion, order & engagement bundles from existing records (read solely in temporary browser memory via local client-side text extraction — nothing uploaded, transmitted, stored, or logged).";
   if(window.__atlasBalancePhysics)window.__atlasBalancePhysics.nudge(0);
+  if(typeof syncBundleRailUi==="function")syncBundleRailUi();
+  if(typeof applyTrackFilter==="function")applyTrackFilter();
   if(typeof window.__syncDockLocNodes==="function")window.__syncDockLocNodes();
+  if(typeof window.__syncDockPos==="function")window.__syncDockPos();
 }
 function setCounselStage(stage){
   clearTimeout(jsTimer);
@@ -2689,7 +3341,14 @@ function setCounselStage(stage){
     resetJsToStep1();
     return;
   }
+  if(typeof ensureDefaultDraftPreview==="function"){
+    ensureDefaultDraftPreview();
+    if(typeof renderDocPreview==="function")renderDocPreview();
+  }
+  if(typeof syncBundleRailUi==="function")syncBundleRailUi();
+  if(typeof applyTrackFilter==="function")applyTrackFilter();
   if(typeof window.__syncDockLocNodes==="function")window.__syncDockLocNodes();
+  if(typeof window.__syncDockPos==="function")window.__syncDockPos();
 }
 if(justiceStageEl){
   /* Gradual photosensitivity-safe overhead downward wing lighting on hover/focus (zero flicker debounce) */
@@ -2796,9 +3455,10 @@ if(justiceStageEl){
     if(prep&&briefState.selectedNeeds.length){
       clearTimeout(jsTimer);
       briefState.selectedNeeds.sort(function(a,b){return a-b});
-      var firstB=briefState.selectedNeeds[0];
+      selectedBundles=briefState.selectedNeeds.slice();
+      var firstB=selectedBundles[0];
       briefState.goalIdx=firstB;briefState.step=3;briefState.balanced=true;
-      showBundle(firstB);applyTrackFilter();renderScaleTriage();
+      showBundle(firstB,{keepMulti:true});applyTrackFilter();renderScaleTriage();
       if(typeof renderDocPreview==="function")renderDocPreview();
       justiceStageEl.setAttribute("data-tilt","center");
       justiceStageEl.removeAttribute("data-js-lit");
@@ -2806,7 +3466,7 @@ if(justiceStageEl){
       s8El.classList.add("has-preview");
       s8El.classList.add("triage-min");
       if(typeof ensureOcrState==="function")ensureOcrState();
-      showBundle(firstB);
+      showBundle(firstB,{keepMulti:true});
       if(typeof renderDocPreview==="function")renderDocPreview();
       if(reduced())setCounselStage("work");
       else jsTimer=setTimeout(function(){setCounselStage("work")},220);
@@ -2830,7 +3490,8 @@ function tourButtons(){
     var hero=!!b.closest(".hero"),tl=$(".tl",b);
     b.disabled=false;
     b.title=mqRM.matches&&!optInMotion?"Opt-in smooth guided walk through the colonnade (respects reduced motion until clicked).":"";
-    tl.textContent=tour.on?(hero?"Pause Guided Tour":"Pause Tour"):(hero?"Start Guided Tour":"Play Tour");
+    var isVm=(b.id==="vmTourBtn");
+    if(tl)tl.textContent=tour.on?(isVm?"Pause Guided Walk":(hero?"Pause Guided Tour":"Pause Tour")):(isVm?"Play Guided Walk":(hero?"Start Guided Tour":"Play Tour"));
   });
 }
 function nextTourLeg(){
@@ -2906,39 +3567,167 @@ doc.addEventListener("click",function(e){
 var navStack=[],navPos=0;
 var atlasBackBtn=$("#atlasBackBtn"),atlasBackLbl=$("#atlasBackLbl");
 var dockHistoryEl=$("#dockHistory"),atlasBack1Btn=$("#atlasBack1Btn"),atlasBack1Lbl=$("#atlasBack1Lbl");
+var dockBackBtn=$("#dockBackBtn"),dockBackSub=$("#dockBackSub"),dockFwdBtn=$("#dockFwdBtn"),dockFwdSub=$("#dockFwdSub");
 function labelForHash(h){
   var s=String(h||"#home").replace(/^#\/?/,"").toLowerCase().split("?")[0];
-  var map={home:"Home",services:"Divisions","services/digital-forensics":"Digital Forensics","services/tscm-hub":"TSCM Services","services/express":"Express Legal","services/evidence":"Evidence","services/argus":"Analysis","services/tscm":"TSCM Services","services/custody":"Custody","services/discreet":"Discreet","services/tscm-vehicle":"Vehicle TSCM","services/tscm-residential":"Residential TSCM","services/tscm-corporate":"Corporate TSCM","services/tscm-armory":"Equipment",why:"Operating Procedures","why/sop":"Operating Procedures","why/advantage":"Atlas Advantage","why/readiness":"Research & Training","why/themis":"Themis Custody","why/methodology":"Methodology","why/evidence":"Evidence Handling","why/proof":"Evidence Handling","why/reports":"Reports & Exhibits","why/jury":"Jury Comparison","why/portal":"Atlas Advantage","why/argus":"Atlas Advantage",argus:"Atlas Advantage",conveniences:"Logistics",team:"About Us","team/frieze":"Founders’ Frieze","team/olympus":"Mount Olympus",olympus:"Mount Olympus",coin:"Coin Registry",counsel:"Attorney Resources",partners:"Strategic Partners"};
+  var map={home:"Home",services:"Divisions","services/digital-forensics":"Digital Forensics","services/tscm-hub":"TSCM","services/express":"Express Legal","services/evidence":"Acquisition","services/argus":"Digital Forensics","services/tscm":"TSCM","services/custody":"Chain of Custody","services/discreet":"Discreet Matters","services/tscm-vehicle":"Vehicle TSCM","services/tscm-residential":"Residential TSCM","services/tscm-corporate":"Corporate TSCM","services/tscm-armory":"Equipment",why:"Why Atlas","why/sop":"Operating Procedures","why/advantage":"Atlas Advantage","why/readiness":"Research & Training","why/themis":"Themis Custody","why/methodology":"Methodology","why/evidence":"Evidence Handling","why/proof":"Evidence Handling","why/reports":"Reports & Exhibits","why/jury":"Jury Comparison","why/portal":"Atlas Advantage","why/argus":"Atlas Advantage",argus:"Atlas Advantage",conveniences:"Acquisition",team:"About Us","team/frieze":"Founders’ Frieze",counsel:"Ready-to-File Packets",partners:"Strategic Partners"};
   return map[s]||"Previous";
 }
+var dockPosValEl=$("#dockPosVal"),dockPosFillEl=$("#dockPosFill"),dockMidMetaEl=$("#dockMidMeta"),dockScrollRaf=0;
+function syncDockPos(){
+  if(!dockPosValEl)return;
+  var kNow=typeof A!=="undefined"&&A.c?(desk()?Math.round(A.c.v):curStopMobile):0;
+  var isUp=typeof A!=="undefined"&&A.asc&&A.asc.v>.5;
+  var isAb=(kNow===0&&!isUp&&body.classList.contains("in-about-tenets"));
+  var txt="",pct=0,tone="";
+  var dLoc=$("#dockLocName");
+  if(isUp){
+    var fi=(typeof curFounderIdx==="number"&&curFounderIdx>=0)?curFounderIdx:0;
+    var ft=(typeof FOUNDERS!=="undefined"&&FOUNDERS.length)?FOUNDERS.length:3;
+    txt=(fi+1)+" of "+ft;
+    pct=((fi+1)/ft)*100;
+    if(dLoc)dLoc.textContent="Founders’ Frieze";
+  }else if(isAb){
+    var pEls=$$("#aboutPillarStage [data-pillar], #aboutPillarStage [data-ap-idx], #aboutPillarStage .ap-node, #aboutPillarStage .ap-pill, #aboutPillarStage .ap-tab");
+    var pTot=pEls.length||7,pIdx=0;
+    pEls.forEach(function(el,i){if(el.getAttribute("aria-pressed")==="true"||el.classList.contains("is-active")||el.classList.contains("on"))pIdx=i});
+    txt=(pIdx+1)+" of "+pTot;
+    pct=((pIdx+1)/pTot)*100;
+    if(dLoc)dLoc.textContent="About Us · Pillars";
+  }else if(kNow===10&&typeof window.__getServicesDockState==="function"){
+    var st=window.__getServicesDockState();
+    if(st&&st.cls){
+      tone=st.cls==="tscm"?"tscm":(st.cls==="express"?"express":"");
+      if(st.view==="tools"){
+        var vTabs=$$("#sServices .av-tab");
+        if(vTabs.length){
+          var vtIdx=vTabs.findIndex(function(t){return t.getAttribute("aria-selected")==="true"||t.classList.contains("is-on")});
+          if(vtIdx<0)vtIdx=0;
+          txt=(vtIdx+1)+" of "+vTabs.length;
+          pct=((vtIdx+1)/vTabs.length)*100;
+        }else{
+          txt="Tools";pct=100;
+        }
+      }else{
+        var curSlide=Math.max(1,(st.idx||0)+2);
+        var totSlides=Math.max(1,(st.count||0)+1);
+        txt=curSlide+" of "+totSlides;
+        pct=(curSlide/totSlides)*100;
+      }
+      if(dLoc&&st.label)dLoc.textContent=st.label;
+    }else{
+      var curSeqS=SNAKE_ORDER[snakeTrack]||SNAKE_ORDER.df;
+      var dnS=snakeIdxFor(10)+1;
+      txt=dnS+" of "+curSeqS.length;
+      pct=(dnS/curSeqS.length)*100;
+    }
+  }else if(kNow===1||kNow===4||kNow===5){
+    var pMap={1:{n:1,l:"Acquisition"},4:{n:2,l:"Chain of Custody"},5:{n:3,l:"Discreet Matters"}};
+    var pm=pMap[kNow];
+    txt=pm.n+" of 3";
+    pct=(pm.n/3)*100;
+    if(dLoc)dLoc.textContent=pm.l;
+  }else if(kNow===9&&s8El){
+    if(dLoc)dLoc.textContent="Ready-to-File Packets";
+    if(s8El.getAttribute("data-stage")==="work"){
+      var fst=typeof getFieldStats==="function"?getFieldStats():{filled:0,total:0};
+      if(fst.total>0){
+        txt=fst.filled+" of "+fst.total;
+        pct=(fst.filled/fst.total)*100;
+      }else{
+        var stepNow=(typeof briefState!=="undefined"&&briefState.matter)?2:1;
+        txt=stepNow+" of 5";
+        pct=(stepNow/5)*100;
+      }
+    }else{
+      var qs=+(justiceStageEl&&justiceStageEl.getAttribute("data-qstep")||1);
+      qs=clamp(qs,1,3);
+      txt=qs+" of 3";
+      pct=(qs/3)*100;
+    }
+  }else{
+    var flowId=kNow===6?"s6":(kNow===11?"s10":(kNow===12?"sArgus":null));
+    var fEl=flowId?doc.getElementById(flowId):null;
+    var maxF=fEl?Math.max(0,fEl.scrollHeight-fEl.clientHeight):0;
+    if(fEl&&maxF>40){
+      pct=clamp((fEl.scrollTop/maxF)*100,0,100);
+      txt=Math.round(pct)+"%";
+    }else{
+      var curSeq=SNAKE_ORDER[snakeTrack]||SNAKE_ORDER.df;
+      var dn=snakeIdxFor(kNow)+1,dt=curSeq.length;
+      txt=dn+" of "+dt;
+      pct=(dn/dt)*100;
+    }
+  }
+  dockPosValEl.textContent=txt;
+  if(dockPosFillEl)dockPosFillEl.style.width=Math.max(4,Math.min(100,pct)).toFixed(1)+"%";
+  if(dockMidMetaEl)dockMidMetaEl.setAttribute("data-tone",tone);
+}
+window.__syncDockPos=syncDockPos;
+["s6","s8","s10","sArgus"].forEach(function(fid){
+  var el=doc.getElementById(fid);
+  if(!el)return;
+  el.addEventListener("scroll",function(){
+    if(dockScrollRaf)return;
+    dockScrollRaf=requestAnimationFrame(function(){dockScrollRaf=0;syncDockPos()});
+  },{passive:true});
+});
+var apStageDock=$("#aboutPillarStage");
+if(apStageDock)apStageDock.addEventListener("click",function(){setTimeout(syncDockPos,20)});
+var svcStageDock=$("#sServices");
+if(svcStageDock)svcStageDock.addEventListener("click",function(e){if(e.target.closest(".av-tab,.dtb-tab,.div-mcard"))setTimeout(syncDockPos,30)});
 function syncBackBtn(){
-  var can1=navPos>=1&&navStack.length>1;
-  var l1=can1?labelForHash(navStack[navPos-1]):"";
+  var canHistBack=navPos>=1&&navStack.length>1;
+  var canHistFwd=navPos<navStack.length-1;
+  var kNow=typeof A!=="undefined"&&A.c?Math.round(A.c.v):0;
+  var isUp=typeof A!=="undefined"&&A.asc&&A.asc.v>.5;
+  var seq=SNAKE_ORDER[snakeTrack]||SNAKE_ORDER.df;
+  var si=snakeIdxFor(kNow);
+  var prevSeqNode=(!canHistBack&&!isUp&&si>0)?seq[si-1]:null;
+  var nextSeqNode=(!canHistFwd&&!isUp&&si<seq.length-1)?seq[si+1]:null;
+  var l1=canHistBack?labelForHash(navStack[navPos-1]):(prevSeqNode?labelForHash(hashForStop(prevSeqNode.k,false)):(isUp?"About Us":""));
+  var f1=canHistFwd?labelForHash(navStack[navPos+1]):(nextSeqNode?labelForHash(hashForStop(nextSeqNode.k,false)):"");
+  var canBack=canHistBack||!!prevSeqNode||isUp;
+  var canFwd=canHistFwd||!!nextSeqNode;
+  if(dockBackBtn){
+    dockBackBtn.disabled=!canBack;
+    if(dockBackSub)dockBackSub.textContent=canBack?l1:"Start";
+    dockBackBtn.setAttribute("aria-label",canBack?("Go back to "+l1):"At start of path");
+    dockBackBtn.title=canBack?("Back to "+l1):"At start of path";
+    dockBackBtn.setAttribute("data-hist-mode",canHistBack?"history":"seq");
+  }
+  if(dockFwdBtn){
+    dockFwdBtn.disabled=!canFwd;
+    if(dockFwdSub)dockFwdSub.textContent=canFwd?f1:"End";
+    dockFwdBtn.setAttribute("aria-label",canFwd?("Go forward to "+f1):"End of walkthrough");
+    dockFwdBtn.title=canFwd?("Forward to "+f1):"End of walkthrough";
+    dockFwdBtn.setAttribute("data-hist-mode",canHistFwd?"history":"seq");
+  }
   if(atlasBackBtn){
     atlasBackBtn.hidden=false;
-    atlasBackBtn.disabled=!can1;
-    if(atlasBackLbl)atlasBackLbl.textContent=can1?("· "+l1):"";
-    atlasBackBtn.title=can1?("Go back to "+l1):"At start of visit history";
+    atlasBackBtn.disabled=!canHistBack;
+    if(atlasBackLbl)atlasBackLbl.textContent=canHistBack?("· "+l1):"";
   }
   if(dockHistoryEl){
-    dockHistoryEl.hidden=!can1;
+    dockHistoryEl.hidden=true;
     if(atlasBack1Btn){
-      atlasBack1Btn.hidden=!can1;
-      atlasBack1Btn.title=can1?("Go back to "+l1+" ("+navPos+(navPos===1?" step":" steps")+" in history)"):"";
-      atlasBack1Btn.setAttribute("aria-label",can1?("Go back to "+l1):"Go back");
+      atlasBack1Btn.hidden=!canHistBack;
       if(atlasBack1Lbl)atlasBack1Lbl.textContent=l1;
     }
   }
+  if(typeof syncDockPos==="function")syncDockPos();
 }
 function stepVisitHistory(delta){
   var target=navPos+delta;
   if(target<0||target>=navStack.length)return;
+  navStepDir=delta<0?-1:1;
   var prevPos=navPos;
   try{
     history.go(delta);
     setTimeout(function(){
       if(navPos===prevPos){
         navPos=target;
+        navStepDir=delta<0?-1:1;
         applyHashRoute(navStack[target],false);
       }
     },180);
@@ -2946,6 +3735,27 @@ function stepVisitHistory(delta){
     navPos=target;
     applyHashRoute(navStack[target],false);
   }
+}
+if(dockBackBtn){
+  dockBackBtn.addEventListener("click",function(){
+    stopTour();
+    if(navPos>=1&&navStack.length>1){AtlasTelemetry.feature("history_back");stepVisitHistory(-1);return}
+    if(typeof A!=="undefined"&&A.asc&&A.asc.v>.5){navStepDir=-1;descend(false);return}
+    navStepDir=-1;
+    var seq=SNAKE_ORDER[snakeTrack]||SNAKE_ORDER.df;
+    var si=snakeIdxFor(Math.round(A.c.v));
+    if(si>0)goSnakeNode(seq[si-1]);
+  });
+}
+if(dockFwdBtn){
+  dockFwdBtn.addEventListener("click",function(){
+    stopTour();
+    if(navPos<navStack.length-1){AtlasTelemetry.feature("history_forward");stepVisitHistory(1);return}
+    navStepDir=1;
+    var seq=SNAKE_ORDER[snakeTrack]||SNAKE_ORDER.df;
+    var si=snakeIdxFor(Math.round(A.c.v));
+    if(si<seq.length-1)goSnakeNode(seq[si+1]);
+  });
 }
 var dockJumpBtn=$("#dockJumpBtn"),dockJumpMenu=$("#dockJumpMenu");
 var motionToggleBtn=$("#motionToggleBtn"),motionToggleLbl=$("#motionToggleLbl");
@@ -2968,10 +3778,7 @@ function toggleDockJump(force){
     dockJumpBtn.setAttribute("aria-expanded","true");
   }else closeDockJump(false);
 }
-if(dockJumpBtn)dockJumpBtn.addEventListener("click",function(e){e.stopPropagation();toggleDockJump()});
-doc.addEventListener("click",function(e){
-  if(dockJumpMenu&&!dockJumpMenu.hidden&&!e.target.closest("#dockJumpMenu,#dockJumpBtn"))closeDockJump(false);
-});
+/* Bottom location center is read-only in v47 so site-wide movement stays strictly Ribbon dropdowns, Search, and Back/Forward */
 function syncMotionBtn(){
   var isStatic=reduced();
   root.classList.toggle("is-reduced-motion",isStatic);
@@ -2980,6 +3787,10 @@ function syncMotionBtn(){
     motionToggleBtn.title=isStatic?"No-motion static mode active — click to enable smooth gallery motion":"Smooth motion active — click to switch to static (no-motion) mode";
   }
   if(motionToggleLbl)motionToggleLbl.textContent=isStatic?"No Motion":"Motion";
+  $$("[data-motion-set]").forEach(function(b){
+    var m=b.getAttribute("data-motion-set");
+    b.setAttribute("aria-pressed",(isStatic?(m==="static"):(m==="motion"))?"true":"false");
+  });
 }
 if(motionToggleBtn){
   motionToggleBtn.addEventListener("click",function(){
@@ -3041,7 +3852,12 @@ function applyHashRoute(raw,instant){
     if(typeof closeSvcMenu==="function")closeSvcMenu(false);
     if(typeof closeTeamMenu==="function")closeTeamMenu(false);
     if(typeof closeAttMenu==="function")closeAttMenu(false);
+    if(typeof closeViewMenu==="function")closeViewMenu(false);
+    if(typeof closeSearchOverlay==="function")closeSearchOverlay(false);
     if(typeof closeDockJump==="function")closeDockJump(false);
+    var divQ=(h.match(/[?&]div=(all|df|tscm)/i)||[])[1];
+    h=h.split("?")[0];
+    if(h==="why"&&divQ&&window.__setWhyDivFilter)window.__setWhyDivFilter(divQ.toLowerCase());
     var folEl=$("#folio"),dosEl=$("#dossier"),intEl=$("#intake");
     if(folEl&&!folEl.hidden)closeSheet(folEl);
     if(dosEl&&!dosEl.hidden)closeDossier();
@@ -3062,36 +3878,20 @@ function applyHashRoute(raw,instant){
     if(h==="home"&&desk()&&(aboutTenets||aboutAnim.v>.01)){exitAboutTenets(!!instant)}
     /* When stepping back via popstate from Founders Recess to any gallery stop, drop asc immediately */
     if(instant&&desk()&&(A.asc.v>.01||A.asc.to>.01)){A.asc.v=0;A.asc.to=0;A.asc.mode=null}
-    if(h==="team/olympus"||h==="olympus"){
-      if(desk())goStop(14,dur);else{scrollToId("sOlympus");curStopMobile=14}
-      updateNav(14,false);return;
+    if(h==="team/olympus"||h==="olympus"||h==="coin"||h.indexOf("coin/")===0||h.indexOf("coin?")===0){
+      var fbK=(h.indexOf("olympus")>=0)?0:0;
+      if(h.indexOf("olympus")>=0){if(desk())enterAboutTenets(!!instant);else{scrollToId("aboutPillarStage");updateNav(0,true)}return}
+      if(desk())goStop(fbK,dur);else{scrollToId("s0");curStopMobile=0}
+      updateNav(0,false);return;
     }
-    if(h==="coin"||h.indexOf("coin/")===0||h.indexOf("coin?")===0){
-      var codeMatch=h.match(/coin[\/?](?:code=)?([a-z0-9\-]+)/i);
-      if(desk())goStop(13,dur);else{scrollToId("sCoin");curStopMobile=13}
-      updateNav(13,false);
-      if(codeMatch&&window.__verifyAtlasCoin)window.__verifyAtlasCoin(codeMatch[1].toUpperCase());
-      return;
+    if(h==="why/methodology"||h==="why-methodology"||h==="why/proof"||h==="why-proof"||h==="why/evidence"||h==="why-evidence"){
+      if(desk())goStop(6,dur);else{scrollToId("s6");curStopMobile=6}
+      updateNav(6,false);return;
     }
-    if(h==="why/methodology"||h==="why-methodology"){
-      if(window.__setWhyProofSec)window.__setWhyProofSec("methodology");
-      if(desk())goStop(15,dur);else{scrollToId("sWhyProof");curStopMobile=15}
-      updateNav(15,false);return;
-    }
-    if(h==="why/proof"||h==="why-proof"||h==="why/evidence"||h==="why-evidence"){
-      if(window.__setWhyProofSec)window.__setWhyProofSec("evidence");
-      if(desk())goStop(15,dur);else{scrollToId("sWhyProof");curStopMobile=15}
-      updateNav(15,false);return;
-    }
-    if(h==="why/reports"||h==="why-reports"||h==="why/exhibits"||h==="why/reporting"){
-      if(window.__setWhyProofSec)window.__setWhyProofSec("reporting");
-      if(desk())goStop(15,dur);else{scrollToId("sWhyProof");curStopMobile=15}
-      updateNav(15,false);return;
-    }
-    if(h==="why/jury"||h==="why-jury"){
-      if(window.__setWhyProofSec)window.__setWhyProofSec("jury");
-      if(desk())goStop(15,dur);else{scrollToId("sWhyProof");curStopMobile=15}
-      updateNav(15,false);return;
+    if(h==="why/reports"||h==="why-reports"||h==="why/exhibits"||h==="why/reporting"||h==="why/jury"||h==="why-jury"){
+      var jumpLib=function(){var s6=$("#s6"),lb=$("#aaLibraryZone");if(s6&&lb)s6.scrollTo({top:Math.max(0,lb.offsetTop-24),behavior:instant||reduced()?"auto":"smooth"})};
+      if(desk())goStop(6,dur).then(jumpLib);else{scrollToId("aaLibraryZone");curStopMobile=6}
+      updateNav(6,false);return;
     }
     if(h==="why/packets"||h==="why-packets"){
       if(s8El)s8El.setAttribute("data-stage","work");
@@ -3116,15 +3916,15 @@ function applyHashRoute(raw,instant){
     if(h==="services/digital-forensics"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("df")},90);return}
     if(h==="services/tscm-hub"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("tscm")},90);return}
     if(h==="services/express"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("express")},90);return}
-    if(h==="services/evidence"||h==="s1"){setSnakeTrack("df");desk()?goStop(1,dur):scrollToId("s1");return}
-    if(h==="services/argus"||h==="s2"){setSnakeTrack("df");desk()?goStop(2,dur):scrollToId("s2");return}
-    if(h==="services/tscm"||h==="s3"){setSnakeTrack("tscm");desk()?goStop(3,dur):scrollToId("s3");return}
-    if(h==="services/custody"||h==="s4"){setSnakeTrack("df");desk()?goStop(4,dur):scrollToId("s4");return}
-    if(h==="services/discreet"||h==="s5"){desk()?goStop(5,dur):scrollToId("s5");return}
-    if(h==="services/tscm-vehicle"){setSnakeTrack("tscm");setTscmMode("vehicle");desk()?goStop(8,dur):scrollToId("s7");return}
-    if(h==="services/tscm-residential"||h==="services/tscm-residence"){setSnakeTrack("tscm");setTscmMode("residence");desk()?goStop(8,dur):scrollToId("s7");return}
-    if(h==="services/tscm-corporate"||h==="services/tscm-room"){setSnakeTrack("tscm");setTscmMode("room");desk()?goStop(8,dur):scrollToId("s7");return}
-    if(h==="services/tscm-armory"){setSnakeTrack("tscm");setTscmMode("armory");desk()?goStop(8,dur):scrollToId("s7");return}
+    if(h==="services/evidence"||h==="s1"||h==="conveniences"){desk()?goStop(1,dur):scrollToId("s1");updateNav(1,false);return}
+    if(h==="services/argus"||h==="s2"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("df")},90);return}
+    if(h==="services/tscm"||h==="s3"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("tscm")},90);return}
+    if(h==="services/custody"||h==="s4"){desk()?goStop(4,dur):scrollToId("s4");updateNav(4,false);return}
+    if(h==="services/discreet"||h==="s5"){desk()?goStop(5,dur):scrollToId("s5");updateNav(5,false);return}
+    if(h==="services/tscm-vehicle"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("tscm","veh")},90);return}
+    if(h==="services/tscm-residential"||h==="services/tscm-residence"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("tscm","res")},90);return}
+    if(h==="services/tscm-corporate"||h==="services/tscm-room"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("tscm","corp")},90);return}
+    if(h==="services/tscm-armory"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("tscm","__tools")},90);return}
     if(STOPOF[h]!==undefined){
       var k=STOPOF[h];
       if((h==="services"||h==="home")&&typeof window.__resetServicesToAgora==="function")window.__resetServicesToAgora();
@@ -3138,9 +3938,11 @@ function applyHashRoute(raw,instant){
   }
 }
 window.addEventListener("popstate",function(e){
+  var prevP=navPos;
   if(e.state&&typeof e.state.idx==="number"){navPos=clamp(e.state.idx,0,Math.max(0,navStack.length-1))}
   else{var fi=navStack.lastIndexOf(location.hash||"#home");if(fi>=0)navPos=fi;else if(navPos>0)navPos--}
-  applyHashRoute((e.state&&e.state.atlasHash)||location.hash,true);
+  navStepDir=(navPos<prevP)?-1:1;
+  applyHashRoute((e.state&&e.state.atlasHash)||location.hash,reduced());
   if(typeof focusStopHeading==="function")focusStopHeading(Math.round(A.c.v));
 });
 window.addEventListener("hashchange",function(){
@@ -3155,7 +3957,13 @@ function route(r,src){
   if(typeof closeSvcMenu==="function")closeSvcMenu(false);
   if(typeof closeTeamMenu==="function")closeTeamMenu(false);
   if(typeof closeAttMenu==="function")closeAttMenu(false);
+  if(typeof closeViewMenu==="function")closeViewMenu(false);
+  if(typeof closeSearchOverlay==="function")closeSearchOverlay(false);
   if(typeof closeDockJump==="function")closeDockJump(false);
+  if(r==="olympus")r="team";
+  if(r==="coin")r="home";
+  if(r==="conveniences"){navStepDir=1;pushRouteHash("#services/evidence");desk()?goStop(1):scrollToId("s1");updateNav(1,false);return}
+  navStepDir=1;
   clearTimeout(jsTimer);
   /* Top ribbon is ALWAYS a safe escape hatch — auto-clear open sample reader / dossier / intake! */
   var folEl=$("#folio"),dosEl=$("#dossier"),intEl=$("#intake");
@@ -3174,10 +3982,13 @@ function route(r,src){
     "why-portal":"#why/advantage","why-argus":"#why/advantage","argus":"#why/advantage",
     "olympus":"#team/olympus"
   };
-  if(r==="why-methodology")window.__setWhyProofSec&&window.__setWhyProofSec("methodology");
-  if(r==="why-proof"||r==="why-evidence")window.__setWhyProofSec&&window.__setWhyProofSec("evidence");
-  if(r==="why-reports")window.__setWhyProofSec&&window.__setWhyProofSec("reporting");
-  if(r==="why-jury")window.__setWhyProofSec&&window.__setWhyProofSec("jury");
+  if(r==="why-methodology"||r==="why-proof"||r==="why-evidence")r="why";
+  if(r==="why-reports"||r==="why-jury"){
+    pushRouteHash("#why/reports");
+    var goLibR=function(){var s6=$("#s6"),lb=$("#aaLibraryZone");if(s6&&lb)s6.scrollTo({top:Math.max(0,lb.offsetTop-24),behavior:reduced()?"auto":"smooth"})};
+    if(desk()){goStop(6).then(goLibR);updateNav(6,false)}else{scrollToId("aaLibraryZone");curStopMobile=6;updateNav(6,false)}
+    return;
+  }
   if(r==="why-packets"){if(s8El)s8El.setAttribute("data-stage","work");var jsp=$("#justiceStage");if(jsp)jsp.hidden=true}
   pushRouteHash(hashMap[r]||("#"+r));
   if(!desk()){scrollToId(SECT[r]||"s0");curStopMobile=STOPOF[r]||0;updateNav(curStopMobile,r==="team");return}
@@ -3716,8 +4527,27 @@ doc.addEventListener("keydown",function(e){
 doc.addEventListener("click",function(e){
   var loItem=e.target.closest(".panel .loadout li");
   if(loItem){
-    var pSec=loItem.closest(".svc"),pBtn=pSec&&$('[data-go="retain"]',pSec);
-    if(pBtn){openIntake(pBtn);return}
+    var loBox=loItem.closest(".loadout");
+    var divKey=loBox?loBox.getAttribute("data-lo-div"):"";
+    var liIdx=+(loItem.getAttribute("data-lo-idx")||0);
+    var gObj=DIVS.filter(function(x){return x.id===divKey})[0];
+    if(loBox&&gObj&&gObj.load[liIdx]){
+      $$("li",loBox).forEach(function(x,xi){
+        var on=(xi===liIdx);
+        x.classList.toggle("is-m1-on",on);
+        x.setAttribute("aria-pressed",on?"true":"false");
+      });
+      var elab=$(".lo-elab",loBox);
+      var elInfo=(LOADOUT_ELAB[divKey]&&LOADOUT_ELAB[divKey][liIdx])||null;
+      if(elab){
+        $(".m1e-k",elab).textContent=gObj.short+" · Detail 0"+(liIdx+1);
+        $(".m1e-t",elab).textContent=gObj.load[liIdx][1];
+        $(".m1e-p",elab).textContent=elInfo?elInfo.text:gObj.load[liIdx][2];
+        $(".m1e-tag",elab).textContent=elInfo?elInfo.tag:((liIdx+1)+" of "+gObj.load.length);
+      }
+      AtlasTelemetry.feature("walk_tile_elaborate",{slot:divKey+"_"+liIdx});
+      return;
+    }
   }
   var htab=e.target.closest("[data-htab]");
   if(htab){
@@ -3740,14 +4570,20 @@ doc.addEventListener("click",function(e){
     var kind=opk.getAttribute("data-open-packet");
     if(s8El)s8El.setAttribute("data-stage","work");
     var js=$("#justiceStage");if(js)js.hidden=true;
-    if(kind==="transfer"){
-      briefState.track="retained";showBundle(3);
-      if(cmFilterLbl)cmFilterLbl.textContent="Private Retention · Transfer Evidence";
+    if(kind==="retained"){
+      briefState.matter="civil";briefState.track="retained";briefState.selectedNeeds=[];
+      showBundle(2);
+      if(typeof applyTrackFilter==="function")applyTrackFilter();
+    }else if(kind==="transfer"){
+      briefState.matter=null;briefState.track="retained";briefState.selectedNeeds=[];
+      showBundle(3);
+      if(typeof applyTrackFilter==="function")applyTrackFilter();
     }else{
-      briefState.track="appointed";showBundle(0);
-      if(cmFilterLbl)cmFilterLbl.textContent="Court-Appointed · Demo Packet";
-      runFictionalPacketDemo();
+      briefState.matter="criminal";briefState.track="appointed";briefState.selectedNeeds=[];
+      showBundle(0);
+      if(typeof applyTrackFilter==="function")applyTrackFilter();
     }
+    if(typeof syncDockPos==="function")syncDockPos();
     pushRouteHash("#counsel");
     if(!desk()){scrollToId("s8");curStopMobile=9;updateNav(9,false);return}
     goStop(9);return;
@@ -3832,7 +4668,7 @@ if(navAttLi&&attMenu){
 }
 function openWhyMenu(focusFirst){
   if(!whyMenu||root.classList.contains("nav-compact"))return;
-  closeSvcMenu(false);closeTeamMenu(false);if(typeof closeAttMenu==="function")closeAttMenu(false);closeDockJump(false);
+  closeSvcMenu(false);closeTeamMenu(false);if(typeof closeAttMenu==="function")closeAttMenu(false);if(typeof closeViewMenu==="function")closeViewMenu(false);if(typeof closeSearchOverlay==="function")closeSearchOverlay(false);closeDockJump(false);
   clearTimeout(whyHoverT);
   whyMenu.hidden=false;
   positionWhyMenu();
@@ -3852,7 +4688,7 @@ function closeWhyMenu(returnFocus){
 }
 function openSvcMenu(focusFirst){
   if(!svcMenu||root.classList.contains("nav-compact"))return;
-  closeWhyMenu(false);closeTeamMenu(false);if(typeof closeAttMenu==="function")closeAttMenu(false);closeDockJump(false);
+  closeWhyMenu(false);closeTeamMenu(false);if(typeof closeAttMenu==="function")closeAttMenu(false);if(typeof closeViewMenu==="function")closeViewMenu(false);if(typeof closeSearchOverlay==="function")closeSearchOverlay(false);closeDockJump(false);
   clearTimeout(svcHoverT);
   svcMenu.hidden=false;
   positionSvcMenu();
@@ -3872,7 +4708,7 @@ function closeSvcMenu(returnFocus){
 }
 function openTeamMenu(focusFirst){
   if(!teamMenu||root.classList.contains("nav-compact"))return;
-  closeWhyMenu(false);closeSvcMenu(false);if(typeof closeAttMenu==="function")closeAttMenu(false);closeDockJump(false);
+  closeWhyMenu(false);closeSvcMenu(false);if(typeof closeAttMenu==="function")closeAttMenu(false);if(typeof closeViewMenu==="function")closeViewMenu(false);if(typeof closeSearchOverlay==="function")closeSearchOverlay(false);closeDockJump(false);
   clearTimeout(teamHoverT);
   teamMenu.hidden=false;
   positionTeamMenu();
@@ -4250,7 +5086,7 @@ function openDossier(slug,opener,instant,dirHint,fromTimer){
   var idx=FOUNDERS.findIndex(function(x){return x.slug===slug});if(idx<0)return;
   var f=FOUNDERS[idx],d=$("#dossier"),wasOpen=!d.hidden;
   var prevIdx=curFounderIdx;
-  curFounderSlug=slug;curFounderIdx=idx;
+  curFounderSlug=slug;curFounderIdx=idx;if(typeof window.__syncDockPos==="function")window.__syncDockPos();
   clearTimeout(dosTimer);clearTimeout(revTimer);clearTimeout(orbitSwapT);bioCarStopTimers();
   $$(".niche,.niche-plate").forEach(function(n){n.classList.toggle("on",n.getAttribute("data-f")===slug)});
   /* Lazily fetch ONLY the selected founder's color portrait (never all 3 on first load!) */
@@ -5653,7 +6489,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     laptop:'<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9H4V6z"/><path d="M2 18h20"/>',
     cloud:'<path d="M7 18h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.6 3.8 3.8 0 0 0 7 18z"/>',
     cellTower:'<circle cx="12" cy="7.5" r="1.4"/><path d="M8.6 4.8a4.8 4.8 0 0 0 0 5.4M15.4 4.8a4.8 4.8 0 0 1 0 5.4M6 2.6a8.2 8.2 0 0 0 0 9.8M18 2.6a8.2 8.2 0 0 1 0 9.8"/><path d="M12 9v12M12 10.5 7.5 21M12 10.5 16.5 21M9.2 17h5.6"/>',
-    wifiShield:'<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5.2 5.2 0 0 1 7 0"/><circle cx="12" cy="19.2" r="1.2"/><path d="M12 3l7 3v3c0 1.4-.3 2.7-.8 3.8M12 3 5 6v3c0 1.4.3 2.7.8 3.8" opacity=".6"/>',
+    wifiShield:'<path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0"/><circle cx="12" cy="19.6" r="1.2"/>',
     timeline:'<circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/>',
     carChip:'<path d="M19 16h2v-3l-2-2.2L16.5 7h-9L5 10.8 3 13v3h2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M9.5 16.5h5"/><path d="M10.5 10.5h3v2.5h-3z"/>',
     car:'<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
@@ -5683,7 +6519,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       statue:"assets/argus-cut.webp",statueCls:"is-argus",statueAlt:"Marble statue of Argus holding a smartphone and laptop",
       paneLeft:false,
       partner:"Atlas Forensics",
-      foot:"Evidence-room standards & custody live under Why Atlas.",footBtn:"Evidence Handling →",footAttr:'data-go="why-evidence"',
+      foot:"Evidence-room standards & custody live under Why Atlas.",footBtn:"Operating Procedures →",footAttr:'data-go="why"',
       descCounsel:"Read-only preservation, manual artifact parsing, and competing-hypothesis review organized by inquiry type — mobile devices, computers, cloud accounts, networks, and carrier records / CSLI.",
       descCiv:"Careful, step-by-step preservation and review organized around what needs to be examined — mobile devices, computers, cloud accounts, networks, and mobile carrier records — explained in plain English.",
       items:[
@@ -6338,18 +7174,27 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     '</svg>';
   }
 
-  function buildServicePanelTabsHtml(col,it,isCiv,activeIdx){
+  function buildTabFootAction(col,it,tabKey){
+    var tk=tabKey||"overview";
+    var dLbl=col.id==="tscm"?"TSCM":col.shortLbl;
+    if(col.id==="express"){
+      return '<button type="button" class="sh-marble-btn is-tab-cta" data-tab-foot-act="1" data-go="partners">Strategic Partners Map →</button>';
+    }
+    if(tk==="process"){
+      return '<button type="button" class="sh-marble-btn is-tab-cta" data-tab-foot-act="1" data-open-why-div="'+col.id+'">'+esc(dLbl)+' Operating Procedures →</button>';
+    }
+    if(tk==="product"){
+      if(it&&it.sample){
+        return '<button type="button" class="sh-marble-btn is-tab-cta" data-tab-foot-act="1" data-read="'+esc(it.sample)+'">View Redacted Case File →</button>';
+      }
+      return '<button type="button" class="sh-marble-btn is-tab-cta" data-tab-foot-act="1" data-go="why-reports">Redacted Case Files &amp; Exhibits →</button>';
+    }
+    return '<button type="button" class="sh-marble-btn is-tab-cta" data-tab-foot-act="1" data-open-div-tools="'+col.id+'">'+esc(dLbl)+' Tools &amp; Equipment →</button>';
+  }
+
+  function buildServicePanelTabsHtml(col,it,isCiv,activeIdx,headHtml){
     var curTab=activeTabBySvc[it.id]||"overview";
-    var destLbl=(col.id==="tscm"&&(it.id==="veh"||it.id==="res"||it.id==="corp"))?"Open TSCM Scene →":(col.id==="express"?"Open Partner Map →":"Full Service View →");
-    var iconGridHtml='<div class="ag-sc-icon-grid" data-cnt="'+col.items.length+'" role="group" aria-label="All '+esc(col.title)+' services">'+
-      col.items.map(function(si,sIdx){
-        var isCur=(sIdx===activeIdx);
-        var match=(curMatter==="all"||si.tags.indexOf(curMatter)>=0);
-        return '<button type="button" class="ag-sig-btn'+(isCur?' is-current':'')+(match?'':' is-dimmed')+(si.reserved?' is-reserved':'')+'" data-thread-jump="'+sIdx+'" aria-pressed="'+(isCur?'true':'false')+'" title="'+esc(si.name)+'">'+
-          ic(si.ic)+'<span>'+esc(si.short)+'</span>'+
-        '</button>';
-      }).join("")+
-    '</div>';
+    var iconGridHtml=headHtml||"";
     var bullets=(isCiv?it.bulletsCiv:it.bulletsC).map(function(b){return '<li>'+b+'</li>'}).join("");
     var steps=(isCiv?it.stepsCiv:it.stepsC).map(function(st){
       return '<li><span class="sp-n">Step '+esc(st[0])+'</span><b>'+st[1]+'</b><small>'+esc(st[2])+'</small></li>';
@@ -6359,7 +7204,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       :(it.reserved
         ?'<div class="sh-demo-row"><small>Placeholder slot — no sample work product or live booking until approved.</small></div>'
         :'<div class="sh-demo-row"><small>Coordinated via '+esc(it.partner)+' under separate engagement.</small><button type="button" class="sh-marble-btn is-sm" '+it.attr+'>Partner Details →</button></div>');
-    return '<div class="ag-sc-panel ag-fp-detail" data-pane-svc="'+it.id+'">'+
+    return '<div class="ag-sc-panel ag-fp-detail" data-pane-svc="'+it.id+'" data-cls="'+col.id+'">'+
       iconGridHtml+
       '<div class="ag-fp-tabs" role="tablist" aria-label="Details for '+esc(it.name)+'">'+
         '<button type="button" class="sh-ptab" role="tab" data-ptab="overview" aria-selected="'+(curTab==="overview")+'">Capabilities</button>'+
@@ -6377,51 +7222,32 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       '<div class="sh-panel" role="tabpanel" data-panel="product"'+(curTab==="product"?"":" hidden")+'>'+
         '<div class="sh-dos-cmp">'+
           '<div class="sh-dos-box"><strong>Industry Standard (Baseline)</strong><p>'+(isCiv?it.parCiv:it.parC)+'</p></div>'+
-          '<div class="sh-dos-box is-atlas"><strong>'+(it.reserved?"Status Note · Placeholder":"+ Atlas Beyond Baseline")+'</strong><p>'+(isCiv?it.advCiv:it.advC)+'</p></div>'+
+          '<div class="sh-dos-box is-atlas"><strong>'+(it.reserved?"Status Note · Placeholder":"+ Atlas Advantage")+'</strong><p>'+(isCiv?it.advCiv:it.advC)+'</p></div>'+
         '</div>'+
-        demoHtml+
       '</div>'+
       '<div class="md-unravel" id="shInlineDossier_'+it.id+'" aria-live="polite"><div class="md-unravel-in"></div></div>'+
       '<div class="ag-fp-foot">'+
-        '<div class="ag-fp-acts">'+
-          (it.reserved?'':'<button type="button" class="sh-marble-btn" '+it.attr+'>'+destLbl+'</button>')+
-          '<button type="button" class="sh-sl-step" data-go="retain" data-intake-ctx="'+esc(it.name)+'">Open a Case · Call / Zoom / Conference</button>'+
+        '<div class="ag-fp-foot-l" data-tab-foot-slot="1">'+buildTabFootAction(col,it,curTab)+'</div>'+
+        '<div class="ag-fp-foot-r">'+
+          '<button type="button" class="sh-sl-step" data-go="retain" data-intake-ctx="'+esc(it.name)+'">Open a Case</button>'+
         '</div>'+
-        '<button type="button" class="sh-marble-btn is-sm" '+col.footAttr+'>'+esc(col.footBtn)+'</button>'+
       '</div>'+
     '</div>';
   }
 
+  var divViewMode={df:"overview",tscm:"overview",express:"overview"};
+  var divSelTile={df:0,tscm:0,express:0};
+  var divDfToolsSub="hardware";
   function renderDockBubbles(){
-    var bub=$("#dockSvcBubbles");if(!bub)return;
-    if(!focusedClass){
-      body.classList.remove("has-svc-thread");
+    /* v47: Keep discipline detail views focused with NO sibling sub-service map strip; visitors return cleanly to the division landing index. */
+    var bub=$("#dockSvcBubbles");
+    body.classList.toggle("has-svc-thread",!!focusedClass);
+    if(bub){
       bub.classList.remove("is-open");
       bub.hidden=true;
       bub.innerHTML="";
-      if(typeof window.__syncDockLocNodes==="function")window.__syncDockLocNodes();
-      return;
     }
-    var fCol=getCol(focusedClass);
-    var items=fCol.items;
-    /* Illuminates ONLY the active icon — NOT a progress meter! Hover states the service item name alone. */
-    var btns='<button type="button" class="dsb-btn is-hub'+(activeThreadIdx===-1?" is-active":"")+'" data-bubble-idx="-1" aria-label="'+esc(fCol.title)+'" style="--bi:0" aria-current="'+(activeThreadIdx===-1?"page":"false")+'">'+
-      ic(fCol.ic)+'<span class="dsb-tip">'+esc(fCol.title)+'</span>'+
-    '</button>';
-    items.forEach(function(it,idx){
-      var isAct=(activeThreadIdx===idx);
-      var match=(curMatter==="all"||it.tags.indexOf(curMatter)>=0);
-      btns+='<button type="button" class="dsb-btn'+(isAct?" is-active":"")+(it.reserved?" is-reserved":"")+(match?"":" is-dimmed")+'" data-bubble-idx="'+idx+'" data-bubble-svc="'+it.id+'" aria-label="'+esc(it.name)+'" style="--bi:'+(idx+1)+'" aria-current="'+(isAct?"page":"false")+'">'+
-        ic(it.ic)+'<span class="dsb-tip">'+esc(it.name)+'</span>'+
-      '</button>';
-    });
-    bub.setAttribute("data-cls",fCol.id);
-    bub.innerHTML='<div class="dsb-track"><span class="dsb-line" aria-hidden="true"></span>'+btns+'</div>';
-    body.classList.add("has-svc-thread");
     if(typeof window.__syncDockLocNodes==="function")window.__syncDockLocNodes();
-    var isOnRot=body.classList.contains("on-rotunda");
-    bub.hidden=!isOnRot;
-    if(isOnRot)requestAnimationFrame(function(){bub.classList.add("is-open")});
   }
 
   function updateDockBubbleHighlights(){
@@ -6542,6 +7368,14 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     if(bar)bar.style.transform="scaleX("+c.toFixed(3)+")";
     if(box)box.classList.toggle("is-charging",c>0.03);
   }
+  function pulseSvcDir(cls){
+    var sEl=$("#sServices");
+    if(!sEl||reduced())return;
+    sEl.classList.remove("is-div-enter","is-div-exit");
+    void sEl.offsetWidth;
+    sEl.classList.add(cls);
+    setTimeout(function(){sEl.classList.remove("is-div-enter","is-div-exit")},460);
+  }
   function exitDivisionToDivisions(){
     if(!focusedClass)return;
     divLoopExitCooldown=Date.now()+850;
@@ -6549,27 +7383,49 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     clearTimeout(loopExitDecayT);
     setLoopExitProgress(0);
     cancelTopReturnDwell();
+    navStepDir=-1;
     focusedClass=null;activeThreadIdx=-1;activeSvc="chooser";
     var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;
-    syncSceneBackdrop(null,null,false,1);
+    syncSceneBackdrop(null,null,false,-1);
     if(typeof pushRouteHash==="function")pushRouteHash("#services");
     renderServicesHub();
+    pulseSvcDir("is-div-exit");
+    if(typeof updateNav==="function")updateNav(10,false);
   }
 
   window.__syncDockBubblesVis=function(isOnRot){
-    var bub=$("#dockSvcBubbles");if(!bub)return;
-    var show=!!(isOnRot&&focusedClass);
-    bub.hidden=!show;
-    bub.classList.toggle("is-open",show);
-    if(!show||activeThreadIdx<0){
+    var bub=$("#dockSvcBubbles");
+    if(bub){bub.hidden=true;bub.classList.remove("is-open")}
+    if(!isOnRot||!focusedClass||activeThreadIdx<0){
       syncSceneBackdrop(null,null,false,1);
     }else if(focusedClass){
       var fCol=getCol(focusedClass),it=fCol&&fCol.items[activeThreadIdx];
-      var sRight=(fCol&&fCol.id==="tscm");
-      var pLeft=(activeThreadIdx%2===0)?!sRight:sRight;
+      var pLeft=(fCol.id==="tscm")?(activeThreadIdx%2===1):(activeThreadIdx%2===0);
       if(it)syncSceneBackdrop(fCol.id,it.id,pLeft,1);
     }
   };
+
+  var thrGlideRaf=0,thrWheelLock=0,thrWheelAcc=0,thrWheelResetT=0;
+  function syncRotBackCueLabel(){
+    var cue=$("#rotBackCue");
+    if(!cue||!focusedClass)return;
+    var fCol=getCol(focusedClass);
+    var lbl=$("span",cue);
+    var cShort=fCol.id==="tscm"?"TSCM":fCol.shortLbl;
+    if(activeThreadIdx>=0){
+      if(lbl)lbl.textContent=cShort;
+      cue.setAttribute("aria-label","Back to "+fCol.title+" landing");
+      cue.setAttribute("data-back-mode","landing");
+    }else if(divViewMode[focusedClass]==="tools"){
+      if(lbl)lbl.textContent=cShort;
+      cue.setAttribute("aria-label","Back to "+fCol.title+" overview");
+      cue.setAttribute("data-back-mode","overview");
+    }else{
+      if(lbl)lbl.textContent="Divisions";
+      cue.setAttribute("aria-label","Back to Divisions");
+      cue.setAttribute("data-back-mode","divisions");
+    }
+  }
 
   function cancelTopReturnDwell(){
     if(topRetTimer){clearTimeout(topRetTimer);topRetTimer=0}
@@ -6580,21 +7436,65 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
   function scrollToThreadIdx(idx,instant){
     var sEl=$("#sServices");if(!sEl||!focusedClass)return;
     cancelTopReturnDwell();
+    if(thrGlideRaf){cancelAnimationFrame(thrGlideRaf);thrGlideRaf=0}
+    var prevIdx=activeThreadIdx;
+    var fCol=getCol(focusedClass);
+    var maxIdx=fCol&&fCol.items?fCol.items.length-1:-1;
+    idx=clamp(idx,-1,maxIdx);
+    if(idx>=0&&divViewMode[focusedClass]==="tools"){
+      divViewMode[focusedClass]="overview";
+      renderServicesHub(idx);
+      return;
+    }
     var target=sEl.querySelector('[data-thread-idx="'+idx+'"]');
     var topY=target?Math.max(0,target.offsetTop):0;
-    if(idx===-1){topY=0;topRetCooldown=Date.now()+900}
-    var beh=(instant||reduced())?"auto":"smooth";
-    sEl.scrollTo({top:topY,behavior:beh});
+    if(idx===-1){topY=0;topRetCooldown=Date.now()+750}
     activeThreadIdx=idx;
-    var fCol=getCol(focusedClass);
+    var dir=(idx>=prevIdx)?1:-1;
     if(idx>=0&&fCol.items[idx]){
       activeSvcByClass[fCol.id]=fCol.items[idx].id;
       activeSvc=fCol.items[idx].id;
+      divSelTile[fCol.id]=idx;
+      var pLeft=(fCol.id==="tscm")?(idx%2===1):(idx%2===0);
+      syncSceneBackdrop(fCol.id,fCol.items[idx].id,pLeft,dir);
     }else{
       activeSvc="landing";
+      syncSceneBackdrop(null,null,false,-1);
     }
-    updateDockBubbleHighlights();
-    syncThreadScroll();
+    syncRotBackCueLabel();
+    var dLoc=$("#dockLocName");
+    if(dLoc&&Math.round(A.c.v)===10){
+      dLoc.textContent=(idx>=0&&fCol.items[idx])?fCol.items[idx].name:(fCol.id==="tscm"?"TSCM":fCol.shortLbl);
+    }
+    if(typeof window.__syncDockPos==="function")window.__syncDockPos();
+    $$("[data-thread-idx]",sEl).forEach(function(sec){
+      var si=+sec.getAttribute("data-thread-idx");
+      sec.classList.toggle("is-in-view",si===idx);
+      sec.classList.toggle("is-leaving-up",si===prevIdx&&dir>0&&si!==idx);
+      sec.classList.toggle("is-leaving-dn",si===prevIdx&&dir<0&&si!==idx);
+    });
+    if(instant||reduced()||Math.abs(sEl.scrollTop-topY)<2){
+      sEl.scrollTop=topY;
+      syncThreadScroll();
+      return;
+    }
+    var startY=sEl.scrollTop,deltaY=topY-startY,dur=540,t0=performance.now();
+    thrWheelLock=Date.now()+dur+80;
+    sEl.classList.add("is-scene-gliding");
+    function stepG(now){
+      var f=clamp((now-t0)/dur,0,1);
+      var e=f<.5?(4*f*f*f):(1-Math.pow(-2*f+2,3)/2);
+      sEl.scrollTop=Math.round(startY+deltaY*e);
+      if(f<1){thrGlideRaf=requestAnimationFrame(stepG)}
+      else{
+        thrGlideRaf=0;
+        sEl.scrollTop=topY;
+        sEl.classList.remove("is-scene-gliding");
+        $$(".is-leaving-up,.is-leaving-dn",sEl).forEach(function(x){x.classList.remove("is-leaving-up","is-leaving-dn")});
+        syncThreadScroll();
+      }
+    }
+    thrGlideRaf=requestAnimationFrame(stepG);
   }
 
   function syncThreadScroll(){
@@ -6786,21 +7686,41 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       };
       var renderMarbleRow=function(){
         var list=fCol.items;
+        var selIdx=clamp(divSelTile[fCol.id]||0,0,Math.max(0,list.length-1));
+        divSelTile[fCol.id]=selIdx;
         var tiles=list.map(function(it,idx){
           var match=(curMatter==="all"||it.tags.indexOf(curMatter)>=0);
           var subLine=it.sub||(it.reserved?(it.id==="process"?"Reserved placeholder":"Pending review"):"");
-          return '<button type="button" class="div-mcard'+(match?"":" is-dimmed")+(it.reserved?" is-reserved":"")+'" data-thread-jump="'+idx+'">'+
+          return '<button type="button" class="div-mcard'+(match?"":" is-dimmed")+(it.reserved?" is-reserved":"")+'" data-div-tile="'+idx+'">'+
             '<span class="dmc-ic" aria-hidden="true">'+ic(it.ic)+'</span>'+
-            '<b class="dmc-t">'+esc(it.short||it.name)+'</b>'+
-            (subLine?'<small class="dmc-s">'+esc(subLine)+'</small>':'')+
+            '<span class="dmc-txt"><b class="dmc-t">'+esc(it.short||it.name)+'</b>'+
+            (subLine?'<small class="dmc-s">'+esc(subLine)+'</small>':'')+'</span>'+
           '</button>';
         }).join("");
-        return '<div class="div-mrow-block">'+
-          '<div class="div-mrow-hd"><span>What You Can Scope</span><i>'+list.length+(list.length===1?' discipline':' disciplines')+'</i></div>'+
-          '<div class="div-mrow" data-cnt="'+list.length+'" role="group" aria-label="'+esc(fCol.title)+' services">'+tiles+'</div>'+
+        return '<div class="div-mrow-block is-top-dir">'+
+          '<div class="div-mrow" data-cnt="'+list.length+'" data-cls="'+fCol.id+'" role="group" aria-label="'+esc(fCol.title)+' services">'+tiles+'</div>'+
         '</div>';
       };
-      var groupedHtml=isTscmLanding?renderTscmPentagon():renderMarbleRow();
+      var groupedHtml=renderMarbleRow();
+      var curModeKey=divViewMode[fCol.id]||"overview";
+      var hasTools=(fCol.id==="df"||fCol.id==="tscm");
+      var divModeBar=hasTools
+        ?'<div class="div-mode-bar" role="navigation" aria-label="'+esc(fCol.shortLbl)+' view switcher">'+
+            '<div class="dmb-seg" role="tablist">'+
+              '<button type="button" role="tab" data-div-mode="overview" aria-selected="'+(curModeKey==="overview"?"true":"false")+'">Overview &amp; Disciplines</button>'+
+              '<button type="button" role="tab" data-div-mode="tools" aria-selected="'+(curModeKey==="tools"?"true":"false")+'">Tools &amp; Capabilities</button>'+
+            '</div>'+
+            '<a class="dmb-sop" href="#why?div='+fCol.id+'" data-open-why-div="'+fCol.id+'">Operating Procedures →</a>'+
+          '</div>'
+        :'<div class="div-mode-bar" role="navigation" aria-label="Express Legal coordination links">'+
+            '<a class="dmb-sop" href="#partners" data-go="partners">Strategic Partners Map →</a>'+
+          '</div>';
+      var divEnsembleMap={
+        df:{bg:"assets/df-lab-chamber.webp",pos:"50% 62%"},
+        tscm:{bg:"assets/tscm-sweep-scene.webp",pos:"50% 58%"},
+        express:{bg:"assets/sanctuary-nave-real.webp",pos:"50% 44%"}
+      };
+      var ens=divEnsembleMap[fCol.id]||divEnsembleMap.df;
 
       var landingStatue='<div class="ag-f-statue'+(fCol.statueCls?" "+fCol.statueCls:"")+'" data-cls="'+fCol.id+'" aria-hidden="true">'+
         '<span class="ag3-halo is-focus" aria-hidden="true"></span>'+
@@ -6818,7 +7738,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       };
       var divTitleMap={
         tscm:"Technical Surveillance Countermeasures",
-        df:fCol.title,
+        df:"Digital Forensic Services",
         express:fCol.title
       };
       var divSubMap={
@@ -6831,27 +7751,39 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         df:fCol.foot,
         express:fCol.foot
       };
-      var landingCopy='<div class="ag-tl-copy ag-tl-panel is-editorial-ledger is-div-ref-hero'+(isTscmLanding?' is-tscm-pent-hero':'')+'" data-cls="'+fCol.id+'" role="region" aria-label="'+esc(divTitleMap[fCol.id]||fCol.title)+' overview and services">'+
-        '<div class="ag-tl-slab-hd">'+
-          '<div class="ag-tl-slab-top">'+
-            '<span class="ag-tl-kick">'+esc(divKickMap[fCol.id]||fCol.partner)+'</span>'+
-          '</div>'+
-          '<h2 id="shTitle">'+esc(divTitleMap[fCol.id]||fCol.title)+'</h2>'+
-          '<div class="div-sub-rule"><i aria-hidden="true"></i><span>'+(divSubMap[fCol.id]||esc(fCol.partner))+'</span></div>'+
-          '<p class="ag-tl-desc">'+(isTscmLanding?tscmIntro:(isCiv?fCol.descCiv:fCol.descCounsel))+'</p>'+
-        '</div>'+
-        '<div class="ag-tl-slab-body">'+
-          groupedHtml+
-          '<p class="ed-caveat is-blue-bar">'+esc(divCavMap[fCol.id]||fCol.foot)+'</p>'+
-        '</div>'+
+      var ensembleLayer='<div class="div-ens-bg'+(fCol.id==="express"?" is-express-bg":"")+'" aria-hidden="true">'+
+        '<img class="div-ens-img" src="'+ens.bg+'" style="object-position:'+ens.pos+'" alt="" loading="eager" decoding="async">'+
+        (fCol.id==="express"?'<img class="div-ens-hermes" src="'+fCol.statue+'" alt="">':'')+
+        '<div class="div-ens-scrim"></div>'+
       '</div>';
-
-      var landingSec='<section class="ag-thr-hero is-div-ref-layout'+(isTscmLanding?' is-tscm-landing':'')+' is-in-view" data-thread-idx="-1" aria-label="'+esc(divTitleMap[fCol.id]||fCol.title)+' landing">'+
-        landingStatue+landingCopy+
+      var topDirBand='<div class="div-top-band'+(curModeKey==="tools"?' is-tools-open':'')+'" data-cls="'+fCol.id+'" role="region" aria-label="'+esc(divTitleMap[fCol.id]||fCol.title)+' directory">'+
+        '<div class="dtb-head-row">'+
+          '<div class="dtb-title-grp">'+
+            '<div class="dtb-kick-row">'+
+              '<span class="dtb-div-ic is-'+fCol.id+'" aria-hidden="true">'+ic(fCol.ic)+'</span>'+
+              '<span class="ag-tl-kick">'+esc(divKickMap[fCol.id]||fCol.partner)+'</span>'+
+            '</div>'+
+            '<h2 id="shTitle">'+esc(divTitleMap[fCol.id]||fCol.title)+'</h2>'+
+          '</div>'+
+          '<div class="dtb-right-grp">'+
+            divModeBar+
+            (curModeKey==="tools"?'':'<p class="dtb-desc">'+(isTscmLanding?"Physical &amp; electronic counter-surveillance across five core sectors — led in the field with Phillip Jones (REI training; licenses pending final launch publication).":(isCiv?fCol.descCiv:fCol.descCounsel))+'</p>')+
+          '</div>'+
+        '</div>'+
+        (curModeKey==="tools"
+          ?'<div class="div-tools-stage" id="divToolsMount" data-av-mode="'+fCol.id+'" data-av-sub="'+divDfToolsSub+'"></div>'
+          :groupedHtml)+
+      '</div>';
+      var ensFootCue=(curModeKey==="tools")?""
+        :'<div class="div-ens-foot">'+
+          '<span class="def-cav">'+esc(divCavMap[fCol.id]||fCol.foot)+'</span>'+
+          '<span class="def-scroll-hint" aria-hidden="true">Scroll to step through disciplines ↓</span>'+
+        '</div>';
+      var landingSec='<section class="ag-thr-hero is-ensemble-landing'+(isTscmLanding?' is-tscm-landing':'')+(curModeKey==="tools"?' is-tools-view':'')+' is-in-view" data-thread-idx="-1" data-cls="'+fCol.id+'" aria-label="'+esc(divTitleMap[fCol.id]||fCol.title)+' landing">'+
+        ensembleLayer+topDirBand+ensFootCue+
       '</section>';
 
-      /* Sequential scrollable service items connected by animated light-filament bridges */
-      var seqSecs=fCol.items.map(function(it,idx){
+      var seqSecs=(curModeKey==="tools")?"":fCol.items.map(function(it,idx){
         var numStr=(idx<9?"0":"")+(idx+1);
         var match=(curMatter==="all"||it.tags.indexOf(curMatter)>=0);
         var mtags=it.tags.map(function(t){return '<span class="sh-sl-pill">'+(t==="criminal"?"Criminal Defense":"Civil &amp; Family")+'</span>'}).join("");
@@ -6861,28 +7793,24 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         var chipsHtml=it.chips
           ?'<div class="sh-media-chips" aria-label="Supported platforms and drive formats">'+it.chips.map(function(ch){return '<span>'+esc(ch)+'</span>'}).join("")+'</div>'
           :"";
-        /* Keep the 5 bespoke asymmetric half-frame TSCM loop scenes aligned to their painted open side (veh open LEFT -> pane RIGHT, res open RIGHT -> pane LEFT, alternating) */
-        var isPaneLeft=(fCol.id==="tscm")?(idx%2===1):((idx%2===0)?!statueRight:statueRight);
+        var isPaneLeft=(fCol.id==="tscm")?(idx%2===1):(idx%2===0);
         var hasRichBg=!!(SVC_SCENE_BG[it.id]&&SVC_SCENE_BG[it.id].rich);
-        var ghostCol='<div class="ag-sc-visual'+(hasRichBg?' has-rich-bg':'')+'">'+
-          (hasRichBg?'':'<div class="sh-ghost-ic" aria-hidden="true">'+ic(it.ic)+'</div>')+
-          '<div class="ag-sc-head">'+
-            '<span class="ag-sc-num"><i>'+numStr+'</i> / '+totStr+' · '+esc(fCol.shortLbl)+(it.reserved?(it.id==="process"?' · Reserved':' · Placeholder'):'')+'</span>'+
-            '<h3>'+esc(it.name)+'</h3>'+
-            '<div class="sh-sl-meta"><span>'+esc(it.partner)+'</span>'+mtags+'</div>'+
-            '<p class="ag-sc-lead">'+(isCiv?it.leadCiv:it.leadC)+'</p>'+
-            subFeatHtml+chipsHtml+
+        var headHtml='<header class="ag-sc-head is-in-panel">'+
+          '<div class="ag-sc-head-top">'+
+            '<div class="ag-sc-head-meta">'+
+              '<span class="ag-sc-num"><i>'+numStr+'</i> / '+totStr+' · '+esc(fCol.id==="tscm"?"TSCM":fCol.shortLbl)+(it.reserved?(it.id==="process"?' · Reserved':' · Placeholder'):'')+'</span>'+
+              '<h3>'+esc(it.name)+'</h3>'+
+              '<div class="sh-sl-meta"><span>'+esc(it.partner)+'</span>'+mtags+'</div>'+
+            '</div>'+
+            '<span class="ag-sc-corner-ic is-'+fCol.id+'" aria-hidden="true">'+ic(it.ic||fCol.ic)+'</span>'+
           '</div>'+
-        '</div>';
-        var panelCol=buildServicePanelTabsHtml(fCol,it,isCiv,idx);
-        var nextBtn=(idx<tot-1)
-          ?'<button type="button" class="ag-sc-next" data-thread-jump="'+(idx+1)+'">Next · '+esc(fCol.items[idx+1].short)+' ↓</button>'
-          :'<button type="button" class="ag-sc-next is-top" data-sh-back-rotunda>← Return to Divisions</button>';
-        var bridge='<div class="ag-scene-gap" aria-hidden="true"></div>';
-        return bridge+
-          '<article class="ag-thr-scene'+(isPaneLeft?' is-pane-left':'')+(hasRichBg?' has-rich-bg':'')+(match?'':' is-dimmed')+(it.reserved?' is-reserved':'')+'" data-thread-idx="'+idx+'" data-thread-svc="'+it.id+'" aria-label="'+esc(it.name)+'">'+
+          '<p class="ag-sc-lead">'+(isCiv?it.leadCiv:it.leadC)+'</p>'+
+          subFeatHtml+chipsHtml+
+        '</header>';
+        var ghostCol='<div class="ag-sc-visual is-open-subject'+(hasRichBg?' has-rich-bg':'')+'" aria-hidden="true"></div>';
+        var panelCol=buildServicePanelTabsHtml(fCol,it,isCiv,idx,headHtml);
+        return '<article class="ag-thr-scene is-unified-detail'+(isPaneLeft?' is-pane-left':' is-pane-right')+(hasRichBg?' has-rich-bg':'')+(match?'':' is-dimmed')+(it.reserved?' is-reserved':'')+'" data-thread-idx="'+idx+'" data-thread-svc="'+it.id+'" aria-label="'+esc(it.name)+'">'+
             '<div class="ag-sc-grid">'+(isPaneLeft?(panelCol+ghostCol):(ghostCol+panelCol))+'</div>'+
-            '<div class="ag-sc-rail-next">'+nextBtn+'</div>'+
           '</article>';
       }).join("");
 
@@ -6898,10 +7826,10 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         '</div>';
 
       threadHtml=
-        '<div class="ag-thr-track" id="agThreadStage" data-cls="'+fCol.id+'" style="--thr-p:0">'+landingSec+seqSecs+loopExitHtml+'</div>';
+        '<div class="ag-thr-track" id="agThreadStage" data-cls="'+fCol.id+'" style="--thr-p:0">'+landingSec+seqSecs+'</div>';
     }
 
-    var retLbl=fColRef?("Back to "+fColRef.shortLbl+" Landing"):"Back to Division Landing";
+    var retLbl=fColRef?("Back to "+(fColRef.id==="tscm"?"TSCM":fColRef.shortLbl)+" Landing"):"Back to Division Landing";
     var hudMarkup=
       '<div class="ag-hud-sticky">'+
         '<div class="rot-back-vig" aria-hidden="true"></div>'+
@@ -6936,6 +7864,11 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     }
 
     activeThreadIdx=(focusedClass&&typeof jumpToIdx==="number"&&jumpToIdx>=0)?jumpToIdx:-1;
+    var dtMount=$("#divToolsMount",host);
+    if(dtMount&&typeof window.__mountAtlasArmoryVault==="function"){
+      window.__mountAtlasArmoryVault(dtMount,dtMount.getAttribute("data-av-mode")||"df",divDfToolsSub,function(sub){divDfToolsSub=sub});
+    }
+    syncRotBackCueLabel();
     renderDockBubbles();
     wireStatuePreloaders(host,!!focusedClass&&!(typeof jumpToIdx==="number"&&jumpToIdx>=0));
     if(focusedClass&&typeof jumpToIdx==="number"&&jumpToIdx>=0){
@@ -6989,9 +7922,34 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       return true;
     }
     sSvcScrollEl.addEventListener("wheel",function(e){
+      if(!desk())return;
       if(Date.now()<divLoopExitCooldown){e.preventDefault();e.stopPropagation();return}
       if(!focusedClass||Math.round(A.c.v)!==10)return;
-      if(feedLoopExitDelta(e.deltaY)){e.preventDefault();e.stopPropagation()}
+      if(divViewMode[focusedClass]==="tools")return;
+      var innerScroll=e.target&&e.target.closest&&e.target.closest(".ag-sc-panel,.md-unravel");
+      if(innerScroll&&innerScroll.scrollHeight>innerScroll.clientHeight+6){
+        var atTop=innerScroll.scrollTop<=1;
+        var atBot=innerScroll.scrollTop+innerScroll.clientHeight>=innerScroll.scrollHeight-2;
+        if((e.deltaY<0&&!atTop)||(e.deltaY>0&&!atBot))return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      if(thrGlideRaf||Date.now()<thrWheelLock)return;
+      thrWheelAcc+=e.deltaY;
+      clearTimeout(thrWheelResetT);
+      thrWheelResetT=setTimeout(function(){thrWheelAcc=0},180);
+      if(Math.abs(thrWheelAcc)<28)return;
+      var stepD=thrWheelAcc>0?1:-1;
+      thrWheelAcc=0;
+      var fCol=getCol(focusedClass);
+      var maxI=(fCol&&fCol.items)?fCol.items.length-1:-1;
+      var nextI=activeThreadIdx+stepD;
+      if(nextI<-1)return;
+      if(nextI>maxI){
+        exitDivisionToDivisions();
+        return;
+      }
+      scrollToThreadIdx(nextI,false);
     },{passive:false});
     sSvcScrollEl.addEventListener("touchstart",function(e){
       svcTouchY=(e.touches&&e.touches[0])?e.touches[0].clientY:null;
@@ -7068,7 +8026,11 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     }
     return best;
   }
-  function buildDockLocSpec(k,up,isAbout,whyChild){
+  function buildDockLocSpec(){
+    /* v47: Zero non-primary floating node buttons above #dock — keep the bottom strictly ← Back | Location | Forward → */
+    return null;
+  }
+  function _retiredBuildDockLocSpec(k,up,isAbout,whyChild){
     if(k===10){
       if(focusedClass)return null; /* Division thread uses #dockSvcBubbles for its service scenes */
       var litStg=$("#ag3Stage"),litId=litStg?litStg.getAttribute("data-lit"):null;
@@ -7208,9 +8170,22 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
   }
   function getServicesDockLabel(){
     if(!focusedClass)return "Divisions";
-    return focusedClass==="df"?"Digital Forensics Services":(focusedClass==="tscm"?"TSCM Services":"Express Legal Services");
+    var fc=SH_COLS.find(function(x){return x.id===focusedClass});
+    if(fc&&activeThreadIdx>=0&&fc.items[activeThreadIdx])return fc.items[activeThreadIdx].name;
+    return focusedClass==="df"?"Digital Forensic Services":(focusedClass==="tscm"?"TSCM":"Express Legal Services");
   }
   window.__getServicesDockLabel=getServicesDockLabel;
+  window.__getServicesDockState=function(){
+    if(!focusedClass)return null;
+    var fc=SH_COLS.find(function(x){return x.id===focusedClass});
+    return {
+      cls:focusedClass,
+      idx:activeThreadIdx,
+      count:fc?fc.items.length:0,
+      view:divViewMode[focusedClass]||"overview",
+      label:getServicesDockLabel()
+    };
+  };
   function syncDockLocNodes(kArg,upArg,abArg,wcArg){
     var host=$("#dockPageNodes");if(!host)return;
     var k=(typeof kArg==="number")?kArg:(desk()?Math.round(A.c.v):curStopMobile);
@@ -7568,7 +8543,51 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     var ab=e.target.closest("[data-aud-set]");
     if(ab){setAudience(ab.getAttribute("data-aud-set"),false);return}
     var back=e.target.closest("[data-sh-back-rotunda]");
-    if(back){e.preventDefault();exitDivisionToDivisions();return}
+    if(back){
+      e.preventDefault();
+      var bMode=back.getAttribute("data-back-mode");
+      if(bMode==="landing"&&activeThreadIdx>=0){scrollToThreadIdx(-1,false);return}
+      if(bMode==="overview"&&focusedClass){divViewMode[focusedClass]="overview";renderServicesHub(-1);return}
+      exitDivisionToDivisions();return;
+    }
+    var openToolsBtn=e.target.closest("[data-open-div-tools]");
+    if(openToolsBtn){
+      e.preventDefault();
+      var tc=openToolsBtn.getAttribute("data-open-div-tools")||focusedClass||"df";
+      focusedClass=tc;divViewMode[tc]="tools";activeThreadIdx=-1;activeSvc="tools";
+      var sElT=$("#sServices");if(sElT)sElT.scrollTop=0;
+      syncSceneBackdrop(null,null,false,-1);
+      renderServicesHub(-1);return;
+    }
+    var dtBtn=e.target.closest("#sServices [data-div-tile]");
+    if(dtBtn&&focusedClass){
+      e.preventDefault();
+      var di2=+dtBtn.getAttribute("data-div-tile");
+      divSelTile[focusedClass]=di2;
+      AtlasTelemetry.feature("division_tile_select",{slot:focusedClass+"_"+di2});
+      scrollToThreadIdx(di2,false);
+      return;
+    }
+    var dmBtn=e.target.closest("#sServices [data-div-mode]");
+    if(dmBtn&&focusedClass){
+      e.preventDefault();
+      var nextM=dmBtn.getAttribute("data-div-mode")==="tools"?"tools":"overview";
+      if(divViewMode[focusedClass]===nextM)return;
+      divViewMode[focusedClass]=nextM;
+      AtlasTelemetry.feature("division_view_mode",{slot:focusedClass+"_"+nextM});
+      renderServicesHub(-1);
+      return;
+    }
+    var whyDivLnk=e.target.closest("[data-open-why-div]");
+    if(whyDivLnk){
+      e.preventDefault();
+      var wd=whyDivLnk.getAttribute("data-open-why-div")||"all";
+      if(window.__setWhyDivFilter)window.__setWhyDivFilter(wd);
+      navStepDir=1;
+      pushRouteHash("#why?div="+wd);
+      if(desk()){goStop(6);updateNav(6,false)}else{scrollToId("s6");curStopMobile=6;updateNav(6,false)}
+      return;
+    }
     var bBtn=e.target.closest("#dockSvcBubbles [data-bubble-idx]");
     if(bBtn){
       e.preventDefault();
@@ -7601,9 +8620,12 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       var dc=openD.getAttribute("data-sh-open-div");
       var dMapO={df:"#services/digital-forensics",tscm:"#services/tscm-hub",express:"#services/express"};
       if(typeof pushRouteHash==="function")pushRouteHash(dMapO[dc]||"#services");
+      navStepDir=1;
+      divViewMode[dc]="overview";
       focusedClass=dc;activeThreadIdx=-1;activeSvc="landing";
       var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;
-      renderServicesHub(-1);return;
+      renderServicesHub(-1);
+      pulseSvcDir("is-div-enter");return;
     }
     var pt=e.target.closest("#sServices .sh-ptab[data-ptab]");
     if(pt){
@@ -7611,9 +8633,16 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       var pane=pt.closest("[data-pane-svc]");if(!pane)return;
       var tabKey=pt.getAttribute("data-ptab");
       var svcKey=pane.getAttribute("data-pane-svc");
+      var clsKey=pane.getAttribute("data-cls")||focusedClass||"df";
       if(svcKey)activeTabBySvc[svcKey]=tabKey;
       $$(".sh-ptab",pane).forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-ptab")===tabKey?"true":"false")});
       $$(".sh-panel",pane).forEach(function(p){p.hidden=(p.getAttribute("data-panel")!==tabKey)});
+      var footSlot=$("[data-tab-foot-slot]",pane);
+      if(footSlot){
+        var cObjF=getCol(clsKey);
+        var itObjF=cObjF&&cObjF.items.filter(function(x){return x.id===svcKey})[0];
+        if(cObjF&&itObjF)footSlot.innerHTML=buildTabFootAction(cObjF,itObjF,tabKey);
+      }
       return;
     }
     var smp=e.target.closest("#sServices [data-read]");
@@ -7669,10 +8698,25 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
   window.__scrollSvcSec=function(clsId,svcId){
     var col=getCol(clsId||"df");
     focusedClass=col.id;
+    if(svcId==="__tools"){
+      divViewMode[col.id]="tools";
+      activeSvc="tools";
+      renderServicesHub(-1);
+      return;
+    }
+    if(svcId==="__software"){
+      divViewMode[col.id]="tools";
+      divDfToolsSub="software";
+      activeSvc="software";
+      renderServicesHub(-1);
+      return;
+    }
+    divViewMode[col.id]="overview";
     var sIdx=-1;
     if(svcId){
       activeSvcByClass[col.id]=svcId;
       col.items.forEach(function(x,i){if(x.id===svcId)sIdx=i});
+      if(sIdx>=0)divSelTile[col.id]=sIdx;
     }
     activeSvc=sIdx>=0?col.items[sIdx].id:"landing";
     renderServicesHub(sIdx);
@@ -7890,7 +8934,12 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     if(typeof closeSvcMenu==="function")closeSvcMenu(false);
     if(typeof closeTeamMenu==="function")closeTeamMenu(false);
     if(typeof closeAttMenu==="function")closeAttMenu(false);
+    if(typeof closeViewMenu==="function")closeViewMenu(false);
+    if(typeof closeSearchOverlay==="function")closeSearchOverlay(false);
     if(typeof closeDockJump==="function")closeDockJump(false);
+    var divQ=(h.match(/[?&]div=(all|df|tscm)/i)||[])[1];
+    h=h.split("?")[0];
+    if(h==="why"&&divQ&&window.__setWhyDivFilter)window.__setWhyDivFilter(divQ.toLowerCase());
     stage.hidden=false;
     root.classList.add("res-framed");
     if(fitBtn){fitBtn.hidden=false;fitBtn.setAttribute("aria-pressed",fitMode?"true":"false");fitBtn.textContent=fitMode?"Fit":"1:1"}
@@ -8177,6 +9226,582 @@ function setPageLoader(on,msg){
   },{passive:true});
   window.__syncEdgeQuads=syncQuads;
   syncQuads(Math.round(A.c.v),A.asc.v>.5);
+})();
+
+/* ── v47 · Reusable Restrained V1 Dual-Division Armory Vault, DF Software Lab, View Popover, Local RAM Search & Collapsible Bundle Rail ── */
+(function initV47Modules(){
+  var VAULT_DATA={
+    df:{
+      bg:"assets/df-armory-vault.webp",
+      def:4,
+      cav:"Unbranded Digital Forensics hardware categories matched to the TSCM Doric elevation. Hover or pick any tab below to inspect (stays open until switched or dismissed).",
+      items:[
+        {n:"01",bay:"Bay I · Write Protection",short:"Write-Blocker",title:"Hardware Write-Blocker",box:[12.1,30.6,8.1,20.0],anchor:[1,0.28],side:"r",dy:-16,
+          use:"Enforces hardware-level read-only bus access between original media and the lab rig during imaging.",
+          rel:"Prevents accidental writes or timestamp shifts so original-media integrity stays defensible."},
+        {n:"02",bay:"Bay I · Storage Media",short:"NVMe & HDDs",title:"NVMe, SSD & HDD Adapters",box:[10.4,52.8,11.6,24.4],anchor:[1,0.42],side:"r",dy:-34,
+          use:"Connects bare M.2 NVMe, PCIe, 2.5″ SSD, and 3.5″ HDD drives across Mac, Windows, and Linux.",
+          rel:"Recovers full images from damaged or non-booting machines — not partial live exports."},
+        {n:"03",bay:"Bay II · Mobile Capture",short:"Mobile Docks",title:"Mobile Acquisition Docks",box:[32.2,31.2,12.8,14.5],anchor:[1,0.34],side:"r",dy:-14,
+          use:"Stabilized extraction mounts with dedicated cabling for authorized iOS and Android imaging.",
+          rel:"Preserves native message databases, WAL files, photos, and metadata cleanly."},
+        {n:"04",bay:"Bay II · RF Isolation",short:"Faraday Pouch",title:"RF-Shielded Faraday Pouch",box:[33.4,67.8,10.8,9.2],anchor:[1,0.35],side:"r",dy:-48,
+          use:"Isolates handsets from cellular, Wi-Fi, and Bluetooth networks during pickup, transit, and staging.",
+          rel:"Guards against remote wipes and incoming sync traffic altering volatile evidence."},
+        {n:"05",bay:"Bay III · Verification",short:"Forensic Imager",title:"Forensic Imager & Hasher",box:[54.8,50.8,13.4,17.2],anchor:[0,0.26],side:"l",dy:-34,
+          use:"Performs repeatable bit-stream imaging with hardware SHA-256 verification to sealed target media.",
+          rel:"Generates matching hashes at acquisition, working-copy load, and delivery."},
+        {n:"06",bay:"Bay IV · Field & Seal Kit",short:"Tools & Seals",title:"ESD Tooling, Loupe & Seals",box:[78.0,33.0,12.8,55.2],anchor:[0,0.38],side:"l",dy:-24,
+          use:"Anti-static micro-drivers, PCB inspection optics, serialized tamper seals, and hard transport case.",
+          rel:"Documents intake condition and protects hardware through pickup, lab work, and return."}
+      ]
+    },
+    tscm:{
+      bg:"assets/tscm-armory-real.webp",
+      def:3,
+      cav:"Illustrative equipment categories only; specific models and calibration logs pending confirmation with Phillip Jones. No instrument guarantees detection of every device.",
+      items:[
+        {n:"01",bay:"Bay I · Dormant Hardware",short:"NLJD Wand",title:"Non-Linear Junction Detector",box:[8.7,34.0,5.4,45.8],anchor:[1,0.20],side:"r",dy:-16,
+          use:"Screens walls, fixtures, upholstery, and vehicles for hidden semiconductors — even when powered off.",
+          rel:"Addresses sleep-mode trackers and SD-card-only recorders emitting no RF signal."},
+        {n:"02",bay:"Bay I · Audio Isolation",short:"Headphones",title:"Monitoring Headphones",box:[14.4,44.8,5.8,26.6],anchor:[1,0.28],side:"r",dy:-24,
+          use:"Isolated audio monitoring for demodulated RF, NLJD harmonics, and line-check cues on site.",
+          rel:"Enables discreet anomaly evaluation inside quiet homes, offices, and counsel suites."},
+        {n:"03",bay:"Bay II · Localization",short:"RF Antennas",title:"Directional & Near-Field RF",box:[32.6,41.2,11.6,27.8],anchor:[1,0.32],side:"r",dy:-24,
+          use:"Sweeps close to outlets, desks, headliners, and trim panels to localize unexplained transmissions.",
+          rel:"Separates distant benign traffic from emitters actually inside the room or vehicle."},
+        {n:"04",bay:"Bay III · RF Baseline",short:"Spectrum Analyzer",title:"Broadband Spectrum Analyzer",box:[56.8,54.8,9.6,12.8],anchor:[0,0.28],side:"l",dy:-38,
+          use:"Records and compares ambient RF baselines across inspected bands to flag irregular activity.",
+          rel:"Supports objective, repeatable baselines documented directly in the observation report."},
+        {n:"05",bay:"Bay IV · Visual / Heat",short:"Optical & Thermal",title:"Optical & Thermal Imagers",box:[79.8,39.8,10.6,13.6],anchor:[0,0.34],side:"l",dy:-18,
+          use:"Checks vents, clocks, detectors, and fixtures for covert lens optics and abnormal residual heat.",
+          rel:"Surfaces concealed cameras or active circuits recessed behind matte panels or trim."},
+        {n:"06",bay:"Bay IV · Lines & Transit",short:"Lines & Case",title:"Line Diagnostics & Transport",box:[80.2,54.6,11.0,32.0],anchor:[0,0.28],side:"l",dy:-34,
+          use:"Tests accessible handsets, jacks, and indoor copper wiring to demarcation, plus protective case.",
+          rel:"Documents exact premises wiring checked without making carrier-side claims."}
+      ]
+    }
+  };
+  function mountAtlasArmoryVault(host,mode,subMode,onSubChange){
+    if(!host)return;
+    var m=(mode==="tscm")?"tscm":"df";
+    var sub=(m==="df"&&subMode==="software")?"software":"hardware";
+    var d=VAULT_DATA[m];
+    var subBar=(m==="df")
+      ?'<div class="av-subbar" role="tablist" aria-label="Digital Forensics tooling view">'+
+          '<button type="button" role="tab" data-av-sub-btn="hardware" aria-selected="'+(sub==="hardware"?"true":"false")+'">Hardware Vault</button>'+
+          '<button type="button" role="tab" data-av-sub-btn="software" aria-selected="'+(sub==="software"?"true":"false")+'">Software &amp; Custom Tools</button>'+
+        '</div>'
+      :'';
+    if(sub==="software"){
+      host.innerHTML=subBar+
+        '<div class="av-soft-stage">'+
+          '<img class="av-soft-img" src="assets/df-lab-chamber.webp" alt="" loading="eager" decoding="async">'+
+          '<div class="av-soft-veil" aria-hidden="true"></div>'+
+          '<div class="av-soft-cols">'+
+            '<div class="av-soft-col">'+
+              '<span class="av-sk">Category 01 · Validated Platforms</span>'+
+              '<h4>Licensed, Industry-Validated Commercial Suites</h4>'+
+              '<p>Core acquisition and examination rely on established commercial digital-forensics platforms aligned with published <strong>SWGDE</strong> guidance and <strong>NIST CFTT</strong> tool-testing methodologies.</p>'+
+              '<ul>'+
+                '<li>Mobile, filesystem, APFS/NTFS, cloud-export, and carrier CDR extraction &amp; parsing</li>'+
+                '<li>Repeatable tool version, configuration, and SHA-256 hash documentation per exhibit</li>'+
+                '<li>Independent dual-tool corroboration when material artifacts are contested</li>'+
+              '</ul>'+
+              '<small class="av-snote">Specific vendor names are published only once confirmed licensed under Atlas Forensics’ distinct operating entity.</small>'+
+            '</div>'+
+            '<div class="av-soft-col is-custom">'+
+              '<span class="av-sk">Category 02 · Atlas Internal Engineering</span>'+
+              '<h4>Atlas Custom Software &amp; Parsing Utilities</h4>'+
+              '<p>Where push-button commercial exports stop short or bury key context, Atlas develops targeted internal utilities to parse, correlate, and illustrate preserved records transparently.</p>'+
+              '<ul>'+
+                '<li>SQLite WAL, freelist, and database schema parsers for manual recovery &amp; verification</li>'+
+                '<li>Unified UTC timeline normalization across devices, cloud logs, and carrier records</li>'+
+                '<li>Large-production discovery indexing and clear, source-linked visual exhibit builders</li>'+
+              '</ul>'+
+              '<small class="av-snote">Rule 702 / Daubert discipline: automated and custom tool outputs are treated strictly as <em>observations</em> and independently verified against underlying raw artifacts. Specific prior admissibility rulings are cited only where founder-verified.</small>'+
+            '</div>'+
+          '</div>'+
+        '</div>';
+    }else{
+      host.innerHTML=subBar+
+        '<div class="av-vault" data-m="'+m+'">'+
+          '<div class="av-bg" style="background-image:url(\''+d.bg+'\')" aria-hidden="true"></div>'+
+          '<div class="av-vig" aria-hidden="true"></div>'+
+          '<div class="av-brk" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>'+
+          '<svg class="av-svg" viewBox="0 0 728 406" preserveAspectRatio="none" aria-hidden="true">'+
+            '<polyline class="av-lmain" points=""/>'+
+            '<polyline class="av-lflash" points=""/>'+
+            '<circle class="av-ljoint" cx="0" cy="0" r="2.2"/>'+
+          '</svg>'+
+          '<div class="av-hits">'+d.items.map(function(it,i){
+            return '<button type="button" class="av-hit" data-i="'+i+'" style="left:'+it.box[0]+'%;top:'+it.box[1]+'%;width:'+it.box[2]+'%;height:'+it.box[3]+'%" aria-label="'+esc(it.title)+'">'+
+              '<span class="av-pin" style="left:'+(it.anchor[0]*100)+'%;top:'+(it.anchor[1]*100)+'%" aria-hidden="true"></span>'+
+            '</button>';
+          }).join("")+'</div>'+
+          '<div class="av-card" role="region" aria-live="polite">'+
+            '<div class="av-chd"><span class="av-ck"></span><button type="button" class="av-cx" aria-label="Close readout">×</button></div>'+
+            '<h4 class="av-ct"></h4>'+
+            '<div class="av-cs"><small>Use Case</small><p class="av-cu"></p></div>'+
+            '<div class="av-cs"><small>Case Relevance</small><p class="av-cr"></p></div>'+
+          '</div>'+
+        '</div>'+
+        '<div class="av-tabs" role="tablist" aria-label="'+esc(m==="tscm"?"TSCM":"Digital Forensics")+' instrumentation bays">'+
+          d.items.map(function(it,i){
+            return '<button type="button" class="av-tb" data-i="'+i+'" data-m="'+m+'" role="tab" aria-selected="false"><span>'+it.n+'</span>'+esc(it.short)+'</button>';
+          }).join("")+
+        '</div>'+
+        '<p class="av-cav">'+esc(d.cav)+'</p>';
+      var vault=$(".av-vault",host),brk=$(".av-brk",host),lMain=$(".av-lmain",host),lFlash=$(".av-lflash",host),lJoint=$(".av-ljoint",host),card=$(".av-card",host);
+      function clearV(){
+        brk.classList.remove("on");lMain.classList.remove("on");lJoint.classList.remove("on");card.classList.remove("on");
+        $$(".av-hit",host).forEach(function(h){h.classList.remove("on")});
+        $$(".av-tb",host).forEach(function(t){t.classList.remove("on");t.setAttribute("aria-selected","false")});
+      }
+      function pickV(idx,instant){
+        var it=d.items[idx];if(!it)return;
+        $$(".av-hit",host).forEach(function(h,i){h.classList.toggle("on",i===idx)});
+        $$(".av-tb",host).forEach(function(t,i){t.classList.toggle("on",i===idx);t.setAttribute("aria-selected",i===idx?"true":"false")});
+        var bx=it.box[0],by=it.box[1],bw=it.box[2],bh=it.box[3];
+        var px=bx+bw*it.anchor[0],py=by+bh*it.anchor[1];
+        var noAnim=!!instant||reduced();
+        brk.classList.toggle("instant",noAnim);
+        brk.style.left=bx+"%";brk.style.top=by+"%";brk.style.width=bw+"%";brk.style.height=bh+"%";
+        brk.classList.add("on");
+        var Wv=728,Hv=406,dir=it.side==="r"?1:-1;
+        var x0=+(Wv*px/100).toFixed(1),y0=+(Hv*py/100).toFixed(1);
+        var x1=+(x0+dir*34).toFixed(1);
+        var y1=Math.max(82,Math.min(226,+(y0+it.dy).toFixed(1)));
+        var cardW=238;
+        var x2=dir===1?Math.min(Wv-cardW-14,x1+30):Math.max(cardW+14,x1-30);
+        var pts=x0+","+y0+" "+x1+","+y1+" "+x2+","+y1;
+        lFlash.classList.remove("go");
+        lMain.classList.toggle("instant",noAnim);card.classList.toggle("instant",noAnim);
+        lMain.classList.remove("on");lJoint.classList.remove("on");
+        lMain.setAttribute("points",pts);lFlash.setAttribute("points",pts);
+        lJoint.setAttribute("cx",x1);lJoint.setAttribute("cy",y1);
+        $(".av-ck",card).textContent=it.bay;
+        $(".av-ct",card).textContent=it.title;
+        $(".av-cu",card).textContent=it.use;
+        $(".av-cr",card).textContent=it.rel;
+        card.style.left=(dir===1?(x2/Wv*100):((x2-cardW)/Wv*100)).toFixed(2)+"%";
+        card.style.top=(y1/Hv*100).toFixed(2)+"%";
+        void lMain.getBoundingClientRect();
+        lMain.classList.add("on");lJoint.classList.add("on");card.classList.add("on");
+        if(!noAnim)lFlash.classList.add("go");
+      }
+      $$(".av-hit",host).forEach(function(h){
+        h.addEventListener("pointerenter",function(){pickV(+h.getAttribute("data-i"),false)});
+        h.addEventListener("focus",function(){pickV(+h.getAttribute("data-i"),false)});
+        h.addEventListener("click",function(ev){ev.stopPropagation();pickV(+h.getAttribute("data-i"),false)});
+      });
+      $$(".av-tb",host).forEach(function(t){
+        t.addEventListener("pointerenter",function(){pickV(+t.getAttribute("data-i"),false)});
+        t.addEventListener("click",function(){pickV(+t.getAttribute("data-i"),false)});
+      });
+      var cxB=$(".av-cx",host);if(cxB)cxB.addEventListener("click",function(ev){ev.stopPropagation();clearV()});
+      vault.addEventListener("click",function(ev){if(!ev.target.closest(".av-hit,.av-card"))clearV()});
+      pickV(d.def,true);
+    }
+    $$("[data-av-sub-btn]",host).forEach(function(b){
+      b.addEventListener("click",function(){
+        var ns=b.getAttribute("data-av-sub-btn");
+        if(onSubChange)onSubChange(ns);
+        mountAtlasArmoryVault(host,m,ns,onSubChange);
+      });
+    });
+  }
+  window.__mountAtlasArmoryVault=mountAtlasArmoryVault;
+  var whyMount=$("#whyArmoryMount"),whyVaultMode="df",whyDfSub="hardware";
+  if(whyMount){
+    mountAtlasArmoryVault(whyMount,whyVaultMode,whyDfSub,function(s){whyDfSub=s});
+    $$("[data-why-vault]").forEach(function(b){
+      b.addEventListener("click",function(){
+        whyVaultMode=b.getAttribute("data-why-vault")==="tscm"?"tscm":"df";
+        $$("[data-why-vault]").forEach(function(x){
+          var on=(x.getAttribute("data-why-vault")===whyVaultMode);
+          x.classList.toggle("is-on",on);x.setAttribute("aria-selected",on?"true":"false");
+        });
+        mountAtlasArmoryVault(whyMount,whyVaultMode,whyDfSub,function(s){whyDfSub=s});
+      });
+    });
+  }
+  window.__setWhyDivFilter=function(div){
+    var d=(div==="df"||div==="tscm")?div:"all";
+    var s6=$("#s6");if(s6)s6.setAttribute("data-why-div",d);
+    $$("[data-why-div]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-why-div")===d?"true":"false")});
+    if(d==="df"||d==="tscm"){
+      whyVaultMode=d;
+      $$("[data-why-vault]").forEach(function(x){
+        var on=(x.getAttribute("data-why-vault")===d);
+        x.classList.toggle("is-on",on);x.setAttribute("aria-selected",on?"true":"false");
+      });
+      if(whyMount)mountAtlasArmoryVault(whyMount,d,whyDfSub,function(s){whyDfSub=s});
+    }
+    var sub=$("#s6 .why-subline");
+    if(sub)sub.textContent=d==="df"?"No Stone Left Unturned · Digital Forensics Focus":(d==="tscm"?"No Stone Left Unturned · Technical Surveillance Countermeasures Focus":"No Stone Left Unturned");
+  };
+  $$("#whyDivFilter [data-why-div]").forEach(function(b){
+    b.addEventListener("click",function(){window.__setWhyDivFilter(b.getAttribute("data-why-div"))});
+  });
+
+  doc.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){
+      var li=e.target&&e.target.closest&&e.target.closest(".panel .loadout li[data-lo-idx]");
+      if(li){e.preventDefault();li.click()}
+    }
+  });
+
+  /* View Preferences Popover (#viewMenu · C1: Nomenclature, Visual / Era, Motion, Guided Walk) */
+  var viewBtn=$("#viewMenuBtn"),viewMenu=$("#viewMenu");
+  function positionViewMenu(){
+    if(!viewBtn||!viewMenu)return;
+    var er=ent?ent.getBoundingClientRect():{bottom:118};
+    var br=viewBtn.getBoundingClientRect();
+    viewMenu.style.top=Math.round(er.bottom+6)+"px";
+    viewMenu.style.right=Math.max(12,Math.round(window.innerWidth-br.right))+"px";
+  }
+  function closeViewMenu(retFocus){
+    if(!viewMenu)return;
+    viewMenu.classList.remove("is-open");viewMenu.hidden=true;
+    if(viewBtn){viewBtn.setAttribute("aria-expanded","false");if(retFocus)viewBtn.focus({preventScroll:true})}
+  }
+  function openViewMenu(){
+    if(!viewMenu)return;
+    if(typeof closeWhyMenu==="function")closeWhyMenu(false);
+    if(typeof closeSvcMenu==="function")closeSvcMenu(false);
+    if(typeof closeTeamMenu==="function")closeTeamMenu(false);
+    if(typeof closeAttMenu==="function")closeAttMenu(false);
+    closeSearchOverlay(false);
+    positionViewMenu();
+    syncMotionBtn();
+    var vtLbl=$("#vmTourLbl"),vtBtn=$("#vmTourBtn");
+    if(vtLbl)vtLbl.textContent=tour.on?"Pause Guided Walk":"Play Guided Walk";
+    if(vtBtn)vtBtn.setAttribute("aria-pressed",tour.on?"true":"false");
+    viewMenu.hidden=false;
+    requestAnimationFrame(function(){viewMenu.classList.add("is-open")});
+    if(viewBtn)viewBtn.setAttribute("aria-expanded","true");
+  }
+  window.closeViewMenu=closeViewMenu;
+  if(viewBtn){
+    viewBtn.addEventListener("click",function(e){e.stopPropagation();if(viewMenu.hidden)openViewMenu();else closeViewMenu(false)});
+  }
+  doc.addEventListener("click",function(e){
+    if(viewMenu&&!viewMenu.hidden&&!e.target.closest("#viewMenu,#viewMenuBtn"))closeViewMenu(false);
+    var ms=e.target.closest&&e.target.closest("[data-motion-set]");
+    if(ms){
+      var wantStatic=ms.getAttribute("data-motion-set")==="static";
+      motionPref=wantStatic?"static":"motion";
+      optInMotion=!wantStatic;
+      if(wantStatic&&tour.on)stopTour();
+      syncMotionBtn();
+      if(typeof tourButtons==="function")tourButtons();
+      toast(wantStatic?"Static mode (instant navigation) enabled.":"Smooth motion enabled.");
+    }
+    if(e.target.closest&&e.target.closest("#vmTourBtn")){
+      setTimeout(function(){
+        var vtLbl=$("#vmTourLbl"),vtBtn=$("#vmTourBtn");
+        if(vtLbl)vtLbl.textContent=tour.on?"Pause Guided Walk":"Play Guided Walk";
+        if(vtBtn)vtBtn.setAttribute("aria-pressed",tour.on?"true":"false");
+      },60);
+    }
+  });
+  window.addEventListener("resize",function(){if(viewMenu&&!viewMenu.hidden)positionViewMenu()});
+
+  /* Local Instant RAM-Only Site Search (#atlasSearchOverlay, hotkey '/') — ZERO query logging, storage, or transmission */
+  var sBtn=$("#atlasSearchBtn"),sOv=$("#atlasSearchOverlay"),sInp=$("#atlasSearchInput"),sRes=$("#atlasSearchResults"),sCls=$("#atlasSearchClose");
+  var sActIdx=0,sMatches=[];
+  var SEARCH_INDEX=[
+    {t:"Home",cat:"Main",kw:"start landing gallery rotunda",desc:"Main sanctuary entry and navigation hub.",run:function(){route("home")}},
+    {t:"Services · Three Divisions",cat:"Services",kw:"explore solutions forum agora divisions",desc:"Digital Forensics, Express Legal Services, and TSCM.",run:function(){route("services")}},
+    {t:"Digital Forensics",cat:"Division",kw:"df evidence phone computer cloud network csli argus",desc:"Preservation, acquisition, analysis & expert testimony across five disciplines.",run:function(){pushRouteHash("#services/digital-forensics");desk()?goStop(10).then(function(){window.__scrollSvcSec("df")}):scrollToId("sServices")}},
+    {t:"Mobile Device Imaging & Analysis",cat:"Digital Forensics",kw:"iphone ios android phone text sms deleted extraction",desc:"iOS & Android preservation, native messaging apps & deleted artifact recovery.",run:function(){pushRouteHash("#services/digital-forensics");goStop(10).then(function(){window.__scrollSvcSec("df","mobile")})}},
+    {t:"Computer Imaging & Analysis",cat:"Digital Forensics",kw:"mac windows pc laptop hdd ssd nvme m2 hard drive external",desc:"Mac & Windows desktops, laptops, HDDs, SSDs, M.2 NVMe & external drives.",run:function(){pushRouteHash("#services/digital-forensics");goStop(10).then(function(){window.__scrollSvcSec("df","computer")})}},
+    {t:"Cloud Account Analysis",cat:"Digital Forensics",kw:"icloud google m365 microsoft email gmail drive export",desc:"Authorized iCloud, Google, M365, email & account exports.",run:function(){pushRouteHash("#services/digital-forensics");goStop(10).then(function(){window.__scrollSvcSec("df","cloud")})}},
+    {t:"Network Analysis",cat:"Digital Forensics",kw:"router firewall logs ip traffic access correlation",desc:"Router/firewall logs, IP context & network access correlation.",run:function(){pushRouteHash("#services/digital-forensics");goStop(10).then(function(){window.__scrollSvcSec("df","netdf")})}},
+    {t:"Carrier Records & CSLI",cat:"Digital Forensics",kw:"cell tower sector mapping cdr call detail records utc location",desc:"Mobile CDRs, cell-site sector coverage mapping & UTC timelines.",run:function(){pushRouteHash("#services/digital-forensics");goStop(10).then(function(){window.__scrollSvcSec("df","csli")})}},
+    {t:"Digital Forensics Hardware Vault",cat:"Equipment",kw:"armory write blocker faraday pouch imager hasher nvme dock seals",desc:"Interactive 4-alcove Doric hardware showcase (6 instrumentation bays).",run:function(){pushRouteHash("#services/digital-forensics");goStop(10).then(function(){window.__scrollSvcSec("df","__tools")})}},
+    {t:"Digital Forensics Software & Custom Tools",cat:"Equipment",kw:"daubert rule 702 swgde nist cftt validated commercial custom scripts sqlite wal",desc:"Separation of licensed validated suites vs. Atlas custom internal utilities.",run:function(){pushRouteHash("#services/digital-forensics");goStop(10).then(function(){window.__scrollSvcSec("df","__software")})}},
+    {t:"Technical Surveillance Countermeasures (TSCM)",cat:"Division",kw:"counter surveillance unauthorized monitoring wiretap tracker camera",desc:"Physical and electronic counter-surveillance across five core sectors.",run:function(){pushRouteHash("#services/tscm-hub");goStop(10).then(function(){window.__scrollSvcSec("tscm")})}},
+    {t:"Vehicle TSCM",cat:"TSCM",kw:"car truck gps tracker obd harness cavity inspection",desc:"Physical, RF, thermal & diagnostic tracker inspection for vehicles.",run:function(){pushRouteHash("#services/tscm-hub");goStop(10).then(function(){window.__scrollSvcSec("tscm","veh")})}},
+    {t:"Residential TSCM",cat:"TSCM",kw:"home house apartment bedroom family privacy camera microphone",desc:"Private residence inspections for personal, civil, and family matters.",run:function(){pushRouteHash("#services/tscm-hub");goStop(10).then(function(){window.__scrollSvcSec("tscm","res")})}},
+    {t:"Corporate TSCM",cat:"TSCM",kw:"office boardroom conference suite executive meeting",desc:"Offices, boardrooms, chambers & executive suites.",run:function(){pushRouteHash("#services/tscm-hub");goStop(10).then(function(){window.__scrollSvcSec("tscm","corp")})}},
+    {t:"Wiretap / Line Inspection",cat:"TSCM",kw:"landline telephone handset jack copper wiring tap",desc:"Landline handset, premises wiring & demarcation line checks.",run:function(){pushRouteHash("#services/tscm-hub");goStop(10).then(function(){window.__scrollSvcSec("tscm","wiretap")})}},
+    {t:"Cyber & Network TSCM",cat:"TSCM",kw:"wifi wi-fi rogue ap router iot wireless network",desc:"Wi-Fi spectrum, rogue access points, router & local network review.",run:function(){pushRouteHash("#services/tscm-hub");goStop(10).then(function(){window.__scrollSvcSec("tscm","cyber")})}},
+    {t:"TSCM Hardware Vault",cat:"Equipment",kw:"armory nljd non linear junction detector spectrum analyzer headphones thermal optical",desc:"Interactive 4-alcove TSCM instrumentation vault (6 equipment bays).",run:function(){pushRouteHash("#services/tscm-hub");goStop(10).then(function(){window.__scrollSvcSec("tscm","__tools")})}},
+    {t:"Express Legal Services",cat:"Division",kw:"records retrieval field investigation subpoena process service hermes",desc:"Urgent legal support coordinated via independent strategic partners.",run:function(){pushRouteHash("#services/express");goStop(10).then(function(){window.__scrollSvcSec("express")})}},
+    {t:"Strategic Partners Map",cat:"Express Legal",kw:"guardian legal solutions gls principled investigations group pig hermes",desc:"Independent partner directory coordinated under Express Legal.",run:function(){route("partners")}},
+    {t:"Atlas Operating Procedures",cat:"Why Atlas",kw:"sop standard industry advantage parity table stone unturned",desc:"Industry standard alongside the Atlas Advantage, dual armory & redacted library.",run:function(){route("why")}},
+    {t:"I · Digital Evidence & Acquisition",cat:"Why Atlas Walk",kw:"courier pickup logistics property room dropoff intake hash write blocker",desc:"Read-only preservation, discovery intake & end-to-end pickup logistics.",run:function(){pushRouteHash("#services/evidence");goStop(1);updateNav(1,false)}},
+    {t:"II · Chain of Custody & Preservation",cat:"Why Atlas Walk",kw:"faraday barcode seal vault transfer sha256 hash log",desc:"Barcode-only isolation, encrypted storage & signed UTC transfer records.",run:function(){pushRouteHash("#services/custody");goStop(4);updateNav(4,false)}},
+    {t:"III · Discreet & Safety-Sensitive Matters",cat:"Why Atlas Walk",kw:"confidential domestic advocate neutral billing contact window loaner",desc:"Client-controlled contact schedules, neutral billing & advocate coordination.",run:function(){pushRouteHash("#services/discreet");goStop(5);updateNav(5,false)}},
+    {t:"Atlas Advantage · ARGUS Portal & Themis",cat:"Why Atlas",kw:"portal case management status updates correspondence research training peer review",desc:"Logged status, Themis custody ledger & ongoing examiner readiness.",run:function(){route("why-portal")}},
+    {t:"Redacted Case Files & Sample Library",cat:"Why Atlas",kw:"sample custody log report declaration tscm observation exhibits redacted case files",desc:"Four anonymized, illustrative work-product folios inside Atlas Operating Procedures.",run:function(){route("why-reports")}},
+    {t:"About Us · Founding Pillars (I–VII)",cat:"About Us",kw:"values virtues stand for integrity defensibility transparency trust",desc:"The seven classical virtues guiding Atlas Forensics.",run:function(){pushRouteHash("#team");enterAboutTenets(false)}},
+    {t:"Founders’ Frieze · Leadership",cat:"About Us",kw:"team nathan goldman phillip jones seth wechsler bio cv",desc:"Meet Nathan Goldman, Phillip Jones, and Seth Wechsler.",run:function(){ascendToFrieze(960)}},
+    {t:"Attorney Resources · Ready-to-File Packets",cat:"Attorney Tools",kw:"motion funding order court appointed privately retained cja civil criminal ocr prefill local pdf",desc:"Local browser-only motion, order & engagement packets (zero upload).",run:function(){route("counsel")}},
+    {t:"Open a Case · Contact Intake",cat:"Action",kw:"retain schedule call zoom consultation pickup urgent",desc:"Confidential consultation request — call, Zoom, or office conference.",run:function(){route("retain")}}
+  ];
+  function renderSearch(q){
+    if(!sRes)return;
+    var terms=String(q||"").toLowerCase().trim().split(/\s+/).filter(Boolean);
+    sMatches=terms.length?SEARCH_INDEX.filter(function(it){
+      var hay=(it.t+" "+it.cat+" "+it.kw+" "+it.desc).toLowerCase();
+      return terms.every(function(w){return hay.indexOf(w)>=0});
+    }):SEARCH_INDEX.slice(0,10);
+    sActIdx=0;
+    if(!sMatches.length){
+      sRes.innerHTML='<div class="as-empty">No matching destinations. Try “mobile”, “vehicle TSCM”, “equipment”, “funding motion”, or “founders”.</div>';
+      return;
+    }
+    sRes.innerHTML=sMatches.map(function(it,i){
+      return '<button type="button" class="as-item'+(i===0?' is-act':'')+'" data-si="'+i+'" role="option" aria-selected="'+(i===0?'true':'false')+'">'+
+        '<span class="asi-main"><b>'+esc(it.t)+'</b><small>'+esc(it.desc)+'</small></span>'+
+        '<span class="asi-cat">'+esc(it.cat)+'</span>'+
+      '</button>';
+    }).join("");
+  }
+  function openSearchOverlay(){
+    if(!sOv)return;
+    if(typeof closeWhyMenu==="function")closeWhyMenu(false);
+    if(typeof closeSvcMenu==="function")closeSvcMenu(false);
+    if(typeof closeTeamMenu==="function")closeTeamMenu(false);
+    if(typeof closeAttMenu==="function")closeAttMenu(false);
+    closeViewMenu(false);
+    sOv.hidden=false;
+    if(sInp){sInp.value="";renderSearch("")}
+    requestAnimationFrame(function(){sOv.classList.add("is-open");sInp&&sInp.focus()});
+    AtlasTelemetry.feature("search_open");
+  }
+  function closeSearchOverlay(retFocus){
+    if(!sOv||sOv.hidden)return;
+    sOv.classList.remove("is-open");sOv.hidden=true;
+    if(sInp)sInp.value="";
+    if(retFocus&&sBtn)sBtn.focus({preventScroll:true});
+  }
+  window.closeSearchOverlay=closeSearchOverlay;
+  if(sBtn)sBtn.addEventListener("click",function(e){e.stopPropagation();openSearchOverlay()});
+  if(sCls)sCls.addEventListener("click",function(){closeSearchOverlay(true)});
+  if(sOv)sOv.addEventListener("click",function(e){
+    if(e.target===sOv){closeSearchOverlay(true);return}
+    var item=e.target.closest&&e.target.closest(".as-item[data-si]");
+    if(item){
+      var hit=sMatches[+item.getAttribute("data-si")];
+      closeSearchOverlay(false);
+      if(hit&&hit.run)hit.run();
+    }
+  });
+  if(sInp){
+    sInp.addEventListener("input",function(){renderSearch(sInp.value)});
+    sInp.addEventListener("keydown",function(e){
+      if(e.key==="Escape"){e.preventDefault();closeSearchOverlay(true);return}
+      if(!sMatches.length)return;
+      if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+        e.preventDefault();
+        sActIdx=(sActIdx+(e.key==="ArrowDown"?1:-1)+sMatches.length)%sMatches.length;
+        $$(".as-item",sRes).forEach(function(b,i){
+          b.classList.toggle("is-act",i===sActIdx);
+          b.setAttribute("aria-selected",i===sActIdx?"true":"false");
+          if(i===sActIdx)b.scrollIntoView({block:"nearest"});
+        });
+      }else if(e.key==="Enter"){
+        e.preventDefault();
+        var hit=sMatches[sActIdx];
+        closeSearchOverlay(false);
+        if(hit&&hit.run)hit.run();
+      }
+    });
+  }
+  doc.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){
+      if(sOv&&!sOv.hidden){e.preventDefault();closeSearchOverlay(true);return}
+      if(viewMenu&&!viewMenu.hidden){e.preventDefault();closeViewMenu(true);return}
+    }
+    var t=e.target;
+    if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(t&&t.matches&&t.matches("input,select,textarea,[contenteditable]"))){
+      e.preventDefault();openSearchOverlay();
+    }
+  },true);
+
+  /* Collapsible Left Grouped Bundle Library Rail (#s8 Stage 2) */
+  var cw=$("#counselWorkspace"),cColBtn=$("#cmCollapseBtn"),cExpTab=$("#cmExpandTab"),cRailBody=$("#cmRailBody");
+  function setCounselRailCollapsed(collapsed){
+    if(!cw)return;
+    cw.classList.toggle("is-rail-collapsed",!!collapsed);
+    if(cColBtn)cColBtn.setAttribute("aria-expanded",collapsed?"false":"true");
+    if(cExpTab){cExpTab.hidden=!collapsed;cExpTab.setAttribute("aria-expanded",collapsed?"false":"true")}
+    if(cRailBody)cRailBody.hidden=!!collapsed;
+  }
+  if(cColBtn)cColBtn.addEventListener("click",function(){setCounselRailCollapsed(true)});
+  if(cExpTab)cExpTab.addEventListener("click",function(){setCounselRailCollapsed(false)});
+
+  /* Subtle hover/focus Peek Window ("window into the place you're going" before committing to jump) */
+  var peekEl=doc.createElement("aside");
+  peekEl.id="atlasPeekCard";
+  peekEl.setAttribute("role","tooltip");
+  peekEl.hidden=true;
+  doc.body.appendChild(peekEl);
+  var PEEK_MAP={
+    "tools:df":{k:"Window · Digital Forensics Vault",t:"Hardware Vault & Software Lab",thumb:"assets/df-armory-vault.webp",tone:"df",
+      d:"Inspect all 6 write-protection, imaging, mobile dock, and Faraday bays — plus our Daubert / Rule 702 split of validated commercial suites vs. Atlas custom internal utilities.",
+      foot:"Click to open in-place · ← Digital Forensics returns"},
+    "tools:tscm":{k:"Window · TSCM Vault",t:"TSCM Instrumentation Categories",thumb:"assets/tscm-armory-real.webp",tone:"tscm",
+      d:"Explore all 6 counter-surveillance bays: NLJD wand, monitoring headphones, directional RF antennas, broadband spectrum analyzer, optical/thermal imagers & line diagnostics.",
+      foot:"Click to open in-place · ← TSCM returns"},
+    "why:df":{k:"Window · Operating Procedures",t:"Atlas Operating Procedures (DF Focus)",tone:"df",
+      d:"Side-by-side table comparing charitable industry standards against the Atlas Advantage across 5 engagement stages, pre-focused on Digital Forensics.",
+      foot:"Click to jump — ← Back returns here"},
+    "why:tscm":{k:"Window · Operating Procedures",t:"Atlas Operating Procedures (TSCM Focus)",tone:"tscm",
+      d:"Five engagement stages comparing baseline expectations against Atlas procedures, pre-focused on Technical Surveillance Countermeasures.",
+      foot:"Click to jump — ← Back returns here"},
+    "why:all":{k:"Window · Why Atlas",t:"Atlas Operating Procedures",tone:"gold",
+      d:"“No Stone Left Unturned” — 5-stage Industry Standard vs. Atlas Advantage ledger, dual interactive equipment vaults, and 4 redacted sample folios.",
+      foot:"Click to jump — ← Back returns here"},
+    "why:portal":{k:"Window · Atlas Advantage",t:"ARGUS Portal, Themis & Readiness",tone:"df",
+      d:"Logged case status and correspondence in ARGUS, serialized tamper-evident handoffs in Themis Custody, plus examiner research, training & peer review.",
+      foot:"Click to jump — ← Back returns here"},
+    "why:reports":{k:"Window · Redacted Sample Library",t:"Anonymized Case Files & Exhibits",tone:"gold",
+      d:"Browse 4 synthetic, redacted work-product folios — Examination Report, Chain-of-Custody Log, Expert Declaration, and TSCM Observations — with interactive redaction codes.",
+      foot:"Click to jump — ← Back returns here"},
+    "partners":{k:"Window · Express Legal",t:"Strategic Partners Map",tone:"exp",
+      d:"Independent partner entities coordinated under Express Legal: Guardian Legal Solutions, Principled Investigations Group, and the reserved Hermes slot.",
+      foot:"Click to jump — ← Back returns here"},
+    "stop:1":{k:"Window · Why Atlas Protocol I",t:"Digital Evidence & Acquisition",tone:"df",
+      d:"Read-only write-blocked imaging across phones, Mac/Windows drives, cloud exports, plus large-production intake, courier pickup & property-room scheduling.",
+      foot:"Click to jump — ← Back returns here"},
+    "stop:4":{k:"Window · Why Atlas Protocol II",t:"Chain of Custody & Preservation",tone:"df",
+      d:"Barcode-only Faraday isolation, hardware write-blockers, access-controlled encrypted vaults, and UTC transfer logs verified with SHA-256 hashes.",
+      foot:"Click to jump — ← Back returns here"},
+    "stop:5":{k:"Window · Why Atlas Protocol III",t:"Discreet & Safety-Sensitive Matters",tone:"gold",
+      d:"Client-controlled call windows, neutral billing descriptors, advocate coordination, minimized identifiers, and proposed hardened loaner handsets.",
+      foot:"Click to jump — ← Back returns here"},
+    "sample:sp-report":{k:"Window · Redacted Folio I (A-01)",t:"Sample Examination Report",tone:"df",
+      d:"Anonymized digital forensics report showing SHA-256 hashes, messaging/WAL recovery distinctions, and explicit methodological limits.",
+      foot:"Click to open preview inline right below"},
+    "sample:sp-custody":{k:"Window · Redacted Folio II (A-02)",t:"Sample Chain-of-Custody Log",tone:"df",
+      d:"Synthetic UTC handoff ledger covering pickup, Faraday seal numbers, vault storage, examiner checkout, peer review & return.",
+      foot:"Click to open preview inline right below"},
+    "sample:sp-decl":{k:"Window · Redacted Folio III (A-03)",t:"Sample Expert Declaration",tone:"exp",
+      d:"Structured declaration draft pairing qualifications, item references, and tool versions with attorney-editable review markers.",
+      foot:"Click to open preview inline right below"},
+    "sample:sp-tscm":{k:"Window · Redacted Folio IV (A-04)",t:"Sample TSCM Observation Report",tone:"tscm",
+      d:"Anonymized inspection record noting exact spaces checked, NLJD/RF/thermal/optical/line methods used, physical verification & no-guarantee limitation.",
+      foot:"Click to open preview inline right below"},
+    "term:swgde":{k:"Quick Reference · Standard",t:"SWGDE Guidelines",tone:"df",d:"Scientific Working Group on Digital Evidence — consensus peer-reviewed best practices for acquiring, preserving, and examining digital and multimedia evidence.",foot:"Reference note · stays on this page"},
+    "term:cftt":{k:"Quick Reference · Standard",t:"NIST CFTT Program",tone:"df",d:"National Institute of Standards and Technology Computer Forensics Tool Testing — independent methodology establishing how forensic tools are tested and validated.",foot:"Reference note · stays on this page"},
+    "term:nljd":{k:"Quick Reference · TSCM Instrument",t:"Non-Linear Junction Detector (NLJD)",tone:"tscm",d:"Detects semiconductor junctions inside walls, fixtures, upholstery, and vehicles even when a concealed device is powered off, dormant, or not transmitting RF.",foot:"Reference note · stays on this page"},
+    "term:wal":{k:"Quick Reference · Database Artifact",t:"SQLite WAL (Write-Ahead Log)",tone:"df",d:"Temporary companion database file holding recent mobile/app changes before checkpointing — manual parsing often clarifies whether messages were deleted or synced.",foot:"Reference note · stays on this page"},
+    "term:csli":{k:"Quick Reference · Carrier Records",t:"Cell-Site Location Information (CSLI)",tone:"df",d:"Carrier-logged tower and directional antenna sector records showing approximate service area (not pinpoint GPS), always mapped with explicit coverage-gap boundaries.",foot:"Reference note · stays on this page"},
+    "term:sha256":{k:"Quick Reference · Integrity",t:"SHA-256 Cryptographic Hash",tone:"df",d:"Unique mathematical fingerprint computed over preserved bytes — even a single altered bit produces a completely different hash, verifying unaltered copies.",foot:"Reference note · stays on this page"},
+    "term:faraday":{k:"Quick Reference · Signal Isolation",t:"RF-Shielded Faraday Enclosure",tone:"tscm",d:"Conductive shielded pouch/enclosure blocking cellular, Wi-Fi, and Bluetooth signals so seized or staged devices cannot be remotely wiped or synced in transit.",foot:"Reference note · stays on this page"}
+  };
+  var peekT=0,peekHideT=0,peekAnchor=null;
+  function resolvePeekKey(el){
+    if(!el||!el.getAttribute)return null;
+    if(el.hasAttribute("data-peek"))return el.getAttribute("data-peek");
+    if(el.hasAttribute("data-open-div-tools"))return "tools:"+(el.getAttribute("data-open-div-tools")==="tscm"?"tscm":"df");
+    if(el.hasAttribute("data-open-why-div"))return "why:"+(el.getAttribute("data-open-why-div")||"all");
+    if(el.hasAttribute("data-read"))return "sample:"+el.getAttribute("data-read");
+    if(el.hasAttribute("data-stop-jump"))return "stop:"+el.getAttribute("data-stop-jump");
+    var dg=el.getAttribute("data-go");
+    if(dg==="why")return "why:all";
+    if(dg==="why-portal")return "why:portal";
+    if(dg==="why-reports")return "why:reports";
+    if(dg==="partners")return "partners";
+    return null;
+  }
+  function hidePeek(){
+    clearTimeout(peekT);clearTimeout(peekHideT);
+    peekAnchor=null;
+    peekEl.classList.remove("is-on");
+    peekEl.hidden=true;
+  }
+  function showPeek(el,key){
+    var info=PEEK_MAP[key];if(!info||!desk())return;
+    /* Do not double-overlay inside open dropdown menus or the top ribbon itself */
+    if(el.closest("#ent,#svcMenu,#whyMenu,#teamMenu,#attMenu,#viewMenu,#atlasSearchOverlay,#dock"))return;
+    peekAnchor=el;
+    peekEl.setAttribute("data-tone",info.tone||"df");
+    peekEl.innerHTML=(info.thumb?'<div class="apk-thumb" style="background-image:url(\''+info.thumb+'\')" aria-hidden="true"></div>':'')+
+      '<div class="apk-body">'+
+        '<span class="apk-k">'+esc(info.k)+'</span>'+
+        '<strong class="apk-t">'+esc(info.t)+'</strong>'+
+        '<p class="apk-d">'+esc(info.d)+'</p>'+
+        '<span class="apk-f">'+esc(info.foot)+'</span>'+
+      '</div>';
+    peekEl.hidden=false;
+    var r=el.getBoundingClientRect();
+    var pw=294,ph=peekEl.offsetHeight||136;
+    var left=clamp(r.left+(r.width-pw)*0.25,14,window.innerWidth-pw-14);
+    var top=(r.top-ph-12>ENT+8)?(r.top-ph-12):Math.min(window.innerHeight-ph-14,r.bottom+12);
+    peekEl.style.left=Math.round(left)+"px";
+    peekEl.style.top=Math.round(top)+"px";
+    requestAnimationFrame(function(){peekEl.classList.add("is-on")});
+  }
+  var PEEK_SEL="[data-peek],[data-open-div-tools],[data-open-why-div],[data-read],[data-stop-jump],.dmb-sop,.whg-card,.wws-step,.th-link,.aa-jump-chip";
+  doc.addEventListener("pointerover",function(e){
+    if(e.target&&e.target.closest&&e.target.closest("#atlasPeekCard")){clearTimeout(peekHideT);return}
+    var el=e.target&&e.target.closest&&e.target.closest(PEEK_SEL);
+    if(!el)return;
+    var key=resolvePeekKey(el);if(!key||!PEEK_MAP[key])return;
+    clearTimeout(peekHideT);
+    if(peekAnchor===el&&!peekEl.hidden)return;
+    clearTimeout(peekT);
+    peekT=setTimeout(function(){showPeek(el,key)},210);
+  });
+  doc.addEventListener("pointerout",function(e){
+    var el=e.target&&e.target.closest&&(e.target.closest(PEEK_SEL)||e.target.closest("#atlasPeekCard"));
+    if(!el)return;
+    var rel=e.relatedTarget;
+    if(rel&&rel.closest&&(rel.closest("#atlasPeekCard")||rel.closest(PEEK_SEL)===peekAnchor))return;
+    clearTimeout(peekT);
+    peekHideT=setTimeout(hidePeek,160);
+  });
+  doc.addEventListener("focusin",function(e){
+    var el=e.target&&e.target.closest&&e.target.closest(PEEK_SEL);
+    var key=el&&resolvePeekKey(el);
+    if(key&&PEEK_MAP[key]){clearTimeout(peekHideT);peekT=setTimeout(function(){showPeek(el,key)},240)}
+  });
+  doc.addEventListener("focusout",function(){clearTimeout(peekT);peekHideT=setTimeout(hidePeek,120)});
+  doc.addEventListener("pointerdown",hidePeek,true);
+  doc.addEventListener("wheel",hidePeek,{passive:true});
+
+  /* Subtle inline term annotation inside focused service detail panels (hoverable blips without leaving the scene) */
+  function annotateInlineRefs(rootEl){
+    if(!rootEl)return;
+    var rules=[
+      [/\b(SWGDE)\b/g,"term:swgde"],
+      [/\b(NIST CFTT)\b/g,"term:cftt"],
+      [/\b(NLJD)\b/g,"term:nljd"],
+      [/\b(SQLite WAL|WAL)\b/g,"term:wal"],
+      [/\b(CSLI)\b/g,"term:csli"],
+      [/\b(SHA-256)\b/g,"term:sha256"],
+      [/\b(Faraday)\b/g,"term:faraday"]
+    ];
+    $$(".sh-ov-list li,.sh-proc-steps small,.sh-limit-note,.ag-sc-lead",rootEl).forEach(function(node){
+      if(node.getAttribute("data-refs-done")==="1")return;
+      node.setAttribute("data-refs-done","1");
+      var h=node.innerHTML,seen={};
+      rules.forEach(function(rl){
+        if(seen[rl[1]])return;
+        var replaced=false;
+        h=h.replace(rl[0],function(m){
+          if(replaced)return m;
+          replaced=true;seen[rl[1]]=1;
+          return '<span class="atlas-ref" tabindex="0" data-peek="'+rl[1]+'">'+m+'</span>';
+        });
+      });
+      node.innerHTML=h;
+    });
+  }
+  var svcObsRoot=$("#svcHubRoot");
+  if(svcObsRoot&&window.MutationObserver){
+    new MutationObserver(function(){annotateInlineRefs(svcObsRoot)}).observe(svcObsRoot,{childList:true,subtree:true});
+    annotateInlineRefs(svcObsRoot);
+  }
+
+  if(typeof syncBackBtn==="function")syncBackBtn();
+  window.__v47Debug={openSearch:openSearchOverlay,closeSearch:closeSearchOverlay,openView:openViewMenu,closeView:closeViewMenu,setRailCollapsed:setCounselRailCollapsed,setWhyDiv:window.__setWhyDivFilter,showPeekKey:function(sel){var e=$(sel);var k=resolvePeekKey(e);if(e&&k)showPeek(e,k);return {ok:!!(e&&k),key:k}},hidePeek:hidePeek,searchCount:function(){return SEARCH_INDEX.length}};
 })();
 
 /* test hook (read-only + QA helpers): exposes camera, colorway & layout variation state */
