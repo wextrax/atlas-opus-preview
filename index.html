@@ -9530,41 +9530,13 @@ html[data-stone="pentelic"] .sh-ghost-ic{color:rgba(222,198,156,.88);filter:drop
 .sh-forum-backdrop .sh-sub-feat{background:rgba(5,9,15,.58);backdrop-filter:blur(5px)}
 .sh-forum-backdrop .sh-sl-acts{border-top-color:rgba(206,222,240,.18)}
 
-/* ── SEAMLESS TRANSLUCENT RETURN TO GALLERY (NO GIGANTIC BLACK SQUARE!) ── */
+/* ── ABOUT US (#recess): keep full #ent marble navigation ribbon at TOP (zero disappearing nav!) ── */
 @media (min-width:840px){
   body.in-team #recess{
     height:var(--H)!important;
     background:#090D14!important;
   }
-  body.in-team #ent{
-    position:fixed!important;left:0;right:0;bottom:0;top:auto!important;
-    height:92px!important;z-index:28!important;
-    background:radial-gradient(ellipse 64% 120% at 50% 100%,rgba(4,7,12,.78) 0%,rgba(4,7,12,.38) 54%,transparent 86%)!important;
-    box-shadow:none!important;border:0!important;
-    opacity:.44!important;transition:opacity .28s ease!important;
-  }
-  body.in-team #ent:hover,body.in-team #ent:focus-within{opacity:1!important}
-  body.in-team #ent .cornice,
-  body.in-team #ent .frieze,
-  body.in-team #ent .architrave{
-    opacity:0!important;pointer-events:none!important;
-    background:transparent!important;box-shadow:none!important;border:0!important;
-  }
-  body.in-team .ent-return{
-    display:flex!important;align-items:flex-end;justify-content:center;padding-bottom:50px;
-    background:transparent!important;opacity:1!important;
-  }
-  body.in-team .ent-return button{
-    background:transparent!important;border:0!important;box-shadow:none!important;
-    padding:8px 18px!important;gap:9px!important;
-    color:rgba(238,244,252,.84)!important;
-    font:500 13px/1 var(--display)!important;letter-spacing:.18em!important;
-    text-shadow:0 2px 16px rgba(0,0,0,.98),0 1px 4px rgba(0,0,0,1)!important;
-  }
-  body.in-team .ent-return button:hover,body.in-team .ent-return button:focus-visible{
-    background:transparent!important;border:0!important;color:#FFFFFF!important;
-  }
-  body.in-team .ent-return button small{color:rgba(214,190,142,.88)!important;font-family:var(--sans)!important;font-size:9px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+  body.in-team .ent-return{display:none!important;opacity:0!important;pointer-events:none!important}
 }
 
 /* ── ABOUT US LANDING STAGE (LONE ATLAS ON LEFT + ROMAN NUMERAL I–VI COLUMNS!) ── */
@@ -10454,6 +10426,413 @@ body.is-agora-walk #s0,
 body.is-agora-walk #sServices,
 body.is-agora-walk #bgNave{will-change:transform,opacity}
 
+/* =====================================================================
+   16 · OPUS v36 — SUBTLE HOME ZONE PROXIMITY ICONS, 2-ROW CIRCLELESS DOCK,
+        SCREEN-EDGE QUADRANT NAVIGATION, SHARED 3-STATUE FORUM W/ JUSTICE,
+        PALE SHADOWY OUTLINE LOGOS, ICON-MATCHED COLORED LIGHT, UPPER-2/3
+        CLOSE-UP STATUES & 7 VERTICAL ABOUT US PILLAR ROWS
+   ===================================================================== */
+
+/* 1) Home (#s0): calm non-flashy "Explore Services" + subtle opaque zone icons softening as reticle nears */
+#s0 .home-agora-link{
+  opacity:.74!important;transform:none!important;
+  transition:opacity .28s ease!important;
+}
+#s0 .home-agora-link:hover,#s0 .home-agora-link:focus-visible{
+  opacity:.92!important;transform:none!important;
+}
+#s0 .home-agora-link .hag-gold{
+  font:500 clamp(24px,2.25vw,32px)/1.06 var(--display);letter-spacing:.14em;color:#CBB58A!important;
+  text-shadow:0 2px 18px rgba(0,0,0,.96)!important;transition:color .28s ease!important;
+}
+#s0 .home-agora-link:hover .hag-gold{color:#DEC99E!important;letter-spacing:.14em!important}
+#s0 .home-agora-link .hag-ic{opacity:.52!important;transform:none!important}
+.home-zone-icons{
+  position:absolute;inset:var(--ent,118px) 0 0;z-index:2;pointer-events:none;overflow:hidden;
+}
+.hz-ic{
+  position:absolute;display:grid;place-items:center;
+  width:clamp(84px,8.5vw,122px);height:clamp(84px,8.5vw,122px);
+  transform:translate(-50%,-50%);
+  opacity:var(--ic-op,0);
+  color:rgba(226,236,248,.92);
+  background:transparent;border:0;box-shadow:none;
+  filter:drop-shadow(0 6px 24px rgba(0,0,0,.85));
+  transition:opacity .18s linear;
+}
+.hz-ic svg{
+  width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.05;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.hz-ic.is-l{left:16.5%;top:28%;color:rgba(232,196,130,.92)}
+.hz-ic.is-c{left:50%;top:79%;width:clamp(64px,6.2vw,88px);height:clamp(64px,6.2vw,88px);color:rgba(238,244,252,.90)}
+.hz-ic.is-r{left:83.5%;top:28%;color:rgba(136,196,250,.92)}
+
+/* 2) Bottom Navigator (#dock) — 2 rows, NO visible circles, BIGGER circular click hitboxes (56x56px)!
+      Row 1: Current page/location title
+      Row 2: (‹)  |  (›)   (▶/⏸)  */
+#dock{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:2px!important;bottom:8px!important;padding:0!important;height:auto!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#dock::before{
+  left:-68px!important;right:-68px!important;top:-16px!important;bottom:-12px!important;
+  background:radial-gradient(ellipse 72% 80% at 50% 66%,rgba(3,6,11,.80) 0%,rgba(3,6,11,.38) 50%,transparent 82%)!important;
+}
+#dock #dockJumpBtn{
+  height:28px!important;min-width:120px!important;padding:0 14px!important;
+  margin-bottom:0!important;gap:7px!important;
+}
+#dock #dockLocName{
+  font:500 15.5px/1 var(--display)!important;letter-spacing:.18em!important;
+  color:rgba(244,248,254,.96)!important;
+}
+#dock .dk-ctrl-row{
+  display:inline-flex;align-items:center;justify-content:center;gap:2px;
+}
+/* Remove circle borders & backgrounds; enlarge invisible circular click area to 56x56px! */
+#dock .nb,
+#dock .tour-btn{
+  width:56px!important;height:56px!important;border-radius:50%!important;
+  background:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  color:rgba(244,248,254,.90)!important;
+  transition:transform .16s ease,color .16s ease,opacity .16s ease!important;
+}
+#dock .nb{
+  font:300 32px/1 var(--sans)!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.98),0 1px 4px rgba(0,0,0,1)!important;
+}
+#dock .nb:hover:not(:disabled),#dock .nb:focus-visible:not(:disabled),
+#dock .tour-btn:hover,#dock .tour-btn:focus-visible{
+  background:transparent!important;border:0!important;
+  color:#FFFFFF!important;transform:scale(1.18)!important;outline:none!important;
+}
+#dock .nb:focus-visible,#dock .tour-btn:focus-visible{
+  filter:drop-shadow(0 0 10px rgba(116,194,255,.85))!important;
+}
+#dock .nb:disabled{opacity:.22!important;background:transparent!important;border:0!important}
+/* Single vertical column separating Left Arrow and Right Arrow (exact user order: ‹ | › ▶) */
+#dock .dk-sep.is-nav-col{
+  display:block!important;width:2px!important;height:24px!important;margin:0 4px!important;
+  background:linear-gradient(180deg,transparent,rgba(226,236,248,.68) 22%,rgba(226,236,248,.68) 78%,transparent)!important;
+}
+#dock .tour-btn{
+  margin-left:6px!important;
+  filter:drop-shadow(0 2px 12px rgba(0,0,0,.96));
+}
+#dock .tour-btn[aria-pressed="true"]{
+  background:transparent!important;border:0!important;
+  filter:drop-shadow(0 0 10px rgba(218,192,144,.65)) drop-shadow(0 2px 10px rgba(0,0,0,.96))!important;
+}
+#dock .tour-btn .ic{border-width:8px 0 8px 14px!important}
+#dock .tour-btn[aria-pressed="true"] .ic{width:12px!important;height:16px!important;border-width:0 3.6px 0 3.6px!important}
+/* Clear the 2-row bottom navigator cleanly for floating service bubbles & jump directory */
+#dockSvcBubbles{bottom:106px!important}
+#dockJumpMenu{bottom:108px!important}
+
+/* 3) Persistent Quadrant / Screen-Edge Broad Click Boxes (#edgeQuadNav)
+      Top edge = ALWAYS Back; Left/Right outer edges = broad prev/next navigation */
+#edgeQuadNav{
+  position:fixed;inset:0;z-index:34;pointer-events:none;
+}
+#edgeQuadNav .eq-zone{
+  position:fixed;border:0;padding:0;cursor:pointer;pointer-events:auto;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(240,246,252,.92);background:transparent;
+  text-shadow:0 2px 16px rgba(0,0,0,.98),0 1px 4px rgba(0,0,0,1);
+  transition:opacity .24s ease,color .18s ease;
+}
+#edgeQuadNav .eq-zone[hidden]{display:none!important}
+#edgeQuadNav .eq-zone:focus-visible{outline:none;opacity:1!important}
+/* Top Back Strip right below #ent (frameless radial vignette — zero box!) */
+#edgeQuadNav .eq-zone.is-top{
+  top:var(--ent,118px);left:18%;right:18%;height:48px;
+  flex-direction:column;gap:4px;
+  opacity:calc(.14 + var(--eq-t,0) * .86);
+  background:radial-gradient(ellipse 68% 100% at 50% 0%,rgba(2,4,8,.82) 0%,rgba(2,4,8,.36) 54%,transparent 84%);
+}
+#edgeQuadNav .eq-zone.is-top:hover{opacity:1!important;color:#FFFFFF}
+#edgeQuadNav .eq-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  font:500 11px/1 var(--display);letter-spacing:.20em;text-transform:uppercase;
+}
+#edgeQuadNav .eq-pill i{font-style:normal;font-size:15px;color:#DEC698;transition:transform .2s ease}
+#edgeQuadNav .eq-zone.is-top:hover .eq-pill i{transform:translateY(-3px)}
+body.in-team #edgeQuadNav .eq-zone.is-top{top:var(--ent,118px)!important;height:46px}
+/* Left & Right Outer Screen-Edge Broad Click Boxes */
+#edgeQuadNav .eq-zone.is-left{
+  left:0;top:calc(var(--ent,118px) + 56px);bottom:96px;width:clamp(46px,4.5vw,70px);
+  justify-content:flex-start;padding-left:12px;
+  opacity:calc(.06 + var(--eq-l,0) * .92);
+  background:radial-gradient(ellipse 100% 44% at 0% 50%,rgba(2,4,8,.76) 0%,rgba(2,4,8,.28) 54%,transparent 88%);
+}
+#edgeQuadNav .eq-zone.is-right{
+  right:14px;top:calc(var(--ent,118px) + 56px);bottom:96px;width:clamp(46px,4.5vw,70px);
+  justify-content:flex-end;padding-right:10px;
+  opacity:calc(.06 + var(--eq-r,0) * .92);
+  background:radial-gradient(ellipse 100% 44% at 100% 50%,rgba(2,4,8,.76) 0%,rgba(2,4,8,.28) 54%,transparent 88%);
+}
+#edgeQuadNav .eq-zone.is-left.is-slim,#edgeQuadNav .eq-zone.is-right.is-slim{width:34px;padding:0 6px}
+#edgeQuadNav .eq-zone.is-left .eq-pill span,
+#edgeQuadNav .eq-zone.is-right .eq-pill span{
+  display:none;white-space:nowrap;font-size:9.5px;letter-spacing:.14em;
+}
+#edgeQuadNav .eq-zone.is-left:hover,#edgeQuadNav .eq-zone.is-right:hover{opacity:1!important;color:#FFFFFF}
+#edgeQuadNav .eq-zone.is-left:hover .eq-pill i{transform:translateX(-3px)}
+#edgeQuadNav .eq-zone.is-right:hover .eq-pill i{transform:translateX(3px)}
+#edgeQuadNav .eq-zone.is-left:not(.is-slim):hover .eq-pill span,
+#edgeQuadNav .eq-zone.is-right:not(.is-slim):hover .eq-pill span{display:inline}
+@media (max-width:839px){#edgeQuadNav{display:none!important}}
+
+/* 4) Services Landing (#ag3Stage): Tight Shared Forum (Talos · Lady Justice · Argus),
+      MUCH closer perspective keeping identifiable traits in UPPER TWO-THIRDS,
+      unenclosed pale shadowy logo ABOVE bigger welcoming title text,
+      & colored ambient light matching each icon's color (TSCM amber-gold · Express WHITE · DF blue)! */
+.ag-grid-scene{
+  gap:0!important;padding:0 clamp(4px,0.8vw,14px)!important;
+}
+.ag-grid-scene .ag3-col{
+  padding:0!important;position:relative;overflow:visible!important;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+}
+.ag-grid-scene .ag3-col[data-cls-id="express"]{z-index:2}
+.ag-grid-scene .ag3-col[data-cls-id="tscm"],
+.ag-grid-scene .ag3-col[data-cls-id="df"]{z-index:3}
+
+/* Floating title & pale shadowy unenclosed logo sitting cleanly AHEAD of each figure, below top Back strip & Matter Filter */
+.ag-grid-scene .ag3-col-btn{
+  position:absolute;left:0;right:0;top:52px;z-index:6;
+  padding:0 clamp(10px,1.5vw,24px);pointer-events:auto;
+}
+.ag-grid-scene .ag3-top{
+  max-width:440px!important;min-height:0!important;padding:0!important;gap:4px!important;
+  align-items:center;text-align:center;
+  background:none!important;border:0!important;
+  text-shadow:0 3px 26px rgba(0,0,0,1),0 1px 8px rgba(0,0,0,1),0 0 42px rgba(0,0,0,.92)!important;
+}
+/* Unenclosed pale shadowy figure-outline logo ABOVE the label (zero box/border/circle!) */
+.ag-grid-scene .ag3-ghost-emblem{
+  width:64px!important;height:64px!important;margin-bottom:2px;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  opacity:calc(.56 - var(--em-near,0) * .36)!important;
+  transform:none!important;
+  filter:drop-shadow(0 4px 16px rgba(0,0,0,.95));
+  transition:opacity .18s linear,color .28s ease,filter .28s ease!important;
+}
+.ag-grid-scene .ag3-ghost-emblem svg{
+  width:60px!important;height:60px!important;stroke-width:1.05!important;
+}
+/* Icon colors matching colored ambient light per division */
+.ag-grid-scene .ag3-col[data-cls-id="tscm"] .ag3-ghost-emblem{
+  color:rgba(238,196,120,.88)!important;
+  filter:drop-shadow(0 0 16px rgba(232,172,78,.28)) drop-shadow(0 4px 14px rgba(0,0,0,.96));
+}
+.ag-grid-scene .ag3-col[data-cls-id="express"] .ag3-ghost-emblem{
+  color:rgba(244,248,254,.86)!important;
+  filter:drop-shadow(0 0 16px rgba(244,248,255,.26)) drop-shadow(0 4px 14px rgba(0,0,0,.96));
+}
+.ag-grid-scene .ag3-col[data-cls-id="df"] .ag3-ghost-emblem{
+  color:rgba(124,192,252,.88)!important;
+  filter:drop-shadow(0 0 16px rgba(88,158,224,.30)) drop-shadow(0 4px 14px rgba(0,0,0,.96));
+}
+/* Bigger, welcoming title text & subtext */
+.ag-grid-scene .ag3-kick{
+  font:700 11.5px/1.1 var(--sans)!important;letter-spacing:.22em!important;
+}
+.ag-grid-scene .ag3-col[data-cls-id="tscm"] .ag3-kick{color:#ECC376!important}
+.ag-grid-scene .ag3-col[data-cls-id="express"] .ag3-kick{color:#EEF3FA!important}
+.ag-grid-scene .ag3-col[data-cls-id="df"] .ag3-kick{color:#86C6FF!important}
+.ag-grid-scene .ag3-top h3{
+  margin:3px 0 0!important;
+  font:500 clamp(23px,2.15vw,32px)/1.07 var(--display)!important;
+  letter-spacing:-.014em!important;color:#FFFFFF!important;
+}
+.ag-grid-scene .ag3-subtxt{
+  margin:5px auto 0;max-width:34ch;
+  font:400 clamp(13px,1.02vw,15px)/1.38 var(--serif);
+  color:rgba(226,235,246,.90);
+}
+
+/* Colored organic circular ambient light behind each statue reflecting its icon color (ZERO box bleed!) */
+.ag-grid-scene .ag3-halo{
+  top:42%!important;width:min(96%,430px)!important;opacity:.22!important;filter:blur(28px)!important;
+}
+.ag-grid-scene .ag3-col[data-cls-id="tscm"] .ag3-halo{
+  background:radial-gradient(closest-side,rgba(240,186,92,.44) 0%,rgba(208,144,54,.17) 48%,transparent 100%)!important;
+}
+.ag-grid-scene .ag3-col[data-cls-id="express"] .ag3-halo{
+  background:radial-gradient(closest-side,rgba(246,250,255,.42) 0%,rgba(218,228,242,.15) 48%,transparent 100%)!important;
+}
+.ag-grid-scene .ag3-col[data-cls-id="df"] .ag3-halo{
+  background:radial-gradient(closest-side,rgba(98,174,244,.44) 0%,rgba(48,118,194,.17) 48%,transparent 100%)!important;
+}
+.ag-grid-scene[data-lit="tscm"] .ag3-col[data-cls-id="tscm"] .ag3-halo,
+.ag-grid-scene[data-lit="express"] .ag3-col[data-cls-id="express"] .ag3-halo,
+.ag-grid-scene[data-lit="df"] .ag3-col[data-cls-id="df"] .ag3-halo,
+.ag-grid-scene .ag3-col:hover .ag3-halo{
+  opacity:.95!important;transform:translate(-50%,-50%) scale(1.10)!important;
+}
+
+/* Much closer statue framing pulled tightly into ONE shared forum —
+   ALL identifiable characteristics sit comfortably inside the UPPER TWO-THIRDS of the stage! */
+.ag-grid-scene .ag3-fig{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  align-items:flex-end!important;justify-content:center!important;padding:0!important;
+}
+/* Talos (left, facing right inward toward Lady Justice): headphones + head + dual-antenna RF + NLJD grip in upper 2/3 */
+.ag-grid-scene .ag3-col[data-cls-id="tscm"] .ag3-fig img{
+  height:clamp(730px,101vh,950px)!important;margin-bottom:-348px!important;
+  transform:translateX(28px);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,.35) 86%,transparent 100%)!important;
+  mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,.35) 86%,transparent 100%)!important;
+}
+/* Lady Justice (center, solid transparent PNG): blindfold + precision balance scales + black portfolio in upper 2/3 */
+.ag-grid-scene .ag3-col[data-cls-id="express"] .ag3-fig.is-justice img{
+  height:clamp(630px,88vh,830px)!important;margin-bottom:-228px!important;
+  mix-blend-mode:normal!important;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 98%)!important;
+  mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 98%)!important;
+}
+/* Argus (right, facing left inward toward Lady Justice): head + raised smartphone + laptop emblem in upper 2/3 */
+.ag-grid-scene .ag3-col[data-cls-id="df"] .ag3-fig img{
+  height:clamp(600px,82vh,775px)!important;margin-bottom:-174px!important;
+  transform:translateX(-26px);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 98%)!important;
+  mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 98%)!important;
+}
+/* Icon-matched colored rim light directly on hovered marble silhouette (solid opaque stone!) */
+.ag-grid-scene[data-lit="tscm"] .ag3-col[data-cls-id="tscm"] .ag3-fig img,
+.ag-grid-scene .ag3-col[data-cls-id="tscm"]:hover .ag3-fig img{
+  filter:saturate(.22) sepia(.12) contrast(1.08) brightness(1.08) drop-shadow(0 0 34px rgba(236,178,82,.38)) drop-shadow(0 20px 38px rgba(0,0,0,.92))!important;
+  transform:translateX(28px) translateY(-4px) scale(1.014)!important;
+}
+.ag-grid-scene[data-lit="express"] .ag3-col[data-cls-id="express"] .ag3-fig.is-justice img,
+.ag-grid-scene .ag3-col[data-cls-id="express"]:hover .ag3-fig.is-justice img{
+  filter:saturate(.08) contrast(1.08) brightness(1.10) drop-shadow(0 0 34px rgba(244,248,255,.36)) drop-shadow(0 20px 38px rgba(0,0,0,.92))!important;
+  transform:translateY(-4px) scale(1.014)!important;
+}
+.ag-grid-scene[data-lit="df"] .ag3-col[data-cls-id="df"] .ag3-fig img,
+.ag-grid-scene .ag3-col[data-cls-id="df"]:hover .ag3-fig img{
+  filter:saturate(.22) contrast(1.08) brightness(1.08) drop-shadow(0 0 34px rgba(88,164,240,.40)) drop-shadow(0 20px 38px rgba(0,0,0,.92))!important;
+  transform:translateX(-26px) translateY(-4px) scale(1.014)!important;
+}
+/* Non-hovered siblings dim via solid brightness only (zero see-through!) */
+.ag-grid-scene[data-lit] .ag3-col .ag3-fig.is-justice img{
+  filter:saturate(.08) contrast(1.04) brightness(.52) drop-shadow(0 18px 34px rgba(0,0,0,.86));
+}
+/* Express Legal Division Landing Hero — Lady Justice solid RGBA close-up framing */
+.ag-f-statue.is-justice img{
+  height:clamp(600px,92vh,860px)!important;margin-bottom:-132px!important;transform:none!important;
+  mix-blend-mode:normal!important;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 82%,transparent 100%)!important;
+  mask-image:linear-gradient(180deg,#000 0%,#000 82%,transparent 100%)!important;
+}
+/* Place top-right Matter Filter nicely out of the way above Argus logo */
+#sServices:not(.is-div-focused) .ag-filter-float{top:10px;right:18px}
+/* Clearer bottom padding inside sequential service scenes for 2-row dock + floating bubbles */
+.ag-thr-scene{padding-bottom:178px!important}
+.ag-thr-hero{padding-bottom:142px!important}
+
+/* 5) Keep the normal #ent marble navigation ribbon pinned at TOP on About Us (zero disappearing nav!) */
+@media (min-width:840px){
+  body.in-team #ent{
+    position:fixed!important;left:0!important;right:0!important;top:0!important;bottom:auto!important;
+    height:var(--ent,118px)!important;z-index:45!important;
+    opacity:1!important;pointer-events:auto!important;
+    background:#EDEFF2!important;
+    box-shadow:0 12px 32px rgba(0,0,0,.52)!important;
+  }
+  body.in-team #ent .cornice,
+  body.in-team #ent .frieze,
+  body.in-team #ent .architrave{
+    opacity:1!important;filter:none!important;pointer-events:auto!important;
+  }
+  body.in-team #ent .brand,
+  body.in-team #ent .navwrap,
+  body.in-team #ent .ent-acts{
+    opacity:1!important;pointer-events:auto!important;filter:none!important;
+  }
+  body.in-team .ent-return{display:none!important;opacity:0!important;pointer-events:none!important}
+}
+/* Soft fixed bottom veil over About Us scroll so floating #dock reads crisp over scrolling rows */
+body.in-team #recess::after{
+  content:"";position:fixed;left:0;right:0;bottom:0;height:112px;z-index:30;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,rgba(4,7,12,.72) 55%,rgba(3,5,9,.96) 100%);
+}
+
+/* 6) About Us (#aboutPillarStage): 7 Vertically Oriented Virtue Rows — ALL visible at once, zero clicks!
+      Distinct left box = One-word Virtue + Roman numeral + fluted Doric column
+      Right card = Snappy motto title + explanation + "In your engagement:" subtext (pivots Civilian <-> Attorney!) */
+.about-stage{
+  align-items:start!important;
+  grid-template-columns:minmax(240px,29%) minmax(0,1fr)!important;
+  gap:clamp(18px,2.6vw,44px)!important;
+  padding:calc(var(--ent,118px) + 36px) clamp(28px,4.2vw,72px) 136px clamp(10px,1.8vw,30px)!important;
+}
+.ab-atlas-col{
+  position:sticky!important;top:calc(var(--ent,118px) + 12px)!important;align-self:start!important;
+  height:min(74vh,680px)!important;margin-bottom:0!important;
+}
+.ab-content{max-width:940px!important;gap:14px!important;padding-top:4px}
+.ab-rows{
+  list-style:none;margin:2px 0 0;padding:0;
+  display:flex;flex-direction:column;gap:8px;
+}
+.ab-row{
+  display:grid;grid-template-columns:minmax(188px,226px) minmax(0,1fr);
+  border-radius:3px;overflow:hidden;
+  border:1px solid rgba(206,222,240,.22);
+  background:linear-gradient(176deg,rgba(9,14,22,.84),rgba(5,8,14,.93));
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 10px 26px rgba(0,0,0,.46);
+}
+.ab-row-key{
+  display:flex;align-items:center;gap:12px;padding:11px 16px;
+  background:linear-gradient(160deg,rgba(20,30,46,.92),rgba(10,16,26,.96));
+  border-right:1px solid rgba(214,190,142,.30);
+  border-left:3px solid #D2B886;
+}
+.ab-row-key .ab-col-svg{width:22px;height:36px;flex:none;color:#DEC698;opacity:.92}
+.ab-rk-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ab-row-key .ab-rom{
+  font:700 8px/1 var(--sans);letter-spacing:.20em;text-transform:uppercase;color:#D6BE8E;
+}
+.ab-row-key h3{
+  margin:0;font:500 clamp(16px,1.38vw,20px)/1.1 var(--display);letter-spacing:.04em;
+  text-transform:uppercase;color:#FFFFFF;
+}
+.ab-row-body{
+  display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px 18px;
+}
+.ab-row-motto{
+  margin:0;font:500 clamp(14.5px,1.12vw,16.5px)/1.16 var(--display);letter-spacing:.01em;
+  color:#E8D2A4;
+}
+.ab-row-desc{
+  margin:0;font:400 13.8px/1.44 var(--serif);color:#EDF3FA;
+}
+.ab-row-work{
+  margin:0;font:400 12.2px/1.42 var(--sans);color:#A8BDD4;
+  padding-top:5px;border-top:1px solid rgba(206,222,240,.11);
+}
+.ab-row-work strong{
+  font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:10px;color:#D4BC8B;
+  margin-right:4px;
+}
+@media (max-width:960px){
+  .ag-grid-scene .ag3-col-btn{position:relative;top:auto;padding:12px 10px 4px}
+  .ag-grid-scene .ag3-fig{position:relative!important;height:320px!important}
+  .ag-grid-scene .ag3-col .ag3-fig img{
+    height:340px!important;margin-bottom:-24px!important;transform:none!important;
+  }
+  .ab-atlas-col{position:relative!important;top:auto!important;height:280px!important}
+  .ab-row{grid-template-columns:1fr}
+  .ab-row-key{border-right:0;border-bottom:1px solid rgba(214,190,142,.24)}
+}
+
 @media (max-width:960px){
   .ag-filter-float{position:relative;top:auto;right:auto;margin:12px 14px 0;display:flex;justify-content:flex-end}
   .rot-back-cue{position:relative;top:auto;left:auto;margin:8px 14px 0}
@@ -10782,21 +11161,33 @@ body.is-agora-walk #bgNave{will-change:transform,opacity}
     </div>
   </div>
 </div>
+<div id="edgeQuadNav" aria-label="Screen-edge quick navigation">
+  <button type="button" class="eq-zone is-top" id="eqTop" aria-label="Go back" hidden>
+    <span class="eq-pill"><i aria-hidden="true">↑</i><span id="eqTopLbl">Back</span></span>
+    <span class="eq-dwell" aria-hidden="true"><i></i></span>
+  </button>
+  <button type="button" class="eq-zone is-left" id="eqLeft" aria-label="Previous section" hidden>
+    <span class="eq-pill"><i aria-hidden="true">←</i><span id="eqLeftLbl">Previous</span></span>
+  </button>
+  <button type="button" class="eq-zone is-right" id="eqRight" aria-label="Next section" hidden>
+    <span class="eq-pill"><span id="eqRightLbl">Next</span><i aria-hidden="true">→</i></span>
+  </button>
+</div>
 <div id="dockSvcBubbles" role="navigation" aria-label="Service pipeline quick navigator" hidden></div>
 <div id="dock" role="navigation" aria-label="Omnipresent site navigator">
   <button type="button" id="atlasBackBtn" disabled aria-label="Go back to previous section">← Back <small id="atlasBackLbl"></small></button>
-  <span class="dk-sep" aria-hidden="true"></span>
-  <button class="nb" type="button" id="prevS" aria-label="Previous section" title="Previous section">‹</button>
   <button type="button" id="dockJumpBtn" aria-haspopup="true" aria-expanded="false" aria-controls="dockJumpMenu" title="Open direct window navigator">
     <span id="dockLocName">Home</span>
     <span id="stopN" aria-live="off"><b>1</b> / 17</span>
     <svg class="dk-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 7.6 6 4.2l3.4 3.4"/></svg>
   </button>
-  <button class="nb" type="button" id="nextS" aria-label="Next section" title="Next section">›</button>
-  <span class="dk-sep" aria-hidden="true"></span>
-  <button type="button" id="motionToggleBtn" aria-pressed="false" title="Switch between smooth gallery motion and instant static navigation"><i class="mt-dot" aria-hidden="true"></i><span class="mt-lbl" id="motionToggleLbl">Motion</span></button>
-  <span class="dk-sep is-tour" aria-hidden="true"></span>
-  <button class="tour-btn" type="button" data-go="tour" aria-pressed="false" aria-label="Play guided tour" title="Play guided tour"><span class="ic" aria-hidden="true"></span><span class="tl">Tour</span></button>
+  <div class="dk-ctrl-row">
+    <button class="nb" type="button" id="prevS" aria-label="Previous section" title="Previous section">‹</button>
+    <span class="dk-sep is-nav-col" aria-hidden="true"></span>
+    <button class="nb" type="button" id="nextS" aria-label="Next section" title="Next section">›</button>
+    <button type="button" id="motionToggleBtn" aria-pressed="false" title="Switch between smooth gallery motion and instant static navigation"><i class="mt-dot" aria-hidden="true"></i><span class="mt-lbl" id="motionToggleLbl">Motion</span></button>
+    <button class="tour-btn" type="button" data-go="tour" aria-pressed="false" aria-label="Play guided tour" title="Play guided tour"><span class="ic" aria-hidden="true"></span><span class="tl">Tour</span></button>
+  </div>
 </div>
 <div id="mobileNavBackdrop" hidden></div>
 <nav id="mobileNavDrawer" aria-label="Full site navigation" hidden>
@@ -10883,10 +11274,10 @@ body.is-agora-walk #bgNave{will-change:transform,opacity}
         <div class="ab-hd">
           <div class="kick">About Us · Est. 2027 AD · Independent Technical Investigations</div>
           <h2>What We Stand For</h2>
-          <p>Atlas Forensics exists to shoulder technical complexity so counsel and clients can focus on the truth. Select any pillar below to examine the commitment behind our work.</p>
+          <p>Atlas Forensics exists to shoulder technical complexity so counsel and clients can focus on the truth. Each pillar below pairs the core standard we uphold with how it shows up directly in your case.</p>
         </div>
-        <div class="ab-pillars" id="abPillars" role="tablist" aria-label="Founding Pillars I through VI"></div>
-        <div class="ab-detail" id="abDetail" role="tabpanel" aria-live="polite"></div>
+        <ol class="ab-rows" id="abPillars" aria-label="Seven Pillars — What Atlas Forensics Stands For"></ol>
+        <div class="ab-detail" id="abDetail" hidden aria-hidden="true"></div>
         <div class="ab-acts">
           <button type="button" class="sh-marble-btn" data-about-view="frieze">Meet the Founders · Founders’ Frieze ↑</button>
           <button type="button" class="sh-marble-btn" data-go="partners">Strategic Partners →</button>
@@ -11011,6 +11402,12 @@ body.is-agora-walk #bgNave{will-change:transform,opacity}
       <button type="button" class="half-zone is-tscm" data-go="team" data-about-view="pillars" aria-label="About Atlas — what we stand for and our founding pillars"></button>
       <button type="button" class="half-zone is-center-svc" data-go="services" aria-label="Explore Services — view all three Atlas Forensics divisions"></button>
       <button type="button" class="half-zone is-df" data-go="services" aria-label="Explore Services — open the Service Rotunda"></button>
+      <!-- Subtle unenclosed zone icons: opaque when zone is active, softening down as reticle gets close -->
+      <div class="home-zone-icons" aria-hidden="true">
+        <span class="hz-ic is-l" id="hzIcL"><svg viewBox="0 0 36 36"><path d="M5 10h26M7 13h22M10 13v15M15.3 13v15M20.7 13v15M26 13v15M6 28h24M4 31h28M18 4 5 10h26Z"/></svg></span>
+        <span class="hz-ic is-c" id="hzIcC"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="12.5"/><path d="M18 5.5v4.5M18 26v4.5M5.5 18H10M26 18h4.5"/><path d="m22.2 13.8-2.6 6.8-6.8 2.6 2.6-6.8 6.8-2.6Z"/></svg></span>
+        <span class="hz-ic is-r" id="hzIcR"><svg viewBox="0 0 36 36"><path d="M18 15a3 3 0 0 0-3 3c0 1.6-.15 3.8-.4 6M21 19.7c0 3.6 0 9.4-1.5 12.8M25.8 29.8c.2-.9.6-3.3.7-4.4M5 18a13 13 0 0 1 23.6-7.6M31 23.8c.3-2.9.2-7.8 0-8.8M8.8 28.5c.8-2.2 1.5-5.8 1.5-10.5a7.7 7.7 0 0 1 .4-2.6M13.5 31.8c.3-1 .7-2 .9-3M14 10.6A7.8 7.8 0 0 1 25.8 17.5v3"/></svg></span>
+      </div>
 
       <div class="hero">
         <img class="hero-emblem" src="assets/brand/atlas-a-emblem-blue.png" alt="Atlas Forensics emblem" width="403" height="276">
@@ -13509,6 +13906,7 @@ function render(){
   var isOnRot=(!up&&rotW>.55);
   body.classList.toggle("on-rotunda",isOnRot);
   if(typeof window.__syncDockBubblesVis==="function")window.__syncDockBubblesVis(isOnRot);
+  if(typeof window.__syncEdgeQuads==="function")window.__syncEdgeQuads(k0,up);
 
   /* Home (#s0) subtle volumetric lighting stage (RESTORED UNMIRRORED POSES):
      LEFT  = Atlas (stop 1, armillary sphere) -> TSCM ("tscm")
@@ -13824,7 +14222,7 @@ window.addEventListener("wheel",function(e){
   if(modalOpen())return;
   if(e.target.closest&&e.target.closest("#intake,.notes-panel"))return;
   /* Keep natural vertical scrolling inside dense column-framed information pages without hijacking the camera! */
-  var flowSec=e.target.closest&&e.target.closest("#sServices,#sArgus,#sCoin,#sOlympus,#sWhyProof,#sConv,#s6,#s8,#s10");
+  var flowSec=e.target.closest&&e.target.closest("#aboutPillarStage,#sServices,#sArgus,#sCoin,#sOlympus,#sWhyProof,#sConv,#s6,#s8,#s10");
   if(flowSec&&flowSec.scrollHeight>flowSec.clientHeight+6){
     return;
   }
@@ -13840,7 +14238,7 @@ window.addEventListener("touchmove",function(e){
   if(!desk()||ty===null||modalOpen())return;
   if(e.target.closest&&e.target.closest("#intake,.notes-panel"))return;
   /* Keep natural vertical scrolling inside dense column-framed information pages without hijacking the camera! */
-  var flowSec=e.target.closest&&e.target.closest("#sServices,#sArgus,#sCoin,#sOlympus,#sWhyProof,#sConv,#s6,#s8,#s10");
+  var flowSec=e.target.closest&&e.target.closest("#aboutPillarStage,#sServices,#sArgus,#sCoin,#sOlympus,#sWhyProof,#sConv,#s6,#s8,#s10");
   if(flowSec&&flowSec.scrollHeight>flowSec.clientHeight+6){
     return;
   }
@@ -16917,6 +17315,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     magnifier:'<circle cx="11" cy="11" r="6.5"/><circle cx="11" cy="11" r="3.4" opacity=".45"/><path d="m20.5 20.5-4.7-4.7"/>',
     runningMan:'<circle cx="14.5" cy="4.5" r="2"/><path d="M9 11l3-3 3.5 1.8 2.5-1.3"/><path d="M12 8l-1.5 6 4 2.5-1 4.5"/><path d="M10.5 14 7 18l-2.5-.5"/>',
     dfHead:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>',
+    dfPrint:'<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>',
     tscmHead:'<path d="M16.2 7.8a6 6 0 0 1 0 8.5M19.1 4.9a10 10 0 0 1 0 14.1M4.9 19.1a10 10 0 0 1 0-14.1M7.8 16.2a6 6 0 0 1 0-8.5"/><circle cx="12" cy="12" r="2"/>',
     expHead:'<path d="M12 3v18M5 7h14M8 21h8M5 7l-2.5 5.5a2.7 2.7 0 0 0 5 0L5 7zM19 7l-2.5 5.5a2.7 2.7 0 0 0 5 0L19 7z"/>',
     chooser:'<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="9.5" y="4" width="5" height="16" rx="1"/><rect x="16" y="4" width="5" height="16" rx="1"/>'
@@ -16928,7 +17327,8 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     {
       id:"tscm",roman:"I",num:"01",kick:"Left Wing · Talos Counter-Surveillance",
       agoraHeadline:"Check for Unwanted Surveillance",
-      title:"TSCM Inspections",shortLbl:"TSCM · Talos",ic:"tscmHead",
+      agoraSub:"Vehicles, residences, corporate suites, lines & networks.",
+      title:"TSCM Inspections",shortLbl:"TSCM · Talos",ic:"tscmHead",forumIc:"tscmHead",
       statue:"assets/talos-v2-cut.png",statueAlt:"Right-facing marble statue of Talos wearing over-ear headphones and holding an unbranded NLJD wand and dual-antenna RF transceiver",
       paneLeft:true,
       partner:"Atlas Forensics · Talos Protocol",
@@ -17135,10 +17535,11 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       ]
     },
     {
-      id:"express",roman:"II",num:"02",kick:"Center · Independent Strategic Partners",
-      agoraHeadline:"Obtain or Request Express Legal Services via Our Investigative Partners",
-      title:"Express Legal Services",shortLbl:"Express Legal",ic:"expHead",
-      statue:"assets/hermes-courier-statue.jpg",statueCls:"is-hermes",statueAlt:"Marble Hermes dashing carrying an evidence drive case and chain of custody tablet",
+      id:"express",roman:"II",num:"02",kick:"Center · Civil & Criminal Defense Support",
+      agoraHeadline:"Express Legal Services",
+      agoraSub:"Civil & criminal defense support via our investigative partners.",
+      title:"Express Legal Services",shortLbl:"Express Legal",ic:"expHead",forumIc:"expHead",
+      statue:"assets/justice-cut.png",statueCls:"is-justice",statueAlt:"Blindfolded marble statue of Lady Justice holding precision balance scales and a case portfolio",
       paneLeft:false,
       partner:"Independent Strategic Partners",cls:"is-express",
       foot:"No legal advice; partner scopes pending approval.",footBtn:"Partner Map →",footAttr:'data-go="partners"',
@@ -17248,8 +17649,9 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     },
     {
       id:"df",roman:"III",num:"03",kick:"Right Wing · Digital Evidence",
-      agoraHeadline:"Preserve / Analyze Digital Evidence",
-      title:"Digital Forensics",shortLbl:"Digital Forensics",ic:"dfHead",
+      agoraHeadline:"Preserve & Analyze Digital Evidence",
+      agoraSub:"Mobile devices, Mac & Windows computers, timelines & vehicles.",
+      title:"Digital Forensics",shortLbl:"Digital Forensics",ic:"dfHead",forumIc:"dfPrint",
       statue:"assets/argus-cut.png",statueAlt:"Marble statue of Argus holding a smartphone and laptop",
       paneLeft:false,
       partner:"Atlas Forensics",
@@ -17438,6 +17840,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       :"Digital forensics & technical surveillance countermeasures — independent, verifiable investigations.";
     renderServicesHub();
     if(typeof renderWhyAtlas==="function")renderWhyAtlas();
+    if(typeof renderAboutPillars==="function")renderAboutPillars();
     if(!silent)toast(m==="civilian"?"Civilian mode active — plain-English explanations (saved locally).":"Attorney mode active — technical & court terminology (saved locally).");
   }
   function getCol(id){return SH_COLS.filter(function(c){return c.id===id})[0]||SH_COLS[2]}
@@ -17677,6 +18080,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       tz.setAttribute("aria-hidden",showTopRet?"false":"true");
       if(!showTopRet)cancelTopReturnDwell();
     }
+    if(typeof window.__syncEdgeQuads==="function")window.__syncEdgeQuads(Math.round(A.c.v),A.asc.v>.5);
     if(desk()&&Math.abs(A.c.v-10)<.5&&!agoraWalk.on)render();
   }
 
@@ -17691,20 +18095,21 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     rotActiveBay=focusedClass||"df";
     if(!focusedClass){rotScrollP=0;activeThreadIdx=-1;cancelTopReturnDwell()}
 
-    /* 3-Statue Organic Service Rotunda — dramatic close-up framing (service icon grid lives cleanly inside each division's info panel!) */
+    /* 3-Statue Shared Forum Rotunda — dramatic close-up framing w/ pale shadowy unenclosed logo above large welcome title */
     var agoraCols=SH_COLS.map(function(col){
       return '<div class="ag3-col" data-cls-id="'+col.id+'" data-sh-open-div="'+col.id+'">'+
-        '<button type="button" class="ag3-col-btn" data-sh-open-div="'+col.id+'">'+
-          '<div class="ag3-top">'+
-            '<span class="ag3-ghost-emblem" aria-hidden="true">'+ic(col.ic)+'</span>'+
-            '<span class="ag3-kick">'+esc(col.title)+'</span>'+
-            '<h3>'+esc(col.agoraHeadline)+'</h3>'+
-          '</div>'+
-        '</button>'+
         '<div class="ag3-fig'+(col.statueCls?" "+col.statueCls:"")+'" data-sh-open-div="'+col.id+'">'+
           '<span class="ag3-halo" aria-hidden="true"></span>'+
           '<img src="'+col.statue+'" alt="'+esc(col.statueAlt)+'" loading="eager">'+
         '</div>'+
+        '<button type="button" class="ag3-col-btn" data-sh-open-div="'+col.id+'">'+
+          '<div class="ag3-top">'+
+            '<span class="ag3-ghost-emblem" aria-hidden="true">'+ic(col.forumIc||col.ic)+'</span>'+
+            '<span class="ag3-kick">'+esc(col.title)+'</span>'+
+            '<h3>'+esc(col.agoraHeadline)+'</h3>'+
+            (col.agoraSub?'<p class="ag3-subtxt">'+esc(col.agoraSub)+'</p>':'')+
+          '</div>'+
+        '</button>'+
       '</div>';
     }).join("");
 
@@ -17839,6 +18244,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       requestAnimationFrame(syncThreadScroll);
     }
     if(desk()&&Math.abs(A.c.v-10)<1.0)render();
+    if(typeof window.__syncEdgeQuads==="function")window.__syncEdgeQuads(Math.round(A.c.v),A.asc.v>.5);
   }
 
   function swapFocusedService(svcId){
@@ -17949,6 +18355,25 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     }
   });
 
+  window.__exitRotundaStep=function(){
+    if(!focusedClass)return false;
+    if(activeThreadIdx>=0){scrollToThreadIdx(-1,false);return true}
+    focusedClass=null;activeThreadIdx=-1;activeSvc="chooser";
+    var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;
+    renderServicesHub();
+    return true;
+  };
+  window.__stepRotundaDiv=function(dir){
+    if(!focusedClass)return false;
+    var order=["tscm","express","df"];
+    var cur=order.indexOf(focusedClass);
+    var next=order[clamp(cur+dir,0,order.length-1)];
+    if(!next||next===focusedClass)return false;
+    focusedClass=next;activeThreadIdx=-1;activeSvc="landing";
+    var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;
+    renderServicesHub(-1);
+    return true;
+  };
   window.__scrollSvcSec=function(clsId,svcId){
     var col=getCol(clsId||"df");
     focusedClass=col.id;
@@ -17981,34 +18406,77 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
   window.__setAudience=function(m){setAudience(m,true);return root.getAttribute("data-audience")};
   setAudience(readAudCookie(),true);
 
-  /* ── About Us · Lone Atlas + Classical Fluted Columns (Roman Numerals I–VI, in-place without camera shift) ── */
+  /* ── About Us · Lone Atlas + 7 Vertically Oriented Virtue Rows (Civilian <-> Attorney copy pivot, zero clicks!) ── */
   var FOUNDING_PILLARS=[
-    {r:"I",t:"Defensibility Without Friction",d:"Simplify the experience without ever simplifying the science. Every examination is thorough, accurate, objective, and verifiable — preserving evidentiary integrity, chain of custody, and independent technical review."},
-    {r:"II",t:"Outcome Over Process",d:"The technical complexity belongs to us, not to you. Every page, workflow, and deliverable is structured around what counsel and clients actually need to decide, file, or present."},
-    {r:"III",t:"Privacy by Architecture",d:"Collect only what is necessary and retain only what is authorized. Privacy is built into our software and handling protocols from the ground up and technically validated — never treated as a slogan."},
-    {r:"IV",t:"Intelligent Automation",d:"Automate repetitive process, never professional judgment. Custom scripts accelerate preparation and verification while every material conclusion stays with an accountable human examiner."},
-    {r:"V",t:"Anticipatory Service",d:"Deliver what is needed before it is requested — clear communication, coordinated evidence logistics, flexible trial preparation, and ready-to-use resources aligned with case deadlines."},
-    {r:"VI",t:"Eliminate Redundant Effort",d:"Never ask twice for what we already know. Reuse authorized case details cleanly across packets and filings while flagging provenance and uncertainty wherever material."}
+    {r:"I",virtue:"Integrity",
+      mottoC:"Transparency & Trust",mottoCiv:"Transparency & Trust",
+      dC:"Independent, objective examination grounded in full disclosure of sources, tool versions, hash values, scope limits, and adverse observations. Credibility earns weight with the trier of fact.",
+      dCiv:"You deserve honest, plain-English facts — including what an investigation can prove and what it cannot. We never exaggerate findings or sell false certainty.",
+      wC:"Observation-first reports separating confirmed digital artifacts from interpretation, explicit documentation of alternative explanations, and disclosed provenance for every exhibit.",
+      wCiv:"Clear written summaries explaining every step taken, open answers to your questions, and upfront honesty whenever a device, log, or sweep has practical limits."},
+    {r:"II",virtue:"Defensibility",
+      mottoC:"Defensibility Without Friction",mottoCiv:"Defensibility Without Friction",
+      dC:"Simplify the engagement experience without ever simplifying the underlying science. Every acquisition, examination, and report is built to survive rigorous admissibility and Daubert/Rule 702 scrutiny.",
+      dCiv:"Working with us should feel calm and straightforward — while behind the scenes we follow strict forensic standards so your evidence stays protected and reliable.",
+      wC:"Hardware write-blocking, SHA-256 verification, peer-reviewed reports referencing SWGDE/NIST CFTT guidance, unbroken chain of custody, and independent preparation for tenacious cross-examination.",
+      wCiv:"Your original phone, computer, or drive stays untouched through protected forensic copying, photographed handoffs, and double-checked written records usable if your matter reaches court."},
+    {r:"III",virtue:"Rigor",
+      mottoC:"Process Over Outcome",mottoCiv:"Outcome Over Process",
+      dC:"Sound, repeatable methodology governs every conclusion — never reverse-engineering a preferred theory. When the process is disciplined and unbiased, the resulting evidence carries lasting weight.",
+      dCiv:"The technical complexity belongs to us, not to you. We organize every step around the clear, practical answer you need so you never get lost in laboratory procedures.",
+      wC:"Hypotheses tested symmetrically against discovery, manual SQLite/WAL verification beyond push-button exports, documented negative findings, and complete examination logs available for opposing review.",
+      wCiv:"Simple intake, clear milestones, and easy-to-read summaries focused on what happened and when — while our specialists shoulder the heavy forensic work behind the scenes."},
+    {r:"IV",virtue:"Privacy",
+      mottoC:"Privacy & Risk Mitigation",mottoCiv:"Privacy by Architecture",
+      dC:"Minimize unnecessary exposure of privileged communications, third-party data, and client risk. Collect only what lawful authority permits and retain only what the matter requires.",
+      dCiv:"Collect only what is necessary and keep it only as long as authorized. Privacy and personal safety are built directly into how we work — never treated as an afterthought.",
+      wC:"Targeted acquisition scopes honoring protective orders, role-scoped access isolation, zero commingling across client matters, redacted sample workflows, and documented disposition upon close.",
+      wCiv:"Discreet unbranded scheduling for safety-sensitive matters, private contact preferences, restricted case access, and secure handling of sensitive personal devices and spaces."},
+    {r:"V",virtue:"Judgment",
+      mottoC:"Intelligent Automation",mottoCiv:"Intelligent Automation",
+      dC:"Automate repetitive processing, never professional judgment. Software accelerates ingestion and indexing, while every material forensic observation and opinion belongs to an accountable human examiner.",
+      dCiv:"Modern tools help us sift through huge volumes of data quickly, but a real qualified specialist personally checks every important finding before anything reaches you.",
+      wC:"Validated parsing scripts handle volume, UTC normalization, and hash checks — paired with direct examiner inspection of underlying databases, manual corroboration, and signed peer review.",
+      wCiv:"Faster turnaround on large phones and computers without relying blindly on automated buttons — so deleted items, timestamps, and app quirks are verified carefully by a human."},
+    {r:"VI",virtue:"Consideration",
+      mottoC:"Anticipatory Service",mottoCiv:"Anticipatory Service",
+      dC:"Anticipate what litigation teams need before briefing deadlines hit — responsive communication, coordinated evidence logistics, and thoughtful preparation tailored to courtroom realities.",
+      dCiv:"Deliver clear help before you have to chase us for it — respectful handling during stressful situations, proactive status updates, and flexible scheduling around your life.",
+      wC:"Flexible in-person or Zoom trial preparation for direct and cross-examination, ready-to-use declarations and scope packets, coordinated evidence retrieval, and clear updates tied to court dates.",
+      wCiv:"Calm phone, Zoom, or in-person consultations, straightforward next steps without pressure, reliable status updates, and thoughtful coordination with your attorney when authorized."},
+    {r:"VII",virtue:"Efficiency",
+      mottoC:"Eliminate Redundant Effort",mottoCiv:"Eliminate Redundant Effort",
+      dC:"Respect attorney and client time — never ask twice for what is already in the file. Authorized context flows cleanly across intake, examination, deliverables, and testimony prep.",
+      dCiv:"Never make you repeat the same stressful story over and over. Once you share authorized details, our team keeps everything organized cleanly across your entire matter.",
+      wC:"Pre-analysis discovery briefing before touching devices, unified terminology and exhibit numbering across drafts, and explicit provenance flagging confirmed facts alongside open questions.",
+      wCiv:"Streamlined intake that only asks what truly matters, coordinated handoffs between specialists without starting over, and clean documents ready to share directly with your lawyer."}
   ];
-  var curPillar=0;
   var colSvg='<svg class="ab-col-svg" viewBox="0 0 36 56" aria-hidden="true"><path d="M4 6h28M6 10h24M8 14h20M10 14v30M14 14v30M18 14v30M22 14v30M26 14v30M7 44h22M5 48h26M3 52h30"/></svg>';
   function renderAboutPillars(){
-    var hostP=$("#abPillars"),detP=$("#abDetail");
-    if(!hostP||!detP)return;
-    hostP.innerHTML=FOUNDING_PILLARS.map(function(p,i){
-      return '<button type="button" class="ab-col-btn" role="tab" data-ab-idx="'+i+'" aria-selected="'+(i===curPillar?"true":"false")+'">'+
-        colSvg+'<span class="ab-rom">'+p.r+'</span><b>'+esc(p.t)+'</b>'+
-      '</button>';
+    var hostP=$("#abPillars");
+    if(!hostP||!FOUNDING_PILLARS)return;
+    var isCiv=(root.getAttribute("data-audience")==="civilian");
+    hostP.innerHTML=FOUNDING_PILLARS.map(function(p){
+      var motto=isCiv?p.mottoCiv:p.mottoC;
+      var desc=isCiv?p.dCiv:p.dC;
+      var work=isCiv?p.wCiv:p.wC;
+      return '<li class="ab-row">'+
+        '<div class="ab-row-key">'+
+          colSvg+
+          '<div class="ab-rk-txt">'+
+            '<span class="ab-rom">Pillar '+p.r+'</span>'+
+            '<h3>'+esc(p.virtue)+'</h3>'+
+          '</div>'+
+        '</div>'+
+        '<div class="ab-row-body">'+
+          '<h4 class="ab-row-motto">'+esc(motto)+'</h4>'+
+          '<p class="ab-row-desc">'+esc(desc)+'</p>'+
+          '<p class="ab-row-work"><strong>In your engagement:</strong> '+esc(work)+'</p>'+
+        '</div>'+
+      '</li>';
     }).join("");
-    var fp=FOUNDING_PILLARS[curPillar]||FOUNDING_PILLARS[0];
-    detP.innerHTML='<span>Founding Pillar '+fp.r+' of VI</span><h3>'+esc(fp.t)+'</h3><p>'+esc(fp.d)+'</p>';
   }
-  doc.addEventListener("click",function(e){
-    var pb=e.target.closest&&e.target.closest("#abPillars [data-ab-idx]");
-    if(!pb)return;
-    curPillar=+pb.getAttribute("data-ab-idx")||0;
-    renderAboutPillars();
-  });
+  window.__renderAboutPillars=renderAboutPillars;
   window.__setAboutView=function(mode){
     var rec=$("#recess");if(!rec)return;
     rec.classList.toggle("is-frieze",mode==="frieze");
@@ -18187,17 +18655,35 @@ function setPageLoader(on,msg){
   setTimeout(finish,7000);
 })();
 
-/* Broad effortless section hover highlights & bottom-corner radial vignettes on Home (#s0) */
+/* Subtle unenclosed Home (#s0) zone icons (opaque when zone active, softening as reticle nears) + bottom-corner radial vignettes */
 (function initHomeEdgeVignette(){
-  var s0El=$("#s0"),elL=$("#homeEdgeL"),elR=$("#homeEdgeR"),elC=$("#homeExploreLink");
-  function setEdgeProx(pl,pr,zone){
+  var s0El=$("#s0"),elL=$("#homeEdgeL"),elR=$("#homeEdgeR");
+  var icMap={left:$("#hzIcL"),center:$("#hzIcC"),right:$("#hzIcR")};
+  function updateIconOpacities(zone,px,py){
+    Object.keys(icMap).forEach(function(k){
+      var el=icMap[k];if(!el)return;
+      if(zone!==k){el.style.setProperty("--ic-op","0");el.classList.remove("is-active");return}
+      el.classList.add("is-active");
+      if(typeof px==="number"&&typeof py==="number"){
+        var r=el.getBoundingClientRect();
+        var cx=r.left+r.width*0.5,cy=r.top+r.height*0.5;
+        var dist=Math.hypot(px-cx,py-cy);
+        var near=clamp(1-dist/240,0,1); /* 1 right on icon -> lower opacity; 0 distant inside zone -> higher opacity */
+        var op=0.56-near*0.42;
+        el.style.setProperty("--ic-op",op.toFixed(3));
+      }else{
+        el.style.setProperty("--ic-op","0.50");
+      }
+    });
+  }
+  function setEdgeProx(pl,pr,zone,px,py){
     if(!s0El)return;
     s0El.style.setProperty("--prox-l",clamp(pl,0,1).toFixed(3));
     s0El.style.setProperty("--prox-r",clamp(pr,0,1).toFixed(3));
     s0El.setAttribute("data-home-zone",zone||"none");
     if(elL)elL.classList.toggle("is-near",pl>.48||zone==="left");
     if(elR)elR.classList.toggle("is-near",pr>.48||zone==="right");
-    if(elC)elC.classList.toggle("is-zone-lit",zone==="center");
+    updateIconOpacities(zone||"none",px,py);
   }
   doc.addEventListener("pointermove",function(e){
     if(!desk()||A.c.v>=.35||A.asc.v>=.25||e.clientY<ENT){setEdgeProx(0,0,"none");return}
@@ -18206,18 +18692,126 @@ function setPageLoader(on,msg){
     var zone="none";
     if(nx<0.33)zone="left";
     else if(nx>0.67)zone="right";
-    else if(ny>0.58&&ny<0.90)zone="center";
-    /* Smooth radial corner intensity — stays focused strictly on bottom-left / bottom-right corners (no top darkening) */
+    else if(ny>0.54&&ny<0.88)zone="center";
     var botW=clamp((ny-0.28)/0.56,0.35,1);
     var pl=zone==="left"?clamp((0.36-nx)/0.24,0.42,1)*botW:clamp((0.36-nx)/0.28,0,1)*botW;
     var pr=zone==="right"?clamp((nx-0.64)/0.24,0.42,1)*botW:clamp((nx-0.64)/0.28,0,1)*botW;
-    setEdgeProx(pl*pl*(3-2*pl),pr*pr*(3-2*pr),zone);
+    setEdgeProx(pl*pl*(3-2*pl),pr*pr*(3-2*pr),zone,e.clientX,e.clientY);
   },{passive:true});
   doc.addEventListener("pointerleave",function(){setEdgeProx(0,0,"none")},{passive:true});
   if(elL){elL.addEventListener("focus",function(){setEdgeProx(1,0,"left")});elL.addEventListener("blur",function(){setEdgeProx(0,0,"none")})}
   if(elR){elR.addEventListener("focus",function(){setEdgeProx(0,1,"right")});elR.addEventListener("blur",function(){setEdgeProx(0,0,"none")})}
-  if(elC){elC.addEventListener("focus",function(){setEdgeProx(0,0,"center")});elC.addEventListener("blur",function(){setEdgeProx(0,0,"none")})}
   window.__setHomeEdgeProx=setEdgeProx;
+})();
+
+/* Persistent Quadrant / Screen-Edge Broad Click Zones (Top = ALWAYS Back; Left/Right = broad prev/next!) */
+(function initEdgeQuadrantNav(){
+  var wrap=$("#edgeQuadNav"),topB=$("#eqTop"),leftB=$("#eqLeft"),rightB=$("#eqRight");
+  var topLbl=$("#eqTopLbl"),leftLbl=$("#eqLeftLbl"),rightLbl=$("#eqRightLbl");
+  if(!wrap||!topB||!leftB||!rightB)return;
+  var curTopAction=null,curLeftAction=null,curRightAction=null;
+  var topDwellT=0;
+  function clearDwell(){if(topDwellT){clearTimeout(topDwellT);topDwellT=0}topB.classList.remove("is-dwelling")}
+  function syncQuads(k0,up){
+    var isHome=(!up&&k0===0);
+    var isBlocked=(!desk()||modalOpen()||!$("#intake").hidden);
+    if(isBlocked){topB.hidden=true;leftB.hidden=true;rightB.hidden=true;clearDwell();return}
+    var onRot=(!up&&k0===10);
+    var rs=(onRot&&window.__rotundaState)?window.__rotundaState():null;
+    var inThread=!!(rs&&rs.focusedClass);
+    var inThreadScene=!!(inThread&&rs.activeThreadIdx>=0);
+    var divNames={tscm:"TSCM · Talos",express:"Express Legal",df:"Digital Forensics"};
+    var divOrd=["tscm","express","df"];
+
+    /* Top Edge Zone: ALWAYS acts as a Back button everywhere below Home (hidden ONLY when #agTopReturnZone handles scrolled scene directly, or unified here!) */
+    if(isHome){
+      topB.hidden=true;curTopAction=null;clearDwell();
+    }else if(inThreadScene){
+      /* In scrolled thread scene, #agTopReturnZone already sits centered at top: let unified #eqTop hide so ZERO duplicate bars! */
+      topB.hidden=true;curTopAction=null;clearDwell();
+    }else if(inThread){
+      topB.hidden=false;
+      topLbl.textContent="Back to Services";
+      topB.setAttribute("aria-label","Back to all three Services");
+      curTopAction=function(){if(window.__exitRotundaStep)window.__exitRotundaStep()};
+    }else if(up){
+      topB.hidden=false;
+      topLbl.textContent="Back to Home";
+      topB.setAttribute("aria-label","Back to Home");
+      curTopAction=function(){descend()};
+    }else{
+      topB.hidden=false;
+      var backBtn=$("#atlasBackBtn");
+      var histOk=(backBtn&&!backBtn.disabled);
+      var lblTxt=histOk?($("#atlasBackLbl")?.textContent.trim()||"Previous"):"Home";
+      topLbl.textContent="Back · "+lblTxt;
+      topB.setAttribute("aria-label","Back to "+lblTxt);
+      curTopAction=function(){
+        if(histOk)backBtn.click();
+        else goStop(0);
+      };
+    }
+
+    /* Left & Right Outer Screen-Edge Broad Click Zones (Home #s0 already supplies its own 33vw left/right zones!) */
+    if(isHome){
+      leftB.hidden=true;rightB.hidden=true;curLeftAction=null;curRightAction=null;
+    }else if(inThread){
+      var di=divOrd.indexOf(rs.focusedClass);
+      if(di>0){
+        leftB.hidden=false;leftLbl.textContent=divNames[divOrd[di-1]];
+        curLeftAction=function(){window.__stepRotundaDiv&&window.__stepRotundaDiv(-1)};
+      }else{
+        leftB.hidden=false;leftLbl.textContent="All Services";
+        curLeftAction=function(){window.__exitRotundaStep&&window.__exitRotundaStep()};
+      }
+      if(di<divOrd.length-1){
+        rightB.hidden=false;rightLbl.textContent=divNames[divOrd[di+1]];
+        curRightAction=function(){window.__stepRotundaDiv&&window.__stepRotundaDiv(1)};
+      }else{
+        rightB.hidden=true;curRightAction=null;
+      }
+    }else{
+      var prevEl=$("#prevS"),nextEl=$("#nextS");
+      leftB.classList.toggle("is-slim",onRot);
+      rightB.classList.toggle("is-slim",onRot);
+      leftB.hidden=!!(prevEl&&prevEl.disabled);
+      rightB.hidden=!!(nextEl&&nextEl.disabled);
+      leftLbl.textContent=onRot?"Home":"Previous";
+      rightLbl.textContent=onRot?"Next":"Next";
+      curLeftAction=function(){if(prevEl&&!prevEl.disabled)prevEl.click()};
+      curRightAction=function(){if(nextEl&&!nextEl.disabled)nextEl.click()};
+    }
+  }
+  topB.addEventListener("click",function(e){e.preventDefault();clearDwell();if(curTopAction)curTopAction()});
+  leftB.addEventListener("click",function(e){e.preventDefault();if(curLeftAction)curLeftAction()});
+  rightB.addEventListener("click",function(e){e.preventDefault();if(curRightAction)curRightAction()});
+  /* Subtle edge proximity reveal as pointer approaches top / left / right screen borders */
+  doc.addEventListener("pointermove",function(e){
+    if(!desk()){return}
+    var relY=e.clientY-ENT;
+    var pTop=(relY>=0&&relY<110&&e.clientX>window.innerWidth*0.16&&e.clientX<window.innerWidth*0.84)?clamp(1-relY/110,0,1):0;
+    var pL=(relY>40&&e.clientX<120)?clamp(1-e.clientX/120,0,1):0;
+    var pR=(relY>40&&e.clientX>window.innerWidth-135)?clamp(1-(window.innerWidth-e.clientX)/135,0,1):0;
+    wrap.style.setProperty("--eq-t",pTop.toFixed(3));
+    wrap.style.setProperty("--eq-l",pL.toFixed(3));
+    wrap.style.setProperty("--eq-r",pR.toFixed(3));
+  },{passive:true});
+  doc.addEventListener("pointerleave",function(){
+    wrap.style.setProperty("--eq-t","0");wrap.style.setProperty("--eq-l","0");wrap.style.setProperty("--eq-r","0");
+  },{passive:true});
+  /* Also reduce opacity slightly on Rotunda division outline logo as cursor reticle moves directly over it */
+  doc.addEventListener("pointermove",function(e){
+    if(!desk()||Math.abs(A.c.v-10)>=.5)return;
+    var stg=$("#ag3Stage");if(!stg||$("#sServices").classList.contains("is-div-focused"))return;
+    $$(".ag3-ghost-emblem",stg).forEach(function(em){
+      var r=em.getBoundingClientRect();
+      var d=Math.hypot(e.clientX-(r.left+r.width*.5),e.clientY-(r.top+r.height*.5));
+      var near=clamp(1-d/180,0,1);
+      em.style.setProperty("--em-near",near.toFixed(3));
+    });
+  },{passive:true});
+  window.__syncEdgeQuads=syncQuads;
+  syncQuads(Math.round(A.c.v),A.asc.v>.5);
 })();
 
 /* test hook (read-only + QA helpers): exposes camera, colorway & layout variation state */
