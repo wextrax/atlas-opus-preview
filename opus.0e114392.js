@@ -395,8 +395,7 @@ DIVS.forEach(function(g,i){
   var tscmExtra=g.id==="talos"
     ?'<button class="u-btn-sec" type="button" data-tmode-jump="vehicle">Vehicle TSCM →</button>'+
      '<button class="u-btn-sec" type="button" data-tmode-jump="residence">Residential TSCM →</button>'+
-     '<button class="u-btn-sec" type="button" data-tmode-jump="room">Corporate TSCM →</button>'+
-     '<button class="u-btn-sec" type="button" data-open-ff="empty">Field findings ↗</button>'
+     '<button class="u-btn-sec" type="button" data-tmode-jump="room">Corporate TSCM →</button>'
     :"";
   var sampleBtns=(SVC_SAMPLE[g.id]||[]).map(function(sp){return '<button class="svc-sample-btn" type="button" data-read="'+sp[0]+'">'+esc(sp[1])+'</button>'}).join("");
   sec.innerHTML='<img class="m-statue" '+(desk()?'data-lazy-src':'src')+'="'+g.cut+'" data-fb="'+g.img+'" alt="'+esc(g.alt)+' (illustrative render)" width="896" height="1200" decoding="async">'+
@@ -5630,50 +5629,6 @@ $("#intake").addEventListener("submit",function(e){
     acDrop.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)renderAgCaseDraft("Dropped file preview: "+f.name+" (RAM only)")});
   }
 
-  /* TSCM "Field findings" section modal — hosted preview (public default: 0 cleared). */
-  function openFieldFindings(startMode,opener){
-    var ffMode=(startMode==="sample")?"sample":"empty";
-    function tabBtn(id,lbl){
-      var on=ffMode===id;
-      return '<button type="button" data-ff-m="'+id+'" aria-pressed="'+(on?"true":"false")+'" style="height:30px;padding:0 11px;border-radius:2px;cursor:pointer;font:700 9.6px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;border:1px solid #121822;background:'+(on?"#121822":"#fff")+';color:'+(on?"#fff":"#121822")+'">'+esc(lbl)+'</button>';
-    }
-    function renderFf(){
-      var body="";
-      if(ffMode==="sample"){
-        body='<div style="background:#F4F6FA;border:1px solid #C6CFD9;border-left:3px solid #0075CC;padding:12px 14px;border-radius:2px;margin-top:12px">'+
-          '<div style="font:700 9.5px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#124C80;margin-bottom:6px">Illustrative Synthetic Sample · Not a Real Career Find</div>'+
-          '<dl style="display:grid;grid-template-columns:155px 1fr;gap:8px 14px;margin:0;font-size:13.5px;line-height:1.48">'+
-            '<dt style="font-weight:700">Concern</dt><dd style="margin:0">Household requested a documented inspection of common living areas after noting unfamiliar wireless network activity.</dd>'+
-            '<dt style="font-weight:700">Observed finding</dt><dd style="margin:0">One powered consumer accessory emitted an intermittent low-power signal during the inspection window; item was photographed in place and left undisturbed pending client decision.</dd>'+
-            '<dt style="font-weight:700">What this established</dt><dd style="margin:0">Confirmed presence and RF emission timing of one discrete device in the inspected zone during the agreed sweep window.</dd>'+
-            '<dt style="font-weight:700">What it did not establish</dt><dd style="margin:0">Did not identify who purchased or placed the device, whether audio/video was recorded or transmitted earlier, or whether inactive devices existed outside the inspected scope.</dd>'+
-          '</dl>'+
-          '<p style="margin:10px 0 0;font-size:11.5px;color:#526070">Zero instructions on planting or concealing devices. Zero confidential client identifiers.</p>'+
-        '</div>';
-      }else{
-        body='<div style="background:#F5F7FA;border:1px solid #CCD4DF;padding:16px;border-radius:2px;margin-top:12px">'+
-          '<strong style="display:block;font-size:14.5px;margin-bottom:4px">0 Atlas publication-cleared field findings published.</strong>'+
-          '<p style="margin:0;font-size:13px;color:#4C5968">Public view stays empty until Atlas-owned or reuse-approved examples pass verification, identifier removal, and written publication clearance. Structure: <strong>Concern → Finding → What it established &amp; did not establish</strong>.</p>'+
-        '</div>';
-      }
-      return '<div class="docpage"><div class="r-tools"><button type="button" data-close>Close</button></div>'+
-        '<div class="k2">Services · TSCM Inspections · Field Findings</div>'+
-        '<h2 id="folT" style="margin:6px 0 8px;font-size:26px">Field findings</h2>'+
-        '<p class="ff-lead">When our TSCM service examines a residence or vehicle, we document what was inspected, what was observed in place, and how any item was preserved — without guessing who was responsible or promising detection of every device.</p>'+
-        '<div style="display:flex;gap:6px;flex-wrap:wrap" role="group" aria-label="Field findings view mode">'+
-          tabBtn("empty","Public Default (0 Cleared)")+
-          tabBtn("sample","Illustrative Format Sample")+
-        '</div>'+body+'</div>';
-    }
-    var fol=$("#folio");
-    openSheet(fol,opener,renderFf());
-    fol.onclick=function(ev){var b=ev.target.closest("[data-ff-m]");if(b){ffMode=b.getAttribute("data-ff-m");fol.innerHTML=renderFf()}};
-  }
-  doc.addEventListener("click",function(e){
-    var ff=e.target.closest("[data-open-ff]");
-    if(ff){e.preventDefault();openFieldFindings(ff.getAttribute("data-open-ff"),ff)}
-  });
-
   /* Public Atlas Coin Registry (NOT a case registry) + reversible publication + synthetic journey */
   var coForm=$("#coForm"),coInput=$("#coInput"),coRes=$("#coRes");
   var COIN_DB={
@@ -6821,7 +6776,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       statue:"assets/talos-v2-cut.webp",statueCls:"is-talos",statueAlt:"Marble counter-surveillance statue wearing over-ear monitoring headphones and holding an unbranded NLJD wand and dual-antenna RF transceiver",
       paneLeft:true,
       partner:"Atlas Forensics · Counter-Surveillance",
-      foot:"Observations only; no inspection guarantees detection.",footBtn:"Field Findings ↗",footAttr:'data-open-ff="empty"',
+      foot:"Observations only; no inspection guarantees detection.",footBtn:"Operating Procedures →",footAttr:'data-go="why"',
       descCounsel:"Dedicated TSCM practice (core Atlas division) employing broadband RF spectrum analysis, non-linear junction detection (NLJD), thermal imaging, optical lens checks, line/conductor testing, and local network screening. Field leadership includes Phillip Jones (public profile notes Research Electronics International TSCM training; exact Atlas title, license numbers &amp; entity disclosures pending final launch verification). Documented observation reports state exact scope, methods, and limits.",
       descCiv:"Dedicated counter-surveillance team checking for unauthorized cameras, microphones, trackers, or monitoring using broadband RF spectrum analyzers, non-linear junction detectors (NLJD), thermal and optical checks, and wiring/Wi-Fi inspections. Led in the field with Phillip Jones (trained in REI TSCM equipment &amp; methods; exact title and license numbers pending final launch publication) — clear written records of what was checked and observed.",
       items:[
