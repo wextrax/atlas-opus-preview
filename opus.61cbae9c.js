@@ -7286,7 +7286,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     wiretap:{src:"assets/tscm-loop-wiretap.webp",pos:"66% 52%",rich:true,flipX:true},
     cyber:{src:"assets/tscm-loop-cyber.webp",pos:"34% 52%",rich:true},
     tscm_placeholder:null,
-    mobile:{src:"assets/temple-sanctuary-bg.webp",pos:"64% 48%",rich:false},
+    mobile:{src:"assets/df-loop-mobile.webp",pos:"30% 18%",rich:true,flipX:true},
     computer:{src:"assets/argus-museum.webp",pos:"36% 42%",rich:false},
     cloud:{src:"assets/temple-sanctuary-bg.webp",pos:"56% 30%",rich:false},
     netdf:{src:"assets/temple-sanctuary-bg.webp",pos:"34% 48%",rich:false},
@@ -7644,6 +7644,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     if(typeof updateNav==="function")updateNav(10,false);
   }
 
+  function isDivPaneLeft(clsId){return clsId!=="tscm"}
   window.__syncDockBubblesVis=function(isOnRot){
     var bub=$("#dockSvcBubbles");
     if(bub){bub.hidden=true;bub.classList.remove("is-open")}
@@ -7651,7 +7652,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       syncSceneBackdrop(null,null,false,1);
     }else if(focusedClass){
       var fCol=getCol(focusedClass),it=fCol&&fCol.items[activeThreadIdx];
-      if(it)syncSceneBackdrop(fCol.id,it.id,false,1);
+      if(it)syncSceneBackdrop(fCol.id,it.id,isDivPaneLeft(fCol.id),1);
     }
   };
 
@@ -7705,7 +7706,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       activeSvcByClass[fCol.id]=fCol.items[idx].id;
       activeSvc=fCol.items[idx].id;
       divSelTile[fCol.id]=idx;
-      syncSceneBackdrop(fCol.id,fCol.items[idx].id,false,dir);
+      syncSceneBackdrop(fCol.id,fCol.items[idx].id,isDivPaneLeft(fCol.id),dir);
     }else{
       activeSvc="landing";
       syncSceneBackdrop(null,null,false,-1);
@@ -7786,7 +7787,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       if(bestIdx>=0&&fCol.items[bestIdx]){
         activeSvcByClass[fCol.id]=fCol.items[bestIdx].id;
         activeSvc=fCol.items[bestIdx].id;
-        syncSceneBackdrop(fCol.id,fCol.items[bestIdx].id,false,bestIdx>=prevIdx?1:-1);
+        syncSceneBackdrop(fCol.id,fCol.items[bestIdx].id,isDivPaneLeft(fCol.id),bestIdx>=prevIdx?1:-1);
       }else{
         activeSvc="landing";
         syncSceneBackdrop(null,null,false,-1);
@@ -7797,7 +7798,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     }else if(bestIdx>=0&&agsbEl&&agsbEl.getAttribute("data-on")!=="1"){
       var fCol0=getCol(focusedClass),it0=fCol0&&fCol0.items[bestIdx];
       if(it0){
-        syncSceneBackdrop(fCol0.id,it0.id,false,1);
+        syncSceneBackdrop(fCol0.id,it0.id,isDivPaneLeft(fCol0.id),1);
       }
     }
     if(agsbEl&&activeThreadIdx>=0){
@@ -7835,7 +7836,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
   function captureRailBubbleRects(){
     var rail=$("#divSideRail");
     if(!rail||rail.getAttribute("data-open")!=="1")return null;
-    var bubs=$$(".dsr-btn .dsr-bubble",rail);
+    var bubs=$$(".dsr-btn[data-dsr-idx] .dsr-bubble",rail);
     if(!bubs.length)return null;
     var out=[];
     for(var i=0;i<bubs.length;i++){
@@ -7852,7 +7853,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     var show=!!(focusedClass&&divViewMode[focusedClass]!=="tools"&&nextIdx>=0);
     var wasOpen=rail.getAttribute("data-open")==="1";
     var railFrom=(!show&&wasOpen&&!instant&&!reduced())?captureRailBubbleRects():null;
-    var btns=$$(".dsr-btn",rail);
+    var btns=$$(".dsr-btn[data-dsr-idx]",rail);
     for(var i=0;i<btns.length;i++){
       var bi=+btns[i].getAttribute("data-dsr-idx");
       var on=(show&&bi===nextIdx);
@@ -7868,7 +7869,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         clearTimeout(dsrFlipT);
         sEl.classList.add("is-rail-collapsing");
         rail.classList.add("is-flipping");
-        var bubs=$$(".dsr-btn .dsr-bubble",rail);
+        var bubs=$$(".dsr-btn[data-dsr-idx] .dsr-bubble",rail);
         for(var j=0;j<bubs.length;j++){
           var b=bubs[j],fr=fromRects[j];
           if(!fr)continue;
@@ -7892,7 +7893,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         dsrFlipT=setTimeout(function(){
           sEl.classList.remove("is-rail-collapsing");
           rail.classList.remove("is-flipping");
-          $$(".dsr-btn .dsr-bubble",rail).forEach(function(n){n.style.transition="";n.style.transform="";n.style.borderRadius=""});
+          $$(".dsr-btn[data-dsr-idx] .dsr-bubble",rail).forEach(function(n){n.style.transition="";n.style.transform="";n.style.borderRadius=""});
         },700);
       }
     }else{
@@ -7929,7 +7930,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     var rail=$("#divSideRail");
     if(!rail)return null;
     var r=rail.getBoundingClientRect();
-    var bubs=$$(".dsr-btn",rail).map(function(b){
+    var bubs=$$(".dsr-btn[data-dsr-idx]",rail).map(function(b){
       var br=b.querySelector(".dsr-bubble").getBoundingClientRect();
       return {idx:+b.getAttribute("data-dsr-idx"),active:b.classList.contains("is-active"),x:Math.round(br.left),y:Math.round(br.top),r:Math.round(br.right),w:Math.round(br.width),h:Math.round(br.height)};
     });
@@ -7960,6 +7961,11 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         '<span class="dsr-t-lbl">'+esc(shortDiv)+'</span>'+
       '</button>'+
       '<div class="dsr-list" role="list">'+itemsHtml+'</div>'+
+      '<span class="dsr-sep" aria-hidden="true"></span>'+
+      '<button type="button" class="dsr-btn dsr-compass" data-dsr-services="1" aria-label="All Services — return to Divisions" title="All Services">'+
+        '<span class="dsr-bubble is-compass" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><polygon points="16.24 7.76 14.08 14.08 7.76 16.24 9.92 9.92 16.24 7.76"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span>'+
+        '<span class="dsr-label"><i class="dsr-n">ALL</i><b>Services</b></span>'+
+      '</button>'+
     '</nav>';
   }
 
@@ -8128,16 +8134,12 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       var tscmIntro=isCiv
         ?"Physical and electronic counter-surveillance across five core sectors — Vehicle, Residential, Corporate, Wiretap / Line Inspection, and Cyber &amp; Network — combining broadband RF spectrum baselining, NLJD, thermal, and optical inspection. Led in the field with Phillip Jones (REI counter-surveillance training; exact title and license numbers pending final launch publication)."
         :"Dedicated physical and electronic counter-surveillance across five core sectors — Vehicle, Residential, Corporate, Wiretap / Line Inspection, and Cyber &amp; Network — combining broadband RF spectrum analysis, NLJD, thermal imaging, optical lens checks, line testing, and local network screening. Field leadership includes Phillip Jones (REI training; exact Atlas title, license numbers &amp; entity disclosures pending final launch verification).";
-      var divKickMap={
-        tscm:"Counter-Surveillance · Core Division",
-        df:"Digital Forensics · Core Division",
-        express:"Express Legal · Partner Coordination"
-      };
-      var divTitleMap={
-        tscm:"Technical Surveillance Countermeasures",
-        df:"Digital Forensic Services",
-        express:fCol.title
-      };
+      var divKickMap=curModeKey==="tools"
+        ?{tscm:"Counter-Surveillance · Instrumentation & Methods",df:"Digital Forensics · Hardware & Software",express:"Express Legal · Partner Coordination"}
+        :{tscm:"Counter-Surveillance · Core Division",df:"Digital Forensics · Core Division",express:"Express Legal · Partner Coordination"};
+      var divTitleMap=curModeKey==="tools"
+        ?{tscm:"TSCM · Tools & Capabilities",df:"Digital Forensics · Tools & Capabilities",express:fCol.title}
+        :{tscm:"Technical Surveillance Countermeasures",df:"Digital Forensic Services",express:fCol.title};
       var divSubMap={
         tscm:"Counter-Surveillance · Technical Surveillance Countermeasures Division",
         df:"Digital Evidence · Acquisition, Analysis &amp; Testimony",
@@ -8191,7 +8193,8 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         var chipsHtml=it.chips
           ?'<div class="sh-media-chips" aria-label="Supported platforms and drive formats">'+it.chips.map(function(ch){return '<span>'+esc(ch)+'</span>'}).join("")+'</div>'
           :"";
-        /* Always anchor every service detail info panel in the exact same top-right slot */
+        /* Lock every service detail panel in ONE fixed top-anchored slot on its division's matching side (DF/Express top-left beside left bubble rail; TSCM top-right beside right bubble rail) */
+        var paneLeft=isDivPaneLeft(fCol.id);
         var hasRichBg=!!(SVC_SCENE_BG[it.id]&&SVC_SCENE_BG[it.id].rich);
         var headHtml='<header class="ag-sc-head is-in-panel">'+
           '<div class="ag-sc-head-top">'+
@@ -8206,8 +8209,8 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         '</header>';
         var ghostCol='<div class="ag-sc-visual is-open-subject'+(hasRichBg?' has-rich-bg':'')+'" aria-hidden="true"></div>';
         var panelCol=buildServicePanelTabsHtml(fCol,it,isCiv,idx,headHtml,subFeatHtml+chipsHtml);
-        return '<article class="ag-thr-scene is-unified-detail is-pane-right is-top-right-locked'+(hasRichBg?' has-rich-bg':'')+(match?'':' is-dimmed')+(it.reserved?' is-reserved':'')+'" data-thread-idx="'+idx+'" data-thread-svc="'+it.id+'" aria-label="'+esc(it.name)+'">'+
-            '<div class="ag-sc-grid">'+(ghostCol+panelCol)+'</div>'+
+        return '<article class="ag-thr-scene is-unified-detail '+(paneLeft?'is-pane-left is-top-left-locked':'is-pane-right is-top-right-locked')+' is-top-anchored'+(hasRichBg?' has-rich-bg':'')+(match?'':' is-dimmed')+(it.reserved?' is-reserved':'')+'" data-thread-idx="'+idx+'" data-thread-svc="'+it.id+'" aria-label="'+esc(it.name)+'">'+
+            '<div class="ag-sc-grid">'+(paneLeft?(panelCol+ghostCol):(ghostCol+panelCol))+'</div>'+
           '</article>';
       }).join("");
 
@@ -8962,6 +8965,12 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         syncSceneBackdrop(null,null,false,-1);
         renderServicesHub(-1,panning);
       });
+      return;
+    }
+    var dsrSvc=e.target.closest&&e.target.closest("#divSideRail [data-dsr-services]");
+    if(dsrSvc){
+      e.preventDefault();e.stopPropagation();
+      exitDivisionToDivisions(false);
       return;
     }
     var dsrTgl=e.target.closest&&e.target.closest("#divSideRail [data-dsr-toggle]");
