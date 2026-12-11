@@ -376,7 +376,7 @@ function goSnakeNode(node,dur,forceAnim){
     pushRouteHash("#services/tscm-"+(node.tm==="room"?"corporate":node.tm==="residence"?"residential":node.tm));
     if(kNow===8&&A.asc.v<.02){syncSnakePills();return Promise.resolve()}
   }else{
-    if(node.k===10&&typeof window.__resetServicesToAgora==="function")window.__resetServicesToAgora();
+    if(node.k===10&&typeof window.__resetServicesToAgora==="function")window.__resetServicesToAgora(kNow!==10);
     pushRouteHash(hashForStop(node.k,false));
   }
   return goStop(node.k,dur,forceAnim).then(function(){syncSnakePills()});
@@ -573,7 +573,7 @@ function renderWhyAtlas(){
       adv:isCiv
         ?["<b>Manual verification beneath automated flags:</b> Checks deeper database structures to clarify whether items were removed by a user, cleared by an app, or altered by an update","<b>Broad computer &amp; drive coverage:</b> Mac and Windows HDDs, SSDs, M.2 NVMe &amp; external drives reviewed alongside phones, accounts, and carrier logs","<b>Alternative-explanation checks:</b> Evaluates other realistic technical causes so findings stay grounded in full context"]
         :["<b>Manual raw artifact verification:</b> SQLite WAL and freelist inspection paired with targeted scripts to help distinguish user deletion from retention cleanup or OS re-sync","<b>Unified Mac &amp; Windows media coverage:</b> APFS/NTFS examination across HDDs, SSDs, M.2 NVMe &amp; external drives alongside mobile, cloud, network &amp; CSLI","<b>Competing-hypothesis review:</b> Pre-analysis discovery context (or blinded review on request); tool outputs documented strictly as observations"],
-      act:"Equipment & Armory ↓",attr:'data-aa-scroll="whyArmoryBand"'
+      act:"Explore Divisions →",attr:'data-go="services"'
     },
     {
       n:"04",t:"Reports, Exhibits & Demonstratives",sub:"Written findings & courtroom visual records",
@@ -584,7 +584,7 @@ function renderWhyAtlas(){
         ?["<b>Plain-English modular format:</b> Separates verified observations from gaps and states limits clearly without unnecessary technical filler","<b>Tailored visual timelines &amp; exhibits:</b> Clear chronological sequences built strictly around the factual questions in your matter"]
         :["<b>Source-linked modular reports:</b> Traceable artifact citations, explicit methodological limits, and scoped sections tailored to the issues in dispute","<b>Custom court &amp; jury demonstratives:</b> Source-backed visual timelines, CSLI sector-coverage maps, message threads &amp; comparison graphics"],
       note:"Separate from formal deliverables, routine logged case status and opt-in correspondence are maintained independently.",
-      act:"Redacted Sample Library ↓",attr:'data-aa-scroll="aaLibraryZone"'
+      act:"Atlas Advantage →",attr:'data-go="why-portal"'
     },
     {
       n:"05",t:"Expert Testimony & Trial Prep",sub:"Broad duties supporting effective assistance of counsel",cls:"is-testimony",
@@ -679,47 +679,9 @@ function renderWhyAtlas(){
           }).join("")+
         '</div>'+
       '</div>'+
-      '<div class="aa-zone" id="aaLibraryZone" role="region" aria-label="Standardized redacted work product library">'+
-        '<div class="aa-zone-hd">'+
-          '<div>'+
-            '<div class="kick">Sample Work Product · Reference Shelf</div>'+
-            '<h3>Anonymized &amp; Redacted Work Product Library</h3>'+
-            '<p>Select any bound volume from the shelf to preview its synthetic redacted format on the reading lectern. Hover any redaction bar for its basis.</p>'+
-          '</div>'+
-          '<button type="button" class="aa-ledger-btn" data-open-exhibits="all">Visual Exhibit Samples ↗</button>'+
-        '</div>'+
-        '<div class="aa-lib">'+
-          '<div class="lib-alcove">'+
-            '<div class="lib-shelf-wrap" role="region" aria-label="Reference folio bookshelf">'+
-              '<div class="lib-shelf-row" id="libShelfRow" role="listbox" aria-label="Redacted work product volumes">'+
-                '<span class="lib-filler is-f1" aria-hidden="true"><span>SWGDE</span></span>'+
-                '<span class="lib-filler is-f2" aria-hidden="true"><span>NIST</span></span>'+
-                libVols.map(function(v){
-                  var on=(v.key===window.__atlasLibSpec);
-                  return '<button type="button" class="lib-spine '+v.tone+(on?" is-active":"")+'" role="option" aria-selected="'+(on?"true":"false")+'" data-lib-pick="'+v.key+'" style="--bh:'+v.h+'px;--bw:'+v.w+'px" title="Volume '+v.num+': '+esc(v.spine)+' ('+esc(v.meta)+')">'+
-                    '<span class="ls-bands is-top" aria-hidden="true"><i></i><i></i></span>'+
-                    '<span class="ls-num">'+v.num+'</span>'+
-                    '<span class="ls-mid">'+
-                      '<span class="ls-title">'+esc(v.spine)+'</span>'+
-                      '<span class="ls-disc">'+esc(v.disc)+'</span>'+
-                    '</span>'+
-                    '<span class="ls-code">'+v.code+'</span>'+
-                    '<span class="ls-bands is-bot" aria-hidden="true"><i></i><i></i></span>'+
-                  '</button>';
-                }).join("")+
-                '<span class="lib-filler is-f3" aria-hidden="true"><span>REF · V</span></span>'+
-                '<span class="lib-bookend" aria-hidden="true"></span>'+
-              '</div>'+
-              '<div class="lib-ledge" aria-hidden="true"><span class="lib-plaque">Atlas Archival Folios · Synthetic Redacted Specimens</span></div>'+
-            '</div>'+
-            '<div class="lib-lectern" id="libLectern" aria-live="polite">'+buildLecternHtml(window.__atlasLibSpec)+'</div>'+
-          '</div>'+
-          '<div class="md-unravel" id="aaInlineDossier" aria-live="polite"><div class="md-unravel-in"></div></div>'+
-        '</div>'+
-        '<div class="aa-cav">'+
-          '<span>Disciplined methodology — not a guarantee of outcome or detection. Written procedures reference SWGDE &amp; NIST CFTT published guidance; no accreditation claimed.</span>'+
-          '<span><button type="button" class="why-chip" data-go="services">Explore Divisions →</button></span>'+
-        '</div>'+
+      '<div class="aa-cav">'+
+        '<span>Disciplined methodology — not a guarantee of outcome or detection. Written procedures reference SWGDE &amp; NIST CFTT published guidance; no accreditation claimed.</span>'+
+        '<span><button type="button" class="why-chip" data-go="services">Explore Divisions →</button></span>'+
       '</div>'+
     '</div>';
 }
@@ -2192,6 +2154,14 @@ function hydrateLazyImgs(scope){
     if(ds){imgs[i].setAttribute("src",ds);imgs[i].removeAttribute("data-lazy-src")}
   }
 }
+var _divEnsWarmed=false;
+function prewarmDivEnsembles(){
+  if(_divEnsWarmed)return;
+  _divEnsWarmed=true;
+  ["assets/df-lab-chamber.webp","assets/tscm-landing-generic.webp","assets/sanctuary-nave-real.webp"].forEach(function(src){
+    var im=new Image();im.decoding="async";im.src=src;
+  });
+}
 function hydrateForStop(k){
   var st=$('.stop[data-k="'+k+'"]');
   if(st)hydrateLazyImgs(st);
@@ -2199,14 +2169,14 @@ function hydrateForStop(k){
     hydrateLazyImgs(medalsEl);
     for(var i=0;i<SPR.length;i++){if(SPR[i].stop===k)hydrateLazyImgs(SPR[i].el)}
   }
-  if(k===10)hydrateLazyImgs($("#sServices"));
+  if(k===10){hydrateLazyImgs($("#sServices"));prewarmDivEnsembles()}
 }
 window.__hydrateLazyImgs=hydrateLazyImgs;
 /* On-demand warm-up when hovering primary nav links so clicking feels instant without slowing initial paint */
 doc.addEventListener("pointerenter",function(e){
-  var el=e.target&&e.target.closest&&e.target.closest('#navSvcLi,#homeExploreLink,#homeEdgeR,#navTeamLi,#homeEdgeL,[data-go="services"],[data-go="team"],[data-go="partners"]');
+  var el=e.target&&e.target.closest&&e.target.closest('#navSvcLi,#homeExploreLink,#homeEdgeR,#navTeamLi,#homeEdgeL,[data-go="services"],[data-svc-sec],[data-sh-open-div],[data-go="team"],[data-go="partners"]');
   if(!el)return;
-  if(el.matches('#navSvcLi,#homeExploreLink,#homeEdgeR,[data-go="services"]'))hydrateLazyImgs($("#sServices"));
+  if(el.matches('#navSvcLi,#homeExploreLink,#homeEdgeR,[data-go="services"],[data-svc-sec],[data-sh-open-div]')){hydrateLazyImgs($("#sServices"));prewarmDivEnsembles()}
   else if(el.matches('#navTeamLi,#homeEdgeL,[data-go="team"]'))hydrateLazyImgs($("#recess"));
   else if(el.matches('[data-go="partners"]'))hydrateLazyImgs($("#s10"));
 },true);
@@ -2295,7 +2265,7 @@ function navePoseFor(cVal,up){
   var baseScale=1.03+zN*.46-abW*0.035;
   var rotScale=1.22+rotFocusDepth*(0.06+rotScrollP*0.20);
   var scale=baseScale*(1-rotW)+rotScale*rotW;
-  var rotPanX=rotFocusDepth*(rotActiveBay==="df"?W*0.018:rotActiveBay==="tscm"?-W*0.018:0)*(0.35+rotScrollP*0.65);
+  var rotPanX=rotFocusDepth*(rotActiveBay==="df"?W*0.028:rotActiveBay==="tscm"?-W*0.028:0);
   var x=(-cam.x*W*.06-abW*W*0.022)*(1-rotW)+rotPanX*rotW;
   var y=(-H*(0.018+rotFocusDepth*(0.012+rotScrollP*0.036)))*rotW;
   var baseVeil=clamp((cVal-5.35)*1.5,0,1);
@@ -2365,7 +2335,25 @@ function applyAgoraWalkFrame(p){
     }
   }
 }
+function easeCorridor(f){
+  return f<0.5?8*f*f*f*f:1-Math.pow(-2*f+2,4)/2;
+}
+function spawnPanSeam(tone){
+  var worldEl=$("#world")||body;
+  $$(".div-pan-seam",worldEl).forEach(function(n){n.remove()});
+  var seam=doc.createElement("div");
+  seam.className="div-pan-seam";
+  if(tone)seam.setAttribute("data-tone",tone);
+  seam.setAttribute("aria-hidden","true");
+  seam.style.opacity="0";
+  worldEl.appendChild(seam);
+  return seam;
+}
+function clearPanSeams(){
+  $$(".div-pan-seam").forEach(function(n){n.remove()});
+}
 function runAgoraWalk(toForum,durMs){
+  if(typeof window.__cancelDivPan==="function")window.__cancelDivPan();
   cancelPageGlide();
   if(agoraWalk.raf){cancelAnimationFrame(agoraWalk.raf);agoraWalk.raf=0}
   var dur=durMs||860;
@@ -2394,16 +2382,20 @@ function runAgoraWalk(toForum,durMs){
     agoraWalk.raf=requestAnimationFrame(step);
   });
 }
-var pageGlide={on:false,raf:0};
+var pageGlide={on:false,raf:0,cleanup:null};
 function cancelPageGlide(){
   if(pageGlide.raf){cancelAnimationFrame(pageGlide.raf);pageGlide.raf=0}
+  if(typeof pageGlide.cleanup==="function"){var fn=pageGlide.cleanup;pageGlide.cleanup=null;fn()}
   pageGlide.on=false;
   body.classList.remove("is-page-glide");
+  clearPanSeams();
 }
-function runPageGlide(fromK,toK,durMs,dirOverride){
+function runPageGlide(fromK,toK,durMs,dirOverride,opts){
+  if(typeof window.__cancelDivPan==="function")window.__cancelDivPan();
   cancelPageGlide();
   if(agoraWalk.raf){cancelAnimationFrame(agoraWalk.raf);agoraWalk.raf=0;agoraWalk.on=false;body.classList.remove("is-agora-walk")}
-  var dur=durMs||640;
+  var fullSlide=!!(opts&&opts.fullSlide&&dirOverride);
+  var dur=durMs||(fullSlide?740:640);
   var fromEl=stops.filter(function(st){return +st.getAttribute("data-k")===fromK})[0];
   var toEl=stops.filter(function(st){return +st.getAttribute("data-k")===toK})[0];
   if(!fromEl||!toEl||fromK===toK){A.c.v=toK;A.c.to=toK;cT=toK;render();return Promise.resolve()}
@@ -2411,6 +2403,39 @@ function runPageGlide(fromK,toK,durMs,dirOverride){
   var dir=dirOverride?(dirOverride<0?-1:1):(navStepDir?(navStepDir<0?-1:1):(seqTo!==seqFrom?(seqTo>seqFrom?1:-1):(toK>fromK?1:-1)));
   navStepDir=0;
   var pFrom=navePoseFor(fromK,false),pTo=navePoseFor(toK,false);
+  var seamEl=fullSlide?spawnPanSeam(opts.tone||""):null;
+  var inEnsImg=fullSlide?$(".div-ens-img",toEl):null;
+  var inTopBand=fullSlide?$(".div-top-band",toEl):null;
+  var inFootCue=fullSlide?$(".div-ens-foot",toEl):null;
+  var inCue=fullSlide?$(".rot-back-cue",toEl):null;
+  var prevToBg="",prevToBgPos="",prevToBgSz="";
+  var agsbNode=fullSlide?$("#agSceneBackdrop"):null;
+  if(fullSlide&&opts&&opts.sceneBg){
+    prevToBg=toEl.style.backgroundImage;prevToBgPos=toEl.style.backgroundPosition;prevToBgSz=toEl.style.backgroundSize;
+    toEl.style.backgroundImage='url("'+opts.sceneBg.src+'")';
+    toEl.style.backgroundPosition=opts.sceneBg.pos||"50% 50%";
+    toEl.style.backgroundSize="cover";
+    if(agsbNode)agsbNode.style.visibility="hidden";
+  }
+  if(fullSlide&&toK===10)body.classList.add("on-rotunda");
+  pageGlide.cleanup=function(){
+    if(inEnsImg){inEnsImg.style.transform="";inEnsImg.style.willChange=""}
+    if(inTopBand){inTopBand.style.transform="";inTopBand.style.opacity="";inTopBand.style.willChange=""}
+    if(inFootCue){inFootCue.style.opacity=""}
+    if(inCue){inCue.style.opacity=""}
+    if(fullSlide&&opts&&opts.sceneBg){
+      toEl.style.backgroundImage=prevToBg;toEl.style.backgroundPosition=prevToBgPos;toEl.style.backgroundSize=prevToBgSz;
+      if(agsbNode)agsbNode.style.visibility="";
+    }
+    fromEl.style.willChange="";toEl.style.willChange="";
+    if(seamEl&&seamEl.parentNode)seamEl.remove();
+  };
+  if(fullSlide){
+    fromEl.style.willChange="transform";
+    toEl.style.willChange="transform";
+    if(inEnsImg)inEnsImg.style.willChange="transform";
+    if(inTopBand)inTopBand.style.willChange="transform,opacity";
+  }
   pageGlide.on=true;
   body.classList.add("is-page-glide");
   var t0=performance.now();
@@ -2419,11 +2444,12 @@ function runPageGlide(fromK,toK,durMs,dirOverride){
   return new Promise(function(res){
     function step(now){
       var f=clamp((now-t0)/dur,0,1);
-      var e=easeIO(f);
+      var e=fullSlide?easeCorridor(f):easeIO(f);
+      var r=1-e;
       /* Exact start/end nave & veil interpolation matching navePoseFor() => ZERO post-animation frame reshift! */
       var midArc=Math.sin(e*Math.PI);
-      var sc=pFrom.scale+(pTo.scale-pFrom.scale)*e+midArc*0.022*dir;
-      var nx=pFrom.x+(pTo.x-pFrom.x)*e+(-dir*midArc*W*0.012);
+      var sc=pFrom.scale+(pTo.scale-pFrom.scale)*e+(fullSlide?-midArc*0.022:midArc*0.022*dir);
+      var nx=pFrom.x+(pTo.x-pFrom.x)*e+(-dir*midArc*W*(fullSlide?0.052:0.012));
       var ny=pFrom.y+(pTo.y-pFrom.y)*e;
       var vo=pFrom.veil+(pTo.veil-pFrom.veil)*e;
       bgNave.style.transform="translate3d("+nx.toFixed(1)+"px,"+ny.toFixed(1)+"px,0) scale("+sc.toFixed(4)+")";
@@ -2433,18 +2459,44 @@ function runPageGlide(fromK,toK,durMs,dirOverride){
         var st=stops[i],sk=+st.getAttribute("data-k");
         if(sk!==fromK&&sk!==toK){st.style.opacity="0";st.style.visibility="hidden"}
       }
-      /* Outgoing page glides subtly away; incoming page settles into exact rest ("none") at f=1 */
-      var opOut=clamp(1-e*1.65,0,1);
-      var opIn=clamp((e-0.24)/0.76,0,1);
-      fromEl.style.visibility=opOut<.01?"hidden":"visible";
-      fromEl.style.opacity=opOut.toFixed(3);
-      fromEl.style.transform=e<0.0005?"none":"translate3d("+(-dir*24*e).toFixed(1)+"px,0,0) scale("+(1-0.018*e).toFixed(4)+")";
-      toEl.style.visibility=opIn<.01?"hidden":"visible";
-      toEl.style.opacity=opIn.toFixed(3);
-      toEl.style.transform=e>0.9995?"none":"translate3d("+(dir*24*(1-e)).toFixed(1)+"px,0,0) scale("+(1.018-0.018*e).toFixed(4)+")";
-      /* Gracefully fade Home foreground Atlas + Lady Justice at their exact resting coords when entering/leaving Home */
+      if(fullSlide){
+        var outPct=-dir*e*100;
+        var inPct=dir*r*100;
+        fromEl.style.visibility=f>0.999?"hidden":"visible";
+        fromEl.style.opacity="1";
+        fromEl.style.transform=e<0.0005?"none":"translate3d("+outPct.toFixed(3)+"%,0,0)";
+        toEl.style.visibility="visible";
+        toEl.style.opacity="1";
+        toEl.style.transform=e>0.9995?"none":"translate3d("+inPct.toFixed(3)+"%,0,0)";
+        if(inEnsImg){
+          inEnsImg.style.transform=r<0.0005?"":"translate3d("+(-dir*r*4.2).toFixed(3)+"%,0,0) scale("+(1+r*0.10).toFixed(4)+")";
+        }
+        if(inTopBand){
+          inTopBand.style.transform=r<0.0005?"":"translate3d("+(dir*r*46).toFixed(1)+"px,0,0)";
+          inTopBand.style.opacity=clamp((e-0.14)/0.62,0,1).toFixed(3);
+        }
+        if(inFootCue)inFootCue.style.opacity=clamp((e-0.34)/0.56,0,1).toFixed(3);
+        if(inCue)inCue.style.opacity=clamp((e-0.55)/0.45,0,1).toFixed(3);
+        if(seamEl){
+          var seamPx=(dir<0?e:r)*W;
+          seamEl.style.transform="translate3d("+seamPx.toFixed(1)+"px,0,0)";
+          seamEl.style.opacity=(midArc*0.96).toFixed(3);
+        }
+      }else{
+        /* Outgoing page glides subtly away; incoming page settles into exact rest ("none") at f=1 */
+        var opOut=clamp(1-e*1.65,0,1);
+        var opIn=clamp((e-0.24)/0.76,0,1);
+        fromEl.style.visibility=opOut<.01?"hidden":"visible";
+        fromEl.style.opacity=opOut.toFixed(3);
+        fromEl.style.transform=e<0.0005?"none":"translate3d("+(-dir*24*e).toFixed(1)+"px,0,0) scale("+(1-0.018*e).toFixed(4)+")";
+        toEl.style.visibility=opIn<.01?"hidden":"visible";
+        toEl.style.opacity=opIn.toFixed(3);
+        toEl.style.transform=e>0.9995?"none":"translate3d("+(dir*24*r).toFixed(1)+"px,0,0) scale("+(1.018-0.018*e).toFixed(4)+")";
+      }
+      /* Gracefully move/fade Home foreground Atlas + Lady Justice when entering/leaving Home */
       if(fromK===0||toK===0){
-        var homeOp=(fromK===0)?clamp(1-e*1.85,0,1):clamp((e-0.25)/0.75,0,1);
+        var homeOp=fullSlide?(fromK===0?clamp(1-e*1.08,0,1):clamp(e*1.2,0,1)):((fromK===0)?clamp(1-e*1.85,0,1):clamp((e-0.25)/0.75,0,1));
+        var homeShiftX=fullSlide?(fromK===0?(-dir*e*W):(dir*r*W)):0;
         for(var j=0;j<SPR.length;j++){
           var o=SPR[j];
           if(o.kind==="st"&&(o.stop===1||o.stop===2)){
@@ -2453,7 +2505,7 @@ function runPageGlide(fromK,toK,durMs,dirOverride){
             var cImg=$("img:not(.atlas-ring-glow)",o.el),cSrc=cImg?(cImg.getAttribute("src")||""):"";
             var isAt=cSrc.indexOf("atlas-cut")>=0,isJu=cSrc.indexOf("justice-")>=0;
             var hSc=isAt?1.07:(isJu?.88:.79);
-            var hX=isL?W*.146:(isJu?W*.845:W*.868);
+            var hX=(isL?W*.146:(isJu?W*.845:W*.868))+homeShiftX;
             var hYb=isAt?H*1.004:(isJu?H*1.024:H*1.014);
             o.el.style.visibility=homeOp<.01?"hidden":"visible";
             o.vis=homeOp>=.01;
@@ -2476,7 +2528,7 @@ function runPageGlide(fromK,toK,durMs,dirOverride){
 }
 function render(){
   if(!desk()){clearDesk();updateNav(curStopMobile,false);return}
-  if(agoraWalk.on||pageGlide.on)return;
+  if(agoraWalk.on||pageGlide.on||(typeof window.__isDivPanning==="function"&&window.__isDivPanning()))return;
   var asc=A.asc.v,c=A.c.v,cam=camAt(c),up=asc>.5,k0=Math.round(c);
   root.style.setProperty("--asc",asc.toFixed(4));
   rig.style.transform="translate3d(0,"+((asc-1)*(H-ENT)).toFixed(2)+"px,0)";
@@ -3005,6 +3057,9 @@ function handleNavKey(key,shiftKey,e,target){
   }
   if(key==="ArrowRight"||key==="ArrowLeft"){
     var dir=key==="ArrowRight"?1:-1;
+    if(desk()&&!up&&k===10&&typeof window.__handleRotundaArrow==="function"){
+      if(window.__handleRotundaArrow(dir)){prevent();return}
+    }
     if(desk()&&!up&&k>=1&&k<=5){prevent();goStop(((k-1+dir+5)%5)+1);return}
     if(desk()&&!up&&k===8){prevent();showStation(curSt+dir);return}
     if(!desk()&&t&&t.closest&&t.closest("#s7")){prevent();showStation(curSt+dir);return}
@@ -3888,8 +3943,7 @@ function applyHashRoute(raw,instant){
       updateNav(6,false);return;
     }
     if(h==="why/reports"||h==="why-reports"||h==="why/exhibits"||h==="why/reporting"||h==="why/jury"||h==="why-jury"){
-      var jumpLib=function(){var s6=$("#s6"),lb=$("#aaLibraryZone");if(s6&&lb)s6.scrollTo({top:Math.max(0,lb.offsetTop-24),behavior:instant||reduced()?"auto":"smooth"})};
-      if(desk())goStop(6,dur).then(jumpLib);else{scrollToId("aaLibraryZone");curStopMobile=6}
+      if(desk())goStop(6,dur);else{scrollToId("s6");curStopMobile=6}
       updateNav(6,false);return;
     }
     if(h==="why/packets"||h==="why-packets"){
@@ -3912,23 +3966,37 @@ function applyHashRoute(raw,instant){
       if(desk()){goStop(12,dur).then(jumpRd)}else{scrollToId("agReadinessComp");curStopMobile=12}
       updateNav(12,false);return;
     }
-    if(h==="services/digital-forensics"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("df")},90);return}
-    if(h==="services/tscm-hub"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("tscm")},90);return}
-    if(h==="services/express"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("express")},90);return}
+    var navDiv=function(cId,sId){
+      if(typeof window.__navigateToDivision==="function"){window.__navigateToDivision(cId,sId||"",!!instant);return}
+      desk()?goStop(10,dur):scrollToId("sServices");
+      setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec(cId,sId)},90);
+    };
+    if(h==="services/digital-forensics"){navDiv("df","");return}
+    if(h==="services/tscm-hub"){navDiv("tscm","");return}
+    if(h==="services/express"){navDiv("express","");return}
     if(h==="services/evidence"||h==="s1"||h==="conveniences"){desk()?goStop(1,dur):scrollToId("s1");updateNav(1,false);return}
-    if(h==="services/argus"||h==="s2"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("df")},90);return}
-    if(h==="services/tscm"||h==="s3"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("tscm")},90);return}
+    if(h==="services/argus"||h==="s2"){navDiv("df","");return}
+    if(h==="services/tscm"||h==="s3"){navDiv("tscm","");return}
     if(h==="services/custody"||h==="s4"){desk()?goStop(4,dur):scrollToId("s4");updateNav(4,false);return}
     if(h==="services/discreet"||h==="s5"){desk()?goStop(5,dur):scrollToId("s5");updateNav(5,false);return}
-    if(h==="services/tscm-vehicle"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("tscm","veh")},90);return}
-    if(h==="services/tscm-residential"||h==="services/tscm-residence"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("tscm","res")},90);return}
-    if(h==="services/tscm-corporate"||h==="services/tscm-room"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("tscm","corp")},90);return}
-    if(h==="services/tscm-armory"){desk()?goStop(10,dur):scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec("tscm","__tools")},90);return}
+    if(h==="services/tscm-vehicle"){navDiv("tscm","veh");return}
+    if(h==="services/tscm-residential"||h==="services/tscm-residence"){navDiv("tscm","res");return}
+    if(h==="services/tscm-corporate"||h==="services/tscm-room"){navDiv("tscm","corp");return}
+    if(h==="services/tscm-armory"){navDiv("tscm","");return}
     if(STOPOF[h]!==undefined){
       var k=STOPOF[h];
-      if((h==="services"||h==="home")&&typeof window.__resetServicesToAgora==="function")window.__resetServicesToAgora();
-      if(!desk()){scrollToId(SECT[h]||"s0");curStopMobile=k;updateNav(k,false)}
-      else{if(h==="home")setHomeFocus("none",true);goStop(k,dur);updateNav(k,false)}
+      var onRotNow=desk()&&Math.round(A.c.v)===10;
+      if(h==="services"&&typeof window.__resetServicesToAgora==="function")window.__resetServicesToAgora(!!instant||!onRotNow);
+      if(!desk()){
+        if(h==="home"&&typeof window.__resetServicesToAgora==="function")window.__resetServicesToAgora(true);
+        scrollToId(SECT[h]||"s0");curStopMobile=k;updateNav(k,false);
+      }else{
+        if(h==="home")setHomeFocus("none",true);
+        goStop(k,dur).then(function(){
+          if(h==="home"&&typeof window.__resetServicesToAgora==="function")window.__resetServicesToAgora(true);
+        });
+        updateNav(k,false);
+      }
     }
   }finally{
     if(instant&&desk())render();
@@ -3983,9 +4051,8 @@ function route(r,src){
   };
   if(r==="why-methodology"||r==="why-proof"||r==="why-evidence")r="why";
   if(r==="why-reports"||r==="why-jury"){
-    pushRouteHash("#why/reports");
-    var goLibR=function(){var s6=$("#s6"),lb=$("#aaLibraryZone");if(s6&&lb)s6.scrollTo({top:Math.max(0,lb.offsetTop-24),behavior:reduced()?"auto":"smooth"})};
-    if(desk()){goStop(6).then(goLibR);updateNav(6,false)}else{scrollToId("aaLibraryZone");curStopMobile=6;updateNav(6,false)}
+    pushRouteHash("#why");
+    if(desk()){goStop(6);updateNav(6,false)}else{scrollToId("s6");curStopMobile=6;updateNav(6,false)}
     return;
   }
   if(r==="why-packets"){if(s8El)s8El.setAttribute("data-stage","work");var jsp=$("#justiceStage");if(jsp)jsp.hidden=true}
@@ -3998,12 +4065,12 @@ function route(r,src){
   }
   if(r==="home"){
     setHomeFocus("none",true);
-    if(typeof window.__resetServicesToAgora==="function")window.__resetServicesToAgora();
     if(A.asc.v>.01||A.asc.to>.01){descend(true);return}
     if(aboutTenets||aboutAnim.v>.01){exitAboutTenets(false);return}
   }
   if(r==="services"&&typeof window.__resetServicesToAgora==="function"){
-    window.__resetServicesToAgora();
+    var alreadyOnRot=Math.round(A.c.v)===10&&A.asc.v<.02;
+    window.__resetServicesToAgora(!alreadyOnRot);
   }
   if(r==="counsel"&&s8El&&(!src||!src.getAttribute||!src.getAttribute("data-open-packet"))){
     setCounselStage("weigh");
@@ -4012,6 +4079,7 @@ function route(r,src){
   updateNav(k,false);
   var pFocus=src&&src.getAttribute&&src.getAttribute("data-partner-focus");
   goStop(k).then(function(){
+    if(r==="home"&&typeof window.__resetServicesToAgora==="function")window.__resetServicesToAgora(true);
     if(r==="counsel"&&s8El&&s8El.getAttribute("data-stage")==="work"){
       var b=$('#objs button[aria-pressed="true"]');b&&Math.round(A.c.v)===9&&b.focus({preventScroll:true});
     }
@@ -4590,7 +4658,7 @@ doc.addEventListener("click",function(e){
   var sf=e.target.closest("[data-snake-flip]");
   if(sf){e.preventDefault();setSnakeTrack(snakeTrack==="tscm"?"df":"tscm");$$(".panel .svc-rail").forEach(function(nav){var sec=nav.closest(".stop");var sk=sec?+sec.getAttribute("data-k"):1;nav.outerHTML=svcRailHtml(sk)});toast("Snake scroll order set: "+(snakeTrack==="tscm"?"TSCM first → Digital Forensics → Why Atlas":"Digital Forensics first → TSCM → Why Atlas"));return}
   var ssc=e.target.closest("[data-svc-sec]");
-  if(ssc){e.preventDefault();toggleMenu(false);closeSvcMenu(false);closeWhyMenu(false);closeTeamMenu(false);closeAttMenu(false);closeDockJump(false);stopTour();var secKey=ssc.getAttribute("data-svc-sec");var focusKey=ssc.getAttribute("data-svc-focus")||"";var hMap={df:"#services/digital-forensics",tscm:"#services/tscm-hub",express:"#services/express"};pushRouteHash(hMap[secKey]||"#services");if(!desk()){scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec(secKey,focusKey)},120);return}goStop(10).then(function(){setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec(secKey,focusKey)},80)});return}
+  if(ssc){e.preventDefault();toggleMenu(false);closeSvcMenu(false);closeWhyMenu(false);closeTeamMenu(false);closeAttMenu(false);closeDockJump(false);stopTour();var secKey=ssc.getAttribute("data-svc-sec");var focusKey=ssc.getAttribute("data-svc-focus")||"";var hMap={df:"#services/digital-forensics",tscm:"#services/tscm-hub",express:"#services/express"};pushRouteHash(hMap[secKey]||"#services");if(typeof window.__navigateToDivision==="function"){window.__navigateToDivision(secKey,focusKey,false);return}if(!desk()){scrollToId("sServices");setTimeout(function(){window.__scrollSvcSec&&window.__scrollSvcSec(secKey,focusKey)},120);return}goStop(10).then(function(){window.__scrollSvcSec&&window.__scrollSvcSec(secKey,focusKey)});return}
   var avBtn=e.target.closest("[data-about-view]:not([data-go])");
   if(avBtn){e.preventDefault();if(window.__setAboutView)window.__setAboutView(avBtn.getAttribute("data-about-view"));return}
   var aasc=e.target.closest("[data-aa-scroll]");
@@ -7129,25 +7197,17 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     '</svg>';
   }
 
-  function buildTabFootAction(col,it,tabKey){
-    var tk=tabKey||"overview";
-    var dLbl=col.id==="tscm"?"TSCM":col.shortLbl;
-    if(col.id==="express"){
-      return '<button type="button" class="sh-marble-btn is-tab-cta" data-tab-foot-act="1" data-go="partners">Strategic Partners Map →</button>';
+  function buildTabFootAction(col,it){
+    var itemName=(it&&it.name)?it.name:(col?col.title:"Atlas Services");
+    var isReserved=!!(it&&it.reserved);
+    var objAttr=(col&&col.id==="tscm")?' data-obj="tscm"':"";
+    if(isReserved){
+      return '<button type="button" class="sh-marble-btn is-tab-cta" data-tab-foot-act="1" data-go="retain" data-intake-ctx="'+esc(itemName)+' · General Inquiry">Register Interest →</button>';
     }
-    if(tk==="process"){
-      return '<button type="button" class="sh-marble-btn is-tab-cta" data-tab-foot-act="1" data-open-why-div="'+col.id+'">'+esc(dLbl)+' Operating Procedures →</button>';
-    }
-    if(tk==="product"){
-      if(it&&it.sample){
-        return '<button type="button" class="sh-marble-btn is-tab-cta" data-tab-foot-act="1" data-read="'+esc(it.sample)+'">View Redacted Case File →</button>';
-      }
-      return '<button type="button" class="sh-marble-btn is-tab-cta" data-tab-foot-act="1" data-go="why-reports">Redacted Case Files &amp; Exhibits →</button>';
-    }
-    return '<button type="button" class="sh-marble-btn is-tab-cta" data-tab-foot-act="1" data-open-div-tools="'+col.id+'">'+esc(dLbl)+' Tools &amp; Equipment →</button>';
+    return '<button type="button" class="sh-marble-btn is-tab-cta" data-tab-foot-act="1" data-go="retain"'+objAttr+' data-intake-ctx="'+esc(itemName)+' · Service Inquiry">Inquire About This Service →</button>';
   }
 
-  function buildServicePanelTabsHtml(col,it,isCiv,activeIdx,headHtml){
+  function buildServicePanelTabsHtml(col,it,isCiv,activeIdx,headHtml,extraOvHtml){
     var curTab=activeTabBySvc[it.id]||"overview";
     var iconGridHtml=headHtml||"";
     var bullets=(isCiv?it.bulletsCiv:it.bulletsC).map(function(b){return '<li>'+b+'</li>'}).join("");
@@ -7167,6 +7227,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         '<button type="button" class="sh-ptab" role="tab" data-ptab="product" aria-selected="'+(curTab==="product")+'">Results</button>'+
       '</div>'+
       '<div class="sh-panel" role="tabpanel" data-panel="overview"'+(curTab==="overview"?"":" hidden")+'>'+
+        (extraOvHtml||"")+
         '<ul class="sh-ov-list">'+bullets+'</ul>'+
         '<p class="sh-limit-note"><strong>Scope &amp; limits:</strong> '+esc(it.limit)+'</p>'+
       '</div>'+
@@ -7184,7 +7245,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       '<div class="ag-fp-foot">'+
         '<div class="ag-fp-foot-l" data-tab-foot-slot="1">'+buildTabFootAction(col,it,curTab)+'</div>'+
         '<div class="ag-fp-foot-r">'+
-          '<button type="button" class="sh-sl-step" data-go="retain" data-intake-ctx="'+esc(it.name)+'">Open a Case</button>'+
+          '<button type="button" class="sh-sl-step" data-go="retain" data-intake-ctx="Question: '+esc(it.name)+'">Ask a Question</button>'+
         '</div>'+
       '</div>'+
     '</div>';
@@ -7220,9 +7281,9 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
   /* ── v46 · Per-Service Cross-Dissolving Architectural Backdrop + Seamless Dolly Bridge ── */
   var SVC_SCENE_BG={
     veh:{src:"assets/tscm-loop-veh.webp",pos:"34% 56%",rich:true},
-    res:{src:"assets/tscm-loop-res.webp",pos:"66% 54%",rich:true},
+    res:{src:"assets/tscm-loop-res.webp",pos:"66% 54%",rich:true,flipX:true},
     corp:{src:"assets/tscm-loop-corp.webp",pos:"34% 54%",rich:true},
-    wiretap:{src:"assets/tscm-loop-wiretap.webp",pos:"66% 52%",rich:true},
+    wiretap:{src:"assets/tscm-loop-wiretap.webp",pos:"66% 52%",rich:true,flipX:true},
     cyber:{src:"assets/tscm-loop-cyber.webp",pos:"34% 52%",rich:true},
     tscm_placeholder:null,
     mobile:{src:"assets/temple-sanctuary-bg.webp",pos:"64% 48%",rich:false},
@@ -7271,24 +7332,27 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     var outShiftX=isPaneLeft?"2.2%":"-2.2%";
     var shiftY=(stepDir*1.8)+"%";
     var outShiftY=(-stepDir*1.4)+"%";
+    var flipIn=cfg.flipX?" scaleX(-1)":"";
+    var outFlip=(outL&&outL.getAttribute("data-flip-x")==="1")?" scaleX(-1)":"";
     if(inL){
       inL.classList.remove("is-active","is-leaving");
+      inL.setAttribute("data-flip-x",cfg.flipX?"1":"0");
       inL.style.transition="none";
       inL.style.backgroundImage='url("'+cfg.src+'")';
       inL.style.backgroundPosition=cfg.pos||"50% 50%";
       inL.style.opacity="0";
-      inL.style.transform=reduced()?"none":("translate3d("+shiftX+","+shiftY+",0) scale(1.085)");
+      inL.style.transform=reduced()?(cfg.flipX?"scaleX(-1)":"none"):("translate3d("+shiftX+","+shiftY+",0) scale(1.085)"+flipIn);
       void inL.offsetWidth;
       inL.style.transition="";
       inL.classList.add("is-active");
       inL.style.opacity="1";
-      inL.style.transform=reduced()?"none":"translate3d(0,0,0) scale(1.02)";
+      inL.style.transform=reduced()?(cfg.flipX?"scaleX(-1)":"none"):("translate3d(0,0,0) scale(1.02)"+flipIn);
     }
     if(outL&&wasOn){
       outL.classList.remove("is-active");
       outL.classList.add("is-leaving");
       outL.style.opacity="0";
-      outL.style.transform=reduced()?"none":("translate3d("+outShiftX+","+outShiftY+",0) scale(0.975)");
+      outL.style.transform=reduced()?(outFlip.trim()||"none"):("translate3d("+outShiftX+","+outShiftY+",0) scale(0.975)"+outFlip);
     }else if(outL){
       outL.classList.remove("is-active","is-leaving");
       outL.style.opacity="0";
@@ -7323,28 +7387,260 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     if(bar)bar.style.transform="scaleX("+c.toFixed(3)+")";
     if(box)box.classList.toggle("is-charging",c>0.03);
   }
-  function pulseSvcDir(cls){
-    var sEl=$("#sServices");
-    if(!sEl||reduced())return;
-    sEl.classList.remove("is-div-enter","is-div-exit");
-    void sEl.offsetWidth;
-    sEl.classList.add(cls);
-    setTimeout(function(){sEl.classList.remove("is-div-enter","is-div-exit")},460);
+  function divSlotOf(clsId){
+    return clsId==="df"?-1:(clsId==="tscm"?1:0);
   }
-  function exitDivisionToDivisions(){
+  var divPan={on:false,raf:0,timer:0,dir:0,from:null,to:null,progress:0,cleanup:null};
+  function cancelDivPan(){
+    if(divPan.raf){cancelAnimationFrame(divPan.raf);divPan.raf=0}
+    if(divPan.timer){clearTimeout(divPan.timer);divPan.timer=0}
+    if(typeof divPan.cleanup==="function"){var fn=divPan.cleanup;divPan.cleanup=null;fn()}
+    divPan.on=false;divPan.dir=0;divPan.progress=0;
+    var sEl=$("#sServices");
+    if(sEl){
+      sEl.classList.remove("is-div-panning","is-pan-left","is-pan-right","is-pan-depth");
+      sEl.style.removeProperty("--pan-cue-op");
+      $$(".div-pan-ghost",sEl).forEach(function(n){n.remove()});
+    }
+    clearPanSeams();
+  }
+  window.__cancelDivPan=cancelDivPan;
+  window.__isDivPanning=function(){return !!divPan.on};
+  window.__divPanMeta=function(){return {on:divPan.on,dir:divPan.dir,from:divPan.from,to:divPan.to,progress:Number(divPan.progress.toFixed(3))}};
+  function getSceneBgForSvc(svcId){
+    return (svcId&&SVC_SCENE_BG&&SVC_SCENE_BG[svcId])?SVC_SCENE_BG[svcId]:null;
+  }
+  function runDivPanTransition(prevCls,nextCls,mutateAndRender,opts){
+    var instant=!!(opts&&opts.instant);
+    var targetIdx=(opts&&typeof opts.targetIdx==="number")?opts.targetIdx:-1;
+    var targetSvcId=(opts&&opts.targetSvcId)||"";
+    cancelDivPan();
+    var sEl=$("#sServices"),host=$("#svcHubRoot");
+    if(instant||reduced()||!desk()||!sEl||!host||Math.abs(A.c.v-10)>=0.45||prevCls===nextCls){
+      mutateAndRender(false);
+      return;
+    }
+    if(thrGlideRaf){cancelAnimationFrame(thrGlideRaf);thrGlideRaf=0}
+    prewarmDivEnsembles();
+    var prevSlot=divSlotOf(prevCls),nextSlot=divSlotOf(nextCls);
+    var delta=nextSlot-prevSlot;
+    var dir=delta===0?0:(delta>0?1:-1);
+    var span=Math.abs(delta);
+    var dur=dir===0?540:(span>=2?820:680);
+
+    /* Snapshot outgoing viewport stage cleanly before innerHTML swaps */
+    var prevScrollTop=sEl.scrollTop||0;
+    var prevSrcEl=prevCls?$("#agFocusStage",host):$("#ag3Stage",host);
+    var ghost=null,ghostImg=null,ghostFigs=null;
+    if(prevSrcEl){
+      ghost=doc.createElement("div");
+      ghost.className="div-pan-ghost";
+      ghost.setAttribute("aria-hidden","true");
+      if(prevCls&&activeThreadIdx>=0&&agsbEl&&agsbEl.getAttribute("data-on")==="1"){
+        var actL=$(".agsb-layer.is-active",agsbEl);
+        if(actL&&actL.style.backgroundImage){
+          ghost.style.backgroundColor="#060a10";
+          ghost.style.backgroundImage=actL.style.backgroundImage;
+          ghost.style.backgroundPosition=actL.style.backgroundPosition||"50% 50%";
+          ghost.style.backgroundSize="cover";
+        }
+      }
+      var clone=prevSrcEl.cloneNode(true);
+      clone.removeAttribute("id");
+      $$("[id]",clone).forEach(function(n){n.removeAttribute("id")});
+      $$(".is-img-loading,.is-beaming",clone).forEach(function(n){n.classList.remove("is-img-loading","is-beaming")});
+      if(prevCls&&prevScrollTop>0)clone.style.marginTop=(-prevScrollTop)+"px";
+      ghost.appendChild(clone);
+      ghostImg=$(".div-ens-img",clone);
+      ghostFigs=!prevCls?$$(".ag3-fig",clone):null;
+    }
+
+    var startDepth=prevCls?1:0;
+    var startBay=prevCls||"df";
+    var startScale=1.22+startDepth*0.06;
+    var startPanX=startDepth*(startBay==="df"?W*0.028:startBay==="tscm"?-W*0.028:0);
+    var startY=-H*(0.018+startDepth*0.012);
+
+    var endDepth=nextCls?1:0;
+    var endBay=nextCls||"df";
+    var endScale=1.22+endDepth*0.06;
+    var endPanX=endDepth*(endBay==="df"?W*0.028:endBay==="tscm"?-W*0.028:0);
+    var endY=-H*(0.018+endDepth*0.012);
+
+    divPan.on=true;divPan.dir=dir;divPan.from=prevCls;divPan.to=nextCls;divPan.progress=0;
+    mutateAndRender(true);
+
+    var nextEl=nextCls?$("#agFocusStage",host):$("#ag3Stage",host);
+    if(!nextEl){
+      divPan.on=false;
+      if(ghost&&ghost.parentNode)ghost.remove();
+      return;
+    }
+    var targetTop=0;
+    var targetSceneEl=null,prevSceneBg="",prevScenePos="",prevSceneSz="";
+    if(nextCls&&targetIdx>=0){
+      targetSceneEl=sEl.querySelector('[data-thread-idx="'+targetIdx+'"]');
+      targetTop=targetSceneEl?Math.max(0,targetSceneEl.offsetTop):0;
+      var scCfg=getSceneBgForSvc(targetSvcId);
+      if(targetSceneEl&&scCfg){
+        prevSceneBg=targetSceneEl.style.backgroundImage;
+        prevScenePos=targetSceneEl.style.backgroundPosition;
+        prevSceneSz=targetSceneEl.style.backgroundSize;
+        targetSceneEl.style.backgroundImage='url("'+scCfg.src+'")';
+        targetSceneEl.style.backgroundPosition=scCfg.pos||"50% 50%";
+        targetSceneEl.style.backgroundSize="cover";
+      }
+      if(agsbEl)agsbEl.style.visibility="hidden";
+      sEl.scrollTop=0;
+      nextEl.style.marginTop=targetTop>0?(-targetTop+"px"):"";
+    }else{
+      sEl.scrollTop=0;
+      if(agsbEl)agsbEl.setAttribute("data-on","0");
+    }
+
+    sEl.classList.add("is-div-panning",dir<0?"is-pan-left":(dir>0?"is-pan-right":"is-pan-depth"));
+    sEl.style.setProperty("--pan-cue-op","0");
+    if(ghost)sEl.appendChild(ghost);
+    var seamEl=dir!==0?spawnPanSeam(nextCls||""):null;
+
+    var inEnsImg=$(".div-ens-img",nextEl);
+    var inTopBand=$(".div-top-band",nextEl);
+    var inFootCue=$(".div-ens-foot",nextEl);
+    var inCols=!nextCls?$$(".ag3-col",nextEl):null;
+    nextEl.style.willChange="transform,opacity";
+    if(inEnsImg)inEnsImg.style.willChange="transform";
+    if(inTopBand)inTopBand.style.willChange="transform,opacity";
+
+    var enteringCenter=(dir===0&&nextCls==="express");
+    function applyFrame(f){
+      var e=easeCorridor(f),r=1-e;
+      var midArc=Math.sin(e*Math.PI);
+      divPan.progress=f;
+      if(dir!==0){
+        var outPct=-dir*e*100;
+        var inPct=dir*r*100;
+        if(ghost){
+          ghost.style.transform="translate3d("+outPct.toFixed(3)+"%,0,0)";
+          ghost.style.setProperty("--ghost-dim",(e*0.38).toFixed(3));
+          if(ghostImg)ghostImg.style.transform="translate3d("+(dir*e*4.2).toFixed(3)+"%,0,0) scale("+(1+e*0.10).toFixed(4)+")";
+          if(ghostFigs){
+            for(var gi=0;gi<ghostFigs.length;gi++){
+              ghostFigs[gi].style.transform="translate3d("+(dir*e*38).toFixed(1)+"px,0,0)";
+            }
+          }
+        }
+        nextEl.style.transform=r<0.0005?"none":"translate3d("+inPct.toFixed(3)+"%,0,0)";
+        nextEl.style.opacity="1";
+        if(inEnsImg){
+          inEnsImg.style.transform=r<0.0005?"":"translate3d("+(-dir*r*4.2).toFixed(3)+"%,0,0) scale("+(1+r*0.10).toFixed(4)+")";
+        }
+        if(inTopBand){
+          inTopBand.style.transform=r<0.0005?"":"translate3d("+(dir*r*46).toFixed(1)+"px,0,0)";
+          inTopBand.style.opacity=clamp((e-0.14)/0.62,0,1).toFixed(3);
+        }
+        if(inFootCue)inFootCue.style.opacity=clamp((e-0.34)/0.56,0,1).toFixed(3);
+        if(inCols){
+          for(var ci=0;ci<inCols.length;ci++){
+            var stagger=dir>0?ci:(inCols.length-1-ci);
+            inCols[ci].style.transform=r<0.0005?"":"translate3d("+(dir*r*(20+stagger*18)).toFixed(1)+"px,0,0)";
+          }
+        }
+        if(seamEl){
+          var seamPx=(dir<0?e:r)*W;
+          seamEl.style.transform="translate3d("+seamPx.toFixed(1)+"px,0,0)";
+          seamEl.style.opacity=(midArc*0.95).toFixed(3);
+        }
+        if(bgNave){
+          var nx=startPanX+(endPanX-startPanX)*e+(-dir*midArc*W*(span>=2?0.068:0.046));
+          var ny=startY+(endY-startY)*e;
+          var sc=startScale+(endScale-startScale)*e-midArc*0.018;
+          bgNave.style.transform="translate3d("+nx.toFixed(1)+"px,"+ny.toFixed(1)+"px,0) scale("+sc.toFixed(4)+")";
+        }
+      }else{
+        if(ghost){
+          var gSc=enteringCenter?(1+e*0.055):(1-e*0.04);
+          ghost.style.transform="scale("+gSc.toFixed(4)+")";
+          ghost.style.opacity=clamp(1-e*1.35,0,1).toFixed(3);
+        }
+        var nSc=enteringCenter?(0.955+e*0.045):(1.045-e*0.045);
+        nextEl.style.transform=r<0.0005?"none":"scale("+nSc.toFixed(4)+")";
+        nextEl.style.opacity=clamp((e-0.10)/0.85,0,1).toFixed(3);
+        if(bgNave){
+          var dSc=startScale+(endScale-startScale)*e;
+          var dY=startY+(endY-startY)*e;
+          bgNave.style.transform="translate3d(0px,"+dY.toFixed(1)+"px,0) scale("+dSc.toFixed(4)+")";
+        }
+      }
+      sEl.style.setProperty("--pan-cue-op",clamp((e-0.56)/0.44,0,1).toFixed(3));
+    }
+
+    divPan.cleanup=function(){
+      nextEl.style.transform="";nextEl.style.opacity="";nextEl.style.willChange="";nextEl.style.marginTop="";
+      if(inEnsImg){inEnsImg.style.transform="";inEnsImg.style.willChange=""}
+      if(inTopBand){inTopBand.style.transform="";inTopBand.style.opacity="";inTopBand.style.willChange=""}
+      if(inFootCue)inFootCue.style.opacity="";
+      if(inCols){for(var ci2=0;ci2<inCols.length;ci2++)inCols[ci2].style.transform=""}
+      if(targetSceneEl){
+        targetSceneEl.style.backgroundImage=prevSceneBg;
+        targetSceneEl.style.backgroundPosition=prevScenePos;
+        targetSceneEl.style.backgroundSize=prevSceneSz;
+      }
+      if(agsbEl)agsbEl.style.visibility="";
+      if(ghost&&ghost.parentNode)ghost.remove();
+      if(seamEl&&seamEl.parentNode)seamEl.remove();
+    };
+
+    applyFrame(0);
+    var started=false;
+    function beginLoop(){
+      if(started||!divPan.on)return;
+      started=true;
+      if(divPan.timer){clearTimeout(divPan.timer);divPan.timer=0}
+      var t0=performance.now();
+      function tick(now){
+        if(!divPan.on)return;
+        var f=clamp((now-t0)/dur,0,1);
+        applyFrame(f);
+        if(f<1){divPan.raf=requestAnimationFrame(tick)}
+        else{
+          cancelDivPan();
+          if(nextCls&&targetIdx>=0){
+            sEl.scrollTop=targetTop;
+            scrollToThreadIdx(targetIdx,true);
+          }else if(nextCls){
+            sEl.scrollTop=0;
+            syncThreadScroll();
+          }
+          if(desk()&&Math.abs(A.c.v-10)<1.0)render();
+          if(typeof syncDockLocNodes==="function")syncDockLocNodes();
+          if(typeof window.__syncDockPos==="function")window.__syncDockPos();
+        }
+      }
+      divPan.raf=requestAnimationFrame(tick);
+    }
+    if(inEnsImg&&!inEnsImg.complete&&typeof inEnsImg.decode==="function"){
+      divPan.timer=setTimeout(beginLoop,65);
+      inEnsImg.decode().then(beginLoop,beginLoop);
+    }else{
+      divPan.raf=requestAnimationFrame(beginLoop);
+    }
+  }
+  function exitDivisionToDivisions(instant){
     if(!focusedClass)return;
+    var prevCls=focusedClass;
     divLoopExitCooldown=Date.now()+850;
     loopExitAcc=0;
     clearTimeout(loopExitDecayT);
     setLoopExitProgress(0);
     cancelTopReturnDwell();
-    navStepDir=-1;
-    focusedClass=null;activeThreadIdx=-1;activeSvc="chooser";
-    var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;
-    syncSceneBackdrop(null,null,false,-1);
+    navStepDir=divSlotOf(prevCls)<0?1:(divSlotOf(prevCls)>0?-1:-1);
     if(typeof pushRouteHash==="function")pushRouteHash("#services");
-    renderServicesHub();
-    pulseSvcDir("is-div-exit");
+    runDivPanTransition(prevCls,null,function(){
+      focusedClass=null;activeThreadIdx=-1;activeSvc="chooser";
+      var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;
+      syncSceneBackdrop(null,null,false,-1);
+      renderServicesHub(-1,true);
+    },{instant:!!instant});
     if(typeof updateNav==="function")updateNav(10,false);
   }
 
@@ -7355,8 +7651,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       syncSceneBackdrop(null,null,false,1);
     }else if(focusedClass){
       var fCol=getCol(focusedClass),it=fCol&&fCol.items[activeThreadIdx];
-      var pLeft=(fCol.id==="tscm")?(activeThreadIdx%2===1):(activeThreadIdx%2===0);
-      if(it)syncSceneBackdrop(fCol.id,it.id,pLeft,1);
+      if(it)syncSceneBackdrop(fCol.id,it.id,false,1);
     }
   };
 
@@ -7410,8 +7705,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       activeSvcByClass[fCol.id]=fCol.items[idx].id;
       activeSvc=fCol.items[idx].id;
       divSelTile[fCol.id]=idx;
-      var pLeft=(fCol.id==="tscm")?(idx%2===1):(idx%2===0);
-      syncSceneBackdrop(fCol.id,fCol.items[idx].id,pLeft,dir);
+      syncSceneBackdrop(fCol.id,fCol.items[idx].id,false,dir);
     }else{
       activeSvc="landing";
       syncSceneBackdrop(null,null,false,-1);
@@ -7421,6 +7715,9 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     if(dLoc&&Math.round(A.c.v)===10){
       dLoc.textContent=(idx>=0&&fCol.items[idx])?fCol.items[idx].name:(fCol.id==="tscm"?"TSCM":fCol.shortLbl);
     }
+    var isToolsNow=(divViewMode[focusedClass]==="tools");
+    railLockUntil=(!instant&&!isToolsNow)?(Date.now()+760):0;
+    syncSideRailState(prevIdx,isToolsNow?-1:idx,!!instant);
     if(typeof window.__syncDockPos==="function")window.__syncDockPos();
     $$("[data-thread-idx]",sEl).forEach(function(sec){
       var si=+sec.getAttribute("data-thread-idx");
@@ -7483,25 +7780,24 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     if(sEl.scrollTop<vh*0.32)bestIdx=-1;
     var prevIdx=activeThreadIdx;
     if(bestIdx!==activeThreadIdx){
+      var prevBest=activeThreadIdx;
       activeThreadIdx=bestIdx;
       var fCol=getCol(focusedClass);
       if(bestIdx>=0&&fCol.items[bestIdx]){
         activeSvcByClass[fCol.id]=fCol.items[bestIdx].id;
         activeSvc=fCol.items[bestIdx].id;
-        var stR=(fCol.id==="tscm");
-        var pnL=(bestIdx%2===0)?!stR:stR;
-        syncSceneBackdrop(fCol.id,fCol.items[bestIdx].id,pnL,bestIdx>=prevIdx?1:-1);
+        syncSceneBackdrop(fCol.id,fCol.items[bestIdx].id,false,bestIdx>=prevIdx?1:-1);
       }else{
         activeSvc="landing";
         syncSceneBackdrop(null,null,false,-1);
         if(fCol&&fCol.items[0])warmSceneBg(fCol.items[0].id);
       }
+      if(Date.now()>=railLockUntil)syncSideRailState(prevBest,bestIdx,false);
       updateDockBubbleHighlights();
     }else if(bestIdx>=0&&agsbEl&&agsbEl.getAttribute("data-on")!=="1"){
       var fCol0=getCol(focusedClass),it0=fCol0&&fCol0.items[bestIdx];
       if(it0){
-        var stR0=(fCol0.id==="tscm");
-        syncSceneBackdrop(fCol0.id,it0.id,(bestIdx%2===0)?!stR0:stR0,1);
+        syncSceneBackdrop(fCol0.id,it0.id,false,1);
       }
     }
     if(agsbEl&&activeThreadIdx>=0){
@@ -7523,7 +7819,151 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     if(desk()&&Math.abs(A.c.v-10)<.5&&!agoraWalk.on)render();
   }
 
-  function renderServicesHub(jumpToIdx){
+  var dsrFlipT=0,railLockUntil=0;
+  function captureLandingIconRects(){
+    var sEl=$("#sServices");if(!sEl)return null;
+    var cards=$$(".div-mcard[data-div-tile] .dmc-ic",sEl);
+    if(!cards.length)return null;
+    var out=[];
+    for(var i=0;i<cards.length;i++){
+      var r=cards[i].getBoundingClientRect();
+      if(r.width<=0||r.bottom<0||r.top>H)return null;
+      out.push({cx:r.left+r.width/2,cy:r.top+r.height/2,w:r.width,h:r.height});
+    }
+    return out;
+  }
+  function captureRailBubbleRects(){
+    var rail=$("#divSideRail");
+    if(!rail||rail.getAttribute("data-open")!=="1")return null;
+    var bubs=$$(".dsr-btn .dsr-bubble",rail);
+    if(!bubs.length)return null;
+    var out=[];
+    for(var i=0;i<bubs.length;i++){
+      var r=bubs[i].getBoundingClientRect();
+      if(r.width<=0)return null;
+      out.push({cx:r.left+r.width/2,cy:r.top+r.height/2,w:r.width,h:r.height});
+    }
+    return out;
+  }
+  var pendingRailFrom=null;
+  function syncSideRailState(prevIdx,nextIdx,instant){
+    var sEl=$("#sServices"),rail=$("#divSideRail");
+    if(!rail||!sEl)return;
+    var show=!!(focusedClass&&divViewMode[focusedClass]!=="tools"&&nextIdx>=0);
+    var wasOpen=rail.getAttribute("data-open")==="1";
+    var railFrom=(!show&&wasOpen&&!instant&&!reduced())?captureRailBubbleRects():null;
+    var btns=$$(".dsr-btn",rail);
+    for(var i=0;i<btns.length;i++){
+      var bi=+btns[i].getAttribute("data-dsr-idx");
+      var on=(show&&bi===nextIdx);
+      btns[i].classList.toggle("is-active",on);
+      btns[i].setAttribute("aria-current",on?"step":"false");
+    }
+    if(show){
+      var fromRects=pendingRailFrom||((!wasOpen&&prevIdx<0&&!instant&&!reduced())?captureLandingIconRects():null);
+      pendingRailFrom=null;
+      rail.setAttribute("data-open","1");
+      rail.setAttribute("aria-hidden","false");
+      if(!wasOpen&&fromRects&&!instant&&!reduced()){
+        clearTimeout(dsrFlipT);
+        sEl.classList.add("is-rail-collapsing");
+        rail.classList.add("is-flipping");
+        var bubs=$$(".dsr-btn .dsr-bubble",rail);
+        for(var j=0;j<bubs.length;j++){
+          var b=bubs[j],fr=fromRects[j];
+          if(!fr)continue;
+          var tr=b.getBoundingClientRect();
+          if(tr.width<=0)continue;
+          var dx=fr.cx-(tr.left+tr.width/2);
+          var dy=fr.cy-(tr.top+tr.height/2);
+          var sx=(fr.w/tr.width).toFixed(3);
+          var sy=(fr.h/tr.height).toFixed(3);
+          b.style.transition="none";
+          b.style.borderRadius="2px";
+          b.style.transform="translate3d("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px,0) scale("+sx+","+sy+")";
+        }
+        void rail.offsetWidth;
+        for(var k=0;k<bubs.length;k++){
+          var b2=bubs[k],dly=(k*28)+"ms";
+          b2.style.transition="transform .54s cubic-bezier(.22,.88,.26,1) "+dly+",border-radius .46s ease "+dly;
+          b2.style.transform="translate3d(0,0,0) scale(1,1)";
+          b2.style.borderRadius="50%";
+        }
+        dsrFlipT=setTimeout(function(){
+          sEl.classList.remove("is-rail-collapsing");
+          rail.classList.remove("is-flipping");
+          $$(".dsr-btn .dsr-bubble",rail).forEach(function(n){n.style.transition="";n.style.transform="";n.style.borderRadius=""});
+        },700);
+      }
+    }else{
+      pendingRailFrom=null;
+      rail.setAttribute("data-expanded","0");
+      var tgl=$("[data-dsr-toggle]",rail);
+      if(tgl)tgl.setAttribute("aria-expanded","false");
+      rail.setAttribute("data-open","0");
+      rail.setAttribute("aria-hidden","true");
+      if(railFrom&&!instant&&!reduced()){
+        clearTimeout(dsrFlipT);
+        var side=rail.getAttribute("data-side")==="right"?1:-1;
+        var ics=$$(".div-mcard[data-div-tile] .dmc-ic",sEl);
+        for(var u=0;u<ics.length;u++){
+          var icEl=ics[u];
+          icEl.style.transition="none";
+          icEl.style.borderRadius="50%";
+          icEl.style.transform="translate3d("+(side*44)+"px,0,0) scale(1.18)";
+        }
+        void sEl.offsetWidth;
+        for(var u2=0;u2<ics.length;u2++){
+          var icEl2=ics[u2],udly=(u2*26)+"ms";
+          icEl2.style.transition="transform .46s cubic-bezier(.22,.88,.26,1) "+udly+",border-radius .38s ease "+udly;
+          icEl2.style.transform="translate3d(0,0,0) scale(1)";
+          icEl2.style.borderRadius="2px";
+        }
+        dsrFlipT=setTimeout(function(){
+          $$(".div-mcard[data-div-tile] .dmc-ic",sEl).forEach(function(n){n.style.transition="";n.style.transform="";n.style.borderRadius=""});
+        },620);
+      }
+    }
+  }
+  window.__divSideRailState=function(){
+    var rail=$("#divSideRail");
+    if(!rail)return null;
+    var r=rail.getBoundingClientRect();
+    var bubs=$$(".dsr-btn",rail).map(function(b){
+      var br=b.querySelector(".dsr-bubble").getBoundingClientRect();
+      return {idx:+b.getAttribute("data-dsr-idx"),active:b.classList.contains("is-active"),x:Math.round(br.left),y:Math.round(br.top),r:Math.round(br.right),w:Math.round(br.width),h:Math.round(br.height)};
+    });
+    return {
+      cls:rail.getAttribute("data-cls"),
+      side:rail.getAttribute("data-side"),
+      open:rail.getAttribute("data-open")==="1",
+      expanded:rail.getAttribute("data-expanded")==="1",
+      flipping:rail.classList.contains("is-flipping"),
+      rect:{x:Math.round(r.left),y:Math.round(r.top),r:Math.round(r.right),w:Math.round(r.width),h:Math.round(r.height)},
+      bubs:bubs
+    };
+  };
+  function buildDivSideRailHtml(col,isTools){
+    if(!col||isTools)return "";
+    var side=(col.id==="tscm")?"right":"left";
+    var shortDiv=col.id==="tscm"?"TSCM":col.shortLbl;
+    var itemsHtml=col.items.map(function(it,idx){
+      var n="0"+(idx+1);
+      return '<button type="button" class="dsr-btn" role="listitem" data-dsr-idx="'+idx+'" data-thread-jump="'+idx+'" aria-current="false" aria-label="'+n+' · '+esc(it.name)+'">'+
+        '<span class="dsr-bubble" aria-hidden="true">'+ic(it.ic)+'</span>'+
+        '<span class="dsr-label"><i class="dsr-n">'+n+'</i><b>'+esc(it.short||it.name)+'</b></span>'+
+      '</button>';
+    }).join("");
+    return '<nav class="div-side-rail" id="divSideRail" data-cls="'+col.id+'" data-side="'+side+'" data-open="0" data-expanded="0" aria-hidden="true" aria-label="'+esc(shortDiv)+' service quick switcher">'+
+      '<button type="button" class="dsr-toggle" data-dsr-toggle aria-expanded="false" aria-label="Toggle '+esc(shortDiv)+' service list" title="Toggle service list">'+
+        '<span class="dsr-t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>'+
+        '<span class="dsr-t-lbl">'+esc(shortDiv)+'</span>'+
+      '</button>'+
+      '<div class="dsr-list" role="list">'+itemsHtml+'</div>'+
+    '</nav>';
+  }
+
+  function renderServicesHub(jumpToIdx,instantJump){
     var host=$("#svcHubRoot"),sEl=$("#sServices");if(!host)return;
     var isCiv=(root.getAttribute("data-audience")==="civilian");
     if(sEl){
@@ -7647,13 +8087,15 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
           var match=(curMatter==="all"||it.tags.indexOf(curMatter)>=0);
           var subLine=it.sub||(it.reserved?(it.id==="process"?"Reserved placeholder":"Pending review"):"");
           return '<button type="button" class="div-mcard'+(match?"":" is-dimmed")+(it.reserved?" is-reserved":"")+'" data-div-tile="'+idx+'">'+
+            '<span class="dmc-num">0'+(idx+1)+'</span>'+
             '<span class="dmc-ic" aria-hidden="true">'+ic(it.ic)+'</span>'+
-            '<span class="dmc-txt"><b class="dmc-t">'+esc(it.short||it.name)+'</b>'+
+            '<span class="dmc-txt"><b class="dmc-t">'+esc(it.name||it.short)+'</b>'+
             (subLine?'<small class="dmc-s">'+esc(subLine)+'</small>':'')+'</span>'+
+            '<span class="dmc-go" aria-hidden="true">→</span>'+
           '</button>';
         }).join("");
-        return '<div class="div-mrow-block is-top-dir">'+
-          '<div class="div-mrow" data-cnt="'+list.length+'" data-cls="'+fCol.id+'" role="group" aria-label="'+esc(fCol.title)+' services">'+tiles+'</div>'+
+        return '<div class="div-mrow-block is-top-dir is-vert-stack">'+
+          '<div class="div-mrow is-vert-list" data-cnt="'+list.length+'" data-cls="'+fCol.id+'" role="group" aria-label="'+esc(fCol.title)+' services">'+tiles+'</div>'+
         '</div>';
       };
       var groupedHtml=renderMarbleRow();
@@ -7662,18 +8104,18 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       var divModeBar=hasTools
         ?'<div class="div-mode-bar" role="navigation" aria-label="'+esc(fCol.shortLbl)+' view switcher">'+
             '<div class="dmb-seg" role="tablist">'+
-              '<button type="button" role="tab" data-div-mode="overview" aria-selected="'+(curModeKey==="overview"?"true":"false")+'">Overview &amp; Disciplines</button>'+
+              '<button type="button" role="tab" data-div-mode="overview" aria-selected="'+(curModeKey==="overview"?"true":"false")+'">Overview &amp; Services</button>'+
               '<button type="button" role="tab" data-div-mode="tools" aria-selected="'+(curModeKey==="tools"?"true":"false")+'">Tools &amp; Capabilities</button>'+
             '</div>'+
-            '<a class="dmb-sop" href="#why?div='+fCol.id+'" data-open-why-div="'+fCol.id+'">Operating Procedures →</a>'+
           '</div>'
-        :'<div class="div-mode-bar" role="navigation" aria-label="Express Legal coordination links">'+
-            '<a class="dmb-sop" href="#partners" data-go="partners">Strategic Partners Map →</a>'+
-          '</div>';
+        :'';
+      var divBotLink=hasTools
+        ?'<div class="div-bot-sop"><a class="dmb-sop" href="#why?div='+fCol.id+'" data-open-why-div="'+fCol.id+'">Operating Procedures →</a></div>'
+        :'<div class="div-bot-sop"><a class="dmb-sop" href="#partners" data-go="partners">Strategic Partners Map →</a></div>';
       var divEnsembleMap={
-        df:{bg:"assets/df-lab-chamber.webp",pos:"50% 62%"},
-        tscm:{bg:"assets/tscm-sweep-scene.webp",pos:"50% 58%"},
-        express:{bg:"assets/sanctuary-nave-real.webp",pos:"50% 44%"}
+        df:{bg:"assets/df-lab-chamber.webp",pos:"66% 58%"},
+        tscm:{bg:"assets/tscm-landing-generic.webp",pos:"0% 56%"},
+        express:{bg:"assets/sanctuary-nave-real.webp",pos:"64% 44%"}
       };
       var ens=divEnsembleMap[fCol.id]||divEnsembleMap.df;
 
@@ -7728,13 +8170,14 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         (curModeKey==="tools"
           ?'<div class="div-tools-stage" id="divToolsMount" data-av-mode="'+fCol.id+'" data-av-sub="'+divDfToolsSub+'"></div>'
           :groupedHtml)+
+        divBotLink+
       '</div>';
       var ensFootCue=(curModeKey==="tools")?""
         :'<div class="div-ens-foot">'+
           '<span class="def-cav">'+esc(divCavMap[fCol.id]||fCol.foot)+'</span>'+
           '<span class="def-scroll-hint" aria-hidden="true">Scroll to step through disciplines ↓</span>'+
         '</div>';
-      var landingSec='<section class="ag-thr-hero is-ensemble-landing'+(isTscmLanding?' is-tscm-landing':'')+(curModeKey==="tools"?' is-tools-view':'')+' is-in-view" data-thread-idx="-1" data-cls="'+fCol.id+'" aria-label="'+esc(divTitleMap[fCol.id]||fCol.title)+' landing">'+
+      var landingSec='<section class="ag-thr-hero is-ensemble-landing is-split-'+(isTscmLanding?'right':'left')+(isTscmLanding?' is-tscm-landing':'')+(curModeKey==="tools"?' is-tools-view':'')+' is-in-view" data-thread-idx="-1" data-cls="'+fCol.id+'" aria-label="'+esc(divTitleMap[fCol.id]||fCol.title)+' landing">'+
         ensembleLayer+topDirBand+ensFootCue+
       '</section>';
 
@@ -7748,7 +8191,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         var chipsHtml=it.chips
           ?'<div class="sh-media-chips" aria-label="Supported platforms and drive formats">'+it.chips.map(function(ch){return '<span>'+esc(ch)+'</span>'}).join("")+'</div>'
           :"";
-        var isPaneLeft=(fCol.id==="tscm")?(idx%2===1):(idx%2===0);
+        /* Always anchor every service detail info panel in the exact same top-right slot */
         var hasRichBg=!!(SVC_SCENE_BG[it.id]&&SVC_SCENE_BG[it.id].rich);
         var headHtml='<header class="ag-sc-head is-in-panel">'+
           '<div class="ag-sc-head-top">'+
@@ -7760,12 +8203,11 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
             '<span class="ag-sc-corner-ic is-'+fCol.id+'" aria-hidden="true">'+ic(it.ic||fCol.ic)+'</span>'+
           '</div>'+
           '<p class="ag-sc-lead">'+(isCiv?it.leadCiv:it.leadC)+'</p>'+
-          subFeatHtml+chipsHtml+
         '</header>';
         var ghostCol='<div class="ag-sc-visual is-open-subject'+(hasRichBg?' has-rich-bg':'')+'" aria-hidden="true"></div>';
-        var panelCol=buildServicePanelTabsHtml(fCol,it,isCiv,idx,headHtml);
-        return '<article class="ag-thr-scene is-unified-detail'+(isPaneLeft?' is-pane-left':' is-pane-right')+(hasRichBg?' has-rich-bg':'')+(match?'':' is-dimmed')+(it.reserved?' is-reserved':'')+'" data-thread-idx="'+idx+'" data-thread-svc="'+it.id+'" aria-label="'+esc(it.name)+'">'+
-            '<div class="ag-sc-grid">'+(isPaneLeft?(panelCol+ghostCol):(ghostCol+panelCol))+'</div>'+
+        var panelCol=buildServicePanelTabsHtml(fCol,it,isCiv,idx,headHtml,subFeatHtml+chipsHtml);
+        return '<article class="ag-thr-scene is-unified-detail is-pane-right is-top-right-locked'+(hasRichBg?' has-rich-bg':'')+(match?'':' is-dimmed')+(it.reserved?' is-reserved':'')+'" data-thread-idx="'+idx+'" data-thread-svc="'+it.id+'" aria-label="'+esc(it.name)+'">'+
+            '<div class="ag-sc-grid">'+(ghostCol+panelCol)+'</div>'+
           '</article>';
       }).join("");
 
@@ -7785,12 +8227,14 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     }
 
     var retLbl=fColRef?("Back to "+(fColRef.id==="tscm"?"TSCM":fColRef.shortLbl)+" Landing"):"Back to Division Landing";
+    var sideRailMarkup=focusedClass?buildDivSideRailHtml(fColRef,(divViewMode[focusedClass]==="tools")):"";
     var hudMarkup=
       '<div class="ag-hud-sticky">'+
         '<div class="rot-back-vig" aria-hidden="true"></div>'+
         '<button type="button" class="rot-back-cue is-single" id="rotBackCue" data-sh-back-rotunda aria-label="Back to Divisions">'+
           '<i aria-hidden="true">←</i><span>Divisions</span>'+
         '</button>'+
+        sideRailMarkup+
         '<button type="button" class="ag-top-return" id="agTopReturnZone" data-thread-jump="-1" aria-hidden="true" aria-label="'+esc(retLbl)+'">'+
           '<span class="atr-inner"><i aria-hidden="true">↑</i><span>'+esc(retLbl)+'</span></span>'+
           '<span class="atr-bar" aria-hidden="true"><i></i></span>'+
@@ -7828,11 +8272,17 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     wireStatuePreloaders(host,!!focusedClass&&!(typeof jumpToIdx==="number"&&jumpToIdx>=0));
     if(focusedClass&&typeof jumpToIdx==="number"&&jumpToIdx>=0){
       activeThreadIdx=jumpToIdx;
-      requestAnimationFrame(function(){scrollToThreadIdx(jumpToIdx,false)});
+      if(instantJump){
+        var tgtImm=sEl&&sEl.querySelector('[data-thread-idx="'+jumpToIdx+'"]');
+        if(sEl)sEl.scrollTop=tgtImm?Math.max(0,tgtImm.offsetTop):0;
+        if(!divPan.on)scrollToThreadIdx(jumpToIdx,true);
+      }else{
+        requestAnimationFrame(function(){scrollToThreadIdx(jumpToIdx,false)});
+      }
     }else if(focusedClass){
       activeThreadIdx=-1;
       if(sEl)sEl.scrollTop=0;
-      requestAnimationFrame(syncThreadScroll);
+      if(!instantJump)requestAnimationFrame(syncThreadScroll);
     }
     if(desk()&&Math.abs(A.c.v-10)<1.0)render();
     if(typeof syncDockLocNodes==="function")syncDockLocNodes();
@@ -7968,8 +8418,6 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     var s6=$("#s6");if(!s6)return "hero";
     var defs=[
       {id:"hero",el:$(".why-hero-zone",s6)},
-      {id:"armory",el:$("#whyArmoryBand",s6)},
-      {id:"samples",el:$("#aaLibraryZone",s6)},
       {id:"sections",el:$(".why-hub-grid",s6)}
     ];
     if(s6.scrollTop<80)return "hero";
@@ -8016,8 +8464,6 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         label:"Why Atlas sections on this page",
         items:[
           {id:"hero",lbl:"Atlas Operating Procedures",ic:"shield",active:bId==="hero",attrs:'data-dpn-why=".why-hero-zone"'},
-          {id:"armory",lbl:"Equipment & Armory",ic:"tscm",active:bId==="armory",attrs:'data-dpn-why="#whyArmoryBand"'},
-          {id:"samples",lbl:"Redacted Samples",ic:"doc",active:bId==="samples",attrs:'data-dpn-why="#aaLibraryZone"'},
           {id:"sections",lbl:"Atlas Advantage",ic:"eye",active:bId==="sections",attrs:'data-dpn-why=".why-hub-grid"'}
         ]
       };
@@ -8509,16 +8955,37 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     if(openToolsBtn){
       e.preventDefault();
       var tc=openToolsBtn.getAttribute("data-open-div-tools")||focusedClass||"df";
-      focusedClass=tc;divViewMode[tc]="tools";activeThreadIdx=-1;activeSvc="tools";
-      var sElT=$("#sServices");if(sElT)sElT.scrollTop=0;
-      syncSceneBackdrop(null,null,false,-1);
-      renderServicesHub(-1);return;
+      var prevTc=focusedClass;
+      runDivPanTransition(prevTc,tc,function(panning){
+        focusedClass=tc;divViewMode[tc]="tools";activeThreadIdx=-1;activeSvc="tools";
+        var sElT=$("#sServices");if(sElT)sElT.scrollTop=0;
+        syncSceneBackdrop(null,null,false,-1);
+        renderServicesHub(-1,panning);
+      });
+      return;
+    }
+    var dsrTgl=e.target.closest&&e.target.closest("#divSideRail [data-dsr-toggle]");
+    if(dsrTgl){
+      e.preventDefault();e.stopPropagation();
+      var railEl=$("#divSideRail");
+      if(railEl){
+        var nxtExp=railEl.getAttribute("data-expanded")==="1"?"0":"1";
+        railEl.setAttribute("data-expanded",nxtExp);
+        dsrTgl.setAttribute("aria-expanded",nxtExp==="1"?"true":"false");
+      }
+      return;
+    }
+    var openRail=$("#divSideRail[data-expanded=\"1\"]");
+    if(openRail&&(!e.target.closest||!e.target.closest("#divSideRail"))){
+      openRail.setAttribute("data-expanded","0");
+      var otb=$("[data-dsr-toggle]",openRail);if(otb)otb.setAttribute("aria-expanded","false");
     }
     var dtBtn=e.target.closest("#sServices [data-div-tile]");
     if(dtBtn&&focusedClass){
       e.preventDefault();
       var di2=+dtBtn.getAttribute("data-div-tile");
       divSelTile[focusedClass]=di2;
+      pendingRailFrom=captureLandingIconRects();
       AtlasTelemetry.feature("division_tile_select",{slot:focusedClass+"_"+di2});
       scrollToThreadIdx(di2,false);
       return;
@@ -8554,6 +9021,11 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     if(tj){
       e.preventDefault();
       var ti=+tj.getAttribute("data-thread-jump");
+      var rExp=$("#divSideRail");
+      if(rExp&&rExp.getAttribute("data-expanded")==="1"){
+        rExp.setAttribute("data-expanded","0");
+        var rtb=$("[data-dsr-toggle]",rExp);if(rtb)rtb.setAttribute("aria-expanded","false");
+      }
       scrollToThreadIdx(ti,false);
       return;
     }
@@ -8565,8 +9037,13 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       var sIdx=0;cObj.items.forEach(function(x,i){if(x.id===sid)sIdx=i});
       var dMapP={df:"#services/digital-forensics",tscm:"#services/tscm-hub",express:"#services/express"};
       if(typeof pushRouteHash==="function")pushRouteHash(dMapP[cid]||"#services");
-      focusedClass=cid;activeSvcByClass[cid]=sid;activeSvc=sid;
-      renderServicesHub(sIdx);return;
+      var prevCid=focusedClass;
+      runDivPanTransition(prevCid,cid,function(panning){
+        divViewMode[cid]="overview";
+        focusedClass=cid;activeSvcByClass[cid]=sid;activeSvc=sid;divSelTile[cid]=sIdx;
+        renderServicesHub(sIdx,panning);
+      },{targetIdx:sIdx,targetSvcId:sid});
+      return;
     }
     var openD=e.target.closest("[data-sh-open-div]");
     if(openD){
@@ -8575,12 +9052,16 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       var dc=openD.getAttribute("data-sh-open-div");
       var dMapO={df:"#services/digital-forensics",tscm:"#services/tscm-hub",express:"#services/express"};
       if(typeof pushRouteHash==="function")pushRouteHash(dMapO[dc]||"#services");
-      navStepDir=1;
-      divViewMode[dc]="overview";
-      focusedClass=dc;activeThreadIdx=-1;activeSvc="landing";
-      var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;
-      renderServicesHub(-1);
-      pulseSvcDir("is-div-enter");return;
+      var prevDc=focusedClass;
+      navStepDir=divSlotOf(dc)||1;
+      runDivPanTransition(prevDc,dc,function(panning){
+        divViewMode[dc]="overview";
+        focusedClass=dc;activeThreadIdx=-1;activeSvc="landing";
+        var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;
+        renderServicesHub(-1,panning);
+      });
+      if(typeof updateNav==="function")updateNav(10,false);
+      return;
     }
     var pt=e.target.closest("#sServices .sh-ptab[data-ptab]");
     if(pt){
@@ -8606,8 +9087,14 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
 
   doc.addEventListener("keydown",function(e){
     if(e.key==="Escape"&&focusedClass&&Math.round(A.c.v)===10&&!modalOpen()){
+      var expRail=$("#divSideRail[data-expanded=\"1\"]");
+      if(expRail){
+        expRail.setAttribute("data-expanded","0");
+        var etb=$("[data-dsr-toggle]",expRail);if(etb)etb.setAttribute("aria-expanded","false");
+        return;
+      }
       if(activeThreadIdx>=0){scrollToThreadIdx(-1,false)}
-      else{focusedClass=null;activeThreadIdx=-1;activeSvc="chooser";renderServicesHub()}
+      else{exitDivisionToDivisions(false)}
     }
   });
 
@@ -8625,18 +9112,21 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     }
     return {mode:m,bgLoading:root.classList.contains("is-bg-loading"),wfPreview:root.classList.contains("is-wf-preview")};
   };
-  window.__resetServicesToAgora=function(){
+  window.__resetServicesToAgora=function(instant){
     if(!focusedClass)return;
-    focusedClass=null;activeThreadIdx=-1;activeSvc="chooser";
-    var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;
-    renderServicesHub();
+    var prevR=focusedClass;
+    runDivPanTransition(prevR,null,function(panning){
+      focusedClass=null;activeThreadIdx=-1;activeSvc="chooser";
+      var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;
+      syncSceneBackdrop(null,null,false,-1);
+      renderServicesHub(-1,panning);
+    },{instant:!!instant});
+    if(typeof updateNav==="function"&&Math.round(A.c.v)===10)updateNav(10,false);
   };
   window.__exitRotundaStep=function(){
     if(!focusedClass)return false;
     if(activeThreadIdx>=0){scrollToThreadIdx(-1,false);return true}
-    focusedClass=null;activeThreadIdx=-1;activeSvc="chooser";
-    var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;
-    renderServicesHub();
+    exitDivisionToDivisions(false);
     return true;
   };
   window.__stepRotundaDiv=function(dir){
@@ -8645,36 +9135,117 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     var cur=order.indexOf(focusedClass);
     var next=order[clamp(cur+dir,0,order.length-1)];
     if(!next||next===focusedClass)return false;
-    focusedClass=next;activeThreadIdx=-1;activeSvc="landing";
-    var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;
-    renderServicesHub(-1);
+    var prevS=focusedClass;
+    var dMapS={df:"#services/digital-forensics",tscm:"#services/tscm-hub",express:"#services/express"};
+    if(typeof pushRouteHash==="function")pushRouteHash(dMapS[next]||"#services");
+    runDivPanTransition(prevS,next,function(panning){
+      divViewMode[next]="overview";
+      focusedClass=next;activeThreadIdx=-1;activeSvc="landing";
+      var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;
+      syncSceneBackdrop(null,null,false,-1);
+      renderServicesHub(-1,panning);
+    });
+    if(typeof updateNav==="function")updateNav(10,false);
     return true;
   };
-  window.__scrollSvcSec=function(clsId,svcId){
+  window.__handleRotundaArrow=function(dir){
+    if(focusedClass)return window.__stepRotundaDiv(dir);
+    var target=dir<0?"df":"tscm";
+    var dMapA={df:"#services/digital-forensics",tscm:"#services/tscm-hub"};
+    if(typeof pushRouteHash==="function")pushRouteHash(dMapA[target]);
+    window.__scrollSvcSec(target,"",false);
+    return true;
+  };
+  window.__scrollSvcSec=function(clsId,svcId,instant){
     var col=getCol(clsId||"df");
-    focusedClass=col.id;
-    if(svcId==="__tools"){
-      divViewMode[col.id]="tools";
-      activeSvc="tools";
-      renderServicesHub(-1);
-      return;
-    }
-    if(svcId==="__software"){
-      divViewMode[col.id]="tools";
-      divDfToolsSub="software";
-      activeSvc="software";
-      renderServicesHub(-1);
-      return;
-    }
-    divViewMode[col.id]="overview";
+    var prevCls=focusedClass;
+    var isTools=(svcId==="__tools"||svcId==="__software");
     var sIdx=-1;
-    if(svcId){
-      activeSvcByClass[col.id]=svcId;
+    if(!isTools&&svcId){
       col.items.forEach(function(x,i){if(x.id===svcId)sIdx=i});
-      if(sIdx>=0)divSelTile[col.id]=sIdx;
     }
-    activeSvc=sIdx>=0?col.items[sIdx].id:"landing";
-    renderServicesHub(sIdx);
+    var resolvedSvcId=(!isTools&&sIdx>=0)?col.items[sIdx].id:"";
+    runDivPanTransition(prevCls,col.id,function(panning){
+      focusedClass=col.id;
+      if(svcId==="__tools"){
+        divViewMode[col.id]="tools";
+        activeSvc="tools";activeThreadIdx=-1;
+        syncSceneBackdrop(null,null,false,-1);
+        renderServicesHub(-1,panning||!!instant);
+        return;
+      }
+      if(svcId==="__software"){
+        divViewMode[col.id]="tools";
+        divDfToolsSub="software";
+        activeSvc="software";activeThreadIdx=-1;
+        syncSceneBackdrop(null,null,false,-1);
+        renderServicesHub(-1,panning||!!instant);
+        return;
+      }
+      divViewMode[col.id]="overview";
+      if(sIdx>=0){
+        activeSvcByClass[col.id]=resolvedSvcId;
+        divSelTile[col.id]=sIdx;
+      }
+      activeSvc=sIdx>=0?resolvedSvcId:"landing";
+      renderServicesHub(sIdx,panning||!!instant);
+    },{instant:!!instant,targetIdx:sIdx,targetSvcId:resolvedSvcId});
+    if(typeof updateNav==="function"&&Math.round(A.c.v)===10)updateNav(10,false);
+  };
+  window.__navigateToDivision=function(clsId,svcId,instant){
+    var col=getCol(clsId||"df");
+    prewarmDivEnsembles();
+    if(!desk()){
+      scrollToId("sServices");
+      window.__scrollSvcSec(col.id,svcId||"",true);
+      return Promise.resolve();
+    }
+    var fromK=Math.round(A.c.v);
+    var inRec=(A.asc.v>.01||A.asc.to>.01);
+    if(fromK===10&&!inRec&&!(aboutTenets||aboutAnim.v>.01)){
+      window.__scrollSvcSec(col.id,svcId||"",!!instant);
+      return Promise.resolve();
+    }
+    hydrateForStop(10);
+    window.__scrollSvcSec(col.id,svcId||"",true);
+    var wingDir=divSlotOf(col.id);
+    if(instant||reduced()||inRec||wingDir===0){
+      return goStop(10,instant?0:undefined).then(function(){
+        if(desk())render();
+        if(typeof syncDockLocNodes==="function")syncDockLocNodes();
+      });
+    }
+    var fromAbout=!!(aboutTenets||aboutAnim.v>.01);
+    var isTools=(svcId==="__tools"||svcId==="__software");
+    var scBg=(!isTools&&svcId)?getSceneBgForSvc(svcId):null;
+    var sElN=$("#sServices");
+    var ensImgN=sElN?$(".div-ens-img",sElN):null;
+    var launch=function(){
+      return runPageGlide(fromK,10,740,wingDir,{fullSlide:true,tone:col.id,sceneBg:scBg}).then(function(){
+        if(fromAbout){
+          aboutTenets=false;aboutAnim.v=0;aboutAnim.to=0;
+          root.style.setProperty("--ab","0");
+          body.classList.remove("in-about-tenets","is-about-glide");
+          var apC=$("#aboutPillarStage");if(apC)apC.setAttribute("aria-hidden","true");
+          render();
+        }
+        if(scBg&&sElN){
+          var idxN=0;col.items.forEach(function(x,i){if(x.id===svcId)idxN=i});
+          scrollToThreadIdx(idxN,true);
+        }
+        if(typeof focusStopHeading==="function")focusStopHeading(10);
+        if(typeof syncDockLocNodes==="function")syncDockLocNodes();
+      });
+    };
+    if(ensImgN&&!ensImgN.complete&&typeof ensImgN.decode==="function"){
+      return new Promise(function(res){
+        var done=false;
+        var go=function(){if(done)return;done=true;launch().then(res)};
+        setTimeout(go,65);
+        ensImgN.decode().then(go,go);
+      });
+    }
+    return launch();
   };
   window.__rotundaState=function(){
     var bub=$("#dockSvcBubbles"),tz=$("#agTopReturnZone");
@@ -9469,29 +10040,27 @@ function setPageLoader(on,msg){
   var SEARCH_INDEX=[
     {t:"Home",cat:"Main",kw:"start landing gallery rotunda",desc:"Main sanctuary entry and navigation hub.",run:function(){route("home")}},
     {t:"Services · Three Divisions",cat:"Services",kw:"explore solutions forum agora divisions",desc:"Digital Forensics, Express Legal Services, and TSCM.",run:function(){route("services")}},
-    {t:"Digital Forensics",cat:"Division",kw:"df evidence phone computer cloud network csli argus",desc:"Preservation, acquisition, analysis & expert testimony across five disciplines.",run:function(){pushRouteHash("#services/digital-forensics");desk()?goStop(10).then(function(){window.__scrollSvcSec("df")}):scrollToId("sServices")}},
-    {t:"Mobile Device Imaging & Analysis",cat:"Digital Forensics",kw:"iphone ios android phone text sms deleted extraction",desc:"iOS & Android preservation, native messaging apps & deleted artifact recovery.",run:function(){pushRouteHash("#services/digital-forensics");goStop(10).then(function(){window.__scrollSvcSec("df","mobile")})}},
-    {t:"Computer Imaging & Analysis",cat:"Digital Forensics",kw:"mac windows pc laptop hdd ssd nvme m2 hard drive external",desc:"Mac & Windows desktops, laptops, HDDs, SSDs, M.2 NVMe & external drives.",run:function(){pushRouteHash("#services/digital-forensics");goStop(10).then(function(){window.__scrollSvcSec("df","computer")})}},
-    {t:"Cloud Account Analysis",cat:"Digital Forensics",kw:"icloud google m365 microsoft email gmail drive export",desc:"Authorized iCloud, Google, M365, email & account exports.",run:function(){pushRouteHash("#services/digital-forensics");goStop(10).then(function(){window.__scrollSvcSec("df","cloud")})}},
-    {t:"Network Analysis",cat:"Digital Forensics",kw:"router firewall logs ip traffic access correlation",desc:"Router/firewall logs, IP context & network access correlation.",run:function(){pushRouteHash("#services/digital-forensics");goStop(10).then(function(){window.__scrollSvcSec("df","netdf")})}},
-    {t:"Carrier Records & CSLI",cat:"Digital Forensics",kw:"cell tower sector mapping cdr call detail records utc location",desc:"Mobile CDRs, cell-site sector coverage mapping & UTC timelines.",run:function(){pushRouteHash("#services/digital-forensics");goStop(10).then(function(){window.__scrollSvcSec("df","csli")})}},
-    {t:"Digital Forensics Hardware Vault",cat:"Equipment",kw:"armory write blocker faraday pouch imager hasher nvme dock seals",desc:"Interactive 4-alcove Doric hardware showcase (6 instrumentation bays).",run:function(){pushRouteHash("#services/digital-forensics");goStop(10).then(function(){window.__scrollSvcSec("df","__tools")})}},
-    {t:"Digital Forensics Software & Custom Tools",cat:"Equipment",kw:"daubert rule 702 swgde nist cftt validated commercial custom scripts sqlite wal",desc:"Separation of licensed validated suites vs. Atlas custom internal utilities.",run:function(){pushRouteHash("#services/digital-forensics");goStop(10).then(function(){window.__scrollSvcSec("df","__software")})}},
-    {t:"Technical Surveillance Countermeasures (TSCM)",cat:"Division",kw:"counter surveillance unauthorized monitoring wiretap tracker camera",desc:"Physical and electronic counter-surveillance across five core sectors.",run:function(){pushRouteHash("#services/tscm-hub");goStop(10).then(function(){window.__scrollSvcSec("tscm")})}},
-    {t:"Vehicle TSCM",cat:"TSCM",kw:"car truck gps tracker obd harness cavity inspection",desc:"Physical, RF, thermal & diagnostic tracker inspection for vehicles.",run:function(){pushRouteHash("#services/tscm-hub");goStop(10).then(function(){window.__scrollSvcSec("tscm","veh")})}},
-    {t:"Residential TSCM",cat:"TSCM",kw:"home house apartment bedroom family privacy camera microphone",desc:"Private residence inspections for personal, civil, and family matters.",run:function(){pushRouteHash("#services/tscm-hub");goStop(10).then(function(){window.__scrollSvcSec("tscm","res")})}},
-    {t:"Corporate TSCM",cat:"TSCM",kw:"office boardroom conference suite executive meeting",desc:"Offices, boardrooms, chambers & executive suites.",run:function(){pushRouteHash("#services/tscm-hub");goStop(10).then(function(){window.__scrollSvcSec("tscm","corp")})}},
-    {t:"Wiretap / Line Inspection",cat:"TSCM",kw:"landline telephone handset jack copper wiring tap",desc:"Landline handset, premises wiring & demarcation line checks.",run:function(){pushRouteHash("#services/tscm-hub");goStop(10).then(function(){window.__scrollSvcSec("tscm","wiretap")})}},
-    {t:"Cyber & Network TSCM",cat:"TSCM",kw:"wifi wi-fi rogue ap router iot wireless network",desc:"Wi-Fi spectrum, rogue access points, router & local network review.",run:function(){pushRouteHash("#services/tscm-hub");goStop(10).then(function(){window.__scrollSvcSec("tscm","cyber")})}},
-    {t:"TSCM Hardware Vault",cat:"Equipment",kw:"armory nljd non linear junction detector spectrum analyzer headphones thermal optical",desc:"Interactive 4-alcove TSCM instrumentation vault (6 equipment bays).",run:function(){pushRouteHash("#services/tscm-hub");goStop(10).then(function(){window.__scrollSvcSec("tscm","__tools")})}},
-    {t:"Express Legal Services",cat:"Division",kw:"records retrieval field investigation subpoena process service hermes",desc:"Urgent legal support coordinated via independent strategic partners.",run:function(){pushRouteHash("#services/express");goStop(10).then(function(){window.__scrollSvcSec("express")})}},
+    {t:"Digital Forensics",cat:"Division",kw:"df evidence phone computer cloud network csli argus",desc:"Preservation, acquisition, analysis & expert testimony across five disciplines.",run:function(){pushRouteHash("#services/digital-forensics");window.__navigateToDivision("df","",false)}},
+    {t:"Mobile Device Imaging & Analysis",cat:"Digital Forensics",kw:"iphone ios android phone text sms deleted extraction",desc:"iOS & Android preservation, native messaging apps & deleted artifact recovery.",run:function(){pushRouteHash("#services/digital-forensics");window.__navigateToDivision("df","mobile",false)}},
+    {t:"Computer Imaging & Analysis",cat:"Digital Forensics",kw:"mac windows pc laptop hdd ssd nvme m2 hard drive external",desc:"Mac & Windows desktops, laptops, HDDs, SSDs, M.2 NVMe & external drives.",run:function(){pushRouteHash("#services/digital-forensics");window.__navigateToDivision("df","computer",false)}},
+    {t:"Cloud Account Analysis",cat:"Digital Forensics",kw:"icloud google m365 microsoft email gmail drive export",desc:"Authorized iCloud, Google, M365, email & account exports.",run:function(){pushRouteHash("#services/digital-forensics");window.__navigateToDivision("df","cloud",false)}},
+    {t:"Network Analysis",cat:"Digital Forensics",kw:"router firewall logs ip traffic access correlation",desc:"Router/firewall logs, IP context & network access correlation.",run:function(){pushRouteHash("#services/digital-forensics");window.__navigateToDivision("df","netdf",false)}},
+    {t:"Carrier Records & CSLI",cat:"Digital Forensics",kw:"cell tower sector mapping cdr call detail records utc location",desc:"Mobile CDRs, cell-site sector coverage mapping & UTC timelines.",run:function(){pushRouteHash("#services/digital-forensics");window.__navigateToDivision("df","csli",false)}},
+    {t:"Digital Forensics · Tools & Capabilities",cat:"Equipment",kw:"tools capabilities equipment software custom scripts daubert rule 702 swgde nist cftt",desc:"Equipment overview and separation of validated commercial suites vs. Atlas custom utilities.",run:function(){pushRouteHash("#services/digital-forensics");window.__navigateToDivision("df","__tools",false)}},
+    {t:"Technical Surveillance Countermeasures (TSCM)",cat:"Division",kw:"counter surveillance unauthorized monitoring wiretap tracker camera",desc:"Physical and electronic counter-surveillance across five core sectors.",run:function(){pushRouteHash("#services/tscm-hub");window.__navigateToDivision("tscm","",false)}},
+    {t:"Vehicle TSCM",cat:"TSCM",kw:"car truck gps tracker obd harness cavity inspection",desc:"Physical, RF, thermal & diagnostic tracker inspection for vehicles.",run:function(){pushRouteHash("#services/tscm-hub");window.__navigateToDivision("tscm","veh",false)}},
+    {t:"Residential TSCM",cat:"TSCM",kw:"home house apartment bedroom family privacy camera microphone",desc:"Private residence inspections for personal, civil, and family matters.",run:function(){pushRouteHash("#services/tscm-hub");window.__navigateToDivision("tscm","res",false)}},
+    {t:"Corporate TSCM",cat:"TSCM",kw:"office boardroom conference suite executive meeting",desc:"Offices, boardrooms, chambers & executive suites.",run:function(){pushRouteHash("#services/tscm-hub");window.__navigateToDivision("tscm","corp",false)}},
+    {t:"Wiretap / Line Inspection",cat:"TSCM",kw:"landline telephone handset jack copper wiring tap",desc:"Landline handset, premises wiring & demarcation line checks.",run:function(){pushRouteHash("#services/tscm-hub");window.__navigateToDivision("tscm","wiretap",false)}},
+    {t:"Cyber & Network TSCM",cat:"TSCM",kw:"wifi wi-fi rogue ap router iot wireless network",desc:"Wi-Fi spectrum, rogue access points, router & local network review.",run:function(){pushRouteHash("#services/tscm-hub");window.__navigateToDivision("tscm","cyber",false)}},
+    {t:"TSCM · Tools & Capabilities",cat:"Equipment",kw:"tools capabilities equipment nljd non linear junction detector spectrum analyzer thermal optical",desc:"TSCM instrumentation categories and capability overview inside the TSCM division.",run:function(){pushRouteHash("#services/tscm-hub");window.__navigateToDivision("tscm","__tools",false)}},
+    {t:"Express Legal Services",cat:"Division",kw:"records retrieval field investigation subpoena process service hermes",desc:"Urgent legal support coordinated via independent strategic partners.",run:function(){pushRouteHash("#services/express");window.__navigateToDivision("express","",false)}},
     {t:"Strategic Partners Map",cat:"Express Legal",kw:"guardian legal solutions gls principled investigations group pig hermes",desc:"Independent partner directory coordinated under Express Legal.",run:function(){route("partners")}},
-    {t:"Atlas Operating Procedures",cat:"Why Atlas",kw:"sop standard industry advantage parity table stone unturned",desc:"Industry standard alongside the Atlas Advantage, dual armory & redacted library.",run:function(){route("why")}},
+    {t:"Atlas Operating Procedures",cat:"Why Atlas",kw:"sop standard industry advantage parity table stone unturned",desc:"Industry standard compared alongside the Atlas Advantage.",run:function(){route("why")}},
     {t:"I · Digital Evidence & Acquisition",cat:"Why Atlas Walk",kw:"courier pickup logistics property room dropoff intake hash write blocker",desc:"Read-only preservation, discovery intake & end-to-end pickup logistics.",run:function(){pushRouteHash("#services/evidence");goStop(1);updateNav(1,false)}},
     {t:"II · Chain of Custody & Preservation",cat:"Why Atlas Walk",kw:"faraday barcode seal vault transfer sha256 hash log",desc:"Barcode-only isolation, encrypted storage & signed UTC transfer records.",run:function(){pushRouteHash("#services/custody");goStop(4);updateNav(4,false)}},
     {t:"III · Discreet & Safety-Sensitive Matters",cat:"Why Atlas Walk",kw:"confidential domestic advocate neutral billing contact window loaner",desc:"Client-controlled contact schedules, neutral billing & advocate coordination.",run:function(){pushRouteHash("#services/discreet");goStop(5);updateNav(5,false)}},
     {t:"Atlas Advantage · ARGUS Portal & Themis",cat:"Why Atlas",kw:"portal case management status updates correspondence research training peer review",desc:"Logged status, Themis custody ledger & ongoing examiner readiness.",run:function(){route("why-portal")}},
-    {t:"Redacted Case Files & Sample Library",cat:"Why Atlas",kw:"sample custody log report declaration tscm observation exhibits redacted case files",desc:"Four anonymized, illustrative work-product folios inside Atlas Operating Procedures.",run:function(){route("why-reports")}},
     {t:"About Us · Founding Pillars (I–VII)",cat:"About Us",kw:"values virtues stand for integrity defensibility transparency trust",desc:"The seven classical virtues guiding Atlas Forensics.",run:function(){pushRouteHash("#team");enterAboutTenets(false)}},
     {t:"Founders’ Frieze · Leadership",cat:"About Us",kw:"team nathan goldman phillip jones seth wechsler bio cv",desc:"Meet Nathan Goldman, Phillip Jones, and Seth Wechsler.",run:function(){ascendToFrieze(960)}},
     {t:"Attorney Resources · Ready-to-File Packets",cat:"Attorney Tools",kw:"motion funding order court appointed privately retained cja civil criminal ocr prefill local pdf",desc:"Local browser-only motion, order & engagement packets (zero upload).",run:function(){route("counsel")}},
@@ -9610,7 +10179,7 @@ function setPageLoader(on,msg){
       d:"Five engagement stages comparing baseline expectations against Atlas procedures, pre-focused on Technical Surveillance Countermeasures.",
       foot:"Click to jump — ← Back returns here"},
     "why:all":{k:"Window · Why Atlas",t:"Atlas Operating Procedures",tone:"gold",
-      d:"“No Stone Left Unturned” — 5-stage Industry Standard vs. Atlas Advantage ledger, dual interactive equipment vaults, and 4 redacted sample folios.",
+      d:"“No Stone Left Unturned” — 5-stage Industry Standard vs. Atlas Advantage ledger.",
       foot:"Click to jump — ← Back returns here"},
     "why:portal":{k:"Window · Atlas Advantage",t:"ARGUS Portal, Themis & Readiness",tone:"df",
       d:"Logged case status and correspondence in ARGUS, serialized tamper-evident handoffs in Themis Custody, plus examiner research, training & peer review.",
