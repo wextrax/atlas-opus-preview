@@ -230,16 +230,16 @@ var SPECIMENS={
 
 /* Journal & Cases data removed for now per framework scope */
 
-/* Easy-to-swap portrait assignment map (dev helper: call window.__swapFounders16() to swap #1/#6) */
+/* Unified static monochrome frieze master + dedicated full-frame per-founder close-up backdrop maps (Seth strictly natural eyes from seth-s6-raw) */
 var FOUNDER_PORTRAIT_MAP={
-  "nathan-goldman":{stone:"assets/founders/nathan-stone.webp",color:"assets/founders/nathan.webp",code:"nathan"},
-  "phillip-jones":{stone:"assets/founders/phillip-s1-stone.webp",color:"assets/founders/phillip-s1.webp",code:"shortlist #1"},
-  "seth-wechsler":{stone:"assets/founders/seth-s6-stone.webp",color:"assets/founders/seth-s6.webp",code:"shortlist #6"}
+  "nathan-goldman":{bg:"assets/founders/founder-bg-nathan.webp",color:"assets/founders/nathan.webp",code:"nathan"},
+  "phillip-jones":{bg:"assets/founders/founder-bg-phillip.webp",color:"assets/founders/phillip-s1.webp",code:"phillip"},
+  "seth-wechsler":{bg:"assets/founders/founder-bg-seth.webp",color:"assets/founders/seth-natural-mobile.webp",code:"seth"}
 };
 /* Interim paraphrases sourced from public professional profiles (provenance logged in studio notes;
    Atlas titles remain pending formal approval — prior organization roles are NOT presented as Atlas titles). */
 var FOUNDERS=[
-  {slug:"nathan-goldman",name:"Nathan Goldman",short:"Nathan",box:[10.3,39.6,16.9,35.6],plaque:[10.6,78.6,16.0,6.85],
+  {slug:"nathan-goldman",name:"Nathan Goldman",short:"Nathan",box:[14.0,42.1,16.6,38.6],plaque:[15.8,85.4,13.0,7.6],
    titleStatus:"Atlas title pending approval · Interim public-source bio",
    lead:"Digital forensic investigations — mobile devices, computers, and cloud accounts",
    bio:"Nathan leads digital forensic investigations involving mobile devices, computers, and cloud accounts. He earned a master’s in digital forensics and cybersecurity from Sam Houston State University and holds CCO, MCFE, and MCVK certifications as listed in his public profile.",
@@ -249,7 +249,7 @@ var FOUNDERS=[
      "CCO (Cellebrite Certified Operator)",
      "MCFE & MCVK (Magnet Forensics certifications)"
    ]},
-  {slug:"phillip-jones",name:"Phillip Jones",short:"Phillip",box:[41.5,39.6,16.9,35.6],plaque:[42.0,78.6,16.0,6.85],
+  {slug:"phillip-jones",name:"Phillip Jones",short:"Phillip",box:[41.6,42.1,16.7,38.6],plaque:[43.5,85.4,13.0,7.6],
    titleStatus:"Atlas title pending approval · Interim public-source bio",
    lead:"Surveillance, OSINT, geospatial intelligence, and TSCM",
    bio:"Phillip works across surveillance, open-source and geospatial intelligence, and technical surveillance countermeasures. Public profile entries list him as a Certified Criminal Defense Specialist with Research Electronics International certification in TSCM equipment and methods, with experience examining homes, businesses, and vehicles.",
@@ -259,7 +259,7 @@ var FOUNDERS=[
      "Research Electronics International (REI) certification in TSCM equipment & methods",
      "Experience examining homes, businesses, and vehicles; OSINT & geospatial intelligence"
    ]},
-  {slug:"seth-wechsler",name:"Seth Wechsler",short:"Seth",box:[73.0,39.6,16.9,35.6],plaque:[73.6,78.6,16.0,6.85],
+  {slug:"seth-wechsler",name:"Seth Wechsler",short:"Seth",box:[69.3,42.1,16.7,38.6],plaque:[71.2,85.4,13.0,7.6],
    titleStatus:"Atlas title pending approval · Interim public-source bio",
    lead:"Digital evidence for criminal defense, attribution & audio/video clarification",
    bio:"Seth examines digital evidence for criminal defense matters, including device records, metadata, and network activity. His work includes checking digital attribution and chain of custody, and applying his audio and video engineering background to clarify recordings.",
@@ -2082,34 +2082,73 @@ if(ocrDrop&&ocrInput){
    illuminated full-color waist-up portrait fade-in on click/keyboard only!)
 --------------------------------------------------------------------- */
 var plate=$("#plate");
-function applyFounderPortraits(){
-  FOUNDERS.forEach(function(f){
-    var m=FOUNDER_PORTRAIT_MAP[f.slug];if(!m)return;
-    var st=$('.niche-stage[data-f="'+f.slug+'"]',plate);if(!st)return;
-    var imgS=$(".fb-stone",st),imgC=$(".fb-color",st);
-    if(imgS){imgS.setAttribute("data-lazy-src",m.stone);if(imgS.getAttribute("src"))imgS.src=m.stone}
-    if(imgC){
-      imgC.setAttribute("data-src",m.color);
-      if(imgC.getAttribute("src"))imgC.src=m.color;
-      imgC.alt=f.name+" — founder portrait";
-    }
+var fbsEl=$("#founderBackdropStage"),fbsSlot="a",fbsActiveSlug="",fbsCache={};
+function prewarmFounderBg(slug){
+  var m=FOUNDER_PORTRAIT_MAP[slug];
+  var u=m&&m.bg;
+  if(!u)return Promise.resolve();
+  var im=fbsCache[u];
+  if(!im){im=new Image();im.decoding="async";im.src=u;fbsCache[u]=im}
+  if(im.complete&&im.naturalWidth>0)return Promise.resolve();
+  if(typeof im.decode==="function"){
+    return Promise.race([im.decode().catch(function(){}),new Promise(function(r){setTimeout(r,260)})]);
+  }
+  return new Promise(function(r){
+    var done=function(){r()};
+    im.addEventListener("load",done,{once:true});
+    im.addEventListener("error",done,{once:true});
+    setTimeout(done,260);
   });
 }
-function ensureFounderColorLoaded(slug){
-  var st=$('.niche-stage[data-f="'+slug+'"]',plate);
-  var imgC=st&&$(".fb-color",st);
-  if(!imgC)return Promise.resolve();
-  var ds=imgC.getAttribute("data-src");
-  if(ds&&imgC.getAttribute("src")!==ds){
-    return new Promise(function(res){
-      var done=function(){if(window.AtlasWait)window.AtlasWait.end(st);res()};
-      if(window.AtlasWait)window.AtlasWait.begin(st,"Loading portrait…");
-      imgC.onload=done;imgC.onerror=done;
-      imgC.src=ds;
-      if(imgC.complete&&imgC.naturalWidth>0)done();
-    });
+function showFounderBackdrop(slug,instant){
+  if(!fbsEl||!desk())return;
+  var m=FOUNDER_PORTRAIT_MAP[slug];
+  if(!m||!m.bg)return;
+  var wasOn=fbsEl.getAttribute("data-on")==="1";
+  if(wasOn&&fbsActiveSlug===slug)return;
+  var nextSlot=(fbsSlot==="a")?"b":"a";
+  var inL=$(".fbs-layer.is-"+nextSlot,fbsEl);
+  var outL=$(".fbs-layer.is-"+fbsSlot,fbsEl);
+  fbsSlot=nextSlot;
+  fbsActiveSlug=slug;
+  var noAnim=!!instant||reduced();
+  if(inL){
+    inL.style.transition="none";
+    inL.style.backgroundImage='url("'+m.bg+'")';
+    inL.style.opacity=wasOn&&!noAnim?"0":"1";
+    inL.classList.add("is-active");
+    if(wasOn&&!noAnim){
+      void inL.offsetWidth;
+      inL.style.transition="";
+      inL.style.opacity="1";
+    }
   }
-  return Promise.resolve();
+  if(outL){
+    outL.classList.remove("is-active");
+    outL.style.transition=(!wasOn||noAnim)?"none":"";
+    outL.style.opacity="0";
+  }
+  fbsEl.setAttribute("data-f",slug);
+  fbsEl.style.transition=noAnim?"none":"";
+  fbsEl.setAttribute("data-on","1");
+  FOUNDERS.forEach(function(x){if(x.slug!==slug)prewarmFounderBg(x.slug)});
+}
+function hideFounderBackdrop(instant){
+  if(!fbsEl)return;
+  var noAnim=!!instant||reduced();
+  fbsActiveSlug="";
+  fbsEl.style.transition=noAnim?"none":"";
+  fbsEl.setAttribute("data-on","0");
+  fbsEl.removeAttribute("data-f");
+}
+if(fbsEl){
+  fbsEl.addEventListener("click",function(){if(curFounderSlug)closeDossier()});
+}
+function applyFounderPortraits(){
+  if(fbsActiveSlug)showFounderBackdrop(fbsActiveSlug,true);
+}
+function ensureFounderColorLoaded(slug){
+  return prewarmFounderBg(slug);
 }
 function swapFounders16(){
   var tmp=FOUNDER_PORTRAIT_MAP["phillip-jones"];
@@ -2117,24 +2156,15 @@ function swapFounders16(){
   FOUNDER_PORTRAIT_MAP["seth-wechsler"]=tmp;
   applyFounderPortraits();
   if(curFounderSlug&&!$("#dossier").hidden)openDossier(curFounderSlug,openers.get($("#dossier")),true);
-  toast("Swapped preview portraits: Phillip = "+FOUNDER_PORTRAIT_MAP["phillip-jones"].code+", Seth = "+FOUNDER_PORTRAIT_MAP["seth-wechsler"].code+" (RAM only).");
+  toast("Swapped preview portraits (RAM only).");
 }
 window.__swapFounders16=swapFounders16;
 
 FOUNDERS.forEach(function(f){
-  var m=FOUNDER_PORTRAIT_MAP[f.slug]||{};
   var st=doc.createElement("div");
-  st.className="niche-stage";st.setAttribute("data-f",f.slug);
+  st.className="niche-stage is-static-slot";st.setAttribute("data-f",f.slug);
   st.style.cssText="left:"+f.box[0]+"%;top:"+f.box[1]+"%;width:"+f.box[2]+"%;height:"+f.box[3]+"%";
-  st.innerHTML=
-    '<span class="niche-beam" aria-hidden="true"></span>'+
-    '<span class="niche-bust-clip">'+
-      '<span class="niche-bust-wrap">'+
-        '<img class="fb-stone" data-lazy-src="'+(m.stone||"")+'" alt="" width="672" height="900" decoding="async">'+
-        '<img class="fb-color" data-src="'+(m.color||"")+'" alt="'+esc(f.name)+'" width="672" height="900" decoding="async">'+
-      '</span>'+
-    '</span>'+
-    '<span class="niche-plinth" aria-hidden="true"><i></i></span>';
+  st.innerHTML='<span class="niche-beam" aria-hidden="true"></span>';
   plate.appendChild(st);
 
   var b=doc.createElement("button");
@@ -2149,11 +2179,11 @@ FOUNDERS.forEach(function(f){
   p.setAttribute("aria-label","Open "+f.name+"’s portrait and draft founder profile");
   p.setAttribute("aria-controls","dossier");
   p.textContent=f.name;
-  var pq=f.plaque||[f.box[0]+.5,78.6,f.box[2]-1,6.85];
+  var pq=f.plaque||[f.box[0]+1.8,85.4,f.box[2]-3.6,7.6];
   p.style.cssText="left:"+pq[0]+"%;top:"+pq[1]+"%;width:"+pq[2]+"%;height:"+pq[3]+"%";
   plate.appendChild(p);
-  /* Hover illuminates niche & raised stone lettering ONLY — strictly NO color reveal on hover! */
-  function pairH(on){b.classList.toggle("is-pair-hover",on);p.classList.toggle("is-pair-hover",on);st.classList.toggle("is-pair-hover",on)}
+  /* Hover illuminates recessed skylight softly & pre-warms dedicated full-frame close-up backdrop (ZERO hover scale/bump) */
+  function pairH(on){b.classList.toggle("is-pair-hover",on);p.classList.toggle("is-pair-hover",on);st.classList.toggle("is-pair-hover",on);if(on)prewarmFounderBg(f.slug)}
   b.addEventListener("pointerenter",function(){pairH(true)});
   b.addEventListener("pointerleave",function(){pairH(false)});
   p.addEventListener("pointerenter",function(){pairH(true)});
@@ -5280,14 +5310,15 @@ function plateTransformForFounder(f){
 function zoomPlateToFounder(f,isSwitch,dir){
   if(!desk()||A.asc.v<.85)return;
   if(!plate.offsetWidth||!plate.offsetHeight)return;
-  var ms=window.ATLAS_BIO_CAROUSEL_CFG.orbitMs||760;
-  if(isSwitch&&!reduced()){
-    plate.style.transition="transform "+ms+"ms cubic-bezier(.24,.82,.24,1)";
+  if(isSwitch){
     bioCar.orbitCount++;bioCar.lastDir=dir||1;
-  }else{
-    plate.style.transition=reduced()?"none":"transform 780ms cubic-bezier(.20,.84,.24,1)";
+  }else if(f){
+    /* Gentle directional push cue toward the chosen alcove (1.10x max — never pixelates the frieze before swapping to the dedicated high-res backdrop) */
+    var nicheCx=(f.box[0]+f.box[2]/2)/100;
+    var dx=((0.35-nicheCx)*plate.offsetWidth*0.26);
+    plate.style.transition=reduced()?"none":"transform 520ms cubic-bezier(.32,0,.18,1)";
+    plate.style.transform="translate3d(calc(-50% + "+dx.toFixed(1)+"px),14px,0) scale(1.10)";
   }
-  plate.style.transform=plateTransformForFounder(f);
   recessEl.classList.add("zoomed");
 }
 function buildDossierInner(f,idx){
@@ -5356,23 +5387,15 @@ function openDossier(slug,opener,instant,dirHint,fromTimer){
   curFounderSlug=slug;curFounderIdx=idx;if(typeof window.__syncDockPos==="function")window.__syncDockPos();
   clearTimeout(dosTimer);clearTimeout(revTimer);clearTimeout(orbitSwapT);bioCarStopTimers();
   $$(".niche,.niche-plate").forEach(function(n){n.classList.toggle("on",n.getAttribute("data-f")===slug)});
-  /* Lazily fetch ONLY the selected founder's color portrait (never all 3 on first load!) */
+  /* Pre-decode dedicated full-frame per-founder close-up backdrop, then cross-dissolve smoothly with zero upscaling blur */
   ensureFounderColorLoaded(slug).then(function(){
     if(curFounderSlug!==slug)return;
+    showFounderBackdrop(slug,!!instant);
     $$(".niche-stage",plate).forEach(function(st){
       var match=st.getAttribute("data-f")===slug;
-      if(!match)st.classList.remove("is-lit","is-alive");
+      st.classList.toggle("is-lit",match);
       st.classList.toggle("is-dim",!match);
     });
-    var activeSt=$('.niche-stage[data-f="'+slug+'"]',plate);
-    if(activeSt){
-      var startRev=function(){
-        activeSt.classList.add("is-lit");
-        requestAnimationFrame(function(){activeSt.classList.add("is-alive")});
-      };
-      if(wasOpen||instant||reduced())startRev();
-      else revTimer=setTimeout(startRev,140);
-    }
   });
   var html=buildDossierInner(f,idx);
   clearTimeout(dosCloseTimer);dosWheelAcc=0;
@@ -5396,11 +5419,10 @@ function openDossier(slug,opener,instant,dirHint,fromTimer){
     var stepDir=dirHint||(idx>prevIdx?1:-1);
     zoomPlateToFounder(f,isSwitch,stepDir);
     if(isSwitch&&!reduced()){
-      /* Swap bio text ONCE continuous camera orbit settles, resetting just its box to the top! */
-      var settleSwap=Math.max(120,Math.round((window.ATLAS_BIO_CAROUSEL_CFG.orbitMs||920)*0.82));
-      orbitSwapT=setTimeout(function(){if(curFounderSlug===slug)applyCard(true)},settleSwap);
+      /* Sync dossier text swap cleanly with the dedicated dual-layer portrait cross-dissolve */
+      orbitSwapT=setTimeout(function(){if(curFounderSlug===slug)applyCard(true)},140);
     }else if(!wasOpen&&!instant&&!reduced()){
-      dosTimer=setTimeout(function(){applyCard(false)},260);
+      dosTimer=setTimeout(function(){applyCard(false)},180);
     }else{
       applyCard(!!fromTimer);
     }
@@ -5429,8 +5451,9 @@ function closeDossier(){
       dosCloseTimer=setTimeout(function(){d.classList.remove("is-closing");closeSheet(d)},240);
     }
   }
+  hideFounderBackdrop(false);
   $$(".niche-stage",plate).forEach(function(st){st.classList.remove("is-alive","is-lit","is-dim")});
-  plate.style.transition=reduced()?"none":"transform 760ms cubic-bezier(.20,.84,.24,1)";
+  plate.style.transition=reduced()?"none":"transform 480ms cubic-bezier(.32,0,.18,1)";
   plate.style.transform="translate3d(-50%,0,0) scale(1)";
   recessEl.classList.remove("zoomed");
   $$(".niche,.niche-plate").forEach(function(n){n.classList.remove("on")});
