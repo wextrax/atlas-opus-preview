@@ -7418,7 +7418,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     return '<button type="button" class="sh-marble-btn is-tab-cta" data-tab-foot-act="1" data-go="retain"'+objAttr+' data-intake-ctx="'+esc(itemName)+' · Service Inquiry">Inquire About This Service →</button>';
   }
 
-  function buildServicePanelTabsHtml(col,it,isCiv,activeIdx,headHtml,extraOvHtml){
+  function buildServicePanelTabsHtml(col,it,isCiv,activeIdx,headHtml,extraOvHtml,actsHtml){
     var curTab=activeTabBySvc[it.id]||"overview";
     var iconGridHtml=headHtml||"";
     var bullets=(isCiv?it.bulletsCiv:it.bulletsC).map(function(b){return '<li>'+b+'</li>'}).join("");
@@ -7432,11 +7432,6 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         :'<div class="sh-demo-row"><small>Coordinated via '+esc(it.partner)+' under separate engagement.</small><button type="button" class="sh-marble-btn is-sm" '+it.attr+'>Partner Details →</button></div>');
     return '<div class="ag-sc-panel ag-fp-detail" data-pane-svc="'+it.id+'" data-cls="'+col.id+'">'+
       iconGridHtml+
-      '<div class="ag-fp-tabs" role="tablist" aria-label="Details for '+esc(it.name)+'">'+
-        '<button type="button" class="sh-ptab" role="tab" data-ptab="overview" aria-selected="'+(curTab==="overview")+'">Capabilities</button>'+
-        '<button type="button" class="sh-ptab" role="tab" data-ptab="process" aria-selected="'+(curTab==="process")+'">Procedure</button>'+
-        '<button type="button" class="sh-ptab" role="tab" data-ptab="product" aria-selected="'+(curTab==="product")+'">Results</button>'+
-      '</div>'+
       '<div class="sh-panel" role="tabpanel" data-panel="overview"'+(curTab==="overview"?"":" hidden")+'>'+
         (extraOvHtml||"")+
         '<ul class="sh-ov-list">'+bullets+'</ul>'+
@@ -7453,18 +7448,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         '</div>'+
       '</div>'+
       '<div class="md-unravel" id="shInlineDossier_'+it.id+'" aria-live="polite"><div class="md-unravel-in"></div></div>'+
-      '<div class="ag-cycle-dots" data-cycle-kind="svc" data-cls="'+col.id+'" role="group" aria-label="Section indicator for '+esc(it.name)+'">'+
-        '<button type="button" class="acd-dot'+(curTab==="overview"?" is-active":"")+'" data-cycle-dot="overview" aria-label="Capabilities (1 of 3)" aria-pressed="'+(curTab==="overview")+'" title="Capabilities"><span class="acd-fill"></span></button>'+
-        '<button type="button" class="acd-dot'+(curTab==="process"?" is-active":"")+'" data-cycle-dot="process" aria-label="Procedure (2 of 3)" aria-pressed="'+(curTab==="process")+'" title="Procedure"><span class="acd-fill"></span></button>'+
-        '<button type="button" class="acd-dot'+(curTab==="product"?" is-active":"")+'" data-cycle-dot="product" aria-label="Results (3 of 3)" aria-pressed="'+(curTab==="product")+'" title="Results"><span class="acd-fill"></span></button>'+
-        '<span class="acd-hint" data-cycle-lbl="1">'+(curTab==="process"?"Procedure":(curTab==="product"?"Results":"Capabilities"))+'</span>'+
-      '</div>'+
-      '<div class="ag-fp-foot">'+
-        '<div class="ag-fp-foot-l" data-tab-foot-slot="1">'+buildTabFootAction(col,it,curTab)+'</div>'+
-        '<div class="ag-fp-foot-r">'+
-          '<button type="button" class="sh-sl-step" data-open-svc-sample="'+esc(it.id)+'" data-sample-cls="'+esc(col.id)+'" data-sample-wide="0">Sample Work Product</button>'+
-        '</div>'+
-      '</div>'+
+      (actsHtml||"")+
     '</div>';
   }
 
@@ -7580,7 +7564,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     if(divViewMode[col.id]==="sop"&&DIV_SOP_DATA[col.id])return DIV_SOP_DATA[col.id].items;
     return col.items||[];
   }
-  function buildSopPanelHtml(col,it,isCiv,activeIdx,headHtml){
+  function buildSopPanelHtml(col,it,isCiv,activeIdx,headHtml,actsHtml){
     var pIdx=clamp(activeSopPillarById[it.id]||0,0,Math.max(0,it.pillars.length-1));
     var curP=it.pillars[pIdx]||it.pillars[0];
     var objAttr=(col&&col.id==="tscm")?' data-obj="tscm"':"";
@@ -7605,18 +7589,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         '</div>'+
         '<p class="sh-limit-note"><strong>Scope &amp; limits:</strong> '+esc(it.caveat)+'</p>'+
       '</div>'+
-      '<div class="ag-cycle-dots" data-cycle-kind="sop" data-cls="'+col.id+'" role="group" aria-label="Protocol control indicator">'+
-        dotsHtml+
-        '<span class="acd-hint" data-cycle-lbl="1">'+esc(curP.title)+'</span>'+
-      '</div>'+
-      '<div class="ag-fp-foot">'+
-        '<div class="ag-fp-foot-l">'+
-          '<button type="button" class="sh-marble-btn is-tab-cta" data-go="retain"'+objAttr+' data-intake-ctx="'+esc(it.name)+' · Protocol Inquiry">Inquire About This Process →</button>'+
-        '</div>'+
-        '<div class="ag-fp-foot-r">'+
-          '<button type="button" class="sh-sl-step" data-open-svc-sample="'+esc(it.id)+'" data-sample-cls="'+esc(col.id)+'" data-sample-wide="1">Sample Work Product</button>'+
-        '</div>'+
-      '</div>'+
+      (actsHtml||"")+
     '</div>';
   }
   var PANEL_CYCLE_MS=5500,panelCycleTimer=0,panelCycleHovered=false,panelCyclePinned=false;
@@ -7639,15 +7612,17 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         p.classList.remove("is-cycle-fade");void p.offsetWidth;p.classList.add("is-cycle-fade");
       }
     });
+    var tLbl=SVC_TAB_LABELS[tabKey]||"Capabilities";
+    var tpEl=$("[data-title-phase]",pane);
+    if(tpEl)tpEl.textContent=" · "+tLbl;
     var dots=$(".ag-cycle-dots",pane);
     if(dots){
       $$(".acd-dot",dots).forEach(function(d){
         var on=(d.getAttribute("data-cycle-dot")===tabKey);
         d.classList.toggle("is-active",on);
+        d.setAttribute("aria-selected",on?"true":"false");
         d.setAttribute("aria-pressed",on?"true":"false");
       });
-      var lbl=$("[data-cycle-lbl]",dots);
-      if(lbl)lbl.textContent=SVC_TAB_LABELS[tabKey]||"Capabilities";
     }
     var footSlot=$("[data-tab-foot-slot]",pane);
     if(footSlot){
@@ -7685,15 +7660,16 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         box.classList.remove("is-cycle-fade");void box.offsetWidth;box.classList.add("is-cycle-fade");
       }
     }
+    var tpS=$("[data-title-phase]",pane);
+    if(tpS)tpS.textContent=" · "+curP.title;
     var dots=$(".ag-cycle-dots",pane);
     if(dots){
       $$(".acd-dot",dots).forEach(function(d){
         var on=(+d.getAttribute("data-cycle-dot")===idx);
         d.classList.toggle("is-active",on);
+        d.setAttribute("aria-selected",on?"true":"false");
         d.setAttribute("aria-pressed",on?"true":"false");
       });
-      var lbl=$("[data-cycle-lbl]",dots);
-      if(lbl)lbl.textContent=curP.title;
     }
   }
   function restartPanelAutoCycle(resetManual){
@@ -7783,37 +7759,37 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     });
   }
 
-  /* ── v46/v47n · Per-Service Open-Third Focal-Centered Architectural Backdrop ── */
+  /* ── v46/v47o · Per-Service Open-Third Focal-Centered Backdrop + Subject-Matched Da Vinci Contour Sketches ── */
   var SVC_SCENE_BG={
-    veh:{src:"assets/tscm-loop-veh.webp",pos:"25% 50%",cx:0.25,rich:true},
-    res:{src:"assets/tscm-loop-res.webp",pos:"23% 50%",cx:0.23,rich:true,flipX:true},
-    corp:{src:"assets/tscm-sweep-scene.webp",pos:"29% 50%",cx:0.29,rich:true,ar:1.7917,feather:0.20},
-    wiretap:{src:"assets/tscm-loop-wiretap.webp",pos:"22% 50%",cx:0.22,rich:true,flipX:true},
-    cyber:{src:"assets/tscm-loop-cyber.webp",pos:"20% 50%",cx:0.20,rich:true},
+    veh:{src:"assets/tscm-loop-veh.webp",sketch:"assets/sketches/tscm-loop-veh-sketch.webp",pos:"25% 50%",cx:0.25,rich:true},
+    res:{src:"assets/tscm-loop-res.webp",sketch:"assets/sketches/tscm-loop-res-sketch.webp",pos:"23% 50%",cx:0.23,rich:true,flipX:true},
+    corp:{src:"assets/tscm-sweep-scene.webp",sketch:"assets/sketches/tscm-sweep-scene-sketch.webp",pos:"29% 50%",cx:0.29,rich:true,ar:1.7917,feather:0.20},
+    wiretap:{src:"assets/tscm-loop-wiretap.webp",sketch:"assets/sketches/tscm-loop-wiretap-sketch.webp",pos:"22% 50%",cx:0.22,rich:true,flipX:true},
+    cyber:{src:"assets/tscm-loop-cyber.webp",sketch:"assets/sketches/tscm-loop-cyber-sketch.webp",pos:"20% 50%",cx:0.20,rich:true},
     tscm_placeholder:null,
-    mobile:{src:"assets/df-loop-mobile.webp",pos:"72% 50%",cx:0.72,rich:true,flipX:true},
-    computer:{src:"assets/df-loop-computer.webp",pos:"72% 50%",cx:0.72,rich:true},
-    cloud:{src:"assets/df-loop-cloud.webp",pos:"63% 50%",cx:0.63,rich:true},
-    netdf:{src:"assets/df-loop-network.webp",pos:"62% 50%",cx:0.62,rich:true},
-    csli:{src:"assets/df-loop-csli.webp",pos:"65% 50%",cx:0.65,rich:true},
+    mobile:{src:"assets/df-loop-mobile.webp",sketch:"assets/sketches/df-loop-mobile-sketch.webp",pos:"72% 50%",cx:0.72,rich:true,flipX:true},
+    computer:{src:"assets/df-loop-computer.webp",sketch:"assets/sketches/df-loop-computer-sketch.webp",pos:"72% 50%",cx:0.72,rich:true},
+    cloud:{src:"assets/df-loop-cloud.webp",sketch:"assets/sketches/df-loop-cloud-sketch.webp",pos:"63% 50%",cx:0.63,rich:true},
+    netdf:{src:"assets/df-loop-network.webp",sketch:"assets/sketches/df-loop-network-sketch.webp",pos:"62% 50%",cx:0.62,rich:true},
+    csli:{src:"assets/df-loop-csli.webp",sketch:"assets/sketches/df-loop-csli-sketch.webp",pos:"65% 50%",cx:0.65,rich:true},
     records:{src:"assets/archive-chamber-real.webp",pos:"80% 50%",rich:false},
     field:{src:"assets/sanctuary-nave-real.webp",pos:"22% 50%",rich:false},
-    process:{src:"assets/atlas-museum.webp",pos:"82% 48%",rich:false},
-    sop_df_acq:{src:"assets/atlas-museum.webp",pos:"84% 72%",rich:true,contain:true,ar:0.7467},
-    sop_df_custody:{src:"assets/themis-statue.webp",pos:"84% 72%",rich:true,contain:true,ar:0.7467},
-    sop_df_analysis:{src:"assets/argus-museum.webp",pos:"84% 72%",rich:true,contain:true,ar:0.7467},
-    sop_df_discreet:{src:"assets/soteria-statue.webp",pos:"84% 72%",rich:true,contain:true,ar:0.7467},
-    sop_tscm_scope:{src:"assets/tscm-landing-vertical.webp",pos:"18% 56%",rich:true,contain:true,ar:0.6667},
-    sop_tscm_rf:{src:"assets/tscm-loop-cyber.webp",pos:"20% 50%",cx:0.20,rich:true},
-    sop_tscm_phys:{src:"assets/tscm-loop-corp.webp",pos:"26% 50%",cx:0.26,rich:true},
-    sop_tscm_doc:{src:"assets/tscm-loop-veh.webp",pos:"25% 50%",cx:0.25,rich:true}
+    process:{src:"assets/atlas-museum.webp",sketch:"assets/sketches/atlas-museum-sketch.webp",pos:"82% 48%",rich:false},
+    sop_df_acq:{src:"assets/atlas-museum.webp",sketch:"assets/sketches/atlas-museum-sketch.webp",pos:"84% 72%",rich:true,contain:true,ar:0.7467},
+    sop_df_custody:{src:"assets/themis-statue.webp",sketch:"assets/sketches/themis-statue-sketch.webp",pos:"84% 72%",rich:true,contain:true,ar:0.7467},
+    sop_df_analysis:{src:"assets/argus-museum.webp",sketch:"assets/sketches/argus-museum-sketch.webp",pos:"84% 72%",rich:true,contain:true,ar:0.7467},
+    sop_df_discreet:{src:"assets/soteria-statue.webp",sketch:"assets/sketches/soteria-statue-sketch.webp",pos:"84% 72%",rich:true,contain:true,ar:0.7467},
+    sop_tscm_scope:{src:"assets/tscm-landing-vertical.webp",sketch:"assets/sketches/tscm-landing-vertical-sketch.webp",pos:"18% 56%",rich:true,contain:true,ar:0.6667},
+    sop_tscm_rf:{src:"assets/tscm-loop-cyber.webp",sketch:"assets/sketches/tscm-loop-cyber-sketch.webp",pos:"20% 50%",cx:0.20,rich:true},
+    sop_tscm_phys:{src:"assets/tscm-loop-corp.webp",sketch:"assets/sketches/tscm-loop-corp-sketch.webp",pos:"26% 50%",cx:0.26,rich:true},
+    sop_tscm_doc:{src:"assets/tscm-loop-veh.webp",sketch:"assets/sketches/tscm-loop-veh-sketch.webp",pos:"25% 50%",cx:0.25,rich:true}
   };
   var agsbEl=$("#agSceneBackdrop"),agsbSlot="a",agsbKey="",agsbPreloaded={},agsbBridgeT=0;
   function warmSceneBg(svcId){
     var cfg=svcId&&SVC_SCENE_BG[svcId];
-    if(!cfg||agsbPreloaded[cfg.src])return;
-    agsbPreloaded[cfg.src]=1;
-    var im=new Image();im.decoding="async";im.src=cfg.src;
+    if(!cfg)return;
+    if(!agsbPreloaded[cfg.src]){agsbPreloaded[cfg.src]=1;var im=new Image();im.decoding="async";im.src=cfg.src}
+    if(cfg.sketch&&!agsbPreloaded[cfg.sketch]){agsbPreloaded[cfg.sketch]=1;var sk=new Image();sk.decoding="async";sk.src=cfg.sketch}
   }
   function applySceneLayerGeom(el,cfg,isPaneLeft){
     if(!el||!cfg)return;
@@ -7872,9 +7848,12 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
   function refreshActiveSceneBackdropGeom(){
     if(!agsbEl||agsbEl.getAttribute("data-on")!=="1")return;
     var isLeft=agsbEl.getAttribute("data-pane")==="left";
-    $$(".agsb-layer",agsbEl).forEach(function(l){
+    $$(".agsb-layer,.agsb-sketch",agsbEl).forEach(function(l){
       var sid=l.getAttribute("data-svc-id");
-      if(sid&&SVC_SCENE_BG[sid])applySceneLayerGeom(l,SVC_SCENE_BG[sid],isLeft);
+      if(sid&&SVC_SCENE_BG[sid]){
+        applySceneLayerGeom(l,SVC_SCENE_BG[sid],isLeft);
+        if(l.classList.contains("agsb-sketch"))l.style.backgroundColor="transparent";
+      }
     });
   }
   window.addEventListener("resize",refreshActiveSceneBackdropGeom,{passive:true});
@@ -7903,25 +7882,46 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     var inSlot=(agsbSlot==="a")?"b":"a";
     var inL=$(".agsb-layer.is-"+inSlot,agsbEl);
     var outL=$(".agsb-layer.is-"+agsbSlot,agsbEl);
+    var inSk=$(".agsb-sketch.is-"+inSlot,agsbEl);
+    var outSk=$(".agsb-sketch.is-"+agsbSlot,agsbEl);
     agsbSlot=inSlot;
     var stepDir=(dir<0)?-1:1;
     var flipIn=cfg.flipX?" scaleX(-1)":"";
     var outFlip=(outL&&outL.getAttribute("data-flip-x")==="1")?" scaleX(-1)":"";
     if(inL){
-      inL.classList.remove("is-active","is-leaving");
+      inL.classList.remove("is-active","is-leaving","is-dv-mat");
       inL.setAttribute("data-flip-x",cfg.flipX?"1":"0");
       inL.setAttribute("data-svc-id",svcId);
       inL.style.transition="none";
       inL.style.backgroundImage='url("'+cfg.src+'")';
       applySceneLayerGeom(inL,cfg,isPaneLeft);
       inL.style.opacity="0";
-      inL.style.transform=reduced()?(cfg.flipX?"scaleX(-1)":"none"):("translate3d(0,"+(stepDir*1.0)+"%,0) scale("+(stepDir>0?"0.992":"1.020")+")"+flipIn);
+      inL.style.transform=reduced()?(cfg.flipX?"scaleX(-1)":"none"):("translate3d(0,"+(stepDir*0.8)+"%,0) scale("+(stepDir>0?"0.994":"1.014")+")"+flipIn);
       void inL.offsetWidth;
       inL.style.transition="";
       inL.classList.add("is-active");
+      if(cfg.sketch&&!reduced())inL.classList.add("is-dv-mat");
       inL.style.opacity="1";
-      inL.style.transform=reduced()?(cfg.flipX?"scaleX(-1)":"none"):("translate3d(0,0,0) scale(1.004)"+flipIn);
+      inL.style.transform=reduced()?(cfg.flipX?"scaleX(-1)":"none"):("translate3d(0,0,0) scale(1.002)"+flipIn);
     }
+    if(inSk){
+      inSk.classList.remove("is-tracing");
+      inSk.style.opacity="";
+      inSk.style.animation="";
+      if(cfg.sketch&&!reduced()){
+        inSk.setAttribute("data-flip-x",cfg.flipX?"1":"0");
+        inSk.setAttribute("data-svc-id",svcId);
+        inSk.style.backgroundImage='url("'+cfg.sketch+'")';
+        applySceneLayerGeom(inSk,cfg,isPaneLeft);
+        inSk.style.backgroundColor="transparent";
+        inSk.style.transform="translate3d(0,0,0) scale(1.002)"+flipIn;
+        void inSk.offsetWidth;
+        inSk.classList.add("is-tracing");
+      }else{
+        inSk.style.backgroundImage="";
+      }
+    }
+    if(outSk){outSk.classList.remove("is-tracing");outSk.style.opacity="0"}
     if(outL&&wasOn){
       outL.classList.remove("is-active");
       outL.classList.add("is-leaving");
@@ -8244,7 +8244,8 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     if(!agsbEl)return;
     agsbEl.style.transition="";
     agsbEl.style.opacity="";
-    $$(".agsb-layer",agsbEl).forEach(function(l){l.style.transition=""});
+    $$(".agsb-layer,.agsb-sketch",agsbEl).forEach(function(l){l.style.transition=""});
+    $$(".agsb-sketch",agsbEl).forEach(function(s){if(!s.classList.contains("is-tracing"))s.style.opacity="0"});
   }
   /* ── v47j · Division Holographic Transition Canvas (DF triangular polygons · TSCM amber RF particles) ── */
   var holoPulseRaf=0;
@@ -8293,7 +8294,8 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     var ctx=cv.getContext("2d");
     if(ctx)ctx.clearRect(0,0,cv.width,cv.height);
   }
-  function drawHoloFx(clsId,tRaw,dir,scanPos){
+  function drawHoloFx(){clearHoloFx()}
+  function _legacyDrawHoloFxUnused(clsId,tRaw,dir,scanPos){
     var cv=$("#atlasHoloFx");
     if(!cv||!clsId||reduced()){clearHoloFx();return}
     var t=clamp(tRaw,0,1);
@@ -8466,23 +8468,40 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       }
     }
   }
-  function pulseHoloFx(clsId,dir,durMs){
+  function pulseHoloFx(){
     stopHoloPulse();
-    if(!clsId||reduced()||!desk()){clearHoloFx();return}
-    var dur=durMs||780,t0=performance.now();
-    function step(now){
-      var f=clamp((now-t0)/dur,0,1);
-      var eased=1-Math.pow(1-f,2.1);
-      drawHoloFx(clsId,0.16+eased*0.84,dir||1,eased);
-      if(f<1){holoPulseRaf=requestAnimationFrame(step)}
-      else{holoPulseRaf=0;clearHoloFx()}
-    }
-    holoPulseRaf=requestAnimationFrame(step);
+    clearHoloFx();
   }
   window.__demoHoloFx=function(clsId,tVal){
     stopHoloPulse();
-    if(!clsId||!tVal){clearHoloFx();return false}
-    drawHoloFx(clsId,+tVal,1,+tVal);
+    clearHoloFx();
+    return false;
+  };
+  window.__demoDaVinciSketch=function(on){
+    if(!agsbEl)return false;
+    var actL=$(".agsb-layer.is-active",agsbEl)||$(".agsb-layer.is-"+agsbSlot,agsbEl);
+    var actSk=$(".agsb-sketch.is-"+agsbSlot,agsbEl);
+    if(!actL||!actSk)return false;
+    if(on){
+      var sid=actL.getAttribute("data-svc-id"),cfg=sid&&SVC_SCENE_BG[sid];
+      var isL=agsbEl.getAttribute("data-pane")==="left";
+      if(cfg&&cfg.sketch){
+        actSk.style.backgroundImage='url("'+cfg.sketch+'")';
+        applySceneLayerGeom(actSk,cfg,isL);
+        actSk.style.backgroundColor="transparent";
+        actSk.style.transform=actL.style.transform||(cfg.flipX?"scaleX(-1)":"none");
+      }
+      actSk.classList.remove("is-tracing");
+      actSk.style.animation="none";
+      actSk.style.setProperty("opacity","0.96","important");
+      actL.style.setProperty("transition","none","important");
+      actL.style.setProperty("opacity","0.16","important");
+    }else{
+      actSk.style.animation="";
+      actSk.style.removeProperty("opacity");
+      actL.style.removeProperty("transition");
+      actL.style.setProperty("opacity","1");
+    }
     return true;
   };
 
@@ -8546,6 +8565,22 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       return;
     }
     var lA=$(".agsb-layer.is-a",agsbEl),lB=$(".agsb-layer.is-b",agsbEl);
+    var skA=$(".agsb-sketch.is-a",agsbEl),skB=$(".agsb-sketch.is-b",agsbEl);
+    function applySk(el,cfg,sid,op,sc,yPct){
+      if(!el)return;
+      el.classList.remove("is-tracing");
+      el.style.transition="none";
+      if(!cfg||!cfg.sketch||reduced()||op<=0.01){el.style.opacity="0";return}
+      if(el.getAttribute("data-sk-src")!==cfg.sketch){
+        el.setAttribute("data-sk-src",cfg.sketch);
+        el.style.backgroundImage='url("'+cfg.sketch+'")';
+      }
+      if(sid)el.setAttribute("data-svc-id",sid);
+      applySceneLayerGeom(el,cfg,isPaneLeft);
+      el.style.backgroundColor="transparent";
+      el.style.opacity=clamp(op,0,0.92).toFixed(3);
+      el.style.transform="translate3d(0,"+yPct.toFixed(2)+"%,0) scale("+sc.toFixed(4)+")"+(cfg.flipX?" scaleX(-1)":"");
+    }
     var paneSide=isPaneLeft?"left":"right";
     var nearIdx=clamp(Math.round(pos),0,trackItems.length-1);
     var nearCfg=SVC_SCENE_BG[trackItems[nearIdx].id]||null;
@@ -8561,8 +8596,12 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       warmSceneBg(id0);
       if(trackItems[1])warmSceneBg(trackItems[1].id);
       /* Keep first service backdrop seated underneath landing photo with calm low-motion glide */
-      applyScrubLayer(lA,c0,id0,isPaneLeft,1,0.992+(pos+1)*0.012,(1-(pos+1))*1.0);
+      var p0=clamp(pos+1,0,1);
+      var mat0=smoothBand(0.18,1.0,p0);
+      applyScrubLayer(lA,c0,id0,isPaneLeft,mat0,0.994+p0*0.008,(1-p0)*0.8);
+      applySk(skA,c0,id0,Math.sin(p0*Math.PI)*0.88,0.994+p0*0.008,(1-p0)*0.8);
       applyScrubLayer(lB,null,"",isPaneLeft,0,1,0);
+      applySk(skB,null,"",0,1,0);
     }else{
       var ida=trackItems[i0].id,idb=(i1!==i0)?trackItems[i1].id:"";
       var ca=SVC_SCENE_BG[ida]||null;
@@ -8571,13 +8610,19 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       if(trackItems[i1])warmSceneBg(trackItems[i1].id);
       if(trackItems[i1+1])warmSceneBg(trackItems[i1+1].id);
       if(i1===i0||t<0.001){
-        applyScrubLayer(lA,ca,ida,isPaneLeft,1,1.004,0);
+        applyScrubLayer(lA,ca,ida,isPaneLeft,1,1.002,0);
+        applySk(skA,ca,ida,0,1.002,0);
         applyScrubLayer(lB,null,"",isPaneLeft,0,1,0);
+        applySk(skB,null,"",0,1,0);
       }else{
-        var ua=clamp(1-t*1.16,0,1),ea=ua*ua*(3-2*ua);
-        var ub=clamp(t*1.12,0,1),eb=ub*ub*(3-2*ub);
-        applyScrubLayer(lA,ca,ida,isPaneLeft,ea,1.004+t*0.016,-t*1.0);
-        applyScrubLayer(lB,cb,idb,isPaneLeft,eb,0.992+t*0.012,(1-t)*1.0);
+        var ua=1-smoothBand(0.0,0.68,t);
+        var ub=smoothBand(0.24,1.0,t);
+        var skEnvOut=Math.sin(clamp(t/0.62,0,1)*Math.PI)*0.68;
+        var skEnvIn=Math.sin(clamp((t-0.12)/0.88,0,1)*Math.PI)*0.90;
+        applyScrubLayer(lA,ca,ida,isPaneLeft,ua,1.002+t*0.012,-t*0.8);
+        applySk(skA,ca,ida,skEnvOut,1.002+t*0.012,-t*0.8);
+        applyScrubLayer(lB,cb,idb,isPaneLeft,ub,0.994+t*0.008,(1-t)*0.8);
+        applySk(skB,cb,idb,skEnvIn,0.994+t*0.008,(1-t)*0.8);
       }
     }
     agsbSlot="a";
@@ -9379,21 +9424,48 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         var paneLeft=isDivPaneLeft(fCol.id);
         var hasRichBg=!!(SVC_SCENE_BG[it.id]&&SVC_SCENE_BG[it.id].rich);
         var headTag=(fCol.id==="tscm"?"TSCM":fCol.shortLbl)+(isSopMode?" · Operating Procedures":(it.reserved?(it.id==="process"?" · Reserved":" · Placeholder"):""));
-        var headHtml='<header class="ag-sc-head is-in-panel">'+
-          '<div class="ag-sc-head-top">'+
-            '<div class="ag-sc-head-meta">'+
-              '<span class="ag-sc-num"><i>'+numStr+'</i> / '+totStr+' · '+esc(headTag)+'</span>'+
-              '<h3>'+esc(it.name)+'</h3>'+
+        var initPhaseLbl=isSopMode
+          ?((it.pillars[clamp(activeSopPillarById[it.id]||0,0,Math.max(0,it.pillars.length-1))]||it.pillars[0]||{}).title||"")
+          :(SVC_TAB_LABELS[activeTabBySvc[it.id]||"overview"]||"Capabilities");
+        var initCurTab=activeTabBySvc[it.id]||"overview";
+        var objAttrH=(fCol.id==="tscm")?' data-obj="tscm"':"";
+        var panelActsHtml=isSopMode
+          ?('<div class="dtb-top-acts is-bottom-corner">'+
+              '<button type="button" class="sh-marble-btn is-tab-cta" data-go="retain"'+objAttrH+' data-intake-ctx="'+esc(it.name)+' · Protocol Inquiry">Inquire About This Process →</button>'+
+              '<button type="button" class="ssv-text-lnk" data-open-svc-sample="'+esc(it.id)+'" data-sample-cls="'+esc(fCol.id)+'" data-sample-wide="1">Sample Work Product</button>'+
+            '</div>')
+          :('<div class="dtb-top-acts is-bottom-corner">'+
+              '<span data-tab-foot-slot="1">'+buildTabFootAction(fCol,it,initCurTab)+'</span>'+
+              '<button type="button" class="ssv-text-lnk" data-open-svc-sample="'+esc(it.id)+'" data-sample-cls="'+esc(fCol.id)+'" data-sample-wide="0">Sample Work Product</button>'+
+            '</div>');
+        var inlineModeStrip=isSopMode
+          ?('<div class="div-mode-bar has-top-acts" data-svc-mode-bar="1">'+
               '<div class="sh-sl-meta"><span>'+esc(it.partner)+'</span>'+mtags+'</div>'+
+            '</div>')
+          :('<div class="div-mode-bar has-top-acts" data-svc-mode-bar="1">'+
+              '<div class="dmb-seg" role="tablist" aria-label="Details for '+esc(it.name)+'">'+
+                '<button type="button" class="sh-ptab" role="tab" data-ptab="overview" aria-selected="'+(initCurTab==="overview"?"true":"false")+'">Capabilities</button>'+
+                '<button type="button" class="sh-ptab" role="tab" data-ptab="process" aria-selected="'+(initCurTab==="process"?"true":"false")+'">Procedure</button>'+
+                '<button type="button" class="sh-ptab" role="tab" data-ptab="product" aria-selected="'+(initCurTab==="product"?"true":"false")+'">Results</button>'+
+              '</div>'+
+            '</div>');
+        var headHtml='<header class="ag-sc-head is-in-panel dtb-head-row is-unified-twin">'+
+          '<div class="dtb-title-grp">'+
+            '<div class="dtb-kick-row">'+
+              '<span class="dtb-div-ic is-'+fCol.id+'" aria-hidden="true">'+ic(it.ic||fCol.ic)+'</span>'+
+              '<span class="ag-tl-kick">'+numStr+' / '+totStr+' · '+esc(headTag)+'</span>'+
             '</div>'+
-            '<span class="ag-sc-corner-ic is-'+fCol.id+'" aria-hidden="true">'+ic(it.ic||fCol.ic)+'</span>'+
+            '<h3><span>'+esc(it.name)+'</span>'+(initPhaseLbl?'<em class="svc-phase-tag" data-title-phase="1"> · '+esc(initPhaseLbl)+'</em>':'')+'</h3>'+
           '</div>'+
-          '<p class="ag-sc-lead">'+(isSopMode?esc(isCiv?it.leadCiv:it.leadC):(isCiv?it.leadCiv:it.leadC))+'</p>'+
+          '<div class="dtb-right-grp">'+
+            inlineModeStrip+
+            '<p class="dtb-desc ag-sc-lead">'+(isCiv?it.leadCiv:it.leadC)+'</p>'+
+          '</div>'+
         '</header>';
         var ghostCol='<div class="ag-sc-visual is-open-subject'+(hasRichBg?' has-rich-bg':'')+'" aria-hidden="true"></div>';
         var panelCol=isSopMode
-          ?buildSopPanelHtml(fCol,it,isCiv,idx,headHtml)
-          :buildServicePanelTabsHtml(fCol,it,isCiv,idx,headHtml,subFeatHtml+chipsHtml);
+          ?buildSopPanelHtml(fCol,it,isCiv,idx,headHtml,panelActsHtml)
+          :buildServicePanelTabsHtml(fCol,it,isCiv,idx,headHtml,subFeatHtml+chipsHtml,panelActsHtml);
         return '<article class="ag-thr-scene is-unified-detail '+(paneLeft?'is-pane-left is-top-left-locked':'is-pane-right is-top-right-locked')+' is-top-anchored'+(initActiveIdx===idx?' is-in-view':'')+(hasRichBg?' has-rich-bg':'')+(isSopMode?' is-sop-scene':'')+(match?'':' is-dimmed')+(it.reserved?' is-reserved':'')+'" data-thread-idx="'+idx+'" data-thread-svc="'+it.id+'" aria-label="'+esc(it.name)+'">'+
             '<div class="ag-sc-grid">'+(paneLeft?(panelCol+ghostCol):(ghostCol+panelCol))+'</div>'+
           '</article>';
@@ -12028,21 +12100,23 @@ function setPageLoader(on,msg){
             '</div>'+
           '</div>';
         var vaultA=$(".av-vault",bgHost),ratioA=$(".av-ratio-box",bgHost),brkA=$(".av-brk",bgHost),lMainA=$(".av-lmain",bgHost),lFlashA=$(".av-lflash",bgHost),lJointA=$(".av-ljoint",bgHost),cardA=$(".av-card",bgHost);
-        var curPanX=0,curPanY=-24;
+        var curPanX=0,curPanY=-16,activeVaIdx=-1;
         function computeArmoryPan(cxFrac,cyFrac){
           var vw=vaultA.clientWidth||window.innerWidth||1440;
           var vh=vaultA.clientHeight||Math.max(520,(window.innerHeight||900)-ENT);
           var rw=ratioA.offsetWidth||Math.round(vh*1.14*(728/406));
           var rh=ratioA.offsetHeight||Math.round(vh*1.14);
           var colEl=$("#sServices .div-top-band");
-          var colW=colEl?Math.round(colEl.getBoundingClientRect().width):490;
-          var openW=Math.max(360,vw-colW);
-          var tgtX=(m==="tscm")?(openW*0.50):(colW+openW*0.50);
+          var colR=colEl?Math.round(colEl.getBoundingClientRect().right):Math.round(vw*0.645);
+          var colL=colEl?Math.round(colEl.getBoundingClientRect().left):Math.round(vw*0.355);
+          var openW=(m==="tscm")?Math.max(320,colL):Math.max(320,vw-colR);
+          var tgtX=(m==="tscm")?(openW*0.50):(colR+openW*0.50);
           var minX=(m==="tscm")?Math.min(0,openW-rw):Math.min(0,vw-rw);
-          var maxX=(m==="tscm")?0:Math.max(0,colW);
+          var maxX=(m==="tscm")?0:Math.max(0,colR);
           var px=clamp(tgtX-cxFrac*rw,minX,maxX);
-          var py=clamp(vh*0.44-cyFrac*rh,Math.min(0,vh-rh),0);
-          return {x:px,y:py,vw:vw,vh:vh,rw:rw,rh:rh};
+          /* Frame vertically so upper hardware shelves sit cleanly beneath the compact top-cornice readout while tall bays stay inside the viewport */
+          var py=clamp(vh*0.57-cyFrac*rh,Math.min(0,vh-rh),0);
+          return {x:px,y:py,vw:vw,vh:vh,rw:rw,rh:rh,openL:(m==="tscm")?0:colR,openR:(m==="tscm")?openW:vw};
         }
         function applyArmoryPan(x,y,instant){
           curPanX=x;curPanY=y;
@@ -12057,28 +12131,35 @@ function setPageLoader(on,msg){
           vaultA.setAttribute("data-pan-x",String(Math.round(x)));
         }
         function clearVA(){
+          activeVaIdx=-1;
           brkA.classList.remove("on");lMainA.classList.remove("on");lJointA.classList.remove("on");cardA.classList.remove("on");
+          cardA.classList.remove("is-dock-bottom","is-dock-inner");
           $$(".av-hit",bgHost).forEach(function(h){h.classList.remove("on")});
           $$("[data-av-item]",host).forEach(function(r){r.classList.remove("is-selected")});
         }
         function pickVA(idx,instant){
           var it=d.items[idx];if(!it)return;
+          if(!instant&&idx===activeVaIdx&&cardA.classList.contains("on"))return;
+          var wasOpen=cardA.classList.contains("on");
+          activeVaIdx=idx;
           $$(".av-hit",bgHost).forEach(function(h,i){h.classList.toggle("on",i===idx)});
           $$("[data-av-item]",host).forEach(function(r,i){r.classList.toggle("is-selected",i===idx)});
           var bx=it.box[0],by=it.box[1],bw=it.box[2],bh=it.box[3];
-          var cxF=(bx+bw*0.5)/100,cyF=(by+bh*0.5)/100;
+          var cxF=(bx+bw*0.5)/100;
           var vwC=vaultA.clientWidth||window.innerWidth||1440;
           var vhC=vaultA.clientHeight||Math.max(520,(window.innerHeight||900)-ENT);
           var rwC=ratioA.offsetWidth||Math.round(vhC*1.14*(728/406));
+          var rhC=ratioA.offsetHeight||Math.round(vhC*1.14);
           var colElC=$("#sServices .div-top-band");
-          var colWC=colElC?Math.round(colElC.getBoundingClientRect().width):Math.round(vwC*0.645);
-          var openL=(m==="tscm")?0:colWC;
-          var openR=(m==="tscm")?Math.max(280,vwC-colWC):vwC;
+          var colRC=colElC?Math.round(colElC.getBoundingClientRect().right):Math.round(vwC*0.645);
+          var colLC=colElC?Math.round(colElC.getBoundingClientRect().left):Math.round(vwC*0.355);
+          var openL=(m==="tscm")?0:colRC;
+          var openR=(m==="tscm")?Math.max(280,colLC):vwC;
           var itemL=curPanX+(bx/100)*rwC,itemR=curPanX+((bx+bw)/100)*rwC;
           var padVis=26;
-          var pan={x:curPanX,y:curPanY,vw:vwC,vh:vhC,rw:rwC,rh:ratioA.offsetHeight||Math.round(vhC*1.14)};
+          var pan={x:curPanX,y:curPanY,vw:vwC,vh:vhC,rw:rwC,rh:rhC};
           if(instant||itemL<openL+padVis||itemR>openR-padVis){
-            pan=computeArmoryPan(cxF,0.48);
+            pan=computeArmoryPan(cxF,0.52);
             applyArmoryPan(pan.x,pan.y,!!instant);
           }
           var px=bx+bw*it.anchor[0],py=by+bh*it.anchor[1];
@@ -12090,46 +12171,69 @@ function setPageLoader(on,msg){
           $(".av-ct",cardA).textContent=it.title;
           $(".av-cu",cardA).textContent=it.use;
           $(".av-cr",cardA).textContent=it.rel;
+          /* Prefer steady upper-cornice dock; shift away ONLY when the readout rectangle would actually touch the active hardware bracket */
+          var edgePad=20,cardBotPad=20,clearGap=14;
+          cardA.classList.remove("is-dock-bottom","is-dock-inner");
+          var cardTopPad=parseFloat(getComputedStyle(cardA).top);
+          if(!isFinite(cardTopPad))cardTopPad=54;
+          var cardWpx=cardA.offsetWidth||340;
+          var cardHpx=cardA.offsetHeight||142;
+          var itemTopV=pan.y+(by/100)*pan.rh;
+          var itemBotV=pan.y+((by+bh)/100)*pan.rh;
+          var itemLeftV=pan.x+(bx/100)*pan.rw;
+          var itemRightV=pan.x+((bx+bw)/100)*pan.rw;
+          var cardLeftV=(m==="tscm")?edgePad:(pan.vw-edgePad-cardWpx);
+          var cardRightV=cardLeftV+cardWpx;
+          var horizHits=(itemRightV>cardLeftV-10)&&(itemLeftV<cardRightV+10);
+          var dockMode="top";
+          if(horizHits&&itemTopV<cardTopPad+cardHpx+clearGap){
+            if(itemBotV<=pan.vh-cardBotPad-cardHpx-clearGap){
+              dockMode="bottom";
+              cardA.classList.add("is-dock-bottom");
+            }else{
+              dockMode="inner";
+              cardA.classList.add("is-dock-inner");
+            }
+          }
           var Wv=728,Hv=406;
           var x0=+(Wv*px/100).toFixed(1),y0=+(Hv*py/100).toFixed(1);
-          var cardWpx=cardA.offsetWidth||340;
-          var cardHpx=cardA.offsetHeight||152;
-          var cardTopPad=(window.innerHeight<=760)?46:62;
-          var cardBotView=cardTopPad+cardHpx;
-          var cardCxView=(m==="tscm")?(34+cardWpx*0.5):(pan.vw-34-cardWpx*0.5);
-          var tyBot=clamp((cardBotView-pan.y)/pan.rh*Hv,10,Hv-34);
+          var cardCxView=cardLeftV+cardWpx*0.5;
           var tx,ty,x1,y1,pts;
-          if(y0<tyBot+14){
-            /* Connect cleanly to the inner vertical edge of the top-docked card so the line never crosses card text */
-            var cardEdgeX=(m==="tscm")?(34+cardWpx):(pan.vw-34-cardWpx);
-            tx=clamp((cardEdgeX-pan.x)/pan.rw*Wv,18,Wv-18);
-            ty=clamp(((cardTopPad+cardHpx*0.52)-pan.y)/pan.rh*Hv,18,Hv-18);
-            x1=+(x0+(tx-x0)*0.5).toFixed(1);
+          if(dockMode==="inner"){
+            var inRect=cardA.getBoundingClientRect(),vRect=vaultA.getBoundingClientRect();
+            var inEdgeX=(m==="tscm")?(inRect.left-vRect.left):(inRect.right-vRect.left);
+            var inMidY=(inRect.top-vRect.top)+(inRect.height*0.48);
+            tx=clamp((inEdgeX-pan.x)/pan.rw*Wv,10,Wv-10);
+            ty=clamp((inMidY-pan.y)/pan.rh*Hv,14,Hv-14);
+            x1=+(x0+(tx-x0)*0.48).toFixed(1);
             y1=+ty.toFixed(1);
             pts=x0+","+y0+" "+x1+","+y1+" "+tx.toFixed(1)+","+ty.toFixed(1);
-          }else{
-            /* Anchor cleanly to bottom-center of top-right (DF) / top-left (TSCM) card */
+          }else if(dockMode==="bottom"){
             tx=clamp((cardCxView-pan.x)/pan.rw*Wv,18,Wv-18);
-            ty=tyBot;
+            ty=clamp(((pan.vh-cardBotPad-cardHpx)-pan.y)/pan.rh*Hv,18,Hv-10);
+            x1=+(x0+(tx-x0)*0.44).toFixed(1);
+            y1=+(ty-Math.min(28,Math.max(12,(ty-y0)*0.26))).toFixed(1);
+            pts=x0+","+y0+" "+x1+","+y1+" "+tx.toFixed(1)+","+y1+" "+tx.toFixed(1)+","+ty.toFixed(1);
+          }else{
+            tx=clamp((cardCxView-pan.x)/pan.rw*Wv,18,Wv-18);
+            ty=clamp(((cardTopPad+cardHpx)-pan.y)/pan.rh*Hv,10,Hv-34);
             x1=+(x0+(tx-x0)*0.44).toFixed(1);
             y1=+(ty+Math.min(28,Math.max(12,(y0-ty)*0.26))).toFixed(1);
             pts=x0+","+y0+" "+x1+","+y1+" "+tx.toFixed(1)+","+y1+" "+tx.toFixed(1)+","+ty.toFixed(1);
           }
           lFlashA.classList.remove("go");
-          lMainA.classList.toggle("instant",noAnim);cardA.classList.toggle("instant",noAnim);
-          lMainA.classList.remove("on");lJointA.classList.remove("on");
+          lMainA.classList.toggle("instant",noAnim||wasOpen);
+          cardA.classList.toggle("instant",noAnim||wasOpen);
           lMainA.setAttribute("points",pts);lFlashA.setAttribute("points",pts);
           lJointA.setAttribute("cx",x1);lJointA.setAttribute("cy",y1);
-          void lMainA.getBoundingClientRect();
           lMainA.classList.add("on");lJointA.classList.add("on");cardA.classList.add("on");
-          if(!noAnim)lFlashA.classList.add("go");
         }
         /* Open Armory already framed cleanly on Bay I so hovering first-bay items keeps the camera completely stationary */
         var b0=d.items[0],b1=d.items[1];
         var bay1Cx=(b0&&b1&&b0.bay.split("·")[0]===b1.bay.split("·")[0])
           ?(((b0.box[0]+b0.box[2]*0.5)+(b1.box[0]+b1.box[2]*0.5))/200)
           :(b0?(b0.box[0]+b0.box[2]*0.5)/100:0.16);
-        var initPan=computeArmoryPan(bay1Cx,0.48);
+        var initPan=computeArmoryPan(bay1Cx,0.52);
         applyArmoryPan(initPan.x,initPan.y,true);
         $$("[data-av-item]",host).forEach(function(r){
           r.addEventListener("pointerenter",function(){pickVA(+r.getAttribute("data-av-item"),false)});
