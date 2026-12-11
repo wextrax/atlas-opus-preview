@@ -417,7 +417,7 @@ DIVS.forEach(function(g,i){
   s.className="spr st";
   /* Only fetch the 2 visible Home statues eagerly (Atlas left + Lady Justice right); defer off-screen cutouts until approached! */
   var initImgHtml=k===1
-    ?'<img src="'+g.cut+'" data-fb="'+g.img+'" alt="" width="896" height="1200" fetchpriority="high" decoding="async">'
+    ?'<img class="atlas-static-body" src="assets/atlas-body-cut.webp" data-fb="'+g.img+'" alt="" width="896" height="1200" fetchpriority="high" decoding="async"><div class="home-gyro-rig" data-gyro-rig="home" aria-hidden="true"><canvas id="atlasGyroCv" width="520" height="520"></canvas></div>'
     :(k===2
       ?'<img src="assets/justice-body-cut.webp" data-argus-src="'+g.cut+'" data-fb="'+g.img+'" alt="Blindfolded marble statue of Lady Justice holding precision balance scales and a case portfolio" width="896" height="1200" fetchpriority="high" decoding="async"><div class="home-scale-rig js-rig" data-balance-rig="home" aria-hidden="true"><img class="js-rig-pan is-l" src="assets/justice-pan-cut.webp" alt="" width="180" height="336" decoding="async"><img class="js-rig-pan is-r" src="assets/justice-pan-cut.webp" alt="" width="180" height="336" decoding="async"><img class="js-rig-beam" src="assets/justice-beam-cut.webp" alt="" width="368" height="68" decoding="async"><img class="js-rig-pin" src="assets/justice-pin-cut.webp" alt="" width="44" height="44" decoding="async"></div>'
       :'<img data-lazy-src="'+g.cut+'" data-fb="'+g.img+'" alt="" width="896" height="1200" decoding="async">');
@@ -595,6 +595,17 @@ function renderWhyAtlas(){
         ?["<b>Flexible trial-prep scheduling:</b> Dedicated sessions held in person or via Zoom for both direct and cross-examination","<b>Independent cross-examination preparation:</b> We independently anticipate and prepare for the most tenacious cross-examination from opposing counsel ahead of court","<b>Aligned courtroom exhibits:</b> Plain, source-backed visual handouts organized in advance of your hearing date"]
         :["<b>Flexible in-person or Zoom trial prep:</b> Direct- and cross-examination preparation sessions scheduled around counsel’s calendar","<b>Independent cross-examination preparation:</b> We publicly commit to independently anticipating and preparing for the most tenacious cross-examination from opposing counsel — testing assumptions, tool boundaries, and alternative explanations ahead of testimony","<b>Foundation &amp; qualification alignment:</b> Source-cited timelines, qualification materials, and foundation checklists prepared in advance"],
       act:"DF SOP · Discreet Matters →",attr:'data-svc-sec="df" data-svc-focus="__sop:3"'
+    },
+    {
+      n:"06",t:"Investigative & Legal Network",sub:"Trusted referrals & multidisciplinary coordination",
+      std:isCiv
+        ?["Focus limited strictly to the single device, account, or inspection submitted","Clients left searching on their own when a matter reaches beyond technical forensics","No established referral guidance routing related legal or investigative questions"]
+        :["Single-discipline scope concluding once the examination or inspection report ships","No coordinated referral channel when technical records intersect with parallel legal, field, or financial issues","Counsel left sourcing vetted outside specialists separately under active case deadlines"],
+      adv:isCiv
+        ?["<b>Well-established investigative talent network:</b> Access to seasoned professionals across complementary disciplines so we can direct you to the right channel for the strongest possible outcome","<b>Trusted attorney contacts:</b> Direct introductions to vetted legal counsel when formal representation, protective relief, or court action is needed","<b>Field, background &amp; financial specialists:</b> A robust network spanning criminal defense investigators, surveillance operatives, background investigators, forensic accountants, and cryptocurrency &amp; blockchain experts"]
+        :["<b>Well-established multidisciplinary talent network:</b> Directs counsel and referred clients to the appropriate channels across complex matters so nothing falls between disciplines","<b>Trusted legal referral contacts:</b> Established attorney contacts for specialized litigation, co-counsel support, conflicts, or jurisdictional alignment","<b>Vetted investigative &amp; tracing specialists:</b> A robust network of criminal defense investigators, surveillance operatives, background investigators, forensic accountants, and cryptocurrency &amp; blockchain tracing experts"],
+      note:"Atlas Forensics is not a law firm and does not provide legal advice. Introductions connect clients with independent legal and investigative professionals engaged under their own licensing, scope, and authorization.",
+      act:"Request an Introduction →",attr:'data-go="retain" data-intake-ctx="Why Atlas · Investigative & Legal Network"'
     }
   ];
   var libVols=[
@@ -660,7 +671,7 @@ function renderWhyAtlas(){
     '<div class="aa-shell">'+
       '<div class="aa-zone is-sop-table" id="aaParityZone" role="region" aria-label="Atlas Operating Procedures: Industry Standard compared with the Atlas Advantage">'+
         '<div class="aa-tbl-bar">'+
-          '<span class="aa-tbl-cap">Industry Standard &amp; the Atlas Advantage · Five Engagement Stages</span>'+
+          '<span class="aa-tbl-cap">Industry Standard &amp; the Atlas Advantage · Six Engagement Areas</span>'+
         '</div>'+
         '<div class="aa-tbl-head" id="aaTblHead" role="row" aria-label="Comparison column headings">'+
           '<div class="aa-th is-stage" role="columnheader">Stage</div>'+
@@ -2431,7 +2442,7 @@ function applyAgoraWalkFrame(p){
       var sop=clamp(1-e*1.72,0,1);
       if(sop<.01){if(o.vis){o.el.style.visibility="hidden";o.vis=false}continue}
       var curImgEl=$("img:not(.atlas-ring-glow)",o.el),curSrc=curImgEl?(curImgEl.getAttribute("src")||""):"";
-      var isAtlasFig=curSrc.indexOf("atlas-cut")>=0;
+      var isAtlasFig=curSrc.indexOf("atlas-cut")>=0||curSrc.indexOf("atlas-body-cut")>=0;
       var isJustFig=curSrc.indexOf("justice-")>=0;
       var baseSc=isAtlasFig?1.07:(isJustFig?.88:.79);
       var baseX=isL?W*.146:(isJustFig?W*.845:W*.868);
@@ -2447,7 +2458,9 @@ function applyAgoraWalkFrame(p){
   }
 }
 function easeCorridor(f){
-  return f<0.5?8*f*f*f*f:1-Math.pow(-2*f+2,4)/2;
+  var c=clamp(f,0,1);
+  var s=0.5-0.5*Math.cos(c*Math.PI);
+  return s*s*(3-2*s);
 }
 function spawnPanSeam(tone){
   var worldEl=$("#world")||body;
@@ -2506,7 +2519,7 @@ function runPageGlide(fromK,toK,durMs,dirOverride,opts){
   cancelPageGlide();
   if(agoraWalk.raf){cancelAnimationFrame(agoraWalk.raf);agoraWalk.raf=0;agoraWalk.on=false;body.classList.remove("is-agora-walk")}
   var fullSlide=!!(opts&&opts.fullSlide&&dirOverride);
-  var dur=durMs||(fullSlide?740:640);
+  var dur=durMs||(fullSlide?1320:860);
   var fromEl=stops.filter(function(st){return +st.getAttribute("data-k")===fromK})[0];
   var toEl=stops.filter(function(st){return +st.getAttribute("data-k")===toK})[0];
   if(!fromEl||!toEl||fromK===toK){A.c.v=toK;A.c.to=toK;cT=toK;render();return Promise.resolve()}
@@ -2614,7 +2627,7 @@ function runPageGlide(fromK,toK,durMs,dirOverride,opts){
             if(o.stop===2)ensureHomeRightJustice(o);
             var isL=(o.stop===1);
             var cImg=$("img:not(.atlas-ring-glow)",o.el),cSrc=cImg?(cImg.getAttribute("src")||""):"";
-            var isAt=cSrc.indexOf("atlas-cut")>=0,isJu=cSrc.indexOf("justice-")>=0;
+            var isAt=cSrc.indexOf("atlas-cut")>=0||cSrc.indexOf("atlas-body-cut")>=0,isJu=cSrc.indexOf("justice-")>=0;
             var hSc=isAt?1.07:(isJu?.88:.79);
             var hX=(isL?W*.146:(isJu?W*.845:W*.868))+homeShiftX;
             var hYb=isAt?H*1.004:(isJu?H*1.024:H*1.014);
@@ -2694,7 +2707,7 @@ function render(){
           if((curImgEl.getAttribute("src")||"").indexOf("justice-body-cut")<0){curImgEl.setAttribute("src",justSrc);curImgEl.setAttribute("alt","Blindfolded marble statue of Lady Justice holding precision balance scales and a case portfolio")}
         }
         var curSrc=curImgEl?(curImgEl.getAttribute("src")||""):"";
-        var isAtlasFig=curSrc.indexOf("atlas-cut")>=0;
+        var isAtlasFig=curSrc.indexOf("atlas-cut")>=0||curSrc.indexOf("atlas-body-cut")>=0;
         var isJustFig=curSrc.indexOf("justice-")>=0;
         o.el.classList.remove("is-ghost");
         o.el.classList.toggle("is-atlas-home",isAtlasFig&&isLeftTSCM);
@@ -3680,8 +3693,18 @@ function tourButtons(){
 }
 function nextTourLeg(){
   if(!tour.on)return;
+  var kCurT=Math.round(A.c.v);
+  if(kCurT===10&&A.asc.v<.05&&typeof window.__getServicesStepNav==="function"){
+    var sNav=window.__getServicesStepNav();
+    if(sNav&&sNav.next&&typeof sNav.next.run==="function"){
+      sNav.next.run();
+      clearTimeout(tour.t);
+      tour.t=setTimeout(nextTourLeg,6200);
+      return;
+    }
+  }
   var seq=SNAKE_ORDER[snakeTrack]||SNAKE_ORDER.df;
-  var ni=snakeIdxFor(Math.round(A.c.v))+1;
+  var ni=snakeIdxFor(kCurT)+1;
   if(ni>=seq.length){stopTour();toast("Tour complete. Retain Atlas or Attorney Resources are always one click away on the ribbon.");return}
   goSnakeNode(seq[ni],2200,false).then(function(){if(tour.on){clearTimeout(tour.t);tour.t=setTimeout(nextTourLeg,7000)}});
 }
@@ -3846,8 +3869,11 @@ function syncDockPos(){
   dockPosValEl.textContent=txt;
   if(dockPosFillEl)dockPosFillEl.style.width=Math.max(4,Math.min(100,pct)).toFixed(1)+"%";
   if(dockMidMetaEl)dockMidMetaEl.setAttribute("data-tone",tone);
+  if(kNow===10&&!inSyncBackBtn&&typeof syncBackBtn==="function")syncBackBtn();
 }
+var inSyncBackBtn=false;
 window.__syncDockPos=syncDockPos;
+window.__syncDockStepButtons=function(){if(typeof syncBackBtn==="function")syncBackBtn()};
 ["s6","s8","s10","sArgus"].forEach(function(fid){
   var el=doc.getElementById(fid);
   if(!el)return;
@@ -3861,45 +3887,54 @@ if(apStageDock)apStageDock.addEventListener("click",function(){setTimeout(syncDo
 var svcStageDock=$("#sServices");
 if(svcStageDock)svcStageDock.addEventListener("click",function(e){if(e.target.closest(".av-tab,.dtb-tab,.div-mcard"))setTimeout(syncDockPos,30)});
 function syncBackBtn(){
-  var canHistBack=navPos>=1&&navStack.length>1;
-  var canHistFwd=navPos<navStack.length-1;
-  var kNow=typeof A!=="undefined"&&A.c?Math.round(A.c.v):0;
-  var isUp=typeof A!=="undefined"&&A.asc&&A.asc.v>.5;
-  var seq=SNAKE_ORDER[snakeTrack]||SNAKE_ORDER.df;
-  var si=snakeIdxFor(kNow);
-  var prevSeqNode=(!canHistBack&&!isUp&&si>0)?seq[si-1]:null;
-  var nextSeqNode=(!canHistFwd&&!isUp&&si<seq.length-1)?seq[si+1]:null;
-  var l1=canHistBack?labelForHash(navStack[navPos-1]):(prevSeqNode?labelForHash(hashForStop(prevSeqNode.k,false)):(isUp?"About Us":""));
-  var f1=canHistFwd?labelForHash(navStack[navPos+1]):(nextSeqNode?labelForHash(hashForStop(nextSeqNode.k,false)):"");
-  var canBack=canHistBack||!!prevSeqNode||isUp;
-  var canFwd=canHistFwd||!!nextSeqNode;
-  if(dockBackBtn){
-    dockBackBtn.disabled=!canBack;
-    if(dockBackSub)dockBackSub.textContent=canBack?l1:"Start";
-    dockBackBtn.setAttribute("aria-label",canBack?("Go back to "+l1):"At start of path");
-    dockBackBtn.title=canBack?("Back to "+l1):"At start of path";
-    dockBackBtn.setAttribute("data-hist-mode",canHistBack?"history":"seq");
-  }
-  if(dockFwdBtn){
-    dockFwdBtn.disabled=!canFwd;
-    if(dockFwdSub)dockFwdSub.textContent=canFwd?f1:"End";
-    dockFwdBtn.setAttribute("aria-label",canFwd?("Go forward to "+f1):"End of walkthrough");
-    dockFwdBtn.title=canFwd?("Forward to "+f1):"End of walkthrough";
-    dockFwdBtn.setAttribute("data-hist-mode",canHistFwd?"history":"seq");
-  }
-  if(atlasBackBtn){
-    atlasBackBtn.hidden=false;
-    atlasBackBtn.disabled=!canHistBack;
-    if(atlasBackLbl)atlasBackLbl.textContent=canHistBack?("· "+l1):"";
-  }
-  if(dockHistoryEl){
-    dockHistoryEl.hidden=true;
-    if(atlasBack1Btn){
-      atlasBack1Btn.hidden=!canHistBack;
-      if(atlasBack1Lbl)atlasBack1Lbl.textContent=l1;
+  inSyncBackBtn=true;
+  try{
+    var canHistBack=navPos>=1&&navStack.length>1;
+    var canHistFwd=navPos<navStack.length-1;
+    var kNow=typeof A!=="undefined"&&A.c?Math.round(A.c.v):0;
+    var isUp=typeof A!=="undefined"&&A.asc&&A.asc.v>.5;
+    var seq=SNAKE_ORDER[snakeTrack]||SNAKE_ORDER.df;
+    var si=snakeIdxFor(kNow);
+    var svcNav=(kNow===10&&!isUp&&typeof window.__getServicesStepNav==="function")?window.__getServicesStepNav():null;
+    var prevSeqNode=(!isUp&&si>0)?seq[si-1]:null;
+    var nextSeqNode=(!isUp&&si<seq.length-1)?seq[si+1]:null;
+    var useSvcBack=!!(svcNav&&svcNav.prev);
+    var useSvcFwd=!!(svcNav&&svcNav.next);
+    var forceSeqFwd=(kNow===10&&!isUp&&!useSvcFwd);
+    var l1=useSvcBack?svcNav.prev.label:(canHistBack?labelForHash(navStack[navPos-1]):(prevSeqNode?labelForHash(hashForStop(prevSeqNode.k,false)):(isUp?"About Us":"")));
+    var f1=useSvcFwd?svcNav.next.label:((!forceSeqFwd&&canHistFwd)?labelForHash(navStack[navPos+1]):(nextSeqNode?labelForHash(hashForStop(nextSeqNode.k,false)):""));
+    var canBack=useSvcBack||canHistBack||!!prevSeqNode||isUp;
+    var canFwd=useSvcFwd||(!forceSeqFwd&&canHistFwd)||!!nextSeqNode;
+    if(dockBackBtn){
+      dockBackBtn.disabled=!canBack;
+      if(dockBackSub)dockBackSub.textContent=canBack?l1:"Start";
+      dockBackBtn.setAttribute("aria-label",canBack?("Go back to "+l1):"At start of path");
+      dockBackBtn.title=canBack?("Back to "+l1):"At start of path";
+      dockBackBtn.setAttribute("data-hist-mode",useSvcBack?"track":(canHistBack?"history":"seq"));
     }
+    if(dockFwdBtn){
+      dockFwdBtn.disabled=!canFwd;
+      if(dockFwdSub)dockFwdSub.textContent=canFwd?f1:"End";
+      dockFwdBtn.setAttribute("aria-label",canFwd?("Go forward to "+f1):"End of walkthrough");
+      dockFwdBtn.title=canFwd?("Forward to "+f1):"End of walkthrough";
+      dockFwdBtn.setAttribute("data-hist-mode",useSvcFwd?"track":((!forceSeqFwd&&canHistFwd)?"history":"seq"));
+    }
+    if(atlasBackBtn){
+      atlasBackBtn.hidden=false;
+      atlasBackBtn.disabled=!canHistBack;
+      if(atlasBackLbl)atlasBackLbl.textContent=canHistBack?("· "+l1):"";
+    }
+    if(dockHistoryEl){
+      dockHistoryEl.hidden=true;
+      if(atlasBack1Btn){
+        atlasBack1Btn.hidden=!canHistBack;
+        if(atlasBack1Lbl)atlasBack1Lbl.textContent=l1;
+      }
+    }
+    if(typeof syncDockPos==="function")syncDockPos();
+  }finally{
+    inSyncBackBtn=false;
   }
-  if(typeof syncDockPos==="function")syncDockPos();
 }
 function stepVisitHistory(delta){
   var target=navPos+delta;
@@ -3923,21 +3958,41 @@ function stepVisitHistory(delta){
 if(dockBackBtn){
   dockBackBtn.addEventListener("click",function(){
     stopTour();
+    var kB=typeof A!=="undefined"&&A.c?Math.round(A.c.v):0;
+    var upB=typeof A!=="undefined"&&A.asc&&A.asc.v>.5;
+    if(kB===10&&!upB&&typeof window.__getServicesStepNav==="function"){
+      var sNavB=window.__getServicesStepNav();
+      if(sNavB&&sNavB.prev&&typeof sNavB.prev.run==="function"){
+        AtlasTelemetry.feature("track_back");
+        sNavB.prev.run();
+        return;
+      }
+    }
     if(navPos>=1&&navStack.length>1){AtlasTelemetry.feature("history_back");stepVisitHistory(-1);return}
-    if(typeof A!=="undefined"&&A.asc&&A.asc.v>.5){navStepDir=-1;descend(false);return}
+    if(upB){navStepDir=-1;descend(false);return}
     navStepDir=-1;
     var seq=SNAKE_ORDER[snakeTrack]||SNAKE_ORDER.df;
-    var si=snakeIdxFor(Math.round(A.c.v));
+    var si=snakeIdxFor(kB);
     if(si>0)goSnakeNode(seq[si-1]);
   });
 }
 if(dockFwdBtn){
   dockFwdBtn.addEventListener("click",function(){
     stopTour();
-    if(navPos<navStack.length-1){AtlasTelemetry.feature("history_forward");stepVisitHistory(1);return}
+    var kF=typeof A!=="undefined"&&A.c?Math.round(A.c.v):0;
+    var upF=typeof A!=="undefined"&&A.asc&&A.asc.v>.5;
+    if(kF===10&&!upF&&typeof window.__getServicesStepNav==="function"){
+      var sNavF=window.__getServicesStepNav();
+      if(sNavF&&sNavF.next&&typeof sNavF.next.run==="function"){
+        AtlasTelemetry.feature("track_forward");
+        sNavF.next.run();
+        return;
+      }
+    }
+    if(kF!==10&&navPos<navStack.length-1){AtlasTelemetry.feature("history_forward");stepVisitHistory(1);return}
     navStepDir=1;
     var seq=SNAKE_ORDER[snakeTrack]||SNAKE_ORDER.df;
-    var si=snakeIdxFor(Math.round(A.c.v));
+    var si=snakeIdxFor(kF);
     if(si<seq.length-1)goSnakeNode(seq[si+1]);
   });
 }
@@ -4352,7 +4407,7 @@ var HOME_TABS={
     order:["room","armory","vehicle","discreet"],
     cur:"room",
     spriteIdx:0, /* locked LEFT */
-    defCut:"assets/atlas-cut.webp",defFb:"assets/atlas-museum.webp",
+    defCut:"assets/atlas-body-cut.webp",defFb:"assets/atlas-museum.webp",
     items:{
       room:{badge:"TSCM · Full Team Sweep",kick:"TSCM · Technical Surveillance Countermeasures",title:"Rooms, offices & chambers.",
         body:"Full-team physical counter-surveillance combining wideband RF spectrum baselining, non-linear junction detection, optical lens sweeps and thermal anomaly checks.",
@@ -7387,7 +7442,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       '<div class="ag-fp-foot">'+
         '<div class="ag-fp-foot-l" data-tab-foot-slot="1">'+buildTabFootAction(col,it,curTab)+'</div>'+
         '<div class="ag-fp-foot-r">'+
-          '<button type="button" class="sh-sl-step" data-go="retain" data-intake-ctx="Question: '+esc(it.name)+'">Ask a Question</button>'+
+          '<button type="button" class="sh-sl-step" data-open-svc-sample="'+esc(it.id)+'" data-sample-cls="'+esc(col.id)+'" data-sample-wide="0">Sample Work Product</button>'+
         '</div>'+
       '</div>'+
     '</div>';
@@ -7539,7 +7594,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
           '<button type="button" class="sh-marble-btn is-tab-cta" data-go="retain"'+objAttr+' data-intake-ctx="'+esc(it.name)+' · Protocol Inquiry">Inquire About This Process →</button>'+
         '</div>'+
         '<div class="ag-fp-foot-r">'+
-          '<button type="button" class="sh-sl-step" data-go="retain" data-intake-ctx="Question: '+esc(it.name)+'">Ask a Question</button>'+
+          '<button type="button" class="sh-sl-step" data-open-svc-sample="'+esc(it.id)+'" data-sample-cls="'+esc(col.id)+'" data-sample-wide="1">Sample Work Product</button>'+
         '</div>'+
       '</div>'+
     '</div>';
@@ -7712,7 +7767,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
   var SVC_SCENE_BG={
     veh:{src:"assets/tscm-loop-veh.webp",pos:"34% 56%",rich:true},
     res:{src:"assets/tscm-loop-res.webp",pos:"66% 54%",rich:true,flipX:true},
-    corp:{src:"assets/tscm-sweep-scene.webp",pos:"24% 48%",rich:true},
+    corp:{src:"assets/tscm-sweep-scene.webp",pos:"24% 48%",rich:true,ar:1.7917,feather:0.24},
     wiretap:{src:"assets/tscm-loop-wiretap.webp",pos:"66% 52%",rich:true,flipX:true},
     cyber:{src:"assets/tscm-loop-cyber.webp",pos:"34% 52%",rich:true},
     tscm_placeholder:null,
@@ -7720,7 +7775,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     computer:{src:"assets/df-loop-computer.webp",pos:"96% 14%",rich:true},
     cloud:{src:"assets/df-loop-cloud.webp",pos:"96% 14%",rich:true},
     netdf:{src:"assets/df-loop-network.webp",pos:"100% 14%",rich:true},
-    csli:{src:"assets/archive-chamber-real.webp",pos:"62% 50%",rich:false},
+    csli:{src:"assets/df-loop-csli.webp",pos:"98% 18%",rich:true},
     records:{src:"assets/archive-chamber-real.webp",pos:"64% 50%",rich:false},
     field:{src:"assets/sanctuary-nave-real.webp",pos:"30% 48%",rich:false},
     process:{src:"assets/atlas-museum.webp",pos:"58% 44%",rich:false},
@@ -7740,6 +7795,50 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     agsbPreloaded[cfg.src]=1;
     var im=new Image();im.decoding="async";im.src=cfg.src;
   }
+  function applySceneLayerGeom(el,cfg,isPaneLeft){
+    if(!el||!cfg)return;
+    el.style.backgroundRepeat="no-repeat";
+    if(cfg.contain){
+      el.style.backgroundSize="auto 92%";
+      el.style.backgroundPosition=cfg.pos||"78% 78%";
+      el.style.backgroundColor="#020306";
+      el.style.webkitMaskImage="";
+      el.style.maskImage="";
+      return;
+    }
+    var sw=Math.max(1,(agsbEl&&agsbEl.clientWidth)||W||window.innerWidth);
+    var sh=Math.max(1,(agsbEl&&agsbEl.clientHeight)||Math.max(320,(H||window.innerHeight)-(ENT||118)));
+    if(cfg.rich&&sw>900&&(sw/sh)>=1.15){
+      var ar=cfg.ar||(16/9);
+      var imgW=sh*ar;
+      var anchorRight=cfg.flipX?!isPaneLeft:isPaneLeft;
+      el.style.backgroundSize="auto 100%";
+      el.style.backgroundPosition=(anchorRight?"100%":"0%")+" 50%";
+      el.style.backgroundColor="#020407";
+      var seam=Math.max(0,Math.round(sw-imgW));
+      var ftr=Math.max(64,Math.round((cfg.feather||0.15)*imgW));
+      var mGrad=anchorRight
+        ?("linear-gradient(90deg,transparent "+seam+"px,#000 "+(seam+ftr)+"px,#000 100%)")
+        :("linear-gradient(270deg,transparent "+seam+"px,#000 "+(seam+ftr)+"px,#000 100%)");
+      el.style.webkitMaskImage=mGrad;
+      el.style.maskImage=mGrad;
+      return;
+    }
+    el.style.backgroundSize="cover";
+    el.style.backgroundPosition=cfg.pos||"50% 50%";
+    el.style.backgroundColor=cfg.rich?"#020407":"";
+    el.style.webkitMaskImage="";
+    el.style.maskImage="";
+  }
+  function refreshActiveSceneBackdropGeom(){
+    if(!agsbEl||agsbEl.getAttribute("data-on")!=="1")return;
+    var isLeft=agsbEl.getAttribute("data-pane")==="left";
+    $$(".agsb-layer",agsbEl).forEach(function(l){
+      var sid=l.getAttribute("data-svc-id");
+      if(sid&&SVC_SCENE_BG[sid])applySceneLayerGeom(l,SVC_SCENE_BG[sid],isLeft);
+    });
+  }
+  window.addEventListener("resize",refreshActiveSceneBackdropGeom,{passive:true});
   function syncSceneBackdrop(clsId,svcId,isPaneLeft,dir){
     if(!agsbEl)return;
     var onRot=body.classList.contains("on-rotunda");
@@ -7756,6 +7855,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     var key=clsId+":"+svcId+":"+paneSide;
     if(key===agsbKey){
       agsbEl.setAttribute("data-on","1");
+      refreshActiveSceneBackdropGeom();
       return;
     }
     var wasOn=agsbEl.getAttribute("data-on")==="1";
@@ -7766,28 +7866,22 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     var outL=$(".agsb-layer.is-"+agsbSlot,agsbEl);
     agsbSlot=inSlot;
     var stepDir=(dir<0)?-1:1;
-    var shiftX=isPaneLeft?"-2.6%":"2.6%";
-    var outShiftX=isPaneLeft?"2.2%":"-2.2%";
-    var shiftY=(stepDir*1.8)+"%";
-    var outShiftY=(-stepDir*1.4)+"%";
     var flipIn=cfg.flipX?" scaleX(-1)":"";
     var outFlip=(outL&&outL.getAttribute("data-flip-x")==="1")?" scaleX(-1)":"";
     if(inL){
       inL.classList.remove("is-active","is-leaving");
       inL.setAttribute("data-flip-x",cfg.flipX?"1":"0");
+      inL.setAttribute("data-svc-id",svcId);
       inL.style.transition="none";
       inL.style.backgroundImage='url("'+cfg.src+'")';
-      inL.style.backgroundPosition=cfg.pos||"50% 50%";
-      inL.style.backgroundSize=cfg.contain?"auto 89%":"cover";
-      inL.style.backgroundRepeat="no-repeat";
-      inL.style.backgroundColor=cfg.contain?"#020306":"";
+      applySceneLayerGeom(inL,cfg,isPaneLeft);
       inL.style.opacity="0";
-      inL.style.transform=reduced()?(cfg.flipX?"scaleX(-1)":"none"):("translate3d(0,"+(stepDir*1.3)+"%,0) scale("+(stepDir>0?"0.980":"1.028")+")"+flipIn);
+      inL.style.transform=reduced()?(cfg.flipX?"scaleX(-1)":"none"):("translate3d(0,"+(stepDir*1.0)+"%,0) scale("+(stepDir>0?"0.992":"1.020")+")"+flipIn);
       void inL.offsetWidth;
       inL.style.transition="";
       inL.classList.add("is-active");
       inL.style.opacity="1";
-      inL.style.transform=reduced()?(cfg.flipX?"scaleX(-1)":"none"):("translate3d(0,0,0) scale(1.006)"+flipIn);
+      inL.style.transform=reduced()?(cfg.flipX?"scaleX(-1)":"none"):("translate3d(0,0,0) scale(1.004)"+flipIn);
     }
     if(outL&&wasOn){
       outL.classList.remove("is-active");
@@ -7868,7 +7962,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     var delta=nextSlot-prevSlot;
     var dir=delta===0?0:(delta>0?1:-1);
     var span=Math.abs(delta);
-    var dur=dir===0?540:(span>=2?820:680);
+    var dur=dir===0?780:(span>=2?1520:1280);
 
     /* Snapshot outgoing viewport stage cleanly before innerHTML swaps */
     var prevScrollTop=sEl.scrollTop||0;
@@ -7881,10 +7975,11 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       if(prevCls&&activeThreadIdx>=0&&agsbEl&&agsbEl.getAttribute("data-on")==="1"){
         var actL=$(".agsb-layer.is-active",agsbEl);
         if(actL&&actL.style.backgroundImage){
-          ghost.style.backgroundColor="#060a10";
+          ghost.style.backgroundColor="#020407";
           ghost.style.backgroundImage=actL.style.backgroundImage;
           ghost.style.backgroundPosition=actL.style.backgroundPosition||"50% 50%";
-          ghost.style.backgroundSize="cover";
+          ghost.style.backgroundSize=actL.style.backgroundSize||"cover";
+          ghost.style.backgroundRepeat="no-repeat";
         }
       }
       var clone=prevSrcEl.cloneNode(true);
@@ -8068,6 +8163,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     }
   }
   function exitDivisionToDivisions(instant){
+    if(typeof window.__closeSvcSample==="function")window.__closeSvcSample();
     if(!focusedClass)return;
     var prevCls=focusedClass;
     divLoopExitCooldown=Date.now()+850;
@@ -8187,66 +8283,109 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     var sgn=dir<0?-1:1;
     var disp=Math.pow(env,1.08);
     if(clsId==="df"){
-      var tris=HOLO_SEEDS.tris,minDim=Math.min(cw,ch);
-      var centers=[];
-      for(var i=0;i<tris.length;i++){
-        var tr=tris[i];
-        var edgeFade=clamp((tr.bx-0.41)/0.09,0,1);
-        if(edgeFade<=0.02)continue;
-        var wave=0.55+0.45*Math.sin((t*2.4-tr.ph)*Math.PI);
-        var k=disp*(0.55+0.45*tr.ph);
-        var cx=(tr.bx+tr.dx*k*0.24)*cw;
-        var cy=(tr.by+tr.dy*k*0.20-sgn*(t-0.5)*0.075)*ch;
-        var r=tr.sz*minDim*(0.72+0.46*env);
-        var rot=tr.rot*k;
-        var x0=cx+Math.cos(tr.a0+rot)*r,y0=cy+Math.sin(tr.a0+rot)*r*0.92;
-        var x1=cx+Math.cos(tr.a1+rot)*r,y1=cy+Math.sin(tr.a1+rot)*r*0.92;
-        var x2=cx+Math.cos(tr.a2+rot)*r,y2=cy+Math.sin(tr.a2+rot)*r*0.92;
-        var al=env*edgeFade*clamp(wave,0.32,1);
-        centers.push([cx,cy,al]);
-        ctx.beginPath();
-        ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.lineTo(x2,y2);ctx.closePath();
-        if(tr.lit){
-          ctx.fillStyle=tr.bright
-            ?("rgba(134,212,255,"+(al*0.22).toFixed(3)+")")
-            :("rgba(0,140,255,"+(al*0.16).toFixed(3)+")");
-          ctx.fill();
-        }
-        ctx.lineWidth=tr.bright?1.25:0.85;
-        ctx.strokeStyle=tr.bright
-          ?("rgba(220,242,255,"+(al*0.72).toFixed(3)+")")
-          :("rgba(72,182,255,"+(al*0.56).toFixed(3)+")");
-        ctx.stroke();
-        if(tr.bright){
-          ctx.fillStyle="rgba(232,246,255,"+(al*0.86).toFixed(3)+")";
-          ctx.beginPath();ctx.arc(x0,y0,1.7,0,Math.PI*2);ctx.fill();
+      /* Matrix / Animus-style vertical memory-corridor hex-byte rain + coordinate lattice sweep (strictly right of live panel) */
+      var dfPanel=$("#sServices .ag-thr-scene.is-in-view .ag-sc-panel")||$("#sServices .ag-thr-hero .div-top-band");
+      var dfPr=dfPanel?dfPanel.getBoundingClientRect().right:cw*0.44;
+      var leftX=clamp(Math.max(cw*0.41,dfPr-12),cw*0.36,cw*0.64);
+      var spanW=Math.max(120,cw-leftX);
+      var sy=(typeof scanPos==="number"?scanPos:(sgn>0?t:1-t))*ch;
+      var bandH=Math.max(140,ch*0.30);
+      var topY=Math.max(0,sy-bandH*0.86),botY=Math.min(ch,sy+bandH*0.34);
+      ctx.save();
+      ctx.beginPath();ctx.rect(leftX,topY,spanW,Math.max(1,botY-topY));ctx.clip();
+      var wash=ctx.createLinearGradient(0,sy-bandH*0.82,0,sy+bandH*0.28);
+      wash.addColorStop(0,"rgba(0,118,230,0)");
+      wash.addColorStop(0.58,"rgba(14,148,255,"+(env*0.10).toFixed(3)+")");
+      wash.addColorStop(0.84,"rgba(146,216,255,"+(env*0.17).toFixed(3)+")");
+      wash.addColorStop(1,"rgba(0,118,230,0)");
+      ctx.fillStyle=wash;
+      ctx.fillRect(leftX,topY,spanW,Math.max(1,botY-topY));
+      var cellX=56,cellY=42;
+      ctx.lineWidth=0.65;
+      for(var gx=Math.ceil(leftX/cellX)*cellX;gx<cw;gx+=cellX){
+        var gf=clamp((gx-leftX)/96,0,1)*clamp((cw-gx)/44,0,1);
+        ctx.strokeStyle="rgba(104,198,255,"+(env*gf*0.22).toFixed(3)+")";
+        ctx.beginPath();ctx.moveTo(gx,topY);ctx.lineTo(gx,botY);ctx.stroke();
+      }
+      for(var gy=Math.floor(topY/cellY)*cellY;gy<=botY;gy+=cellY){
+        var dyG=Math.abs(gy-sy)/bandH;
+        var ga=clamp(1-dyG*1.45,0,1)*env*0.24;
+        if(ga>0.008){
+          var hg=ctx.createLinearGradient(leftX,0,cw,0);
+          hg.addColorStop(0,"rgba(104,198,255,0)");
+          hg.addColorStop(0.16,"rgba(116,206,255,"+ga.toFixed(3)+")");
+          hg.addColorStop(0.86,"rgba(168,226,255,"+(ga*1.12).toFixed(3)+")");
+          hg.addColorStop(1,"rgba(104,198,255,0)");
+          ctx.strokeStyle=hg;
+          ctx.beginPath();ctx.moveTo(leftX,gy);ctx.lineTo(cw,gy);ctx.stroke();
         }
       }
-      /* Delicate interconnecting wireframe mesh links across adjacent facets */
-      ctx.lineWidth=0.6;
-      for(var a=0;a<centers.length;a++){
-        var ca=centers[a];
-        for(var b=a+1;b<centers.length;b++){
-          var cb=centers[b];
-          var d=Math.hypot(ca[0]-cb[0],ca[1]-cb[1]);
-          if(d<minDim*0.135){
-            var la=(1-d/(minDim*0.135))*Math.min(ca[2],cb[2])*0.34;
-            ctx.strokeStyle="rgba(96,192,255,"+la.toFixed(3)+")";
-            ctx.beginPath();ctx.moveTo(ca[0],ca[1]);ctx.lineTo(cb[0],cb[1]);ctx.stroke();
+      /* Micro Animus crosshair ticks at sweeping lattice nodes */
+      ctx.lineWidth=0.9;
+      for(var tx=Math.ceil(leftX/cellX)*cellX;tx<cw;tx+=cellX){
+        var tf=clamp((tx-leftX)/96,0,1);
+        for(var ty=Math.floor(topY/cellY)*cellY;ty<=botY;ty+=cellY){
+          if(((Math.round(tx/cellX)+Math.round(ty/cellY))&1)!==0)continue;
+          var ta=clamp(1-Math.abs(ty-sy)/(bandH*0.58),0,1)*env*tf*0.48;
+          if(ta>0.02){
+            ctx.strokeStyle="rgba(218,242,255,"+ta.toFixed(3)+")";
+            ctx.beginPath();
+            ctx.moveTo(tx-3.2,ty);ctx.lineTo(tx+3.2,ty);
+            ctx.moveTo(tx,ty-3.2);ctx.lineTo(tx,ty+3.2);
+            ctx.stroke();
           }
         }
       }
-      /* Crisp holographic assembly scanline confined to right-side subject plane */
-      var sy=(typeof scanPos==="number"?scanPos:(sgn>0?t:1-t))*ch;
-      var sg=ctx.createLinearGradient(cw*0.39,0,cw*0.98,0);
+      /* Vertical cascading forensic hex-byte streams fading smoothly behind the sync line */
+      var hexChars="0123456789ABCDEF";
+      var colStep=26,rowStep=15,nCols=Math.floor(spanW/colStep);
+      ctx.font='600 10.5px ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace';
+      ctx.textAlign="center";
+      ctx.textBaseline="middle";
+      for(var ci=0;ci<nCols;ci++){
+        var hx=leftX+ci*colStep+13;
+        var hFade=clamp((hx-leftX)/104,0,1)*clamp((cw-hx)/38,0,1);
+        if(hFade<=0.03)continue;
+        var seed=(ci*2654435761)>>>0;
+        var phase=(seed%97)/97;
+        var speed=0.85+(seed%7)*0.16;
+        var headY=sy+(phase-0.46)*bandH*0.44+sgn*(t-0.5)*28*speed;
+        var tailLen=6+(seed%8);
+        for(var ri2=0;ri2<tailLen;ri2++){
+          var ry=headY-sgn*ri2*rowStep;
+          if(ry<topY||ry>botY)continue;
+          var distRatio=1-(ri2/tailLen);
+          var bandFade=clamp(1-Math.abs(ry-sy)/(bandH*0.86),0,1);
+          var alH=env*hFade*distRatio*distRatio*bandFade*(ri2===0?0.92:0.62);
+          if(alH<0.025)continue;
+          var tick=Math.floor(t*14*speed+ri2*3+(seed%19));
+          var h0=hexChars[(seed+tick*7+ri2*11)&15];
+          var h1=hexChars[((seed>>>4)+tick*13+ri2*5)&15];
+          ctx.fillStyle=ri2===0
+            ?("rgba(232,248,255,"+alH.toFixed(3)+")")
+            :(ri2<=2?("rgba(116,208,255,"+alH.toFixed(3)+")"):("rgba(28,154,255,"+alH.toFixed(3)+")"));
+          ctx.fillText(h0+h1,hx,ry);
+        }
+      }
+      ctx.restore();
+      /* Crisp Animus sync horizon hairline + restrained electric-blue bloom */
+      var glow=ctx.createLinearGradient(0,sy-16,0,sy+16);
+      glow.addColorStop(0,"rgba(40,166,255,0)");
+      glow.addColorStop(0.5,"rgba(96,200,255,"+(env*0.26).toFixed(3)+")");
+      glow.addColorStop(1,"rgba(40,166,255,0)");
+      ctx.fillStyle=glow;
+      ctx.fillRect(leftX,sy-16,spanW,32);
+      var sg=ctx.createLinearGradient(leftX,0,cw,0);
       sg.addColorStop(0,"rgba(0,140,255,0)");
-      sg.addColorStop(0.18,"rgba(88,194,255,"+(env*0.48).toFixed(3)+")");
-      sg.addColorStop(0.62,"rgba(224,244,255,"+(env*0.64).toFixed(3)+")");
+      sg.addColorStop(0.14,"rgba(88,194,255,"+(env*0.58).toFixed(3)+")");
+      sg.addColorStop(0.58,"rgba(232,247,255,"+(env*0.82).toFixed(3)+")");
       sg.addColorStop(1,"rgba(0,140,255,0)");
       ctx.fillStyle=sg;
-      ctx.fillRect(cw*0.39,sy-0.9,cw*0.59,1.8);
+      ctx.fillRect(leftX,sy-0.9,spanW,1.8);
     }else if(clsId==="tscm"){
-      var pts=HOLO_SEEDS.pts,ox=cw*0.29,oy=ch*0.49,baseR=Math.min(cw*0.28,ch*0.48);
+      var tscmPanel=$("#sServices .ag-thr-scene.is-in-view .ag-sc-panel")||$("#sServices .ag-thr-hero .div-top-band");
+      var tscmRightRatio=tscmPanel?clamp((tscmPanel.getBoundingClientRect().left+12)/cw,0.38,0.62):0.57;
+      var pts=HOLO_SEEDS.pts,ox=cw*(tscmRightRatio*0.5),oy=ch*0.49,baseR=Math.min(cw*(tscmRightRatio*0.48),ch*0.48);
       /* Subtle concentric harmonic RF sweep wavefront arcs behind the particles */
       for(var ri=0;ri<4;ri++){
         var rp=(t*1.15+ri*0.24)%1;
@@ -8264,9 +8403,9 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         var pt=pts[j];
         var ang=pt.ang+pt.swirl*disp*0.72*sgn;
         var push=disp*pt.spread*(0.65+0.35*Math.sin(t*Math.PI+pt.ph*5));
-        var px=(pt.bx+Math.cos(ang)*push)*cw;
+        var px=(pt.bx*(tscmRightRatio/0.58)+Math.cos(ang)*push)*cw;
         var py=(pt.by+Math.sin(ang)*push*0.82-sgn*(t-0.5)*0.045)*ch;
-        var rightFade=clamp((0.59-px/cw)/0.09,0,1);
+        var rightFade=clamp((tscmRightRatio-px/cw)/0.09,0,1);
         if(rightFade<=0.02)continue;
         var twinkle=0.52+0.48*Math.sin((t*3.1+pt.ph*2)*Math.PI);
         var al2=env*rightFade*twinkle;
@@ -8343,7 +8482,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     clearRailScrub();
     thrDollyMeta.on=false;thrDollyMeta.progress=1;
   }
-  function applyScrubLayer(el,cfg,op,sc,yPct){
+  function applyScrubLayer(el,cfg,svcId,isPaneLeft,op,sc,yPct){
     if(!el)return;
     if(!cfg||op<=0.004){
       el.style.transition="none";
@@ -8356,10 +8495,8 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       el.setAttribute("data-sc-src",cfg.src);
       el.style.backgroundImage=urlStr;
     }
-    el.style.backgroundPosition=cfg.pos||"50% 50%";
-    el.style.backgroundSize=cfg.contain?"auto 89%":"cover";
-    el.style.backgroundRepeat="no-repeat";
-    el.style.backgroundColor=cfg.contain?"#020306":"";
+    if(svcId)el.setAttribute("data-svc-id",svcId);
+    applySceneLayerGeom(el,cfg,isPaneLeft);
     el.setAttribute("data-flip-x",cfg.flipX?"1":"0");
     var fl=cfg.flipX?" scaleX(-1)":"";
     el.style.transition="none";
@@ -8390,26 +8527,27 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     agsbEl.style.opacity="1";
     var i0=Math.floor(pos),i1=clamp(i0+1,0,trackItems.length-1),t=clamp(pos-i0,0,1);
     if(i0<0){
-      var c0=SVC_SCENE_BG[trackItems[0].id]||null;
-      warmSceneBg(trackItems[0].id);
+      var id0=trackItems[0].id,c0=SVC_SCENE_BG[id0]||null;
+      warmSceneBg(id0);
       if(trackItems[1])warmSceneBg(trackItems[1].id);
       /* Keep first service backdrop seated underneath landing photo with calm low-motion glide */
-      applyScrubLayer(lA,c0,1,0.982+(pos+1)*0.024,(1-(pos+1))*1.3);
-      applyScrubLayer(lB,null,0,1,0);
+      applyScrubLayer(lA,c0,id0,isPaneLeft,1,0.992+(pos+1)*0.012,(1-(pos+1))*1.0);
+      applyScrubLayer(lB,null,"",isPaneLeft,0,1,0);
     }else{
-      var ca=SVC_SCENE_BG[trackItems[i0].id]||null;
-      var cb=(i1!==i0)?(SVC_SCENE_BG[trackItems[i1].id]||null):null;
+      var ida=trackItems[i0].id,idb=(i1!==i0)?trackItems[i1].id:"";
+      var ca=SVC_SCENE_BG[ida]||null;
+      var cb=idb?(SVC_SCENE_BG[idb]||null):null;
       if(trackItems[i0-1])warmSceneBg(trackItems[i0-1].id);
       if(trackItems[i1])warmSceneBg(trackItems[i1].id);
       if(trackItems[i1+1])warmSceneBg(trackItems[i1+1].id);
       if(i1===i0||t<0.001){
-        applyScrubLayer(lA,ca,1,1.006,0);
-        applyScrubLayer(lB,null,0,1,0);
+        applyScrubLayer(lA,ca,ida,isPaneLeft,1,1.004,0);
+        applyScrubLayer(lB,null,"",isPaneLeft,0,1,0);
       }else{
         var ua=clamp(1-t*1.16,0,1),ea=ua*ua*(3-2*ua);
         var ub=clamp(t*1.12,0,1),eb=ub*ub*(3-2*ub);
-        applyScrubLayer(lA,ca,ea,1.006+t*0.024,-t*1.3);
-        applyScrubLayer(lB,cb,eb,0.982+t*0.024,(1-t)*1.3);
+        applyScrubLayer(lA,ca,ida,isPaneLeft,ea,1.004+t*0.016,-t*1.0);
+        applyScrubLayer(lB,cb,idb,isPaneLeft,eb,0.992+t*0.012,(1-t)*1.0);
       }
     }
     agsbSlot="a";
@@ -8448,6 +8586,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     sEl.scrollTop=0;
     sEl.classList.add("is-scene-gliding");
     var roundIdx=clamp(Math.round(pos),-1,maxI);
+    if(roundIdx!==activeThreadIdx&&typeof window.__closeSvcSample==="function")window.__closeSvcSample();
     var blendLanding=(pos>-0.999&&pos<0);
     var landU=blendLanding?clamp(pos+1,0,1):0;
     var landFade=1-landU*landU*(3-2*landU);
@@ -8493,6 +8632,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     if(hFrac>0.028&&hFrac<0.972){drawHoloFx(fCol.id,hFrac,thrDollyMeta.dir||1)}
     else{clearHoloFx()}
     var roundIdx=clamp(Math.round(pos),-1,maxI);
+    if(roundIdx!==activeThreadIdx&&typeof window.__closeSvcSample==="function")window.__closeSvcSample();
     if(roundIdx!==activeThreadIdx){
       activeThreadIdx=roundIdx;
       if(roundIdx>=0&&trackItems[roundIdx]){
@@ -8660,6 +8800,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     var trackItems=getActiveTrackItems(fCol);
     var maxIdx=trackItems.length-1;
     idx=clamp(idx,-1,maxIdx);
+    if(idx!==prevIdx&&typeof window.__closeSvcSample==="function")window.__closeSvcSample();
     if(divViewMode[focusedClass]==="tools"){
       divViewMode[focusedClass]="overview";
       renderServicesHub(idx>=0?idx:-1,true);
@@ -9252,6 +9393,27 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
           '<i aria-hidden="true">←</i><span>Divisions</span>'+
         '</button>'+
         '<canvas id="atlasHoloFx" class="atlas-holo-fx" aria-hidden="true"></canvas>'+
+        '<aside id="svcSampleOv" class="svc-sample-ov" role="dialog" aria-modal="false" aria-labelledby="ssvTitle" data-side="right" data-cls="df" data-wide="0" hidden>'+
+          '<div class="ssv-bar">'+
+            '<span class="ssv-sub" id="ssvSub">SYNTHETIC SAMPLE · REDACTED FORMAT</span>'+
+            '<h4 class="ssv-title" id="ssvTitle">Sample Work Product</h4>'+
+            '<button type="button" class="ssv-close" data-close-svc-sample aria-label="Close sample work product">×</button>'+
+          '</div>'+
+          '<div class="ssv-sheet" id="ssvSheet" tabindex="0" aria-label="Sample work product pages"></div>'+
+          '<div class="ssv-controls">'+
+            '<div class="ssv-nav-row">'+
+              '<button type="button" class="ssv-nav-btn is-doc" id="ssvDocPrev" data-ssv-nav="doc-prev" aria-label="Previous document in packet" title="Previous document">«</button>'+
+              '<button type="button" class="ssv-nav-btn" id="ssvPgPrev" data-ssv-nav="pg-prev" aria-label="Previous page" title="Previous page">‹</button>'+
+              '<span class="ssv-nav-pos" id="ssvNavPos" aria-live="polite">Pg <b>1</b><i>/</i>3 <i>·</i> Doc <b>1</b><i>/</i>2</span>'+
+              '<button type="button" class="ssv-nav-btn" id="ssvPgNext" data-ssv-nav="pg-next" aria-label="Next page" title="Next page">›</button>'+
+              '<button type="button" class="ssv-nav-btn is-doc" id="ssvDocNext" data-ssv-nav="doc-next" aria-label="Next document in packet" title="Next document">»</button>'+
+            '</div>'+
+            '<div class="ssv-foot">'+
+              '<span>Illustrative synthetic format · Zero client data · Tool outputs are observations</span>'+
+              '<button type="button" data-close-svc-sample>Close Preview</button>'+
+            '</div>'+
+          '</div>'+
+        '</aside>'+
         sideRailMarkup+
         '<button type="button" class="ag-top-return" id="agTopReturnZone" data-thread-jump="-1" aria-hidden="true" aria-label="'+esc(retLbl)+'">'+
           '<span class="atr-inner"><i aria-hidden="true">↑</i><span>'+esc(retLbl)+'</span></span>'+
@@ -9378,6 +9540,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     }
     sSvcScrollEl.addEventListener("wheel",function(e){
       if(!desk())return;
+      if(e.target&&e.target.closest&&e.target.closest("#svcSampleOv")){e.stopPropagation();return}
       if(Date.now()<divLoopExitCooldown){e.preventDefault();e.stopPropagation();return}
       if(!focusedClass||Math.round(A.c.v)!==10)return;
       if(divViewMode[focusedClass]==="tools"){e.preventDefault();e.stopPropagation();return}
@@ -9628,6 +9791,105 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       label:getServicesDockLabel()
     };
   };
+  function itemsForDivMode(dc,mode){
+    var c=getCol(dc);
+    if(!c)return [];
+    if(mode==="sop"&&DIV_SOP_DATA[dc])return DIV_SOP_DATA[dc].items||[];
+    return c.items||[];
+  }
+  function divShortTitle(dc){
+    if(dc==="df")return "Digital Forensics";
+    if(dc==="tscm")return "TSCM";
+    var c=getCol(dc);
+    return c?(c.shortLbl||c.title):"Divisions";
+  }
+  function openOrganicDivStep(dc,mode,targetIdx,dirHint){
+    if(divPan.on||agoraWalk.on||pageGlide.on)return;
+    var hashMap={df:"#services/digital-forensics",tscm:"#services/tscm-hub",express:"#services/express"};
+    if(!dc){
+      exitDivisionToDivisions(false);
+      if(typeof window.__syncDockStepButtons==="function")window.__syncDockStepButtons();
+      return;
+    }
+    var m=(mode==="sop"||mode==="tools")?mode:"overview";
+    var list=itemsForDivMode(dc,m);
+    var ti=clamp(typeof targetIdx==="number"?targetIdx:-1,-1,list.length-1);
+    var tHash=(hashMap[dc]||"#services")+(m==="sop"?"/sop":(m==="tools"?"/tools":""));
+    if(focusedClass===dc){
+      if((divViewMode[dc]||"overview")!==m){
+        divViewMode[dc]=m;
+        activeThreadIdx=ti;
+        activeSvc=ti>=0&&list[ti]?list[ti].id:(m==="overview"?"landing":m);
+        syncSceneBackdrop(null,null,false,-1);
+        var sSame=$("#sServices");if(sSame)sSame.scrollTop=0;
+        if(typeof pushRouteHash==="function")pushRouteHash(tHash);
+        renderServicesHub(ti,true);
+        if(typeof window.__syncDockStepButtons==="function")window.__syncDockStepButtons();
+        return;
+      }
+      scrollToThreadIdx(ti,false);
+      if(typeof window.__syncDockStepButtons==="function")window.__syncDockStepButtons();
+      return;
+    }
+    var prevDc=focusedClass;
+    navStepDir=dirHint||1;
+    if(typeof pushRouteHash==="function")pushRouteHash(tHash);
+    var tSvcId=(ti>=0&&list[ti])?list[ti].id:null;
+    runDivPanTransition(prevDc,dc,function(panning){
+      divViewMode[dc]=m;
+      focusedClass=dc;
+      activeThreadIdx=ti;
+      activeSvc=tSvcId||(m==="overview"?"landing":m);
+      var sEl=$("#sServices");if(sEl)sEl.scrollTop=0;
+      renderServicesHub(ti,panning||ti>=0);
+      if(typeof window.__syncDockStepButtons==="function")window.__syncDockStepButtons();
+    },tSvcId?{targetIdx:ti,targetSvcId:tSvcId}:undefined);
+    if(typeof updateNav==="function")updateNav(10,false);
+  }
+  window.__getServicesStepNav=function(){
+    /* Organic linear walkthrough: Divisions -> DF landing -> DF 01..N -> TSCM landing -> TSCM 01..N -> Why Atlas.
+       Inside Operating Procedures: steps through each SOP bubble, then returns to that division's main Services landing. */
+    if(!focusedClass){
+      return {
+        prev:null,
+        next:{label:"Digital Forensics",run:function(){openOrganicDivStep("df","overview",-1,1)}}
+      };
+    }
+    var dc=focusedClass;
+    var mode=divViewMode[dc]||"overview";
+    var dLbl=divShortTitle(dc);
+    if(mode==="tools"){
+      var backMain={label:dLbl,run:function(){openOrganicDivStep(dc,"overview",-1,1)}};
+      return {prev:backMain,next:backMain};
+    }
+    var items=itemsForDivMode(dc,mode);
+    var curIdx=(thrGlideRaf&&thrCam.base===null)?clamp(Math.round(thrCam.to),-1,items.length-1):activeThreadIdx;
+    var nextAct=null,prevAct=null;
+    if(curIdx<items.length-1){
+      var ni=curIdx+1,nIt=items[ni];
+      nextAct={label:nIt.short||nIt.name,run:function(){openOrganicDivStep(dc,mode,ni,1)}};
+    }else if(mode==="sop"){
+      nextAct={label:dLbl,run:function(){openOrganicDivStep(dc,"overview",-1,1)}};
+    }else if(dc==="df"){
+      nextAct={label:"TSCM",run:function(){openOrganicDivStep("tscm","overview",-1,1)}};
+    }
+    if(curIdx>0){
+      var pi=curIdx-1,pIt=items[pi];
+      prevAct={label:pIt.short||pIt.name,run:function(){openOrganicDivStep(dc,mode,pi,-1)}};
+    }else if(curIdx===0){
+      var topLbl=(mode==="sop")?(dc==="df"?"DF · SOP":"TSCM · SOP"):dLbl;
+      prevAct={label:topLbl,run:function(){openOrganicDivStep(dc,mode,-1,-1)}};
+    }else if(mode==="sop"){
+      prevAct={label:dLbl,run:function(){openOrganicDivStep(dc,"overview",-1,-1)}};
+    }else if(dc==="tscm"){
+      var dfList=itemsForDivMode("df","overview");
+      var dfLast=dfList.length-1;
+      prevAct={label:(dfLast>=0?(dfList[dfLast].short||dfList[dfLast].name):"Digital Forensics"),run:function(){openOrganicDivStep("df","overview",Math.max(-1,dfLast),-1)}};
+    }else{
+      prevAct={label:"Divisions",run:function(){openOrganicDivStep(null,"overview",-1,-1)}};
+    }
+    return {prev:prevAct,next:nextAct};
+  };
   function syncDockLocNodes(kArg,upArg,abArg,wcArg){
     var host=$("#dockPageNodes");if(!host)return;
     var k=(typeof kArg==="number")?kArg:(desk()?Math.round(A.c.v):curStopMobile);
@@ -9855,6 +10117,273 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       state:function(){return {theta:+theta.toFixed(2),omega:+omega.toFixed(2),panSway:+panSway.toFixed(2),running:!!raf}}
     };
   })();
+
+  /* ── v47m · Real-Time 3D Z-Sorted Gyroscopic Carrara Marble Armillary Core inside Atlas's static grip ── */
+  (function initAtlasGyroPhysics(){
+    var cv=$("#atlasGyroCv");
+    if(!cv)return;
+    var ctx=cv.getContext("2d");
+    if(!ctx)return;
+    var Wc=520,Hc=520,CX=260,CY=260,BASE_R=218;
+    var marbleTex=new Image();
+    marbleTex.decoding="async";
+    var marblePat=null;
+    marbleTex.onload=function(){
+      try{
+        var oc=doc.createElement("canvas");oc.width=256;oc.height=256;
+        var octx=oc.getContext("2d");
+        octx.filter="grayscale(1) contrast(1.22) brightness(1.04)";
+        octx.drawImage(marbleTex,0,0,256,256);
+        marblePat=ctx.createPattern(oc,"repeat");
+        drawGyro();
+      }catch(e){}
+    };
+    marbleTex.src="assets/marble-carrara-white.webp";
+    /* Overhead-left museum key light + soft front studio fill matching atlas-body-cut.png */
+    var L1=[-0.42,-0.80,0.43],L2=[0.48,0.22,0.85];
+    function mMul(a,b){
+      return [
+        a[0]*b[0]+a[1]*b[3]+a[2]*b[6], a[0]*b[1]+a[1]*b[4]+a[2]*b[7], a[0]*b[2]+a[1]*b[5]+a[2]*b[8],
+        a[3]*b[0]+a[4]*b[3]+a[5]*b[6], a[3]*b[1]+a[4]*b[4]+a[5]*b[7], a[3]*b[2]+a[4]*b[5]+a[5]*b[8],
+        a[6]*b[0]+a[7]*b[3]+a[8]*b[6], a[6]*b[1]+a[7]*b[4]+a[8]*b[7], a[6]*b[2]+a[7]*b[5]+a[8]*b[8]
+      ];
+    }
+    function mRotX(t){var c=Math.cos(t),s=Math.sin(t);return [1,0,0, 0,c,-s, 0,s,c]}
+    function mRotY(t){var c=Math.cos(t),s=Math.sin(t);return [c,0,s, 0,1,0, -s,0,c]}
+    function mRotZ(t){var c=Math.cos(t),s=Math.sin(t);return [c,-s,0, s,c,0, 0,0,1]}
+    function tPt(m,p){return [m[0]*p[0]+m[1]*p[1]+m[2]*p[2], m[3]*p[0]+m[4]*p[1]+m[5]*p[2], m[6]*p[0]+m[7]*p[1]+m[8]*p[2]]}
+    function proj(p){
+      var f=1360/(1360-p[2]*BASE_R);
+      return [CX+p[0]*BASE_R*f, CY+p[1]*BASE_R*f, p[2], f];
+    }
+    function shadeMarble(n,pos,vein,isRim){
+      var d1=Math.max(0,n[0]*L1[0]+n[1]*L1[1]+n[2]*L1[2]);
+      var d2=Math.max(0,n[0]*L2[0]+n[1]*L2[1]+n[2]*L2[2]);
+      var occ=1-0.36*clamp((pos[1]-0.24)/0.78,0,1)-0.20*clamp(-pos[2],0,1);
+      var spec=Math.pow(Math.max(0,n[0]*(-0.22)+n[1]*(-0.46)+n[2]*0.86),18)*0.18;
+      var v=(0.24+d1*0.64+d2*0.21+spec+(isRim?0.055:0))*occ;
+      v-=vein*(isRim?0.025:0.042);
+      var g=clamp(Math.round(v*244),36,244);
+      var edge=clamp(g+(isRim?20:-24),20,252);
+      return {
+        fill:"rgb("+clamp(g-1,34,242)+","+g+","+clamp(g+2,36,246)+")",
+        bevel:"rgba("+edge+","+edge+","+clamp(edge+2,22,254)+",0.46)"
+      };
+    }
+    function pushRing(list,M,rOut,rIn,halfW,segs,engraved){
+      for(var i=0;i<segs;i++){
+        var a0=(i/segs)*Math.PI*2,a1=((i+1)/segs)*Math.PI*2,am=(a0+a1)*0.5;
+        var c0=Math.cos(a0),s0=Math.sin(a0),c1=Math.cos(a1),s1=Math.sin(a1),cm=Math.cos(am),sm=Math.sin(am);
+        var vein=0.5+0.5*Math.sin(am*4.5+rOut*11)*Math.cos(am*7.5-rIn*9);
+        var po0f=tPt(M,[c0*rOut,s0*rOut,halfW]),po1f=tPt(M,[c1*rOut,s1*rOut,halfW]);
+        var pi0f=tPt(M,[c0*rIn,s0*rIn,halfW]),pi1f=tPt(M,[c1*rIn,s1*rIn,halfW]);
+        var po0b=tPt(M,[c0*rOut,s0*rOut,-halfW]),po1b=tPt(M,[c1*rOut,s1*rOut,-halfW]);
+        var pi0b=tPt(M,[c0*rIn,s0*rIn,-halfW]),pi1b=tPt(M,[c1*rIn,s1*rIn,-halfW]);
+        var nf=tPt(M,[0,0,1]),nb=tPt(M,[0,0,-1]),no=tPt(M,[cm,sm,0]),ni=tPt(M,[-cm,-sm,0]);
+        var faces=[
+          [po0f,po1f,pi1f,pi0f,nf,true,false],
+          [po1b,po0b,pi0b,pi1b,nb,true,false],
+          [po0b,po1b,po1f,po0f,no,false,engraved],
+          [pi0f,pi1f,pi1b,pi0b,ni,false,false]
+        ];
+        for(var k=0;k<4;k++){
+          var fc=faces[k],n=fc[4];
+          if(n[2]<-0.05)continue;
+          var p0=proj(fc[0]),p1=proj(fc[1]),p2=proj(fc[2]),p3=proj(fc[3]);
+          var mz=(fc[0][2]+fc[1][2]+fc[2][2]+fc[3][2])*0.25;
+          var my=(fc[0][1]+fc[1][1]+fc[2][1]+fc[3][1])*0.25;
+          var sh=shadeMarble(n,[0,my,mz],vein,fc[5]);
+          var hasTick=fc[6]&&(i%4===0);
+          var majTick=fc[6]&&(i%16===0);
+          list.push({k:0,z:mz,pts:[p0,p1,p2,p3],col:sh.fill,bev:sh.bevel,isRim:fc[5],hasTick:hasTick,majTick:majTick});
+        }
+      }
+    }
+    function pushRod(list,M,len,segs,wPx){
+      for(var i=0;i<segs;i++){
+        var y0=-len+(i/segs)*len*2,y1=-len+((i+1)/segs)*len*2;
+        if(Math.abs((y0+y1)*0.5)<0.185)continue;
+        var a=tPt(M,[0,y0,0]),b=tPt(M,[0,y1,0]);
+        var pa=proj(a),pb=proj(b),mz=(a[2]+b[2])*0.5;
+        var lum=clamp(Math.round((0.56+0.24*mz-0.18*clamp((a[1]+b[1])*0.5,0,1))*236),62,232);
+        list.push({k:1,z:mz,ax:pa[0],ay:pa[1],bx:pb[0],by:pb[1],w:wPx||3.4,col:"rgb("+(lum-1)+","+lum+","+(lum+2)+")"});
+      }
+    }
+    function pushPin(list,a3,b3,wPx){
+      var pa=proj(a3),pb=proj(b3),mz=(a3[2]+b3[2])*0.5;
+      var lum=clamp(Math.round((0.52-0.22*clamp((a3[1]+b3[1])*0.5,0,1))*230),64,218);
+      list.push({k:1,z:mz,ax:pa[0],ay:pa[1],bx:pb[0],by:pb[1],w:wPx||5.4,col:"rgb("+lum+","+lum+","+(lum+2)+")"});
+    }
+    function drawCenterOrb(M){
+      var rPx=0.205*BASE_R;
+      ctx.save();
+      ctx.beginPath();ctx.arc(CX,CY,rPx,0,Math.PI*2);ctx.clip();
+      var g=ctx.createRadialGradient(CX-rPx*0.34,CY-rPx*0.40,rPx*0.06,CX+rPx*0.10,CY+rPx*0.14,rPx*1.12);
+      g.addColorStop(0,"#ECEEF1");
+      g.addColorStop(0.36,"#C2C5CA");
+      g.addColorStop(0.72,"#70747B");
+      g.addColorStop(1,"#2E3238");
+      ctx.fillStyle=g;
+      ctx.fillRect(CX-rPx-2,CY-rPx-2,rPx*2+4,rPx*2+4);
+      /* Subtle carved marble celestial coordinates rotating with M */
+      ctx.strokeStyle="rgba(34,38,44,.22)";
+      ctx.lineWidth=1.0;
+      for(var mi=0;mi<6;mi++){
+        var phi=(mi/6)*Math.PI;
+        ctx.beginPath();var open=false;
+        for(var s=0;s<=36;s++){
+          var th=(s/36)*Math.PI*2;
+          var q=tPt(M,[Math.sin(th)*Math.cos(phi)*0.206,Math.cos(th)*0.206,Math.sin(th)*Math.sin(phi)*0.206]);
+          if(q[2]>=0){var pq=proj(q);if(!open){ctx.moveTo(pq[0],pq[1]);open=true}else{ctx.lineTo(pq[0],pq[1])}}
+          else{open=false}
+        }
+        ctx.stroke();
+      }
+      var lats=[-0.48,0,0.48];
+      for(var li=0;li<lats.length;li++){
+        var la=lats[li],cyL=Math.sin(la)*0.206,crL=Math.cos(la)*0.206;
+        ctx.beginPath();var op2=false;
+        for(var s2=0;s2<=40;s2++){
+          var ph2=(s2/40)*Math.PI*2;
+          var q2=tPt(M,[Math.cos(ph2)*crL,cyL,Math.sin(ph2)*crL]);
+          if(q2[2]>=0){var pq2=proj(q2);if(!op2){ctx.moveTo(pq2[0],pq2[1]);op2=true}else{ctx.lineTo(pq2[0],pq2[1])}}
+          else{open=false;op2=false}
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+      ctx.strokeStyle="rgba(20,23,28,.44)";
+      ctx.lineWidth=1.0;
+      ctx.beginPath();ctx.arc(CX,CY,rPx,0,Math.PI*2);ctx.stroke();
+    }
+    var st={yaw:-0.26,pitch:0.15,vy:0,vp:0,ty:-0.26,tp:0.15,r2:0.46,vr2:0,r3:-0.34,vr3:0,mx:0,my:0,lastX:null,lastY:null,manual:false};
+    var gRaf=0,lastNow=0;
+    function drawGyro(){
+      ctx.clearRect(0,0,Wc,Hc);
+      /* Nest 3 rotational gimbal frames -> genuine cascading gyroscope precession mounted on top/bottom trunnion pins */
+      var M1=mMul(mRotY(st.yaw),mRotX(st.pitch));
+      var M2=mMul(M1,mMul(mRotZ(-0.46),mMul(mRotX(1.14),mRotZ(st.r2))));
+      var M3=mMul(M2,mMul(mRotY(1.22+st.r3),mRotX(0.32)));
+      var drawList=[];
+      var R1M=mMul(M1,mRotY(0.68));
+      /* Top & bottom sculpted stone trunnion pivot pins anchoring Ring 1 into Atlas's static outer meridian rim */
+      pushPin(drawList,tPt(M1,[0,-0.88,0]),[0,-0.985,0],5.8);
+      pushPin(drawList,tPt(M1,[0,0.88,0]),[0,0.985,0],5.8);
+      /* Ring 1: sculpted outer gimbal marble band (92 smooth segments) */
+      pushRing(drawList,R1M,0.915,0.825,0.038,92,true);
+      /* Ring 2: wider tilted ecliptic zodiac marble band with subtle hairline engraved divisions */
+      pushRing(drawList,M2,0.790,0.695,0.064,92,true);
+      /* Ring 3: slender inner polar meridian ring */
+      pushRing(drawList,M3,0.640,0.570,0.028,72,false);
+      /* Tapered polar axis rod threading cleanly through the central marble globe */
+      pushRod(drawList,M3,0.815,24,3.4);
+      /* Central sculpted Carrara marble celestial globe */
+      drawList.push({k:2,z:0,M:M3});
+      drawList.sort(function(a,b){return a.z-b.z});
+      for(var i=0;i<drawList.length;i++){
+        var d=drawList[i];
+        if(d.k===0){
+          var p=d.pts;
+          ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);ctx.lineTo(p[1][0],p[1][1]);ctx.lineTo(p[2][0],p[2][1]);ctx.lineTo(p[3][0],p[3][1]);ctx.closePath();
+          ctx.fillStyle=d.col;ctx.fill();
+          ctx.strokeStyle=d.col;ctx.lineWidth=0.6;ctx.stroke();
+          /* Fine carved bevel ridge catching overhead light along outer & inner edges of ring face */
+          if(d.isRim){
+            ctx.strokeStyle=d.bev;ctx.lineWidth=0.95;
+            ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);ctx.lineTo(p[1][0],p[1][1]);ctx.stroke();
+          }
+          /* Crisp hairline engraved degree graduation ticks across outer cylindrical band (zero chunky stripes) */
+          if(d.hasTick){
+            var kInset=d.majTick?0.10:0.28;
+            var tx0=p[0][0]+(p[3][0]-p[0][0])*kInset,ty0=p[0][1]+(p[3][1]-p[0][1])*kInset;
+            var tx1=p[3][0]-(p[3][0]-p[0][0])*kInset,ty1=p[3][1]-(p[3][1]-p[0][1])*kInset;
+            ctx.strokeStyle=d.majTick?"rgba(24,28,34,.52)":"rgba(28,32,38,.28)";
+            ctx.lineWidth=d.majTick?1.15:0.7;
+            ctx.beginPath();ctx.moveTo(tx0,ty0);ctx.lineTo(tx1,ty1);ctx.stroke();
+          }
+        }else if(d.k===1){
+          ctx.strokeStyle=d.col;ctx.lineWidth=d.w;ctx.lineCap="round";
+          ctx.beginPath();ctx.moveTo(d.ax,d.ay);ctx.lineTo(d.bx,d.by);ctx.stroke();
+        }else{
+          drawCenterOrb(d.M);
+        }
+      }
+      /* Overlay genuine photographed Carrara marble veining strictly onto drawn 3D stone pixels */
+      if(marblePat){
+        ctx.save();
+        ctx.globalCompositeOperation="source-atop";
+        ctx.globalAlpha=0.34;
+        ctx.fillStyle=marblePat;
+        ctx.fillRect(0,0,Wc,Hc);
+        ctx.restore();
+      }
+    }
+    function isGyroVisible(){
+      if(!desk())return false;
+      return A.c.v<0.55&&A.asc.v<0.85&&!doc.hidden;
+    }
+    function stepGyro(now){
+      gRaf=0;
+      var dt=lastNow?clamp((now-lastNow)/1000,0.004,0.04):0.016;
+      lastNow=now;
+      if(!st.manual&&!reduced()){
+        var stiff=14.5,damp=6.6;
+        var tgtY=-0.24+st.mx*0.44;
+        var tgtP=0.14-st.my*0.30;
+        st.vy+=((tgtY-st.yaw)*stiff-st.vy*damp)*dt;
+        st.vp+=((tgtP-st.pitch)*stiff-st.vp*damp)*dt;
+        st.yaw+=st.vy*dt;
+        st.pitch+=st.vp*dt;
+        /* Gentle gyroscopic counter-spin damping + quiet continuous celestial precession */
+        st.vr2+=(-st.vr2*2.9)*dt;
+        st.vr3+=(-st.vr3*2.4)*dt;
+        st.r2+=(0.15+st.vr2)*dt;
+        st.r3+=(-0.10+st.vr3)*dt;
+      }
+      drawGyro();
+      if(!st.manual&&!reduced()&&isGyroVisible()){
+        gRaf=requestAnimationFrame(stepGyro);
+      }
+    }
+    function wakeGyro(){
+      if(gRaf||!isGyroVisible())return;
+      lastNow=performance.now();
+      gRaf=requestAnimationFrame(stepGyro);
+    }
+    doc.addEventListener("pointermove",function(e){
+      if(reduced()||!isGyroVisible())return;
+      st.manual=false;
+      var r=cv.getBoundingClientRect();
+      var ox=r.width>0?(r.left+r.width*0.5):W*0.15;
+      var oy=r.height>0?(r.top+r.height*0.5):H*0.42;
+      st.mx=clamp((e.clientX-ox)/Math.max(W*0.58,420),-1,1);
+      st.my=clamp((e.clientY-oy)/Math.max(H*0.55,340),-1,1);
+      if(st.lastX!==null){
+        var dx=clamp((e.clientX-st.lastX)/Math.max(W,900),-0.10,0.10);
+        var dy=clamp((e.clientY-st.lastY)/Math.max(H,600),-0.10,0.10);
+        st.vr2=clamp(st.vr2-dx*5.2+dy*1.8,-2.2,2.2);
+        st.vr3=clamp(st.vr3+dx*3.8-dy*4.6,-2.4,2.4);
+      }
+      st.lastX=e.clientX;st.lastY=e.clientY;
+      wakeGyro();
+    },{passive:true});
+    doc.addEventListener("pointerleave",function(){st.lastX=null;st.lastY=null;st.mx=0;st.my=0});
+    doc.addEventListener("visibilitychange",function(){if(!doc.hidden)wakeGyro()});
+    window.addEventListener("hashchange",function(){setTimeout(wakeGyro,120)});
+    drawGyro();
+    if(!reduced())wakeGyro();
+    window.__atlasGyroPhysics={
+      setPose:function(yaw,pitch,r2,r3){
+        st.manual=true;if(gRaf){cancelAnimationFrame(gRaf);gRaf=0}
+        st.yaw=+yaw||0;st.pitch=+pitch||0;st.r2=+r2||0;st.r3=+r3||0;st.vy=0;st.vp=0;st.vr2=0;st.vr3=0;
+        drawGyro();
+        return this.state();
+      },
+      resume:function(){st.manual=false;wakeGyro();return this.state()},
+      nudge:function(vx,vy){st.manual=false;st.vr2=clamp(st.vr2+(+vx||0),-2.4,2.4);st.vr3=clamp(st.vr3+(+vy||0),-2.4,2.4);wakeGyro()},
+      state:function(){return {yaw:+st.yaw.toFixed(3),pitch:+st.pitch.toFixed(3),r2:+st.r2.toFixed(3),r3:+st.r3.toFixed(3),running:!!gRaf}}
+    };
+  })();
   var s6ScrollEl=$("#s6");
   if(s6ScrollEl){
     s6ScrollEl.addEventListener("scroll",function(){
@@ -10043,12 +10572,14 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       var rawM=dmBtn.getAttribute("data-div-mode");
       var nextM=(rawM==="tools"||rawM==="sop")?rawM:"overview";
       if(divViewMode[focusedClass]===nextM)return;
+      if(typeof window.__closeSvcSample==="function")window.__closeSvcSample();
       divViewMode[focusedClass]=nextM;
       activeThreadIdx=-1;
       activeSvc=nextM==="overview"?"landing":nextM;
       syncSceneBackdrop(null,null,false,-1);
       AtlasTelemetry.feature("division_view_mode",{slot:focusedClass+"_"+nextM});
       renderServicesHub(-1,true);
+      if(typeof window.__syncDockStepButtons==="function")window.__syncDockStepButtons();
       return;
     }
     var whyDivLnk=e.target.closest("[data-open-why-div]");
@@ -10337,6 +10868,348 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     }
     return launch();
   };
+  /* ── v47m · Multi-Page Service & SOP Sample Work Product Viewer (covers open image plane; mirrors Ready-to-File Packets controls) ── */
+  function buildSampleCocDoc(cls,caseId,itemDesc,exDate){
+    var isT=(cls==="tscm");
+    return {
+      code:"Exhibit B",
+      title:isT?"Inspection Authorization & In-Place Preservation Log":"Chain of Custody & Integrity Verification Sheet",
+      sub:"SYNTHETIC SAMPLE · EXHIBIT B · REDACTED FORMAT",
+      pages:[
+        {
+          k:isT?"Authorization & Space Boundaries":"Evidence Intake & Transfer Ledger",
+          h:isT?"Pre-Inspection Consent & Access Record":"Chronological Custody Handoff Log",
+          meta:[["Matter Ref",caseId],["Intake Date",exDate],["Subject / Scope",itemDesc],["Custodian",'<span class="ssv-redact">REDACTED · PII</span>']],
+          cols:isT?["Time (UTC)","Zone / Asset","Condition Observed","Authorized Rep"]:["Time (UTC)","Transfer Event","Seal / Storage","Verified By"],
+          rows:isT?[
+            ["08:15","Off-site consent signed","Owner / counsel verified",'<span class="ssv-redact">REDACTED · AC</span>'],
+            ["09:02","Baseline ambient RF log","Reference trace captured","Examiner A · Badge #04"],
+            ["10:18","Target interior sweep","No disturbance prior to photo","Examiner A / B"],
+            ["11:44","Closeout walkthrough","All panels restored intact",'<span class="ssv-redact">REDACTED · AC</span>']
+          ]:[
+            ["09:10","Courier intake pickup","Faraday pouch · Seal #AF-7741",'<span class="ssv-redact">REDACTED · AC</span>'],
+            ["09:58","Lab vault check-in","Barcode-only tag · Shelf B-14","Intake Tech · #02"],
+            ["10:25","Write-blocked imaging","Hardware blocker verified","Examiner A · #04"],
+            ["15:40","Working copy return","Original resealed #AF-7742","Vault Log · Verified"]
+          ],
+          note:isT?"Atlas conducts counter-surveillance strictly under documented owner, leaseholder, or lawful authority consent. Adjoining areas outside consent remain excluded from scope.":"Synthetic transfer sequence formatted after Themis (tentative internal name) evidence logs. Every transfer pairs timestamp, seal number, and dual-party acknowledgment."
+        },
+        {
+          k:isT?"Limitations & Handoff Sign-Off":"Cryptographic Digest & Sign-Off",
+          h:isT?"Disposition & Referrals Schedule":"Multi-Stage SHA-256 Match Record",
+          meta:[["Matter Ref",caseId],["Review Status","Peer-Reviewed (Sample)"],["Classification","Confidential · Counsel"],["Billing Label","Neutral Descriptor"]],
+          cols:isT?["Check Stage","Indicator Outcome","Preservation Action","Notes"]:["Verification Stage","Algorithm","Truncated Digest (Synthetic)","Status"],
+          rows:isT?[
+            ["Visual / Cavity","Benign OEM fixtures","Photographed in place","Baseline cataloged"],
+            ["RF / Wireless","Authorized Wi-Fi only","Spectrum trace archived","Active window only"],
+            ["NLJD Screening","Expected fixture PCBs","Secondary check cleared","Verified visually"],
+            ["Evidence Handoff","None recovered","Client exit briefing logged","Optional DF path"]
+          ]:[
+            ["Primary Acquisition","SHA-256","9f4c8e1a7d602b...c81e","MATCH"],
+            ["Working Copy Mount","SHA-256","9f4c8e1a7d602b...c81e","MATCH"],
+            ["Export Production","SHA-256","3a71d05c84e19f...4b02","VERIFIED"],
+            ["Final Return Check","Seal #AF-7742","Intact · tamper-free","CONFIRMED"]
+          ],
+          note:"All names, identifiers, timestamps, and cryptographic digests shown above are 100% synthetic formatting samples created to preview deliverable structure. Zero client data appears on this site."
+        }
+      ]
+    };
+  }
+  function buildSampleReportDoc(spec){
+    return {
+      code:"Exhibit A",
+      title:spec.title,
+      sub:"SYNTHETIC SAMPLE · EXHIBIT A · REDACTED FORMAT",
+      pages:[
+        {
+          k:spec.k1,
+          h:spec.h1,
+          meta:[["Matter Ref",spec.cid],["Report Date","2027-03-18 (Synthetic)"],["Exhibit / Scope",spec.scope],["Retaining Party",'<span class="ssv-redact">REDACTED · AC</span>']],
+          cols:["Parameter","Recorded Detail"],
+          rows:spec.p1Rows,
+          note:spec.p1Note
+        },
+        {
+          k:spec.k2,
+          h:spec.h2,
+          meta:[["Matter Ref",spec.cid],["Timezone Standard","UTC (ISO-8601)"],["Verification","Manual Raw-Record Check"],["Status","Synthetic Excerpt"]],
+          cols:spec.p2Cols,
+          rows:spec.p2Rows,
+          note:spec.p2Note
+        },
+        {
+          k:"Methodology, Limitations & Sign-Off",
+          h:"Technical Boundaries & Examiner Attestation",
+          meta:[["Matter Ref",spec.cid],["Guidance Cited",spec.guid],["Peer Review","Completed (Sample)"],["Examiner",'<span class="ssv-redact">REDACTED · SIG</span>']],
+          cols:["Boundary / Control","Documented Statement"],
+          rows:spec.p3Rows,
+          note:spec.p3Note
+        }
+      ]
+    };
+  }
+  var SVC_SAMPLE_SPECS={
+    mobile:{cid:"SYN-2027-014",cls:"df",scope:"EX-001 · Smartphone (Full File System)",title:"Mobile Device Examination Report",
+      k1:"Page 1 · Executive Scope & Acquisition",h1:"Device Identification & Preservation Summary",
+      p1Rows:[["Acquisition Class","Authorized full file-system extraction (airplane mode / Faraday intake)"],["Hardware State","Intact glass; passcode supplied under written owner authorization"],["Primary Stores Parsed","SMS/iMessage (sms.db), SQLite WAL/SHM journals, call history, photos metadata"],["Excluded / Encrypted","Third-party vault container without credentials (documented as unexamined)"]],
+      p1Note:"Tool outputs are observations, not conclusions. Underlying database tables and write-ahead logs were checked manually beneath automated suite indicators.",
+      k2:"Page 2 · Verified Artifact Excerpt",h2:"Cross-Checked Messaging & WAL Sequence",
+      p2Cols:["Record ID","UTC Timestamp","Source Table","Observed Status"],
+      p2Rows:[["ROWID 4819","2027-03-14 14:19:18Z","sms.db / message","Intact · inbound thread"],["ROWID 4820","2027-03-14 14:21:04Z","sms.db / message","Intact · outbound reply"],["ROWID 4821","2027-03-14 14:22:31Z","sms.db-wal (frame 114)","Recovered · WAL pending checkpoint"],["ROWID 4822","2027-03-14 14:24:13Z","sms.db / message","Intact · follow-up attachment"]],
+      p2Note:"Presence of ROWID 4821 inside sms.db-wal reflects database journaling state at extraction and does not alone establish user intent or deletion mechanism without corroborating context.",
+      guid:"SWGDE Mobile Device Guidance; NIST CFTT",
+      p3Rows:[["Alternative Hypotheses","Evaluated paired-device sync, OS retention cleanup, and local clock offset (0 s drift vs. carrier reference)"],["Unrecoverable Data","Overwritten flash pages and end-to-end encrypted server content unavailable offline"],["Attribution Limit","Device records reflect account/handset activity, not independently who physically held the device"]],
+      p3Note:"Prepared as an objective, source-linked synthetic preview. Actual reports include full tool-version tables and native artifact exports authorized for production."
+    },
+    computer:{cid:"SYN-2027-022",cls:"df",scope:"EX-004 · 1 TB M.2 NVMe SSD (Write-Blocked)",title:"Computer & Storage Media Examination Report",
+      k1:"Page 1 · Media Intake & Read-Only Imaging",h1:"Drive Geometry & Hardware Write-Blocker Record",
+      p1Rows:[["Submitted Media","1 TB M.2 PCIe NVMe SSD removed with ESD controls from laptop chassis"],["Write Protection","Hardware forensic bridge confirmed read-only block count 0 writes"],["Image Container","Verified forensic bitstream container + independent SHA-256 log"],["File System","NTFS (Windows 11 volume) — BitLocker unlocked via custodian recovery key"]],
+      p1Note:"Original SSD remained unmodified throughout imaging and was immediately returned to anti-static, tamper-evident vault storage.",
+      k2:"Page 2 · File-System & USB Activity Excerpt",h2:"Correlated Execution & Removable-Media Timeline",
+      p2Cols:["UTC Timestamp","Artifact Source","Observed Entry","Manual Check"],
+      p2Rows:[["2027-02-09 21:04:12Z","SYSTEM / USBSTOR","External SSD SN-SYN88412 connected","MountPoints2 match"],["2027-02-09 21:06:47Z","$USNJrnl ($J)","Archive_Draft.zip created (42.8 MB)","$MFT seq #4091"],["2027-02-09 21:08:19Z","LNK / JumpList","E:\\Export\\Archive_Draft.zip opened","Volume GUID match"],["2027-02-09 21:11:03Z","EventLog 2100/2102","Controlled device removal logged","Consistent duration"]],
+      p2Note:"TRIM/garbage collection on active solid-state media can clear unallocated blocks automatically; absence of a deleted file cannot confirm a file never existed.",
+      guid:"SWGDE Digital Audio/Computer Forensics; NIST CFTT",
+      p3Rows:[["Timestamp Precision","NTFS $STANDARD_INFORMATION cross-checked against $FILE_NAME to flag timestomping or copy behavior"],["Encryption Scope","Volume decrypted only with lawful recovery key; separate cloud placeholders noted"],["Attribution Limit","Artifacts tie activity to an authenticated local profile rather than an identified operator"]],
+      p3Note:"Synthetic report layout preview. Modular appendices deliver full file-listing CSVs, hash manifests, and exhibit screenshots."
+    },
+    cloud:{cid:"SYN-2027-031",cls:"df",scope:"EX-009 · Authorized Cloud & ESP Return Package",title:"Cloud & Electronic Service Provider Analysis",
+      k1:"Page 1 · Return Scope & Provenance Check",h1:"Provider Export Intake & Integrity Baseline",
+      p1Rows:[["Sources Reviewed","Authorized account export archives (messaging, photo archive, login audit JSON)"],["Authorization Basis","Written account-holder consent / subpoena return provided by counsel"],["Archive Verification","SHA-256 recorded immediately upon receipt prior to parsing & normalization"],["Timezone Normalization","Provider local-offset strings preserved alongside normalized UTC column"]],
+      p1Note:"Atlas preserves raw provider ZIP/JSON manifests unchanged and annotates every field discrepancy against native export schemas.",
+      k2:"Page 2 · Normalized Access & IP Session Log",h2:"Synthetic Authentication & Export Correlation",
+      p2Cols:["UTC Timestamp","Event Type","Source IP (RFC 5737)","Session Note"],
+      p2Rows:[["2027-01-28 03:12:44Z","OAuth Token Issued","192.0.2.14","New mobile client header"],["2027-01-28 03:15:09Z","Archive Requested","192.0.2.14","Self-service download job"],["2027-01-28 06:41:22Z","Session Revoked","198.51.100.42","Account holder device"],["2027-01-28 06:43:05Z","Password Reset","198.51.100.42","MFA challenge passed"]],
+      p2Note:"IP addresses above are reserved RFC 5737 documentation fixtures. IP geolocation approximates routing nodes, not a precise street address or physical person.",
+      guid:"SWGDE Cloud & Provider Return Guidance",
+      p3Rows:[["Retention Limits","Provider records reflect server retention windows in effect at preservation time"],["Ephemeral Messaging","Disappearing or unbacked media unavailable unless present on an endpoint device"],["IP / NAT Caveat","Carrier-grade NAT and VPN gateways may aggregate multiple subscribers under one IP"]],
+      p3Note:"Synthetic format sample illustrating normalized timelines combining multiple electronic service provider formats."
+    },
+    netdf:{cid:"SYN-2027-039",cls:"df",scope:"EX-012 · Edge Router Syslog & Packet Capture",title:"Network & Router Log Forensics Report",
+      k1:"Page 1 · Collection Method & Command Audit",h1:"Read-Only SSH Log Preservation & PCAP Summary",
+      p1Rows:[["Target System","Authorized premises edge router (192.0.2.1 · management VLAN)"],["Collection Channel","Key-authenticated SSH session; full command transcript logged"],["Captured Files","router-syslog-20270314.log, capture-eth0.pcapng, running-config digest"],["Integrity Hash","SHA-256 generated on collection host immediately following transfer"]],
+      p1Note:"Passive log pull performed without restarting routing interfaces or modifying active firewall tables.",
+      k2:"Page 2 · Correlated Flow & Authentication Table",h2:"Synthetic Outbound Transfer & Login Entries",
+      p2Cols:["UTC Window","Src → Dst (RFC 5737)","Protocol / Port","Observed Volume"],
+      p2Rows:[["18:02:11Z","192.0.2.18 → 192.0.2.1","SSH / 22","3 failed, 1 key auth"],["18:05:40Z","192.0.2.18 → 198.51.100.27","HTTPS / 443","TLS 1.3 · 1.42 GiB"],["18:19:02Z","192.0.2.18 → 203.0.113.8","DNS / 53","TXT query burst (48 req)"],["18:22:55Z","192.0.2.18 → 198.51.100.27","HTTPS / 443","Session FIN/ACK closed"]],
+      p2Note:"Encrypted TLS payloads are not inspected without authorized keys; observations address packet timing, flow volume, SNI headers where unencrypted, and system logs.",
+      guid:"SWGDE Network & Log Forensics Guidance",
+      p3Rows:[["Clock Synchronization","NTP stratum offset checked (+140 ms vs. reference pool at collection)"],["Log Rotation","Circular buffer retained 11 prior days; earlier entries overwritten before engagement"],["Attribution Limit","MAC/IP bindings identify a network interface on the LAN at that instant"]],
+      p3Note:"Synthetic report layout. All IPv4 endpoints belong strictly to RFC 5737 documentation blocks."
+    },
+    csli:{cid:"SYN-2027-044",cls:"df",scope:"EX-015 · Carrier CDRs & Historical Cell-Site List",title:"Carrier Records & CSLI Mapping Report",
+      k1:"Page 1 · Carrier Return & Tower Table Audit",h1:"Historical Call Detail & Timing-Advance Baseline",
+      p1Rows:[["Records Provided","30-day voice/SMS CDR workbook + historical cell-site azimuth/beamwidth list"],["Record Count","1,842 entries reviewed; 19 entries within scoped 4-hour incident window"],["Timing Advance / RTT","Available on 11 LTE data records (distance ring bands labeled separately)"],["Mapping Principle","Wide theoretical sector wedges plotted — zero pinpoint dot claims"]],
+      p1Note:"Historical CSLI shows which cell tower and antenna sector handled a connection, never an exact GPS location or precise street address.",
+      k2:"Page 2 · Sector Sequence Table (Synthetic)",h2:"Chronological Switching & Coverage Arcs",
+      p2Cols:["UTC Timestamp","Event Type","Tower / Sector","Azimuth · Width"],
+      p2Rows:[["20:11:08Z","Voice Out (42 s)","Site SYN-402 · Sec B","120° · 120° wide"],["20:27:49Z","SMS In","Site SYN-408 · Sec A","000° · 120° wide"],["20:44:15Z","LTE Data / RTT","Site SYN-415 · Sec C","240° · 120° wide"],["21:03:52Z","Voice In (118 s)","Site SYN-415 · Sec C","240° · 120° wide"]],
+      p2Note:"RF handoffs depend on signal load, terrain, buildings, weather, and antenna downtilt — a handset does not always connect to the geographically nearest tower.",
+      guid:"SWGDE Historical Cell-Site Analysis Guidance",
+      p3Rows:[["Coverage Not Exact","Sector arcs illustrate nominal directionality only; actual RF footprint is irregular"],["No Drive Test Implied","Where no RF propagation survey was performed, maps omit claimed hard range limits"],["Rule 702 Clarity","Assumptions, missing tower-list revisions, and excluded non-location rows listed openly"]],
+      p3Note:"Synthetic exhibit sample demonstrating scientifically honest sector representation paired with tabular CDR citations."
+    },
+    veh:{cid:"SYN-2027-051",cls:"tscm",scope:"VEH-01 · Passenger SUV (Undercarriage & Cabin)",title:"Vehicle TSCM Observation Report",
+      k1:"Page 1 · Inspection Scope & Instrumentation",h1:"Authorized Vehicle & Counter-Surveillance Summary",
+      p1Rows:[["Vehicle Inspected","4-door SUV · VIN [REDACTED · SER] · inspected on indoor lift under daylight/LED"],["Consent Basis","Written registered-owner authorization confirmed prior to staging"],["Methods Applied","Physical mirror/borescope sweep, near-field RF, BLE/Wi-Fi review, OBD-II & harness check"],["Baseline Telematics","Factory OEM cellular module & infotainment Bluetooth paired list documented"]],
+      p1Note:"No counter-surveillance inspection guarantees the detection of every device. Findings document observed conditions during the scheduled inspection window only.",
+      k2:"Page 2 · Zone-by-Zone Inspection Log",h2:"Undercarriage, Interior & Harness Checklist",
+      p2Cols:["Vehicle Zone","Inspection Method","Observed Result","Verification"],
+      p2Rows:[["Wheel Wells & Frame","Visual + articulated mirror","OEM clips intact; no foreign magnets","Photographed"],["OBD-II & Under-Dash","Visual + pin-tap check","No inline splitter or parasitic tap","Cleared"],["Bumper Cavities","Borescope + NLJD probe","Factory radar sensor only (OEM P/N)","Confirmed OEM"],["RF / BLE Sweep","Near-field probe + scanner","1 factory TPMS / OEM BLE beacon","Logged trace"]],
+      p2Note:"Unpowered, battery-depleted, or store-and-forward hardware removed prior to arrival or sealed inside inaccessible welded structural sections falls outside observable scope.",
+      guid:"Documented TSCM Inspection Protocol · Launch licenses pending founder verification",
+      p3Rows:[["Time-Window Limit","Characterizes emissions and installed hardware present strictly during the sweep window"],["No Legal Advice","If unexplained hardware is found, client/counsel controls law-enforcement or removal steps"],["Optional DF Path","Recovered SIM/SD media may transfer to Atlas Digital Forensics under sealed custody"]],
+      p3Note:"Synthetic formatting preview. Zero real client vehicles, serial numbers, or locations shown."
+    },
+    res:{cid:"SYN-2027-056",cls:"tscm",scope:"RES-01 · Primary Residence (Scoped Rooms)",title:"Residential TSCM Observation Report",
+      k1:"Page 1 · Pre-Sweep Scope & Room Boundaries",h1:"Inspected Footprint & Baseline Electronics",
+      p1Rows:[["Scoped Spaces","Primary suite, home office, living area, entry foyer, accessible network closet"],["Excluded Areas","Locked attic crawlspace & neighboring detached structure (outside written scope)"],["Methods Applied","Ambient RF baseline, near-field probing, NLJD, thermal gradient & optical lens scan"],["Known IoT Catalog","2 smart speakers, 1 Wi-Fi mesh router, 3 smoke/CO detectors logged as benign"]],
+      p1Note:"Off-site scheduling, discreet plain-label arrival, and neutral billing descriptor maintained per client safety instructions.",
+      k2:"Page 2 · Room-by-Room Observation Table",h2:"Electronic, NLJD, Thermal & Optical Results",
+      p2Cols:["Room / Fixture","Checks Performed","Observation","Resolution"],
+      p2Rows:[["Home Office Desk","RF near-field + NLJD","2nd/3rd harmonic near USB hub","Opened · benign PCB"],["Living Bookshelf","Optical retro-reflection","Glint from glass frame corner","Visually verified"],["Primary Suite Outlets","Thermal + faceplate visual","Uniform ambient temperature","No anomaly noted"],["Router / Wi-Fi Closet","SSID & client table check","Only client-recognized MACs","Snapshot archived"]],
+      p2Note:"Secondary indicators (NLJD harmonics, reflections, slight warmth) occur routinely on benign household electronics and require direct visual confirmation.",
+      guid:"Documented TSCM Inspection Protocol · Launch licenses pending founder verification",
+      p3Rows:[["No Guarantee","No inspection guarantees complete absence of concealed or dormant recording devices"],["Cloud Account Scope","Physical sweeps do not audit remote phone/cloud logins unless separately engaged in DF"],["Safety Support","Personal safety planning remains strictly with qualified survivor advocates or counsel"]],
+      p3Note:"Synthetic format preview built for discreet, plain-English client delivery."
+    },
+    corp:{cid:"SYN-2027-063",cls:"tscm",scope:"CORP-01 · Executive Boardroom & Adjacent Suites",title:"Corporate TSCM Observation Report",
+      k1:"Page 1 · Facility Footprint & Threat Context",h1:"Boardroom & Sensitive Suite Inspection Summary",
+      p1Rows:[["Covered Footprint","Suite 1400 boardroom, CEO office, GC office, dedicated AV credenza & IDF patch rack"],["Timing Window","Scheduled off-hours window coordinated solely with General Counsel"],["Methods Applied","Multi-spectrum RF baselining, near-field sweep, NLJD, thermal, optical & VoIP jack check"],["Known AV Baseline","Tabletop mic puck, ceiling projector, wall display & badge reader cataloged"]],
+      p1Note:"Reports state strictly factual observations, inspected boundaries, instrumentation categories, and actionable physical-security hygiene notes.",
+      k2:"Page 2 · Comparative Spectrum & Fixture Log",h2:"Boardroom Sweep Verification Excerpt",
+      p2Cols:["Target Element","Method Category","Observed Reading","Status"],
+      p2Rows:[["Conference Table Rail","NLJD + physical cavity","Expected AV control conduit only","Cleared visually"],["Ceiling Plenum Grid","Optical + thermal + mirror","HVAC damper actuator heat spot","Benign · logged"],["AV Credenza & HDMI","Physical inline check","Factory switcher; no inline capture","Photographed"],["2.4 / 5 / 6 GHz Band","Spectrum + WIDS review","1 neighboring tenant AP (hallway)","External · noted"]],
+      p2Note:"Neighboring leased suites outside the client's tenancy cannot be physically entered; RF baselines distinguish corridor attenuation patterns only.",
+      guid:"Documented TSCM Inspection Protocol · Launch licenses pending founder verification",
+      p3Rows:[["Active-Window RF","Spectrum screening measures transmissions active during the sweep period only"],["Burst / Offline Risk","Delayed-burst or sleeping devices require physical & NLJD pairing to reduce blind spots"],["Zero Guarantees","No TSCM engagement warrants a facility permanently 'clean' after staff re-entry"]],
+      p3Note:"Synthetic executive summary + tabular detail format. Full photo logs accompany formal engagements."
+    },
+    wiretap:{cid:"SYN-2027-068",cls:"tscm",scope:"LINE-01 · Premises Handsets, Jacks & Demarcation",title:"Premises Line & Wiring Inspection Report",
+      k1:"Page 1 · Demarcation Scope & Line Inventory",h1:"Accessible Indoor Cabling & Endpoint Summary",
+      p1Rows:[["Covered Circuits","6 analog wall jacks, 4 VoIP desktop handsets, accessible horizontal copper to IDF"],["Hard Boundary","Inside premises demarcation block only (excludes external utility/carrier plant)"],["Methods Applied","Physical connector/handset check, line-pair electrical screen & TDR continuity check"],["Authorization","Written facility-control authorization signed prior to disconnecting test ports"]],
+      p1Note:"Atlas tests strictly up to the accessible indoor demarcation point and makes zero claims regarding carrier-side switching or lawful-intercept infrastructure.",
+      k2:"Page 2 · Port & Termination Inspection Table",h2:"Jack, Handset & Patch-Panel Observations",
+      p2Cols:["Port / Line ID","Physical Check","Electrical / TDR","Status"],
+      p2Rows:[["IDF-P01 / Exec Line","No stray bridge clips","Nominal on/off-hook voltage","Cleared"],["Jack 14B-Voice","Faceplate removed; clean","Expected open-pair length","No tap observed"],["VoIP Set #04","Handset cord & pass-thru","No inline hardware dongle","Photographed"],["Spare Pair #19–20","Unused terminated block","Dry / unterminated verified","Tagged dormant"]],
+      p2Note:"Physical wiring checks detect accessible unauthorized taps or splices within tested runs; they cannot assess remote PBX software, SIP trunks, or carrier networks.",
+      guid:"Documented TSCM Line-Check Protocol · Launch licenses pending founder verification",
+      p3Rows:[["Carrier Boundary","Outside plant beyond demarcation belongs to the utility and is outside inspection authority"],["VoIP / Cloud PBX","Remote call-forwarding rules require separate IT administrator or DF audit"],["Honest Limit","No line check guarantees absence of upstream, remote, or dormant interception"]],
+      p3Note:"Synthetic formatting preview demonstrating demarcation transparency and port-level traceability."
+    },
+    cyber:{cid:"SYN-2027-072",cls:"tscm",scope:"WLAN-01 · Authorized Office Wi-Fi & BLE Space",title:"Wi-Fi, Bluetooth & Local Wireless Review",
+      k1:"Page 1 · Wireless Environment & Authorization",h1:"Authorized SSID Baseline & Rogue-Emitter Screen",
+      p1Rows:[["Authorized Networks","2 corporate SSIDs (WPA3-Enterprise), 1 isolated guest SSID (verified by IT admin)"],["Bands Surveyed","2.4 GHz, 5 GHz, 6 GHz WLAN beacons plus local Bluetooth / BLE advertisements"],["Methods Applied","Passive multi-band frame capture, directional RSSI check & router config review"],["Out of Scope","Neighboring tenant wireless clients & remote cloud SaaS tenants"]],
+      p1Note:"Passive wireless monitoring observes broadcast management frames and authorized network settings strictly with owner consent.",
+      k2:"Page 2 · Broadcast & Beacon Audit Excerpt",h2:"Synthetic BSSID & BLE Anomaly Triage",
+      p2Cols:["Observed Emitter","Band / RSSI","Classification","Disposition"],
+      p2Rows:[["CORP-MAIN (3 APs)","5/6 GHz · -44 dBm","Authorized · matching MAC OUI","Baseline OK"],["Printer-Direct-9F","2.4 GHz · -58 dBm","Unmonitored Wi-Fi Direct radio","Recommend disable"],["BLE Beacon #SYN-3","2.4 GHz · -69 dBm","Known conference room sensor","Verified physical"],["Tenant-Guest-15F","5 GHz · -79 dBm","Adjacent floor (attenuated)","External · logged"]],
+      p2Note:"Wireless auditing surfaces unauthorized access points, ad-hoc bridges, and misconfigured local radios observed during the survey window only.",
+      guid:"Documented Wireless Screening Protocol · Launch licenses pending founder verification",
+      p3Rows:[["Transient Emitters","Devices powered off or out of range during the visit will not appear in passive captures"],["Not a Full Pen-Test","Distinct from enterprise penetration testing or endpoint malware forensics"],["Optional Escalation","Suspected rogue devices can be transferred to Atlas DF if authorized for imaging"]],
+      p3Note:"Synthetic deliverable sample prepared for technical IT leadership and counsel alike."
+    }
+  };
+  var ssvState={open:false,svcId:"",cls:"df",docs:[],docIdx:0,pgIdx:0,opener:null};
+  function getSvcSampleDocs(svcId,cls){
+    var key=SVC_SAMPLE_SPECS[svcId]?svcId:(svcId&&svcId.indexOf("sop_tscm_")===0?"corp":(cls==="tscm"?"corp":"mobile"));
+    var spec=SVC_SAMPLE_SPECS[key];
+    return [buildSampleReportDoc(spec),buildSampleCocDoc(spec.cls,spec.cid,spec.scope,"2027-03-14 (Synthetic)")];
+  }
+  function syncSvcSampleControls(){
+    var ov=$("#svcSampleOv");if(!ov||ov.hidden)return;
+    var docObj=ssvState.docs[ssvState.docIdx];if(!docObj)return;
+    var nDocs=ssvState.docs.length,nPgs=docObj.pages.length;
+    var posEl=$("#ssvNavPos",ov);
+    if(posEl)posEl.innerHTML='Pg <b>'+(ssvState.pgIdx+1)+'</b><i>/</i>'+nPgs+' <i>·</i> Doc <b>'+(ssvState.docIdx+1)+'</b><i>/</i>'+nDocs;
+    var dp=$("#ssvDocPrev",ov),dn=$("#ssvDocNext",ov),pp=$("#ssvPgPrev",ov),pn=$("#ssvPgNext",ov);
+    if(dp)dp.disabled=(ssvState.docIdx<=0);
+    if(dn)dn.disabled=(ssvState.docIdx>=nDocs-1);
+    if(pp)pp.disabled=(ssvState.pgIdx<=0&&ssvState.docIdx<=0);
+    if(pn)pn.disabled=(ssvState.pgIdx>=nPgs-1&&ssvState.docIdx>=nDocs-1);
+  }
+  function renderSvcSample(scrollPg){
+    var ov=$("#svcSampleOv");if(!ov)return;
+    var docObj=ssvState.docs[ssvState.docIdx];if(!docObj)return;
+    var subEl=$("#ssvSub",ov),tEl=$("#ssvTitle",ov),shEl=$("#ssvSheet",ov);
+    if(subEl)subEl.textContent=docObj.sub;
+    if(tEl)tEl.textContent=docObj.title;
+    if(shEl){
+      shEl.innerHTML=docObj.pages.map(function(pg,i){
+        var metaH=pg.meta.map(function(m){return '<div><b>'+esc(m[0])+'</b><span>'+m[1]+'</span></div>'}).join("");
+        var thH=pg.cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join("");
+        var tbH=pg.rows.map(function(r){return '<tr>'+r.map(function(cell){return '<td>'+cell+'</td>'}).join("")+'</tr>'}).join("");
+        return '<article class="ssv-page" data-ssv-pg="'+i+'">'+
+          '<div class="ssv-pg-head">'+
+            '<span class="ssv-pg-brand">ATLAS FORENSICS · '+esc(pg.k)+'</span>'+
+            '<span class="ssv-pg-stamp">SYNTHETIC SAMPLE</span>'+
+          '</div>'+
+          '<h5 class="ssv-pg-h">'+esc(pg.h)+'</h5>'+
+          '<div class="ssv-meta-grid">'+metaH+'</div>'+
+          '<table class="ssv-tbl"><thead><tr>'+thH+'</tr></thead><tbody>'+tbH+'</tbody></table>'+
+          '<p class="ssv-note">'+pg.note+'</p>'+
+          '<div class="ssv-pg-foot"><span>'+esc(docObj.code)+' · '+esc(docObj.title)+'</span><span>Page '+(i+1)+' of '+docObj.pages.length+'</span></div>'+
+        '</article>';
+      }).join("");
+      shEl.onscroll=function(){
+        var cards=$$(".ssv-page",shEl);
+        var best=0,bestD=1e9,topRef=shEl.scrollTop+36;
+        for(var ci=0;ci<cards.length;ci++){
+          var d=Math.abs(cards[ci].offsetTop-topRef);
+          if(d<bestD){bestD=d;best=ci}
+        }
+        if(best!==ssvState.pgIdx){ssvState.pgIdx=best;syncSvcSampleControls()}
+      };
+      if(scrollPg){
+        var tgt=$('.ssv-page[data-ssv-pg="'+ssvState.pgIdx+'"]',shEl);
+        shEl.scrollTop=tgt?Math.max(0,tgt.offsetTop-14):0;
+      }else{
+        shEl.scrollTop=0;
+      }
+    }
+    syncSvcSampleControls();
+  }
+  function openSvcSample(svcId,cls,isWide,opener){
+    var ov=$("#svcSampleOv");if(!ov)return;
+    if(ssvState.open&&ssvState.svcId===svcId){closeSvcSample(true);return}
+    var cId=(cls==="tscm"||cls==="express")?cls:"df";
+    ssvState.open=true;
+    ssvState.svcId=svcId||"mobile";
+    ssvState.cls=cId;
+    ssvState.docs=getSvcSampleDocs(ssvState.svcId,cId);
+    ssvState.docIdx=0;
+    ssvState.pgIdx=0;
+    ssvState.opener=opener||null;
+    ov.setAttribute("data-cls",cId);
+    ov.setAttribute("data-side",cId==="tscm"?"left":"right");
+    ov.setAttribute("data-wide",isWide?"1":"0");
+    ov.hidden=false;
+    stopPanelAutoCycle();
+    renderSvcSample(false);
+    AtlasTelemetry.feature("sample_work_product_open",{slot:cId+"_"+ssvState.svcId});
+    var shEl=$("#ssvSheet",ov);
+    if(shEl)try{shEl.focus({preventScroll:true})}catch(e){}
+  }
+  function closeSvcSample(restoreFocus){
+    var ov=$("#svcSampleOv");
+    if(ov)ov.hidden=true;
+    var op=ssvState.opener;
+    ssvState.open=false;
+    ssvState.opener=null;
+    if(restoreFocus&&op&&typeof op.focus==="function")try{op.focus({preventScroll:true})}catch(e){}
+    if(focusedClass&&activeThreadIdx>=0&&!panelCycleHovered)restartPanelAutoCycle(false);
+  }
+  function jumpSvcSample(action){
+    if(!ssvState.open||!ssvState.docs.length)return;
+    var nDocs=ssvState.docs.length,curDoc=ssvState.docs[ssvState.docIdx],nPgs=curDoc.pages.length;
+    if(action==="doc-prev"&&ssvState.docIdx>0){ssvState.docIdx--;ssvState.pgIdx=0;renderSvcSample(false);return}
+    if(action==="doc-next"&&ssvState.docIdx<nDocs-1){ssvState.docIdx++;ssvState.pgIdx=0;renderSvcSample(false);return}
+    if(action==="pg-prev"){
+      if(ssvState.pgIdx>0){ssvState.pgIdx--}
+      else if(ssvState.docIdx>0){ssvState.docIdx--;ssvState.pgIdx=ssvState.docs[ssvState.docIdx].pages.length-1;renderSvcSample(true);return}
+      else return;
+    }else if(action==="pg-next"){
+      if(ssvState.pgIdx<nPgs-1){ssvState.pgIdx++}
+      else if(ssvState.docIdx<nDocs-1){ssvState.docIdx++;ssvState.pgIdx=0;renderSvcSample(false);return}
+      else return;
+    }
+    var shEl=$("#ssvSheet"),tgt=shEl&&$('.ssv-page[data-ssv-pg="'+ssvState.pgIdx+'"]',shEl);
+    if(shEl&&tgt)shEl.scrollTo({top:Math.max(0,tgt.offsetTop-14),behavior:reduced()?"auto":"smooth"});
+    syncSvcSampleControls();
+  }
+  window.__closeSvcSample=function(){closeSvcSample(false)};
+  window.__svcSampleState=function(){return {open:ssvState.open,svcId:ssvState.svcId,cls:ssvState.cls,docIdx:ssvState.docIdx,pgIdx:ssvState.pgIdx,docCount:ssvState.docs.length,pgCount:(ssvState.docs[ssvState.docIdx]?ssvState.docs[ssvState.docIdx].pages.length:0)}};
+  window.__easeCorridorSample=function(f){return Number(easeCorridor(f).toFixed(5))};
+  doc.addEventListener("click",function(e){
+    var openB=e.target&&e.target.closest&&e.target.closest("[data-open-svc-sample]");
+    if(openB){
+      e.preventDefault();
+      e.stopPropagation();
+      openSvcSample(openB.getAttribute("data-open-svc-sample"),openB.getAttribute("data-sample-cls"),openB.getAttribute("data-sample-wide")==="1",openB);
+      return;
+    }
+    if(e.target&&e.target.closest&&e.target.closest("[data-close-svc-sample]")){
+      e.preventDefault();
+      e.stopPropagation();
+      closeSvcSample(true);
+      return;
+    }
+    var navB=e.target&&e.target.closest&&e.target.closest("[data-ssv-nav]");
+    if(navB){
+      e.preventDefault();
+      e.stopPropagation();
+      jumpSvcSample(navB.getAttribute("data-ssv-nav"));
+    }
+  });
+  doc.addEventListener("keydown",function(e){
+    if(!ssvState.open)return;
+    var tag=(e.target&&e.target.tagName)||"";
+    if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
+    if(e.key==="Escape"){e.preventDefault();e.stopPropagation();closeSvcSample(true)}
+    else if(e.key==="ArrowLeft"){e.preventDefault();e.stopPropagation();jumpSvcSample("pg-prev")}
+    else if(e.key==="ArrowRight"){e.preventDefault();e.stopPropagation();jumpSvcSample("pg-next")}
+  },true);
+
   window.__rotundaState=function(){
     var bub=$("#dockSvcBubbles"),tz=$("#agTopReturnZone");
     return {
@@ -11057,26 +11930,40 @@ function setPageLoader(on,msg){
           brkA.classList.toggle("instant",noAnim);
           brkA.style.left=bx+"%";brkA.style.top=by+"%";brkA.style.width=bw+"%";brkA.style.height=bh+"%";
           brkA.classList.add("on");
+          $(".av-ck",cardA).textContent=it.bay;
+          $(".av-ct",cardA).textContent=it.title;
+          $(".av-cu",cardA).textContent=it.use;
+          $(".av-cr",cardA).textContent=it.rel;
           var Wv=728,Hv=406;
           var x0=+(Wv*px/100).toFixed(1),y0=+(Hv*py/100).toFixed(1);
           var cardWpx=cardA.offsetWidth||340;
-          var cardHpx=cardA.offsetHeight||148;
+          var cardHpx=cardA.offsetHeight||152;
+          var cardTopPad=(window.innerHeight<=760)?46:62;
+          var cardBotView=cardTopPad+cardHpx;
           var cardCxView=(m==="tscm")?(34+cardWpx*0.5):(pan.vw-34-cardWpx*0.5);
-          var cardTopView=pan.vh-84-cardHpx;
-          var tx=clamp((cardCxView-pan.x)/pan.rw*Wv,18,Wv-18);
-          var ty=clamp((cardTopView-pan.y)/pan.rh*Hv,40,Hv-6);
-          var x1=+(x0+(tx-x0)*0.44).toFixed(1);
-          var y1=+(ty-Math.min(28,Math.max(12,Math.abs(ty-y0)*0.24))).toFixed(1);
-          var pts=x0+","+y0+" "+x1+","+y1+" "+tx.toFixed(1)+","+y1+" "+tx.toFixed(1)+","+ty.toFixed(1);
+          var tyBot=clamp((cardBotView-pan.y)/pan.rh*Hv,10,Hv-34);
+          var tx,ty,x1,y1,pts;
+          if(y0<tyBot+14){
+            /* Connect cleanly to the inner vertical edge of the top-docked card so the line never crosses card text */
+            var cardEdgeX=(m==="tscm")?(34+cardWpx):(pan.vw-34-cardWpx);
+            tx=clamp((cardEdgeX-pan.x)/pan.rw*Wv,18,Wv-18);
+            ty=clamp(((cardTopPad+cardHpx*0.52)-pan.y)/pan.rh*Hv,18,Hv-18);
+            x1=+(x0+(tx-x0)*0.5).toFixed(1);
+            y1=+ty.toFixed(1);
+            pts=x0+","+y0+" "+x1+","+y1+" "+tx.toFixed(1)+","+ty.toFixed(1);
+          }else{
+            /* Anchor cleanly to bottom-center of top-right (DF) / top-left (TSCM) card */
+            tx=clamp((cardCxView-pan.x)/pan.rw*Wv,18,Wv-18);
+            ty=tyBot;
+            x1=+(x0+(tx-x0)*0.44).toFixed(1);
+            y1=+(ty+Math.min(28,Math.max(12,(y0-ty)*0.26))).toFixed(1);
+            pts=x0+","+y0+" "+x1+","+y1+" "+tx.toFixed(1)+","+y1+" "+tx.toFixed(1)+","+ty.toFixed(1);
+          }
           lFlashA.classList.remove("go");
           lMainA.classList.toggle("instant",noAnim);cardA.classList.toggle("instant",noAnim);
           lMainA.classList.remove("on");lJointA.classList.remove("on");
           lMainA.setAttribute("points",pts);lFlashA.setAttribute("points",pts);
           lJointA.setAttribute("cx",x1);lJointA.setAttribute("cy",y1);
-          $(".av-ck",cardA).textContent=it.bay;
-          $(".av-ct",cardA).textContent=it.title;
-          $(".av-cu",cardA).textContent=it.use;
-          $(".av-cr",cardA).textContent=it.rel;
           void lMainA.getBoundingClientRect();
           lMainA.classList.add("on");lJointA.classList.add("on");cardA.classList.add("on");
           if(!noAnim)lFlashA.classList.add("go");
