@@ -417,7 +417,7 @@ DIVS.forEach(function(g,i){
   s.className="spr st";
   /* Only fetch the 2 visible Home statues eagerly (Atlas left + Lady Justice right); defer off-screen cutouts until approached! */
   var initImgHtml=k===1
-    ?'<img src="'+g.cut+'" data-fb="'+g.img+'" alt="" width="896" height="1200" fetchpriority="high" decoding="async"><img class="atlas-ring-glow" data-lazy-src="assets/atlas-ring-glow.webp" alt="" aria-hidden="true" width="896" height="1200" decoding="async">'
+    ?'<img src="'+g.cut+'" data-fb="'+g.img+'" alt="" width="896" height="1200" fetchpriority="high" decoding="async">'
     :(k===2
       ?'<img src="assets/justice-body-cut.webp" data-argus-src="'+g.cut+'" data-fb="'+g.img+'" alt="Blindfolded marble statue of Lady Justice holding precision balance scales and a case portfolio" width="896" height="1200" fetchpriority="high" decoding="async"><div class="home-scale-rig js-rig" data-balance-rig="home" aria-hidden="true"><img class="js-rig-pan is-l" src="assets/justice-pan-cut.webp" alt="" width="180" height="336" decoding="async"><img class="js-rig-pan is-r" src="assets/justice-pan-cut.webp" alt="" width="180" height="336" decoding="async"><img class="js-rig-beam" src="assets/justice-beam-cut.webp" alt="" width="368" height="68" decoding="async"><img class="js-rig-pin" src="assets/justice-pin-cut.webp" alt="" width="44" height="44" decoding="async"></div>'
       :'<img data-lazy-src="'+g.cut+'" data-fb="'+g.img+'" alt="" width="896" height="1200" decoding="async">');
