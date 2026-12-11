@@ -2373,12 +2373,12 @@ function navePoseFor(cVal,up){
   var rotW=up?0:clamp(1-Math.abs(cVal-10)*1.35,0,1);
   var abW=(cVal<.5)?aboutAnim.v*(1-clamp(cVal*2,0,1)):0;
   var zN=cam.z/CAM[LAST].z;
-  var baseScale=1.03+zN*.46-abW*0.035;
-  var rotScale=1.22+rotFocusDepth*(0.06+rotScrollP*0.20);
+  var baseScale=1.01+zN*.08-abW*0.012;
+  var rotScale=1.035+rotFocusDepth*(0.02+rotScrollP*0.03);
   var scale=baseScale*(1-rotW)+rotScale*rotW;
-  var rotPanX=rotFocusDepth*(rotActiveBay==="df"?W*0.028:rotActiveBay==="tscm"?-W*0.028:0);
-  var x=(-cam.x*W*.06-abW*W*0.022)*(1-rotW)+rotPanX*rotW;
-  var y=(-H*(0.018+rotFocusDepth*(0.012+rotScrollP*0.036)))*rotW;
+  var rotPanX=rotFocusDepth*(rotActiveBay==="df"?W*0.010:rotActiveBay==="tscm"?-W*0.010:0);
+  var x=(-cam.x*W*.018-abW*W*0.010)*(1-rotW)+rotPanX*rotW;
+  var y=(-H*(0.008+rotFocusDepth*(0.005+rotScrollP*0.012)))*rotW;
   var baseVeil=clamp((cVal-5.35)*1.5,0,1);
   var veilOp=Math.max(baseVeil*(1-rotW*(0.86-rotFocusDepth*rotScrollP*0.18)),abW*0.22);
   return {scale:scale,x:x,y:y,veil:veilOp,rotW:rotW};
@@ -2414,13 +2414,13 @@ function applyAgoraWalkFrame(p){
     var op0=clamp(1-e*2.05,0,1);
     s0.style.visibility=op0<.01?"hidden":"visible";
     s0.style.opacity=op0.toFixed(3);
-    s0.style.transform=e<0.0005?"none":"scale("+(1+e*0.055).toFixed(4)+")";
+    s0.style.transform=e<0.0005?"none":"scale("+(1+e*0.014).toFixed(4)+")";
   }
   if(sSvc){
-    var op1=clamp((e-0.30)/0.70,0,1);
+    var op1=clamp((e-0.22)/0.78,0,1);
     sSvc.style.visibility=op1<.01?"hidden":"visible";
     sSvc.style.opacity=op1.toFixed(3);
-    sSvc.style.transform=e>0.9995?"none":"scale("+(0.88+e*0.12).toFixed(4)+")";
+    sSvc.style.transform=e>0.9995?"none":"scale("+(0.986+e*0.014).toFixed(4)+")";
   }
   /* Part Home's foreground Atlas (left) & Lady Justice (right) outward using exact render() rest coordinates */
   for(var i=0;i<SPR.length;i++){
@@ -2557,10 +2557,10 @@ function runPageGlide(fromK,toK,durMs,dirOverride,opts){
       var f=clamp((now-t0)/dur,0,1);
       var e=fullSlide?easeCorridor(f):easeIO(f);
       var r=1-e;
-      /* Exact start/end nave & veil interpolation matching navePoseFor() => ZERO post-animation frame reshift! */
+      /* Calm minimal-motion nave arc matching navePoseFor() -> smooth & comfortable with zero dizzying tunnel swing */
       var midArc=Math.sin(e*Math.PI);
-      var sc=pFrom.scale+(pTo.scale-pFrom.scale)*e+(fullSlide?-midArc*0.022:midArc*0.022*dir);
-      var nx=pFrom.x+(pTo.x-pFrom.x)*e+(-dir*midArc*W*(fullSlide?0.052:0.012));
+      var sc=pFrom.scale+(pTo.scale-pFrom.scale)*e+(fullSlide?-midArc*0.006:midArc*0.006*dir);
+      var nx=pFrom.x+(pTo.x-pFrom.x)*e+(-dir*midArc*W*(fullSlide?0.012:0.005));
       var ny=pFrom.y+(pTo.y-pFrom.y)*e;
       var vo=pFrom.veil+(pTo.veil-pFrom.veil)*e;
       bgNave.style.transform="translate3d("+nx.toFixed(1)+"px,"+ny.toFixed(1)+"px,0) scale("+sc.toFixed(4)+")";
@@ -2580,7 +2580,7 @@ function runPageGlide(fromK,toK,durMs,dirOverride,opts){
         toEl.style.opacity="1";
         toEl.style.transform=e>0.9995?"none":"translate3d("+inPct.toFixed(3)+"%,0,0)";
         if(inEnsImg){
-          inEnsImg.style.transform=r<0.0005?"":"translate3d("+(-dir*r*4.2).toFixed(3)+"%,0,0) scale("+(1+r*0.10).toFixed(4)+")";
+          inEnsImg.style.transform=r<0.0005?"":"translate3d("+(-dir*r*1.2).toFixed(3)+"%,0,0) scale("+(1+r*0.018).toFixed(4)+")";
         }
         if(inTopBand){
           inTopBand.style.transform=r<0.0005?"":"translate3d("+(dir*r*46).toFixed(1)+"px,0,0)";
@@ -3059,9 +3059,13 @@ window.addEventListener("wheel",function(e){
   /* Never hijack wheel when user is typing inside any input/textarea/select */
   var aeW=doc.activeElement;
   if(aeW&&aeW.matches&&aeW.matches("input,textarea,select,[contenteditable]"))return;
-  /* Keep natural vertical scrolling inside dense column-framed information pages without hijacking the camera! */
-  var flowSec=e.target.closest&&e.target.closest("#sServices,#sArgus,#sCoin,#sOlympus,#sWhyProof,#sConv,#s6,#s10");
-  if(flowSec&&flowSec.scrollHeight>flowSec.clientHeight+6){
+  /* Scroll ONLY where scrolling makes sense: disable accidental wheel-warping off Home, Divisions, Why Atlas, Partners & Tools */
+  var kWheel=Math.round(A.c.v);
+  if(A.asc.v<=.02&&!aboutTenets){
+    /* Never wheel-navigate off Home (k=0), Divisions landing / Armory (k=10), or any content/flow stop — native inner scrolling only */
+    if(kWheel===0||kWheel===10||kWheel===6||kWheel===9||kWheel===12){return}
+    var anyFlow=e.target.closest&&e.target.closest("#sServices,#sArgus,#sCoin,#sOlympus,#sWhyProof,#sConv,#s6,#s10,#s8");
+    if(anyFlow){return}
     return;
   }
   e.preventDefault();stopTour();
@@ -3076,11 +3080,10 @@ window.addEventListener("touchmove",function(e){
   if(!desk()||ty===null||modalOpen())return;
   if(e.target.closest&&e.target.closest("#intake,.notes-panel"))return;
   if(Math.round(A.c.v)===9||(e.target.closest&&e.target.closest("#s8")))return;
-  /* Keep natural vertical scrolling inside dense column-framed information pages without hijacking the camera! */
+  /* Restrict desktop touch-camera navigation strictly to Founders' Frieze / About ascent; keep native scroll everywhere else */
+  if(A.asc.v<=.02&&!aboutTenets){return}
   var flowSec=e.target.closest&&e.target.closest("#aboutPillarStage,#sServices,#sArgus,#sCoin,#sOlympus,#sWhyProof,#sConv,#s6,#s10");
-  if(flowSec&&flowSec.scrollHeight>flowSec.clientHeight+6){
-    return;
-  }
+  if(flowSec){return}
   var y=e.touches[0].clientY,dy=(ty-y)*2.4;ty=y;e.preventDefault();
   if(reduced())return;wheelStep(clamp(dy*.0005,-.14,.14));
 },{passive:false});
@@ -7721,10 +7724,10 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     records:{src:"assets/archive-chamber-real.webp",pos:"64% 50%",rich:false},
     field:{src:"assets/sanctuary-nave-real.webp",pos:"30% 48%",rich:false},
     process:{src:"assets/atlas-museum.webp",pos:"58% 44%",rich:false},
-    sop_df_acq:{src:"assets/atlas-museum.webp",pos:"20% 24%",rich:true},
-    sop_df_custody:{src:"assets/themis-statue.webp",pos:"20% 18%",rich:true},
-    sop_df_analysis:{src:"assets/argus-museum.webp",pos:"20% 20%",rich:true},
-    sop_df_discreet:{src:"assets/soteria-statue.webp",pos:"20% 18%",rich:true},
+    sop_df_acq:{src:"assets/atlas-museum.webp",pos:"78% 82%",rich:true,contain:true},
+    sop_df_custody:{src:"assets/themis-statue.webp",pos:"78% 82%",rich:true,contain:true},
+    sop_df_analysis:{src:"assets/argus-museum.webp",pos:"80% 82%",rich:true,contain:true},
+    sop_df_discreet:{src:"assets/soteria-statue.webp",pos:"78% 82%",rich:true,contain:true},
     sop_tscm_scope:{src:"assets/tscm-landing-generic.webp",pos:"0% 48%",rich:true},
     sop_tscm_rf:{src:"assets/tscm-loop-cyber.webp",pos:"34% 52%",rich:true},
     sop_tscm_phys:{src:"assets/tscm-loop-corp.webp",pos:"34% 54%",rich:true},
@@ -7775,19 +7778,22 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       inL.style.transition="none";
       inL.style.backgroundImage='url("'+cfg.src+'")';
       inL.style.backgroundPosition=cfg.pos||"50% 50%";
+      inL.style.backgroundSize=cfg.contain?"auto 89%":"cover";
+      inL.style.backgroundRepeat="no-repeat";
+      inL.style.backgroundColor=cfg.contain?"#020306":"";
       inL.style.opacity="0";
-      inL.style.transform=reduced()?(cfg.flipX?"scaleX(-1)":"none"):("translate3d(0,"+(stepDir*2.8)+"%,0) scale("+(stepDir>0?"0.895":"1.135")+")"+flipIn);
+      inL.style.transform=reduced()?(cfg.flipX?"scaleX(-1)":"none"):("translate3d(0,"+(stepDir*1.3)+"%,0) scale("+(stepDir>0?"0.980":"1.028")+")"+flipIn);
       void inL.offsetWidth;
       inL.style.transition="";
       inL.classList.add("is-active");
       inL.style.opacity="1";
-      inL.style.transform=reduced()?(cfg.flipX?"scaleX(-1)":"none"):("translate3d(0,0,0) scale(1.02)"+flipIn);
+      inL.style.transform=reduced()?(cfg.flipX?"scaleX(-1)":"none"):("translate3d(0,0,0) scale(1.006)"+flipIn);
     }
     if(outL&&wasOn){
       outL.classList.remove("is-active");
       outL.classList.add("is-leaving");
       outL.style.opacity="0";
-      outL.style.transform=reduced()?(outFlip.trim()||"none"):("translate3d(0,"+(-stepDir*2.6)+"%,0) scale("+(stepDir>0?"1.145":"0.895")+")"+outFlip);
+      outL.style.transform=reduced()?(outFlip.trim()||"none"):("translate3d(0,"+(-stepDir*1.2)+"%,0) scale("+(stepDir>0?"1.028":"0.980")+")"+outFlip);
     }else if(outL){
       outL.classList.remove("is-active","is-leaving");
       outL.style.opacity="0";
@@ -8351,6 +8357,9 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       el.style.backgroundImage=urlStr;
     }
     el.style.backgroundPosition=cfg.pos||"50% 50%";
+    el.style.backgroundSize=cfg.contain?"auto 89%":"cover";
+    el.style.backgroundRepeat="no-repeat";
+    el.style.backgroundColor=cfg.contain?"#020306":"";
     el.setAttribute("data-flip-x",cfg.flipX?"1":"0");
     var fl=cfg.flipX?" scaleX(-1)":"";
     el.style.transition="none";
@@ -8384,8 +8393,8 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       var c0=SVC_SCENE_BG[trackItems[0].id]||null;
       warmSceneBg(trackItems[0].id);
       if(trackItems[1])warmSceneBg(trackItems[1].id);
-      /* Keep first service backdrop seated underneath landing photo as landing photo cross-glides out cleanly */
-      applyScrubLayer(lA,c0,1,0.91+(pos+1)*0.11,(1-(pos+1))*2.8);
+      /* Keep first service backdrop seated underneath landing photo with calm low-motion glide */
+      applyScrubLayer(lA,c0,1,0.982+(pos+1)*0.024,(1-(pos+1))*1.3);
       applyScrubLayer(lB,null,0,1,0);
     }else{
       var ca=SVC_SCENE_BG[trackItems[i0].id]||null;
@@ -8394,13 +8403,13 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       if(trackItems[i1])warmSceneBg(trackItems[i1].id);
       if(trackItems[i1+1])warmSceneBg(trackItems[i1+1].id);
       if(i1===i0||t<0.001){
-        applyScrubLayer(lA,ca,1,1.02,0);
+        applyScrubLayer(lA,ca,1,1.006,0);
         applyScrubLayer(lB,null,0,1,0);
       }else{
-        var ua=clamp(1-t*1.18,0,1),ea=ua*ua*(3-2*ua);
+        var ua=clamp(1-t*1.16,0,1),ea=ua*ua*(3-2*ua);
         var ub=clamp(t*1.12,0,1),eb=ub*ub*(3-2*ub);
-        applyScrubLayer(lA,ca,ea,1.02+t*0.115,-t*2.8);
-        applyScrubLayer(lB,cb,eb,0.905+t*0.115,(1-t)*2.8);
+        applyScrubLayer(lA,ca,ea,1.006+t*0.024,-t*1.3);
+        applyScrubLayer(lB,cb,eb,0.982+t*0.024,(1-t)*1.3);
       }
     }
     agsbSlot="a";
@@ -8464,7 +8473,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         if(eb){
           eb.style.transition="none";
           eb.style.opacity=landFade.toFixed(3);
-          eb.style.transform="translate3d(0,"+(-landU*2.4).toFixed(2)+"%,0) scale("+(1+landU*0.085).toFixed(4)+")";
+          eb.style.transform="translate3d(0,"+(-landU*1.2).toFixed(2)+"%,0) scale("+(1+landU*0.022).toFixed(4)+")";
         }
       }else{
         var isCur=(si===roundIdx);
@@ -8596,17 +8605,8 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     /* Heavy museum-weight scroll give so architectural backdrops travel unhurriedly and resist accidental jumps */
     var s=clamp(dy*0.00088,-0.145,0.145);
     if(!s)return;
-    if(thrCam.v>=maxI-0.025&&s>0&&thrCam.base===null){
-      thrCam.endAcc+=s;
-      clearTimeout(thrCam.endDecayT);
-      if(thrCam.endAcc>=0.48){
-        thrCam.endAcc=0;
-        exitDivisionToDivisions();
-      }else{
-        thrCam.endDecayT=setTimeout(function(){thrCam.endAcc=0},720);
-      }
-      return;
-    }
+    /* Stay cleanly anchored at the final service instead of abruptly ejecting back to Divisions */
+    if(thrCam.v>=maxI-0.005&&s>0&&(thrCam.base===null||thrCam.base===maxI)){thrCam.endAcc=0;return}
     thrCam.endAcc=0;
     if(thrCam.v<=-0.995&&s<0&&(thrCam.base===null||thrCam.base===-1))return;
     if(thrCam.base===null){
@@ -9396,10 +9396,10 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       svcTouchY=(e.touches&&e.touches[0])?e.touches[0].clientY:null;
     },{passive:true});
     sSvcScrollEl.addEventListener("touchmove",function(e){
-      if(svcTouchY===null||!focusedClass||!e.touches||!e.touches[0])return;
+      if(svcTouchY===null||!focusedClass||divViewMode[focusedClass]==="tools"||!e.touches||!e.touches[0])return;
       var ny=e.touches[0].clientY,dy=svcTouchY-ny;
       svcTouchY=ny;
-      if(dy>6)feedLoopExitDelta(dy*1.8);
+      feedThrWheel(dy*1.4);
     },{passive:true});
   }
 
