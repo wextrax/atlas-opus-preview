@@ -2263,6 +2263,7 @@ function animateAboutTenets(targetVal,durMs){
         if(!aboutTenets&&apEl)apEl.setAttribute("aria-hidden","true");
         render();
         updateNav(Math.round(A.c.v),A.asc.v>.5);
+        if(!aboutTenets&&typeof window.__wakeAtlasGyro==="function")window.__wakeAtlasGyro();
         res();
       }
     }
@@ -2280,7 +2281,7 @@ var _divEnsWarmed=false;
 function prewarmDivEnsembles(){
   if(_divEnsWarmed)return;
   _divEnsWarmed=true;
-  ["assets/df-lab-chamber.webp","assets/tscm-landing-generic.webp","assets/sanctuary-nave-real.webp"].forEach(function(src){
+  ["assets/df-lab-vertical.webp","assets/tscm-landing-vertical.webp","assets/sanctuary-nave-real.webp"].forEach(function(src){
     var im=new Image();im.decoding="async";im.src=src;
   });
 }
@@ -2304,6 +2305,10 @@ doc.addEventListener("pointerenter",function(e){
 },true);
 var navStepDir=0;
 function enterAboutTenets(instant){
+  if(aboutTenets&&Math.abs(A.c.v)<.05&&A.asc.v<.01&&aboutAnim.v>.99&&!aboutAnim.raf){
+    updateNav(0,false);
+    return Promise.resolve();
+  }
   hydrateLazyImgs($("#recess"));
   stopGesture();
   setHomeFocus("none",true);
@@ -2449,18 +2454,33 @@ function applyAgoraWalkFrame(p){
       var outX=baseX+(isL?-1:1)*W*0.24*e;
       var hYb=isAtlasFig?H*1.004:(isJustFig?H*1.024:H*1.014);
       if(!o.vis){o.el.style.visibility="visible";o.vis=true}
-      o.el.style.transform="translate3d("+(outX-o.w/2).toFixed(1)+"px,"+(hYb-o.h).toFixed(1)+"px,0) scale("+(baseSc*(1+e*0.16)).toFixed(4)+")";
+      o.el.style.transform="translate3d("+(outX-o.w/2).toFixed(1)+"px,"+(hYb-o.h).toFixed(1)+"px,0) scale("+(baseSc*(1+e*0.08)).toFixed(4)+")";
       o.el.style.setProperty("--sop",sop.toFixed(3));
-      o.el.style.setProperty("--sblur",(e*2.4).toFixed(1)+"px");
+      o.el.style.setProperty("--sblur","0px");
     }else if(o.vis){
       o.el.style.visibility="hidden";o.vis=false;
     }
   }
 }
+/* Smooth responsive architectural ease: cubic-bezier(0.24, 0.08, 0.16, 1.0) — immediate gentle pickup, modest apex velocity, velvety settle (zero dead lag zone) */
 function easeCorridor(f){
-  var c=clamp(f,0,1);
-  var s=0.5-0.5*Math.cos(c*Math.PI);
-  return s*s*(3-2*s);
+  var x=clamp(f,0,1);
+  if(x<=0||x>=1)return x;
+  var x1=0.24,y1=0.08,x2=0.16,y2=1.0;
+  var t=x;
+  for(var i=0;i<5;i++){
+    var mt=1-t;
+    var bx=3*mt*mt*t*x1+3*mt*t*t*x2+t*t*t;
+    var dx=3*mt*mt*x1+6*mt*t*(x2-x1)+3*t*t*(1-x2);
+    if(Math.abs(dx)<1e-5)break;
+    t=clamp(t-(bx-x)/dx,0,1);
+  }
+  var mt2=1-t;
+  return 3*mt2*mt2*t*y1+3*mt2*t*t*y2+t*t*t;
+}
+function smoothBand(edge0,edge1,x){
+  var u=clamp((x-edge0)/Math.max(1e-4,edge1-edge0),0,1);
+  return u*u*(3-2*u);
 }
 function spawnPanSeam(tone){
   var worldEl=$("#world")||body;
@@ -2480,17 +2500,18 @@ function runAgoraWalk(toForum,durMs){
   if(typeof window.__cancelDivPan==="function")window.__cancelDivPan();
   cancelPageGlide();
   if(agoraWalk.raf){cancelAnimationFrame(agoraWalk.raf);agoraWalk.raf=0}
-  var dur=durMs||860;
+  var dur=durMs||780;
   var fromP=toForum?0:1,toP=toForum?1:0;
   agoraWalk.on=true;
   body.classList.add("is-agora-walk");
   body.classList.toggle("on-rotunda",toForum);
   body.classList.toggle("on-home",!toForum);
-  var t0=performance.now();
+  var t0=0;
   return new Promise(function(res){
     function step(now){
+      if(!t0)t0=now;
       var f=clamp((now-t0)/dur,0,1);
-      var p=fromP+(toP-fromP)*f;
+      var p=fromP+(toP-fromP)*easeCorridor(f);
       agoraWalk.t=p;
       applyAgoraWalkFrame(p);
       if(f<1){agoraWalk.raf=requestAnimationFrame(step)}
@@ -2519,7 +2540,7 @@ function runPageGlide(fromK,toK,durMs,dirOverride,opts){
   cancelPageGlide();
   if(agoraWalk.raf){cancelAnimationFrame(agoraWalk.raf);agoraWalk.raf=0;agoraWalk.on=false;body.classList.remove("is-agora-walk")}
   var fullSlide=!!(opts&&opts.fullSlide&&dirOverride);
-  var dur=durMs||(fullSlide?1320:860);
+  var dur=durMs||(fullSlide?820:640);
   var fromEl=stops.filter(function(st){return +st.getAttribute("data-k")===fromK})[0];
   var toEl=stops.filter(function(st){return +st.getAttribute("data-k")===toK})[0];
   if(!fromEl||!toEl||fromK===toK){A.c.v=toK;A.c.to=toK;cT=toK;render();return Promise.resolve()}
@@ -2527,7 +2548,7 @@ function runPageGlide(fromK,toK,durMs,dirOverride,opts){
   var dir=dirOverride?(dirOverride<0?-1:1):(navStepDir?(navStepDir<0?-1:1):(seqTo!==seqFrom?(seqTo>seqFrom?1:-1):(toK>fromK?1:-1)));
   navStepDir=0;
   var pFrom=navePoseFor(fromK,false),pTo=navePoseFor(toK,false);
-  var seamEl=fullSlide?spawnPanSeam(opts.tone||""):null;
+  var seamEl=null;
   var inEnsImg=fullSlide?$(".div-ens-img",toEl):null;
   var inTopBand=fullSlide?$(".div-top-band",toEl):null;
   var inFootCue=fullSlide?$(".div-ens-foot",toEl):null;
@@ -2555,25 +2576,25 @@ function runPageGlide(fromK,toK,durMs,dirOverride,opts){
     if(seamEl&&seamEl.parentNode)seamEl.remove();
   };
   if(fullSlide){
-    fromEl.style.willChange="transform";
-    toEl.style.willChange="transform";
+    fromEl.style.willChange="transform,opacity";
+    toEl.style.willChange="transform,opacity";
     if(inEnsImg)inEnsImg.style.willChange="transform";
     if(inTopBand)inTopBand.style.willChange="transform,opacity";
   }
   pageGlide.on=true;
   body.classList.add("is-page-glide");
-  var t0=performance.now();
+  var t0=0;
   /* Update nav highlights & bottom page node immediately so UI feels responsive */
   updateNav(toK,false);
   return new Promise(function(res){
     function step(now){
+      if(!t0)t0=now;
       var f=clamp((now-t0)/dur,0,1);
-      var e=fullSlide?easeCorridor(f):easeIO(f);
+      var e=easeCorridor(f);
       var r=1-e;
-      /* Calm minimal-motion nave arc matching navePoseFor() -> smooth & comfortable with zero dizzying tunnel swing */
-      var midArc=Math.sin(e*Math.PI);
-      var sc=pFrom.scale+(pTo.scale-pFrom.scale)*e+(fullSlide?-midArc*0.006:midArc*0.006*dir);
-      var nx=pFrom.x+(pTo.x-pFrom.x)*e+(-dir*midArc*W*(fullSlide?0.012:0.005));
+      /* Calm minimal-motion nave arc matching navePoseFor() -> zero tunnel swing or end snap */
+      var sc=pFrom.scale+(pTo.scale-pFrom.scale)*e;
+      var nx=pFrom.x+(pTo.x-pFrom.x)*e;
       var ny=pFrom.y+(pTo.y-pFrom.y)*e;
       var vo=pFrom.veil+(pTo.veil-pFrom.veil)*e;
       bgNave.style.transform="translate3d("+nx.toFixed(1)+"px,"+ny.toFixed(1)+"px,0) scale("+sc.toFixed(4)+")";
@@ -2584,57 +2605,56 @@ function runPageGlide(fromK,toK,durMs,dirOverride,opts){
         if(sk!==fromK&&sk!==toK){st.style.opacity="0";st.style.visibility="hidden"}
       }
       if(fullSlide){
-        var outPct=-dir*e*100;
-        var inPct=dir*r*100;
-        fromEl.style.visibility=f>0.999?"hidden":"visible";
-        fromEl.style.opacity="1";
-        fromEl.style.transform=e<0.0005?"none":"translate3d("+outPct.toFixed(3)+"%,0,0)";
-        toEl.style.visibility="visible";
-        toEl.style.opacity="1";
-        toEl.style.transform=e>0.9995?"none":"translate3d("+inPct.toFixed(3)+"%,0,0)";
+        var opOutF=1-smoothBand(0.0,0.68,e);
+        var opInF=smoothBand(0.08,0.84,e);
+        fromEl.style.visibility=opOutF<0.008?"hidden":"visible";
+        fromEl.style.opacity=opOutF.toFixed(3);
+        fromEl.style.transform=e<0.0005?"none":"translate3d("+(-dir*e*4.5).toFixed(3)+"%,0,0)";
+        toEl.style.visibility=opInF<0.008?"hidden":"visible";
+        toEl.style.opacity=opInF.toFixed(3);
+        toEl.style.transform=r<0.0005?"none":"translate3d("+(dir*r*4.5).toFixed(3)+"%,0,0)";
         if(inEnsImg){
-          inEnsImg.style.transform=r<0.0005?"":"translate3d("+(-dir*r*1.2).toFixed(3)+"%,0,0) scale("+(1+r*0.018).toFixed(4)+")";
+          inEnsImg.style.transform=r<0.0005?"":"translate3d("+(dir*r*1.4).toFixed(3)+"%,0,0) scale("+(1+r*0.018).toFixed(4)+")";
         }
         if(inTopBand){
-          inTopBand.style.transform=r<0.0005?"":"translate3d("+(dir*r*46).toFixed(1)+"px,0,0)";
-          inTopBand.style.opacity=clamp((e-0.14)/0.62,0,1).toFixed(3);
+          inTopBand.style.transform=r<0.0005?"":"translate3d("+(dir*r*14).toFixed(1)+"px,0,0)";
+          inTopBand.style.opacity=smoothBand(0.14,0.88,e).toFixed(3);
         }
-        if(inFootCue)inFootCue.style.opacity=clamp((e-0.34)/0.56,0,1).toFixed(3);
-        if(inCue)inCue.style.opacity=clamp((e-0.55)/0.45,0,1).toFixed(3);
-        if(seamEl){
-          var seamPx=(dir<0?e:r)*W;
-          seamEl.style.transform="translate3d("+seamPx.toFixed(1)+"px,0,0)";
-          seamEl.style.opacity=(midArc*0.96).toFixed(3);
-        }
+        if(inFootCue)inFootCue.style.opacity=smoothBand(0.30,0.92,e).toFixed(3);
+        if(inCue)inCue.style.opacity=smoothBand(0.32,0.94,e).toFixed(3);
       }else{
         /* Outgoing page glides subtly away; incoming page settles into exact rest ("none") at f=1 */
-        var opOut=clamp(1-e*1.65,0,1);
-        var opIn=clamp((e-0.24)/0.76,0,1);
-        fromEl.style.visibility=opOut<.01?"hidden":"visible";
+        var opOut=1-smoothBand(0.0,0.64,e);
+        var opIn=smoothBand(0.14,0.86,e);
+        fromEl.style.visibility=opOut<.008?"hidden":"visible";
         fromEl.style.opacity=opOut.toFixed(3);
-        fromEl.style.transform=e<0.0005?"none":"translate3d("+(-dir*24*e).toFixed(1)+"px,0,0) scale("+(1-0.018*e).toFixed(4)+")";
-        toEl.style.visibility=opIn<.01?"hidden":"visible";
+        fromEl.style.transform=e<0.0005?"none":"translate3d("+(-dir*22*e).toFixed(1)+"px,0,0)";
+        toEl.style.visibility=opIn<.008?"hidden":"visible";
         toEl.style.opacity=opIn.toFixed(3);
-        toEl.style.transform=e>0.9995?"none":"translate3d("+(dir*24*r).toFixed(1)+"px,0,0) scale("+(1.018-0.018*e).toFixed(4)+")";
+        toEl.style.transform=r<0.0005?"none":"translate3d("+(dir*22*r).toFixed(1)+"px,0,0)";
       }
-      /* Gracefully move/fade Home foreground Atlas + Lady Justice when entering/leaving Home */
+      /* Gracefully move/fade Home foreground Atlas + Lady Justice matching exact aboutAnim.v rest scale (zero resize snap on What We Stand For!) */
       if(fromK===0||toK===0){
-        var homeOp=fullSlide?(fromK===0?clamp(1-e*1.08,0,1):clamp(e*1.2,0,1)):((fromK===0)?clamp(1-e*1.85,0,1):clamp((e-0.25)/0.75,0,1));
-        var homeShiftX=fullSlide?(fromK===0?(-dir*e*W):(dir*r*W)):0;
+        var abG=aboutAnim.v;
+        var homeOp=(fromK===0)?(1-smoothBand(0.0,0.62,e)):smoothBand(0.12,0.86,e);
+        var homeShiftX=fullSlide?(fromK===0?(-dir*e*W*0.045):(dir*r*W*0.045)):0;
         for(var j=0;j<SPR.length;j++){
           var o=SPR[j];
           if(o.kind==="st"&&(o.stop===1||o.stop===2)){
             if(o.stop===2)ensureHomeRightJustice(o);
             var isL=(o.stop===1);
+            var figAbOp=isL?1:clamp(1-abG*1.65,0,1);
+            var finOp=homeOp*figAbOp;
+            if(finOp<.008){o.el.style.visibility="hidden";o.vis=false;continue}
             var cImg=$("img:not(.atlas-ring-glow)",o.el),cSrc=cImg?(cImg.getAttribute("src")||""):"";
             var isAt=cSrc.indexOf("atlas-cut")>=0||cSrc.indexOf("atlas-body-cut")>=0,isJu=cSrc.indexOf("justice-")>=0;
-            var hSc=isAt?1.07:(isJu?.88:.79);
-            var hX=(isL?W*.146:(isJu?W*.845:W*.868))+homeShiftX;
+            var hSc=isAt?(1.07-abG*0.21):(isJu?.88:.79);
+            var hX=(isL?(W*(0.146-abG*0.026)):(isJu?(W*.845+abG*(W*.34+o.w*.45)):(W*.868+abG*(W*.34+o.w*.45))))+homeShiftX;
             var hYb=isAt?H*1.004:(isJu?H*1.024:H*1.014);
-            o.el.style.visibility=homeOp<.01?"hidden":"visible";
-            o.vis=homeOp>=.01;
+            o.el.style.visibility="visible";
+            o.vis=true;
             o.el.style.transform="translate3d("+(hX-o.w/2).toFixed(1)+"px,"+(hYb-o.h).toFixed(1)+"px,0) scale("+hSc.toFixed(4)+")";
-            o.el.style.setProperty("--sop",homeOp.toFixed(3));
+            o.el.style.setProperty("--sop",finOp.toFixed(3));
             o.el.style.setProperty("--sblur","0px");
           }
         }
@@ -7763,30 +7783,30 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     });
   }
 
-  /* ── v46 · Per-Service Cross-Dissolving Architectural Backdrop + Seamless Dolly Bridge ── */
+  /* ── v46/v47n · Per-Service Open-Third Focal-Centered Architectural Backdrop ── */
   var SVC_SCENE_BG={
-    veh:{src:"assets/tscm-loop-veh.webp",pos:"34% 56%",rich:true},
-    res:{src:"assets/tscm-loop-res.webp",pos:"66% 54%",rich:true,flipX:true},
-    corp:{src:"assets/tscm-sweep-scene.webp",pos:"24% 48%",rich:true,ar:1.7917,feather:0.24},
-    wiretap:{src:"assets/tscm-loop-wiretap.webp",pos:"66% 52%",rich:true,flipX:true},
-    cyber:{src:"assets/tscm-loop-cyber.webp",pos:"34% 52%",rich:true},
+    veh:{src:"assets/tscm-loop-veh.webp",pos:"25% 50%",cx:0.25,rich:true},
+    res:{src:"assets/tscm-loop-res.webp",pos:"23% 50%",cx:0.23,rich:true,flipX:true},
+    corp:{src:"assets/tscm-sweep-scene.webp",pos:"29% 50%",cx:0.29,rich:true,ar:1.7917,feather:0.20},
+    wiretap:{src:"assets/tscm-loop-wiretap.webp",pos:"22% 50%",cx:0.22,rich:true,flipX:true},
+    cyber:{src:"assets/tscm-loop-cyber.webp",pos:"20% 50%",cx:0.20,rich:true},
     tscm_placeholder:null,
-    mobile:{src:"assets/df-loop-mobile.webp",pos:"30% 18%",rich:true,flipX:true},
-    computer:{src:"assets/df-loop-computer.webp",pos:"96% 14%",rich:true},
-    cloud:{src:"assets/df-loop-cloud.webp",pos:"96% 14%",rich:true},
-    netdf:{src:"assets/df-loop-network.webp",pos:"100% 14%",rich:true},
-    csli:{src:"assets/df-loop-csli.webp",pos:"98% 18%",rich:true},
-    records:{src:"assets/archive-chamber-real.webp",pos:"64% 50%",rich:false},
-    field:{src:"assets/sanctuary-nave-real.webp",pos:"30% 48%",rich:false},
-    process:{src:"assets/atlas-museum.webp",pos:"58% 44%",rich:false},
-    sop_df_acq:{src:"assets/atlas-museum.webp",pos:"78% 82%",rich:true,contain:true},
-    sop_df_custody:{src:"assets/themis-statue.webp",pos:"78% 82%",rich:true,contain:true},
-    sop_df_analysis:{src:"assets/argus-museum.webp",pos:"80% 82%",rich:true,contain:true},
-    sop_df_discreet:{src:"assets/soteria-statue.webp",pos:"78% 82%",rich:true,contain:true},
-    sop_tscm_scope:{src:"assets/tscm-landing-generic.webp",pos:"0% 48%",rich:true},
-    sop_tscm_rf:{src:"assets/tscm-loop-cyber.webp",pos:"34% 52%",rich:true},
-    sop_tscm_phys:{src:"assets/tscm-loop-corp.webp",pos:"34% 54%",rich:true},
-    sop_tscm_doc:{src:"assets/tscm-loop-veh.webp",pos:"34% 56%",rich:true}
+    mobile:{src:"assets/df-loop-mobile.webp",pos:"72% 50%",cx:0.72,rich:true,flipX:true},
+    computer:{src:"assets/df-loop-computer.webp",pos:"72% 50%",cx:0.72,rich:true},
+    cloud:{src:"assets/df-loop-cloud.webp",pos:"63% 50%",cx:0.63,rich:true},
+    netdf:{src:"assets/df-loop-network.webp",pos:"62% 50%",cx:0.62,rich:true},
+    csli:{src:"assets/df-loop-csli.webp",pos:"65% 50%",cx:0.65,rich:true},
+    records:{src:"assets/archive-chamber-real.webp",pos:"80% 50%",rich:false},
+    field:{src:"assets/sanctuary-nave-real.webp",pos:"22% 50%",rich:false},
+    process:{src:"assets/atlas-museum.webp",pos:"82% 48%",rich:false},
+    sop_df_acq:{src:"assets/atlas-museum.webp",pos:"84% 72%",rich:true,contain:true,ar:0.7467},
+    sop_df_custody:{src:"assets/themis-statue.webp",pos:"84% 72%",rich:true,contain:true,ar:0.7467},
+    sop_df_analysis:{src:"assets/argus-museum.webp",pos:"84% 72%",rich:true,contain:true,ar:0.7467},
+    sop_df_discreet:{src:"assets/soteria-statue.webp",pos:"84% 72%",rich:true,contain:true,ar:0.7467},
+    sop_tscm_scope:{src:"assets/tscm-landing-vertical.webp",pos:"18% 56%",rich:true,contain:true,ar:0.6667},
+    sop_tscm_rf:{src:"assets/tscm-loop-cyber.webp",pos:"20% 50%",cx:0.20,rich:true},
+    sop_tscm_phys:{src:"assets/tscm-loop-corp.webp",pos:"26% 50%",cx:0.26,rich:true},
+    sop_tscm_doc:{src:"assets/tscm-loop-veh.webp",pos:"25% 50%",cx:0.25,rich:true}
   };
   var agsbEl=$("#agSceneBackdrop"),agsbSlot="a",agsbKey="",agsbPreloaded={},agsbBridgeT=0;
   function warmSceneBg(svcId){
@@ -7798,28 +7818,47 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
   function applySceneLayerGeom(el,cfg,isPaneLeft){
     if(!el||!cfg)return;
     el.style.backgroundRepeat="no-repeat";
-    if(cfg.contain){
-      el.style.backgroundSize="auto 92%";
-      el.style.backgroundPosition=cfg.pos||"78% 78%";
-      el.style.backgroundColor="#020306";
-      el.style.webkitMaskImage="";
-      el.style.maskImage="";
-      return;
-    }
     var sw=Math.max(1,(agsbEl&&agsbEl.clientWidth)||W||window.innerWidth);
     var sh=Math.max(1,(agsbEl&&agsbEl.clientHeight)||Math.max(320,(H||window.innerHeight)-(ENT||118)));
-    if(cfg.rich&&sw>900&&(sw/sh)>=1.15){
+    /* Mirror CSS --svc-panel-w: clamp(540px, calc(64.5vw - 92px), 1160px) anchored 74px from outer bubble rail edge */
+    var panelW=clamp(sw*0.645-92,540,1160);
+    var splitPx=clamp(74+panelW+18,620,sw-320);
+    var openW=Math.max(260,sw-splitPx);
+    if(cfg.contain){
+      var sAr=cfg.ar||0.7467;
+      var sH=sh*0.92,sW=sH*sAr;
+      var tgtCx=isPaneLeft?(splitPx+openW*0.50):(openW*0.50);
+      var lx=Math.round(clamp(tgtCx-sW*0.5,isPaneLeft?splitPx-sW*0.22:0,sw-sW*0.78));
+      el.style.backgroundSize=Math.round(sW)+"px "+Math.round(sH)+"px";
+      el.style.backgroundPosition=lx+"px 82%";
+      el.style.backgroundColor="#020306";
+      var cMask=isPaneLeft
+        ?("linear-gradient(90deg,transparent "+Math.round(splitPx-48)+"px,#000 "+Math.round(splitPx+52)+"px,#000 100%)")
+        :("linear-gradient(270deg,transparent "+Math.round(splitPx-48)+"px,#000 "+Math.round(splitPx+52)+"px,#000 100%)");
+      el.style.webkitMaskImage=sw>900?cMask:"";
+      el.style.maskImage=sw>900?cMask:"";
+      return;
+    }
+    if(cfg.rich&&sw>900&&(sw/sh)>=1.05){
       var ar=cfg.ar||(16/9);
-      var imgW=sh*ar;
-      var anchorRight=cfg.flipX?!isPaneLeft:isPaneLeft;
-      el.style.backgroundSize="auto 100%";
-      el.style.backgroundPosition=(anchorRight?"100%":"0%")+" 50%";
+      var imgW=Math.max(openW+40,sh*ar);
+      var visCx=(typeof cfg.cx==="number")?cfg.cx:(isPaneLeft?0.72:0.25);
+      /* Compute exact visual left coordinate centering focal point visCx inside the open 1/3 vertical showcase */
+      var openCenter=isPaneLeft?(splitPx+openW*0.50):(openW*0.50);
+      var visLeft=openCenter-imgW*visCx;
+      /* Clamp so image spans completely across the open 1/3 vertical showcase without gaps on outer or inner edge */
+      if(isPaneLeft){visLeft=clamp(visLeft,sw-imgW,splitPx-48)}
+      else{visLeft=clamp(visLeft,openW+48-imgW,0)}
+      var localLeft=cfg.flipX?(sw-(visLeft+imgW)):visLeft;
+      el.style.backgroundSize=Math.round(imgW)+"px "+Math.round(imgW/ar)+"px";
+      el.style.backgroundPosition=Math.round(localLeft)+"px 50%";
       el.style.backgroundColor="#020407";
-      var seam=Math.max(0,Math.round(sw-imgW));
-      var ftr=Math.max(64,Math.round((cfg.feather||0.15)*imgW));
-      var mGrad=anchorRight
-        ?("linear-gradient(90deg,transparent "+seam+"px,#000 "+(seam+ftr)+"px,#000 100%)")
-        :("linear-gradient(270deg,transparent "+seam+"px,#000 "+(seam+ftr)+"px,#000 100%)");
+      var edgeStart=Math.max(0,Math.round(splitPx-56));
+      var edgeEnd=Math.min(sw,Math.round(splitPx+Math.max(76,openW*(cfg.feather||0.19))));
+      var maskFromLeft=cfg.flipX?!isPaneLeft:isPaneLeft;
+      var mGrad=maskFromLeft
+        ?("linear-gradient(90deg,transparent "+edgeStart+"px,#000 "+edgeEnd+"px,#000 100%)")
+        :("linear-gradient(270deg,transparent "+edgeStart+"px,#000 "+edgeEnd+"px,#000 100%)");
       el.style.webkitMaskImage=mGrad;
       el.style.maskImage=mGrad;
       return;
@@ -7962,48 +8001,51 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     var delta=nextSlot-prevSlot;
     var dir=delta===0?0:(delta>0?1:-1);
     var span=Math.abs(delta);
-    var dur=dir===0?780:(span>=2?1520:1280);
+    var dur=dir===0?620:(span>=2?920:800);
 
-    /* Snapshot outgoing viewport stage cleanly before innerHTML swaps */
+    /* Read true navePoseFor(10) start pose so background NEVER snaps or jumps */
+    var pStart=navePoseFor(10,false);
+    /* Snapshot outgoing viewport stage cleanly before innerHTML swaps (preserving flipped/masked service layer geometry) */
     var prevScrollTop=sEl.scrollTop||0;
     var prevSrcEl=prevCls?$("#agFocusStage",host):$("#ag3Stage",host);
-    var ghost=null,ghostImg=null,ghostFigs=null;
+    var ghost=null,ghostImg=null;
     if(prevSrcEl){
       ghost=doc.createElement("div");
       ghost.className="div-pan-ghost";
       ghost.setAttribute("aria-hidden","true");
+      if(prevCls){ghost.style.backgroundColor="#020407"}
       if(prevCls&&activeThreadIdx>=0&&agsbEl&&agsbEl.getAttribute("data-on")==="1"){
         var actL=$(".agsb-layer.is-active",agsbEl);
         if(actL&&actL.style.backgroundImage){
-          ghost.style.backgroundColor="#020407";
-          ghost.style.backgroundImage=actL.style.backgroundImage;
-          ghost.style.backgroundPosition=actL.style.backgroundPosition||"50% 50%";
-          ghost.style.backgroundSize=actL.style.backgroundSize||"cover";
-          ghost.style.backgroundRepeat="no-repeat";
+          var gBg=doc.createElement("div");
+          gBg.className="dpg-bg";
+          gBg.style.cssText="position:absolute;inset:0;pointer-events:none;background-color:#020407;background-repeat:no-repeat;";
+          gBg.style.backgroundImage=actL.style.backgroundImage;
+          gBg.style.backgroundPosition=actL.style.backgroundPosition||"50% 50%";
+          gBg.style.backgroundSize=actL.style.backgroundSize||"cover";
+          if(actL.getAttribute("data-flip-x")==="1")gBg.style.transform="scaleX(-1)";
+          if(actL.style.webkitMaskImage)gBg.style.webkitMaskImage=actL.style.webkitMaskImage;
+          if(actL.style.maskImage)gBg.style.maskImage=actL.style.maskImage;
+          ghost.appendChild(gBg);
         }
       }
       var clone=prevSrcEl.cloneNode(true);
       clone.removeAttribute("id");
       $$("[id]",clone).forEach(function(n){n.removeAttribute("id")});
-      $$(".is-img-loading,.is-beaming",clone).forEach(function(n){n.classList.remove("is-img-loading","is-beaming")});
+      $$(".is-img-loading,.is-beaming,.atlas-holo-fx,.svc-sample-ov",clone).forEach(function(n){n.classList.remove("is-img-loading","is-beaming")});
       if(prevCls&&prevScrollTop>0)clone.style.marginTop=(-prevScrollTop)+"px";
       ghost.appendChild(clone);
       ghostImg=$(".div-ens-img",clone);
-      ghostFigs=!prevCls?$$(".ag3-fig",clone):null;
     }
 
-    var startDepth=prevCls?1:0;
-    var startBay=prevCls||"df";
-    var startScale=1.22+startDepth*0.06;
-    var startPanX=startDepth*(startBay==="df"?W*0.028:startBay==="tscm"?-W*0.028:0);
-    var startY=-H*(0.018+startDepth*0.012);
+    var savedFocusD=rotFocusDepth,savedBay=rotActiveBay;
+    rotFocusDepth=nextCls?1:0;
+    rotActiveBay=nextCls||"df";
+    var pEnd=navePoseFor(10,false);
+    rotFocusDepth=savedFocusD;rotActiveBay=savedBay;
 
-    var endDepth=nextCls?1:0;
-    var endBay=nextCls||"df";
-    var endScale=1.22+endDepth*0.06;
-    var endPanX=endDepth*(endBay==="df"?W*0.028:endBay==="tscm"?-W*0.028:0);
-    var endY=-H*(0.018+endDepth*0.012);
-
+    stopHoloPulse();
+    clearHoloFx();
     divPan.on=true;divPan.dir=dir;divPan.from=prevCls;divPan.to=nextCls;divPan.progress=0;
     mutateAndRender(true);
 
@@ -8014,18 +8056,19 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       return;
     }
     var targetTop=0;
-    var targetSceneEl=null,prevSceneBg="",prevScenePos="",prevSceneSz="";
+    var targetSceneEl=null,inBgTmp=null;
     if(nextCls&&targetIdx>=0){
       targetSceneEl=sEl.querySelector('[data-thread-idx="'+targetIdx+'"]');
       targetTop=targetSceneEl?Math.max(0,targetSceneEl.offsetTop):0;
       var scCfg=getSceneBgForSvc(targetSvcId);
       if(targetSceneEl&&scCfg){
-        prevSceneBg=targetSceneEl.style.backgroundImage;
-        prevScenePos=targetSceneEl.style.backgroundPosition;
-        prevSceneSz=targetSceneEl.style.backgroundSize;
-        targetSceneEl.style.backgroundImage='url("'+scCfg.src+'")';
-        targetSceneEl.style.backgroundPosition=scCfg.pos||"50% 50%";
-        targetSceneEl.style.backgroundSize="cover";
+        inBgTmp=doc.createElement("div");
+        inBgTmp.className="dpg-bg";
+        inBgTmp.style.cssText="position:absolute;inset:0;z-index:0;pointer-events:none;";
+        inBgTmp.style.backgroundImage='url("'+scCfg.src+'")';
+        applySceneLayerGeom(inBgTmp,scCfg,isDivPaneLeft(nextCls));
+        if(scCfg.flipX)inBgTmp.style.transform="scaleX(-1)";
+        targetSceneEl.insertBefore(inBgTmp,targetSceneEl.firstChild);
       }
       if(agsbEl)agsbEl.style.visibility="hidden";
       sEl.scrollTop=0;
@@ -8036,79 +8079,65 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     }
 
     sEl.classList.add("is-div-panning",dir<0?"is-pan-left":(dir>0?"is-pan-right":"is-pan-depth"));
-    sEl.style.setProperty("--pan-cue-op","0");
     if(ghost)sEl.appendChild(ghost);
-    var seamEl=dir!==0?spawnPanSeam(nextCls||""):null;
 
     var inEnsImg=$(".div-ens-img",nextEl);
     var inTopBand=$(".div-top-band",nextEl);
     var inFootCue=$(".div-ens-foot",nextEl);
-    var inCols=!nextCls?$$(".ag3-col",nextEl):null;
+    var inCue=$("#rotBackCue",sEl);
+    var inRail=$("#divSideRail",sEl);
+    /* Direct GPU layer promotion — zero per-frame CSS variable writes so style recalc stays at zero */
     nextEl.style.willChange="transform,opacity";
+    if(ghost)ghost.style.willChange="transform,opacity";
     if(inEnsImg)inEnsImg.style.willChange="transform";
     if(inTopBand)inTopBand.style.willChange="transform,opacity";
+    if(inCue){inCue.style.transition="none";inCue.style.opacity="0"}
+    if(inRail){inRail.style.transition="none";inRail.style.opacity="0";inRail.style.visibility="visible"}
 
     var enteringCenter=(dir===0&&nextCls==="express");
+    var shiftPct=span>=2?6.2:4.6;
     function applyFrame(f){
       var e=easeCorridor(f),r=1-e;
-      var midArc=Math.sin(e*Math.PI);
       divPan.progress=f;
       if(dir!==0){
-        var outPct=-dir*e*100;
-        var inPct=dir*r*100;
+        var opOut=1-smoothBand(0.0,0.68,e);
+        var opIn=smoothBand(0.08,0.84,e);
         if(ghost){
-          ghost.style.transform="translate3d("+outPct.toFixed(3)+"%,0,0)";
-          ghost.style.setProperty("--ghost-dim",(e*0.38).toFixed(3));
-          if(ghostImg)ghostImg.style.transform="translate3d("+(dir*e*4.2).toFixed(3)+"%,0,0) scale("+(1+e*0.10).toFixed(4)+")";
-          if(ghostFigs){
-            for(var gi=0;gi<ghostFigs.length;gi++){
-              ghostFigs[gi].style.transform="translate3d("+(dir*e*38).toFixed(1)+"px,0,0)";
-            }
-          }
+          ghost.style.opacity=opOut.toFixed(3);
+          ghost.style.transform="translate3d("+(-dir*e*shiftPct).toFixed(3)+"%,0,0) scale("+(nextCls?(1+e*0.014):(1-e*0.012)).toFixed(4)+")";
+          if(ghostImg)ghostImg.style.transform="translate3d("+(-dir*e*1.0).toFixed(3)+"%,0,0)";
         }
-        nextEl.style.transform=r<0.0005?"none":"translate3d("+inPct.toFixed(3)+"%,0,0)";
-        nextEl.style.opacity="1";
+        nextEl.style.opacity=opIn.toFixed(3);
+        nextEl.style.transform=r<0.0004?"none":"translate3d("+(dir*r*shiftPct).toFixed(3)+"%,0,0)";
         if(inEnsImg){
-          inEnsImg.style.transform=r<0.0005?"":"translate3d("+(-dir*r*4.2).toFixed(3)+"%,0,0) scale("+(1+r*0.10).toFixed(4)+")";
+          inEnsImg.style.transform=r<0.0004?"":"translate3d("+(dir*r*1.5).toFixed(3)+"%,0,0) scale("+(1+r*0.018).toFixed(4)+")";
         }
         if(inTopBand){
-          inTopBand.style.transform=r<0.0005?"":"translate3d("+(dir*r*46).toFixed(1)+"px,0,0)";
-          inTopBand.style.opacity=clamp((e-0.14)/0.62,0,1).toFixed(3);
+          inTopBand.style.transform=r<0.0004?"":"translate3d("+(dir*r*15).toFixed(1)+"px,0,0)";
+          inTopBand.style.opacity=smoothBand(0.14,0.88,e).toFixed(3);
         }
-        if(inFootCue)inFootCue.style.opacity=clamp((e-0.34)/0.56,0,1).toFixed(3);
-        if(inCols){
-          for(var ci=0;ci<inCols.length;ci++){
-            var stagger=dir>0?ci:(inCols.length-1-ci);
-            inCols[ci].style.transform=r<0.0005?"":"translate3d("+(dir*r*(20+stagger*18)).toFixed(1)+"px,0,0)";
-          }
-        }
-        if(seamEl){
-          var seamPx=(dir<0?e:r)*W;
-          seamEl.style.transform="translate3d("+seamPx.toFixed(1)+"px,0,0)";
-          seamEl.style.opacity=(midArc*0.95).toFixed(3);
-        }
-        if(bgNave){
-          var nx=startPanX+(endPanX-startPanX)*e+(-dir*midArc*W*(span>=2?0.068:0.046));
-          var ny=startY+(endY-startY)*e;
-          var sc=startScale+(endScale-startScale)*e-midArc*0.018;
-          bgNave.style.transform="translate3d("+nx.toFixed(1)+"px,"+ny.toFixed(1)+"px,0) scale("+sc.toFixed(4)+")";
-        }
+        if(inFootCue)inFootCue.style.opacity=smoothBand(0.30,0.92,e).toFixed(3);
       }else{
+        var opOutC=1-smoothBand(0.0,0.64,e);
+        var opInC=smoothBand(0.10,0.86,e);
         if(ghost){
-          var gSc=enteringCenter?(1+e*0.055):(1-e*0.04);
+          var gSc=enteringCenter?(1+e*0.024):(1-e*0.020);
           ghost.style.transform="scale("+gSc.toFixed(4)+")";
-          ghost.style.opacity=clamp(1-e*1.35,0,1).toFixed(3);
+          ghost.style.opacity=opOutC.toFixed(3);
         }
-        var nSc=enteringCenter?(0.955+e*0.045):(1.045-e*0.045);
-        nextEl.style.transform=r<0.0005?"none":"scale("+nSc.toFixed(4)+")";
-        nextEl.style.opacity=clamp((e-0.10)/0.85,0,1).toFixed(3);
-        if(bgNave){
-          var dSc=startScale+(endScale-startScale)*e;
-          var dY=startY+(endY-startY)*e;
-          bgNave.style.transform="translate3d(0px,"+dY.toFixed(1)+"px,0) scale("+dSc.toFixed(4)+")";
-        }
+        var nSc=enteringCenter?(0.980+e*0.020):(1.020-e*0.020);
+        nextEl.style.transform=r<0.0004?"none":"scale("+nSc.toFixed(4)+")";
+        nextEl.style.opacity=opInC.toFixed(3);
       }
-      sEl.style.setProperty("--pan-cue-op",clamp((e-0.56)/0.44,0,1).toFixed(3));
+      if(bgNave){
+        var nx=pStart.x+(pEnd.x-pStart.x)*e;
+        var ny=pStart.y+(pEnd.y-pStart.y)*e;
+        var sc=pStart.scale+(pEnd.scale-pStart.scale)*e;
+        bgNave.style.transform="translate3d("+nx.toFixed(1)+"px,"+ny.toFixed(1)+"px,0) scale("+sc.toFixed(4)+")";
+      }
+      var chromeOp=smoothBand(0.32,0.95,e).toFixed(3);
+      if(inCue)inCue.style.setProperty("opacity",chromeOp,"important");
+      if(inRail)inRail.style.setProperty("opacity",chromeOp,"important");
     }
 
     divPan.cleanup=function(){
@@ -8116,15 +8145,11 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       if(inEnsImg){inEnsImg.style.transform="";inEnsImg.style.willChange=""}
       if(inTopBand){inTopBand.style.transform="";inTopBand.style.opacity="";inTopBand.style.willChange=""}
       if(inFootCue)inFootCue.style.opacity="";
-      if(inCols){for(var ci2=0;ci2<inCols.length;ci2++)inCols[ci2].style.transform=""}
-      if(targetSceneEl){
-        targetSceneEl.style.backgroundImage=prevSceneBg;
-        targetSceneEl.style.backgroundPosition=prevScenePos;
-        targetSceneEl.style.backgroundSize=prevSceneSz;
-      }
+      if(inCue){inCue.style.removeProperty("opacity");inCue.style.transition=""}
+      if(inRail){inRail.style.removeProperty("opacity");inRail.style.visibility="";inRail.style.transition=""}
+      if(inBgTmp&&inBgTmp.parentNode)inBgTmp.remove();
       if(agsbEl)agsbEl.style.visibility="";
       if(ghost&&ghost.parentNode)ghost.remove();
-      if(seamEl&&seamEl.parentNode)seamEl.remove();
     };
 
     applyFrame(0);
@@ -8133,30 +8158,35 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       if(started||!divPan.on)return;
       started=true;
       if(divPan.timer){clearTimeout(divPan.timer);divPan.timer=0}
-      var t0=performance.now();
-      function tick(now){
+      /* Wait one clean committed paint after innerHTML/decode so frame 1 absorbs zero upload jump */
+      divPan.raf=requestAnimationFrame(function(){
         if(!divPan.on)return;
-        var f=clamp((now-t0)/dur,0,1);
-        applyFrame(f);
-        if(f<1){divPan.raf=requestAnimationFrame(tick)}
-        else{
-          cancelDivPan();
-          if(nextCls&&targetIdx>=0){
-            sEl.scrollTop=targetTop;
-            scrollToThreadIdx(targetIdx,true);
-          }else if(nextCls){
-            sEl.scrollTop=0;
-            syncThreadScroll();
+        var t0=0;
+        function tick(now){
+          if(!divPan.on)return;
+          if(!t0)t0=now;
+          var f=clamp((now-t0)/dur,0,1);
+          applyFrame(f);
+          if(f<1){divPan.raf=requestAnimationFrame(tick)}
+          else{
+            cancelDivPan();
+            if(nextCls&&targetIdx>=0){
+              sEl.scrollTop=targetTop;
+              scrollToThreadIdx(targetIdx,true);
+            }else if(nextCls){
+              sEl.scrollTop=0;
+              syncThreadScroll();
+            }
+            if(desk()&&Math.abs(A.c.v-10)<1.0)render();
+            if(typeof syncDockLocNodes==="function")syncDockLocNodes();
+            if(typeof window.__syncDockPos==="function")window.__syncDockPos();
           }
-          if(desk()&&Math.abs(A.c.v-10)<1.0)render();
-          if(typeof syncDockLocNodes==="function")syncDockLocNodes();
-          if(typeof window.__syncDockPos==="function")window.__syncDockPos();
         }
-      }
-      divPan.raf=requestAnimationFrame(tick);
+        divPan.raf=requestAnimationFrame(tick);
+      });
     }
     if(inEnsImg&&!inEnsImg.complete&&typeof inEnsImg.decode==="function"){
-      divPan.timer=setTimeout(beginLoop,65);
+      divPan.timer=setTimeout(beginLoop,220);
       inEnsImg.decode().then(beginLoop,beginLoop);
     }else{
       divPan.raf=requestAnimationFrame(beginLoop);
@@ -8285,8 +8315,8 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     if(clsId==="df"){
       /* Matrix / Animus-style vertical memory-corridor hex-byte rain + coordinate lattice sweep (strictly right of live panel) */
       var dfPanel=$("#sServices .ag-thr-scene.is-in-view .ag-sc-panel")||$("#sServices .ag-thr-hero .div-top-band");
-      var dfPr=dfPanel?dfPanel.getBoundingClientRect().right:cw*0.44;
-      var leftX=clamp(Math.max(cw*0.41,dfPr-12),cw*0.36,cw*0.64);
+      var dfPr=dfPanel?dfPanel.getBoundingClientRect().right:cw*0.64;
+      var leftX=clamp(Math.max(cw*0.56,dfPr-6),cw*0.48,cw*0.74);
       var spanW=Math.max(120,cw-leftX);
       var sy=(typeof scanPos==="number"?scanPos:(sgn>0?t:1-t))*ch;
       var bandH=Math.max(140,ch*0.30);
@@ -8384,7 +8414,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       ctx.fillRect(leftX,sy-0.9,spanW,1.8);
     }else if(clsId==="tscm"){
       var tscmPanel=$("#sServices .ag-thr-scene.is-in-view .ag-sc-panel")||$("#sServices .ag-thr-hero .div-top-band");
-      var tscmRightRatio=tscmPanel?clamp((tscmPanel.getBoundingClientRect().left+12)/cw,0.38,0.62):0.57;
+      var tscmRightRatio=tscmPanel?clamp((tscmPanel.getBoundingClientRect().left+6)/cw,0.26,0.52):0.36;
       var pts=HOLO_SEEDS.pts,ox=cw*(tscmRightRatio*0.5),oy=ch*0.49,baseR=Math.min(cw*(tscmRightRatio*0.48),ch*0.48);
       /* Subtle concentric harmonic RF sweep wavefront arcs behind the particles */
       for(var ri=0;ri<4;ri++){
@@ -9261,8 +9291,8 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         ?''
         :'<div class="div-bot-sop"><a class="dmb-sop" href="#partners" data-go="partners">Strategic Partners Map →</a></div>';
       var divEnsembleMap={
-        df:{bg:"assets/df-lab-chamber.webp",pos:"100% 50%"},
-        tscm:{bg:"assets/tscm-landing-generic.webp",pos:"0% 56%"},
+        df:{bg:"assets/df-lab-vertical.webp",pos:"100% 50%"},
+        tscm:{bg:"assets/tscm-landing-vertical.webp",pos:"0% 50%"},
         express:{bg:"assets/sanctuary-nave-real.webp",pos:"64% 44%"}
       };
       var ens=divEnsembleMap[fCol.id]||divEnsembleMap.df;
@@ -9277,7 +9307,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
         ?"Physical and electronic counter-surveillance across five core sectors — Vehicle, Residential, Corporate, Wiretap / Line Inspection, and Cyber &amp; Network — combining broadband RF spectrum baselining, NLJD, thermal, and optical inspection. Led in the field with Phillip Jones (REI counter-surveillance training; exact title and license numbers pending final launch publication)."
         :"Dedicated physical and electronic counter-surveillance across five core sectors — Vehicle, Residential, Corporate, Wiretap / Line Inspection, and Cyber &amp; Network — combining broadband RF spectrum analysis, NLJD, thermal imaging, optical lens checks, line testing, and local network screening. Field leadership includes Phillip Jones (REI training; exact Atlas title, license numbers &amp; entity disclosures pending final launch verification).";
       var divKickMap=curModeKey==="tools"
-        ?{tscm:"Counter-Surveillance · Instrumentation & Methods",df:"Digital Forensics · Hardware & Software",express:"Express Legal · Partner Coordination"}
+        ?{tscm:"Counter-Surveillance · Instrumentation & Methods",df:"Digital Forensics · Equipment & Hardware",express:"Express Legal · Partner Coordination"}
         :(isSopMode
           ?{tscm:DIV_SOP_DATA.tscm.kick,df:DIV_SOP_DATA.df.kick,express:"Express Legal · Partner Coordination"}
           :{tscm:"Counter-Surveillance · Core Division",df:"Digital Forensics · Core Division",express:"Express Legal · Partner Coordination"});
@@ -9463,7 +9493,7 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       activeThreadIdx=-1;
       if(sEl)sEl.scrollTop=0;
       if(!instantJump)requestAnimationFrame(syncThreadScroll);
-      if(!isToolsFocused)requestAnimationFrame(function(){pulseHoloFx(focusedClass,1,820)});
+      if(!isToolsFocused&&!divPan.on&&!pageGlide.on)requestAnimationFrame(function(){pulseHoloFx(focusedClass,1,820)});
     }
     if(desk()&&Math.abs(A.c.v-10)<1.0)render();
     if(typeof syncDockLocNodes==="function")syncDockLocNodes();
@@ -10125,6 +10155,8 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     var ctx=cv.getContext("2d");
     if(!ctx)return;
     var Wc=520,Hc=520,CX=260,CY=260,BASE_R=218;
+    var maskCv=doc.createElement("canvas");maskCv.width=Wc;maskCv.height=Hc;
+    var maskCtx=maskCv.getContext("2d");
     var marbleTex=new Image();
     marbleTex.decoding="async";
     var marblePat=null;
@@ -10132,15 +10164,16 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       try{
         var oc=doc.createElement("canvas");oc.width=256;oc.height=256;
         var octx=oc.getContext("2d");
-        octx.filter="grayscale(1) contrast(1.22) brightness(1.04)";
+        octx.filter="grayscale(1) contrast(1.26) brightness(1.08)";
         octx.drawImage(marbleTex,0,0,256,256);
         marblePat=ctx.createPattern(oc,"repeat");
         drawGyro();
       }catch(e){}
     };
     marbleTex.src="assets/marble-carrara-white.webp";
-    /* Overhead-left museum key light + soft front studio fill matching atlas-body-cut.png */
-    var L1=[-0.42,-0.80,0.43],L2=[0.48,0.22,0.85];
+    /* Overhead-left museum key light tuned directly to original atlas-cut.png monochrome stone curve (rgb 49..223) */
+    var L1=[-0.48,-0.77,0.42],L2=[0.44,0.16,0.88];
+    /* Authentic upper-left -> lower-right celestial polar axis matching original carved Atlas sculpture (~39 deg) */
     function mMul(a,b){
       return [
         a[0]*b[0]+a[1]*b[3]+a[2]*b[6], a[0]*b[1]+a[1]*b[4]+a[2]*b[7], a[0]*b[2]+a[1]*b[5]+a[2]*b[8],
@@ -10151,194 +10184,315 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
     function mRotX(t){var c=Math.cos(t),s=Math.sin(t);return [1,0,0, 0,c,-s, 0,s,c]}
     function mRotY(t){var c=Math.cos(t),s=Math.sin(t);return [c,0,s, 0,1,0, -s,0,c]}
     function mRotZ(t){var c=Math.cos(t),s=Math.sin(t);return [c,-s,0, s,c,0, 0,0,1]}
+    var M_AXIS_BASE=mMul(mRotY(0.14),mMul(mRotX(0.19),mRotZ(-0.68)));
+    /* Outermost internal colure ring stays 100% STATIC and passes mathematically through both polar pivot bosses */
+    var M_STATIC_OUTER=mMul(M_AXIS_BASE,mRotY(0.54));
+    var M_STATIC_CROSS=mMul(M_AXIS_BASE,mRotY(0.54+Math.PI*0.5));
     function tPt(m,p){return [m[0]*p[0]+m[1]*p[1]+m[2]*p[2], m[3]*p[0]+m[4]*p[1]+m[5]*p[2], m[6]*p[0]+m[7]*p[1]+m[8]*p[2]]}
     function proj(p){
-      var f=1360/(1360-p[2]*BASE_R);
+      var f=1380/(1380-p[2]*BASE_R);
       return [CX+p[0]*BASE_R*f, CY+p[1]*BASE_R*f, p[2], f];
     }
-    function shadeMarble(n,pos,vein,isRim){
+    function shadeMarble(n,pos,vein,kind){
       var d1=Math.max(0,n[0]*L1[0]+n[1]*L1[1]+n[2]*L1[2]);
       var d2=Math.max(0,n[0]*L2[0]+n[1]*L2[1]+n[2]*L2[2]);
-      var occ=1-0.36*clamp((pos[1]-0.24)/0.78,0,1)-0.20*clamp(-pos[2],0,1);
-      var spec=Math.pow(Math.max(0,n[0]*(-0.22)+n[1]*(-0.46)+n[2]*0.86),18)*0.18;
-      var v=(0.24+d1*0.64+d2*0.21+spec+(isRim?0.055:0))*occ;
-      v-=vein*(isRim?0.025:0.042);
-      var g=clamp(Math.round(v*244),36,244);
-      var edge=clamp(g+(isRim?20:-24),20,252);
+      /* True depth attenuation (rear hemisphere recesses naturally into shadow) + shadow cast beneath static horizon band */
+      var backOcc=clamp(0.58+0.48*((pos[2]+0.92)/1.84),0.50,1.06);
+      var botOcc=1-0.22*clamp((pos[1]-0.30)/0.70,0,1);
+      var eqBand=Math.exp(-Math.pow((pos[1]-0.08)/0.13,2))*(pos[2]<0.35?0.17:0.06);
+      var topArch=Math.exp(-Math.pow((pos[1]+0.76)/0.14,2))*(pos[2]<0?0.14:0.04);
+      var occ=backOcc*botOcc*(1-eqBand)*(1-topArch);
+      var base=(kind==="inner"?0.28:(kind==="rim"?0.38:0.34));
+      var spec=Math.pow(Math.max(0,n[0]*(-0.24)+n[1]*(-0.48)+n[2]*0.84),12)*0.16;
+      var v=(base+d1*0.64+d2*0.24+spec)*occ-vein*0.062;
+      var g=clamp(Math.round(v*236),40,234);
+      var hi=clamp(g+26,64,244);
+      var lo=clamp(g-36,18,186);
       return {
-        fill:"rgb("+clamp(g-1,34,242)+","+g+","+clamp(g+2,36,246)+")",
-        bevel:"rgba("+edge+","+edge+","+clamp(edge+2,22,254)+",0.46)"
+        fill:"rgb("+g+","+g+","+clamp(g+1,27,223)+")",
+        hi:"rgba("+hi+","+hi+","+clamp(hi+1,45,235)+",0.58)",
+        lo:"rgba("+lo+","+lo+","+clamp(lo+1,15,179)+",0.66)"
       };
     }
-    function pushRing(list,M,rOut,rIn,halfW,segs,engraved){
+    function pushRing(list,M,rOut,rIn,halfW,segs,style,zOff){
+      var zo=zOff||0;
       for(var i=0;i<segs;i++){
         var a0=(i/segs)*Math.PI*2,a1=((i+1)/segs)*Math.PI*2,am=(a0+a1)*0.5;
         var c0=Math.cos(a0),s0=Math.sin(a0),c1=Math.cos(a1),s1=Math.sin(a1),cm=Math.cos(am),sm=Math.sin(am);
-        var vein=0.5+0.5*Math.sin(am*4.5+rOut*11)*Math.cos(am*7.5-rIn*9);
-        var po0f=tPt(M,[c0*rOut,s0*rOut,halfW]),po1f=tPt(M,[c1*rOut,s1*rOut,halfW]);
-        var pi0f=tPt(M,[c0*rIn,s0*rIn,halfW]),pi1f=tPt(M,[c1*rIn,s1*rIn,halfW]);
-        var po0b=tPt(M,[c0*rOut,s0*rOut,-halfW]),po1b=tPt(M,[c1*rOut,s1*rOut,-halfW]);
-        var pi0b=tPt(M,[c0*rIn,s0*rIn,-halfW]),pi1b=tPt(M,[c1*rIn,s1*rIn,-halfW]);
+        var vein=0.5+0.5*Math.sin(am*5.0+rOut*13)*Math.cos(am*9.0-rIn*11);
+        var zf=zo+halfW,zb=zo-halfW;
+        var po0f=tPt(M,[c0*rOut,s0*rOut,zf]),po1f=tPt(M,[c1*rOut,s1*rOut,zf]);
+        var pi0f=tPt(M,[c0*rIn,s0*rIn,zf]),pi1f=tPt(M,[c1*rIn,s1*rIn,zf]);
+        var po0b=tPt(M,[c0*rOut,s0*rOut,zb]),po1b=tPt(M,[c1*rOut,s1*rOut,zb]);
+        var pi0b=tPt(M,[c0*rIn,s0*rIn,zb]),pi1b=tPt(M,[c1*rIn,s1*rIn,zb]);
         var nf=tPt(M,[0,0,1]),nb=tPt(M,[0,0,-1]),no=tPt(M,[cm,sm,0]),ni=tPt(M,[-cm,-sm,0]);
         var faces=[
-          [po0f,po1f,pi1f,pi0f,nf,true,false],
-          [po1b,po0b,pi0b,pi1b,nb,true,false],
-          [po0b,po1b,po1f,po0f,no,false,engraved],
-          [pi0f,pi1f,pi1b,pi0b,ni,false,false]
+          [po0f,po1f,pi1f,pi0f,nf,"rim",false],
+          [po1b,po0b,pi0b,pi1b,nb,"rim",false],
+          [po0b,po1b,po1f,po0f,no,"outer",style==="ecliptic"||style==="ticks"],
+          [pi0f,pi1f,pi1b,pi0b,ni,"inner",false]
         ];
         for(var k=0;k<4;k++){
           var fc=faces[k],n=fc[4];
-          if(n[2]<-0.05)continue;
+          if(n[2]<-0.04)continue;
           var p0=proj(fc[0]),p1=proj(fc[1]),p2=proj(fc[2]),p3=proj(fc[3]);
-          var mz=(fc[0][2]+fc[1][2]+fc[2][2]+fc[3][2])*0.25;
+          var mx=(fc[0][0]+fc[1][0]+fc[2][0]+fc[3][0])*0.25;
           var my=(fc[0][1]+fc[1][1]+fc[2][1]+fc[3][1])*0.25;
-          var sh=shadeMarble(n,[0,my,mz],vein,fc[5]);
-          var hasTick=fc[6]&&(i%4===0);
-          var majTick=fc[6]&&(i%16===0);
-          list.push({k:0,z:mz,pts:[p0,p1,p2,p3],col:sh.fill,bev:sh.bevel,isRim:fc[5],hasTick:hasTick,majTick:majTick});
+          var mz=(fc[0][2]+fc[1][2]+fc[2][2]+fc[3][2])*0.25;
+          var sh=shadeMarble(n,[mx,my,mz],vein,fc[5]);
+          var mark=0;
+          if(fc[6]){
+            if(style==="ecliptic"){
+              if(i%8===4)mark=3;
+              else if(i%8===0)mark=2;
+              else if(i%2===0)mark=1;
+            }else{
+              if(i%12===0)mark=2;
+              else if(i%4===0)mark=1;
+            }
+          }
+          list.push({k:0,z:mz,pts:[p0,p1,p2,p3],col:sh.fill,hi:sh.hi,lo:sh.lo,kind:fc[5],groove:(style==="ecliptic"||style==="ticks")&&fc[5]==="outer",mark:mark,gid:Math.floor(i/8)%12,visSide:n[2]});
         }
       }
     }
-    function pushRod(list,M,len,segs,wPx){
+    /* Solid cylindrical rod transformed directly by its parent ring matrix M so BOTH ends remain mathematically anchored */
+    function pushRodSeg(list,M,yStart,yEnd,segs,wPx){
       for(var i=0;i<segs;i++){
-        var y0=-len+(i/segs)*len*2,y1=-len+((i+1)/segs)*len*2;
-        if(Math.abs((y0+y1)*0.5)<0.185)continue;
+        var y0=yStart+(i/segs)*(yEnd-yStart),y1=yStart+((i+1)/segs)*(yEnd-yStart),ym=(y0+y1)*0.5;
         var a=tPt(M,[0,y0,0]),b=tPt(M,[0,y1,0]);
         var pa=proj(a),pb=proj(b),mz=(a[2]+b[2])*0.5;
-        var lum=clamp(Math.round((0.56+0.24*mz-0.18*clamp((a[1]+b[1])*0.5,0,1))*236),62,232);
-        list.push({k:1,z:mz,ax:pa[0],ay:pa[1],bx:pb[0],by:pb[1],w:wPx||3.4,col:"rgb("+(lum-1)+","+lum+","+(lum+2)+")"});
+        var backOcc=clamp(0.60+0.44*((mz+0.9)/1.8),0.52,1.04);
+        var lum=clamp(Math.round((0.76-0.18*clamp(ym,0,1))*backOcc*236),64,232);
+        var shL=clamp(lum-58,22,172);
+        list.push({k:1,z:mz,ax:pa[0],ay:pa[1],bx:pb[0],by:pb[1],w:wPx*pa[3],col:"rgb("+lum+","+lum+","+(lum+1)+")",shCol:"rgb("+shL+","+shL+","+(shL+1)+")"});
       }
     }
-    function pushPin(list,a3,b3,wPx){
-      var pa=proj(a3),pb=proj(b3),mz=(a3[2]+b3[2])*0.5;
-      var lum=clamp(Math.round((0.52-0.22*clamp((a3[1]+b3[1])*0.5,0,1))*230),64,218);
-      list.push({k:1,z:mz,ax:pa[0],ay:pa[1],bx:pb[0],by:pb[1],w:wPx||5.4,col:"rgb("+lum+","+lum+","+(lum+2)+")"});
+    function pushFerrule(list,M,yPos,rPx,zBias){
+      var c3=tPt(M,[0,yPos,0]),p=proj(c3);
+      var backOcc=clamp(0.60+0.44*((c3[2]+0.9)/1.8),0.52,1.04);
+      var lum=clamp(Math.round(202*backOcc),64,224);
+      list.push({k:3,z:c3[2]+(zBias||0.008),x:p[0],y:p[1],r:rPx*p[3],col:"rgb("+lum+","+lum+","+(lum+1)+")",dk:"rgb("+clamp(lum-64,14,132)+","+clamp(lum-64,14,132)+","+clamp(lum-63,14,133)+")"});
     }
     function drawCenterOrb(M){
-      var rPx=0.205*BASE_R;
+      var rPx=0.198*BASE_R;
       ctx.save();
       ctx.beginPath();ctx.arc(CX,CY,rPx,0,Math.PI*2);ctx.clip();
-      var g=ctx.createRadialGradient(CX-rPx*0.34,CY-rPx*0.40,rPx*0.06,CX+rPx*0.10,CY+rPx*0.14,rPx*1.12);
-      g.addColorStop(0,"#ECEEF1");
-      g.addColorStop(0.36,"#C2C5CA");
-      g.addColorStop(0.72,"#70747B");
-      g.addColorStop(1,"#2E3238");
+      var g=ctx.createRadialGradient(CX-rPx*0.34,CY-rPx*0.38,rPx*0.06,CX+rPx*0.14,CY+rPx*0.18,rPx*1.12);
+      g.addColorStop(0,"#ECEEEF");
+      g.addColorStop(0.34,"#C8CBCE");
+      g.addColorStop(0.68,"#85898E");
+      g.addColorStop(0.90,"#52555A");
+      g.addColorStop(1,"#36383C");
       ctx.fillStyle=g;
       ctx.fillRect(CX-rPx-2,CY-rPx-2,rPx*2+4,rPx*2+4);
-      /* Subtle carved marble celestial coordinates rotating with M */
-      ctx.strokeStyle="rgba(34,38,44,.22)";
-      ctx.lineWidth=1.0;
+      /* Faint weathered carved latitude/longitude lines matching original monochrome marble globe */
+      ctx.strokeStyle="rgba(26,28,31,.20)";
+      ctx.lineWidth=0.95;
       for(var mi=0;mi<6;mi++){
         var phi=(mi/6)*Math.PI;
         ctx.beginPath();var open=false;
-        for(var s=0;s<=36;s++){
-          var th=(s/36)*Math.PI*2;
-          var q=tPt(M,[Math.sin(th)*Math.cos(phi)*0.206,Math.cos(th)*0.206,Math.sin(th)*Math.sin(phi)*0.206]);
+        for(var s=0;s<=32;s++){
+          var th=(s/32)*Math.PI*2;
+          var q=tPt(M,[Math.sin(th)*Math.cos(phi)*0.199,Math.cos(th)*0.199,Math.sin(th)*Math.sin(phi)*0.199]);
           if(q[2]>=0){var pq=proj(q);if(!open){ctx.moveTo(pq[0],pq[1]);open=true}else{ctx.lineTo(pq[0],pq[1])}}
           else{open=false}
         }
         ctx.stroke();
       }
-      var lats=[-0.48,0,0.48];
+      var lats=[-0.44,0,0.44];
       for(var li=0;li<lats.length;li++){
-        var la=lats[li],cyL=Math.sin(la)*0.206,crL=Math.cos(la)*0.206;
+        var la=lats[li],cyL=Math.sin(la)*0.199,crL=Math.cos(la)*0.199;
         ctx.beginPath();var op2=false;
-        for(var s2=0;s2<=40;s2++){
-          var ph2=(s2/40)*Math.PI*2;
+        for(var s2=0;s2<=36;s2++){
+          var ph2=(s2/36)*Math.PI*2;
           var q2=tPt(M,[Math.cos(ph2)*crL,cyL,Math.sin(ph2)*crL]);
           if(q2[2]>=0){var pq2=proj(q2);if(!op2){ctx.moveTo(pq2[0],pq2[1]);op2=true}else{ctx.lineTo(pq2[0],pq2[1])}}
-          else{open=false;op2=false}
+          else{op2=false}
         }
         ctx.stroke();
       }
+      /* Subtle contact shadow sockets where the polar axis rod enters the globe */
+      var pN=tPt(M,[0,-0.195,0]),pS=tPt(M,[0,0.195,0]);
+      [pN,pS].forEach(function(pp){
+        if(pp[2]>-0.08){
+          var sp=proj(pp);
+          ctx.fillStyle="rgba(18,20,22,.56)";
+          ctx.beginPath();ctx.arc(sp[0],sp[1],3.8,0,Math.PI*2);ctx.fill();
+        }
+      });
       ctx.restore();
-      ctx.strokeStyle="rgba(20,23,28,.44)";
-      ctx.lineWidth=1.0;
+      ctx.strokeStyle="rgba(16,18,20,.56)";
+      ctx.lineWidth=1.1;
       ctx.beginPath();ctx.arc(CX,CY,rPx,0,Math.PI*2);ctx.stroke();
     }
-    var st={yaw:-0.26,pitch:0.15,vy:0,vp:0,ty:-0.26,tp:0.15,r2:0.46,vr2:0,r3:-0.34,vr3:0,mx:0,my:0,lastX:null,lastY:null,manual:false};
+    /* Heavy carved-marble initial rest pose echoing atlas-cut.png: wide ecliptic diagonal lower-left -> upper-right */
+    var BASE_ANGLE=0.22;
+    var st={angle:BASE_ANGLE,va:0,globe:0,vg:0,mx:0,my:0,phase:0,manual:false};
     var gRaf=0,lastNow=0;
     function drawGyro(){
       ctx.clearRect(0,0,Wc,Hc);
-      /* Nest 3 rotational gimbal frames -> genuine cascading gyroscope precession mounted on top/bottom trunnion pins */
-      var M1=mMul(mRotY(st.yaw),mRotX(st.pitch));
-      var M2=mMul(M1,mMul(mRotZ(-0.46),mMul(mRotX(1.14),mRotZ(st.r2))));
-      var M3=mMul(M2,mMul(mRotY(1.22+st.r3),mRotX(0.32)));
       var drawList=[];
-      var R1M=mMul(M1,mRotY(0.68));
-      /* Top & bottom sculpted stone trunnion pivot pins anchoring Ring 1 into Atlas's static outer meridian rim */
-      pushPin(drawList,tPt(M1,[0,-0.88,0]),[0,-0.985,0],5.8);
-      pushPin(drawList,tPt(M1,[0,0.88,0]),[0,0.985,0],5.8);
-      /* Ring 1: sculpted outer gimbal marble band (92 smooth segments) */
-      pushRing(drawList,R1M,0.915,0.825,0.038,92,true);
-      /* Ring 2: wider tilted ecliptic zodiac marble band with subtle hairline engraved divisions */
-      pushRing(drawList,M2,0.790,0.695,0.064,92,true);
-      /* Ring 3: slender inner polar meridian ring */
-      pushRing(drawList,M3,0.640,0.570,0.028,72,false);
-      /* Tapered polar axis rod threading cleanly through the central marble globe */
-      pushRod(drawList,M3,0.815,24,3.4);
-      /* Central sculpted Carrara marble celestial globe */
-      drawList.push({k:2,z:0,M:M3});
+      /* 1 · STATIC outer colure meridians seated solidly into Atlas's fixed cradle (ZERO movement whatsoever) */
+      pushRing(drawList,M_STATIC_OUTER,0.936,0.856,0.036,92,"ticks",0);
+      pushRing(drawList,M_STATIC_CROSS,0.916,0.844,0.026,84,"plain",0);
+      /* Fixed cylindrical axle trunnions & collar bosses anchoring the inner cage strictly into the static outer ring's inner rim (0.844..0.936) */
+      pushRodSeg(drawList,M_AXIS_BASE,-0.892,-0.778,3,5.0);
+      pushRodSeg(drawList,M_AXIS_BASE,0.778,0.892,3,5.0);
+      pushFerrule(drawList,M_AXIS_BASE,-0.842,5.6,0.014);
+      pushFerrule(drawList,M_AXIS_BASE,0.842,5.6,0.014);
+
+      /* 2 · SUBTLY PIVOTING inner celestial armillary cage (rotates strictly around M_AXIS_BASE's pinned polar axle -> zero disconnection ever!) */
+      var M_CAGE=mMul(M_AXIS_BASE,mRotY(st.angle));
+      var M_MERID_A=mMul(M_CAGE,mRotY(0.10));
+      var M_MERID_B=mMul(M_CAGE,mRotY(0.10+Math.PI*0.5));
+      var M_EQUAT=mMul(M_CAGE,mRotX(Math.PI*0.5));
+      var M_ECLIP=mMul(M_EQUAT,mRotY(0.42));
+      var M_GLOBE=mMul(M_CAGE,mRotY(st.globe));
+
+      /* Dual orthogonal inner meridian rings fused onto both pinned diagonal poles */
+      pushRing(drawList,M_MERID_A,0.808,0.730,0.031,92,"ticks",0);
+      pushRing(drawList,M_MERID_B,0.790,0.720,0.024,80,"plain",0);
+      /* Wide signature diagonal carved ecliptic / zodiac band with double rim grooves & classical engraved glyphs */
+      pushRing(drawList,M_ECLIP,0.806,0.726,0.074,96,"ecliptic",0);
+      /* Celestial equator band perpendicular to the polar axis rod */
+      pushRing(drawList,M_EQUAT,0.752,0.692,0.028,84,"ticks",0);
+      /* Parallel northern & southern tropic bands seated mathematically flush onto the meridian sphere (r = sqrt(0.754^2 - 0.31^2)) */
+      pushRing(drawList,M_EQUAT,0.710,0.658,0.019,72,"plain",0.310);
+      pushRing(drawList,M_EQUAT,0.710,0.658,0.019,72,"plain",-0.310);
+      /* Subtle upper & lower polar circles bracing the upper/lower dome like the original sculpture */
+      pushRing(drawList,M_EQUAT,0.520,0.474,0.016,56,"plain",0.562);
+      pushRing(drawList,M_EQUAT,0.520,0.474,0.016,56,"plain",-0.562);
+
+      /* Polar axis rod ("the stick") rooted solidly INSIDE Ring B/B2's inner walls (y = +/-0.766 > rIn 0.720) with flush socket ferrules at rings & globe */
+      pushRodSeg(drawList,M_CAGE,-0.766,-0.194,10,3.2);
+      pushRodSeg(drawList,M_CAGE,0.194,0.766,10,3.2);
+      pushFerrule(drawList,M_CAGE,-0.722,4.4,0.012);
+      pushFerrule(drawList,M_CAGE,0.722,4.4,0.012);
+      pushFerrule(drawList,M_CAGE,-0.198,3.9,0.010);
+      pushFerrule(drawList,M_CAGE,0.198,3.9,0.010);
+
+      /* Central sculpted Carrara marble sphere rotating quietly on its rooted polar axis rod */
+      drawList.push({k:2,z:0,M:M_GLOBE});
       drawList.sort(function(a,b){return a.z-b.z});
+
       for(var i=0;i<drawList.length;i++){
         var d=drawList[i];
         if(d.k===0){
           var p=d.pts;
           ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);ctx.lineTo(p[1][0],p[1][1]);ctx.lineTo(p[2][0],p[2][1]);ctx.lineTo(p[3][0],p[3][1]);ctx.closePath();
           ctx.fillStyle=d.col;ctx.fill();
-          ctx.strokeStyle=d.col;ctx.lineWidth=0.6;ctx.stroke();
-          /* Fine carved bevel ridge catching overhead light along outer & inner edges of ring face */
-          if(d.isRim){
-            ctx.strokeStyle=d.bev;ctx.lineWidth=0.95;
+          ctx.strokeStyle=d.col;ctx.lineWidth=0.55;ctx.stroke();
+          /* Chiseled outer highlight & inner shadow border edges for genuine dimensional relief */
+          if(d.kind==="rim"){
+            ctx.strokeStyle=d.hi;ctx.lineWidth=0.95;
             ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);ctx.lineTo(p[1][0],p[1][1]);ctx.stroke();
+            ctx.strokeStyle=d.lo;ctx.lineWidth=0.8;
+            ctx.beginPath();ctx.moveTo(p[2][0],p[2][1]);ctx.lineTo(p[3][0],p[3][1]);ctx.stroke();
+          }else if(d.groove){
+            /* Carved double recessed longitudinal channel lines framing engraved ecliptic & meridian bands */
+            var gIn=0.14,gOut=0.86;
+            ctx.strokeStyle=d.lo;ctx.lineWidth=0.8;
+            ctx.beginPath();
+            ctx.moveTo(p[0][0]+(p[3][0]-p[0][0])*gIn,p[0][1]+(p[3][1]-p[0][1])*gIn);
+            ctx.lineTo(p[1][0]+(p[2][0]-p[1][0])*gIn,p[1][1]+(p[2][1]-p[1][1])*gIn);
+            ctx.moveTo(p[0][0]+(p[3][0]-p[0][0])*gOut,p[0][1]+(p[3][1]-p[0][1])*gOut);
+            ctx.lineTo(p[1][0]+(p[2][0]-p[1][0])*gOut,p[1][1]+(p[2][1]-p[1][1])*gOut);
+            ctx.stroke();
+            ctx.strokeStyle=d.hi;ctx.lineWidth=0.55;
+            ctx.beginPath();
+            ctx.moveTo(p[0][0]+(p[3][0]-p[0][0])*0.03,p[0][1]+(p[3][1]-p[0][1])*0.03);
+            ctx.lineTo(p[1][0]+(p[2][0]-p[1][0])*0.03,p[1][1]+(p[2][1]-p[1][1])*0.03);
+            ctx.stroke();
           }
-          /* Crisp hairline engraved degree graduation ticks across outer cylindrical band (zero chunky stripes) */
-          if(d.hasTick){
-            var kInset=d.majTick?0.10:0.28;
-            var tx0=p[0][0]+(p[3][0]-p[0][0])*kInset,ty0=p[0][1]+(p[3][1]-p[0][1])*kInset;
-            var tx1=p[3][0]-(p[3][0]-p[0][0])*kInset,ty1=p[3][1]-(p[3][1]-p[0][1])*kInset;
-            ctx.strokeStyle=d.majTick?"rgba(24,28,34,.52)":"rgba(28,32,38,.28)";
-            ctx.lineWidth=d.majTick?1.15:0.7;
-            ctx.beginPath();ctx.moveTo(tx0,ty0);ctx.lineTo(tx1,ty1);ctx.stroke();
+          if(d.mark===1||d.mark===2){
+            var ki=d.mark===2?0.15:0.26;
+            ctx.strokeStyle=d.mark===2?"rgba(22,23,26,.54)":"rgba(24,26,29,.28)";
+            ctx.lineWidth=d.mark===2?1.05:0.65;
+            ctx.beginPath();
+            ctx.moveTo(p[0][0]+(p[3][0]-p[0][0])*ki,p[0][1]+(p[3][1]-p[0][1])*ki);
+            ctx.lineTo(p[3][0]-(p[3][0]-p[0][0])*ki,p[3][1]-(p[3][1]-p[0][1])*ki);
+            ctx.stroke();
+          }else if(d.mark===3&&d.visSide>0.28){
+            /* Restrained carved classical celestial glyph mark centered inside wide ecliptic belt segment */
+            var gx=(p[0][0]+p[1][0]+p[2][0]+p[3][0])*0.25;
+            var gy=(p[0][1]+p[1][1]+p[2][1]+p[3][1])*0.25;
+            var ux=(p[1][0]-p[0][0])*0.46,uy=(p[1][1]-p[0][1])*0.46;
+            var vx=(p[3][0]-p[0][0])*0.18,vy=(p[3][1]-p[0][1])*0.18;
+            ctx.strokeStyle="rgba(26,28,32,.46)";
+            ctx.lineWidth=0.95;
+            ctx.beginPath();
+            if(d.gid%3===0){
+              ctx.moveTo(gx-ux,gy-uy);ctx.lineTo(gx+vx,gy+vy);ctx.lineTo(gx+ux,gy+uy);ctx.lineTo(gx-vx,gy-vy);ctx.closePath();
+            }else if(d.gid%3===1){
+              ctx.moveTo(gx-vx*1.15,gy-vy*1.15);ctx.lineTo(gx+vx*1.15,gy+vy*1.15);
+              ctx.moveTo(gx-ux,gy-uy-vy*0.4);ctx.lineTo(gx+ux,gy+uy+vy*0.4);
+            }else{
+              ctx.moveTo(gx-ux*0.9,gy-uy*0.9);ctx.lineTo(gx+ux*0.9,gy+uy*0.9);
+              ctx.moveTo(gx,gy);ctx.arc(gx,gy,Math.max(2.0,Math.hypot(vx,vy)*0.85),0,Math.PI*2);
+            }
+            ctx.stroke();
           }
         }else if(d.k===1){
-          ctx.strokeStyle=d.col;ctx.lineWidth=d.w;ctx.lineCap="round";
+          ctx.lineCap="butt";
+          ctx.strokeStyle=d.shCol;ctx.lineWidth=d.w+1.4;
+          ctx.beginPath();ctx.moveTo(d.ax+0.7,d.ay+0.9);ctx.lineTo(d.bx+0.7,d.by+0.9);ctx.stroke();
+          ctx.strokeStyle=d.col;ctx.lineWidth=d.w;
           ctx.beginPath();ctx.moveTo(d.ax,d.ay);ctx.lineTo(d.bx,d.by);ctx.stroke();
+        }else if(d.k===3){
+          ctx.fillStyle=d.dk;
+          ctx.beginPath();ctx.arc(d.x+0.7,d.y+0.9,d.r,0,Math.PI*2);ctx.fill();
+          ctx.fillStyle=d.col;
+          ctx.beginPath();ctx.arc(d.x-0.3,d.y-0.3,d.r*0.86,0,Math.PI*2);ctx.fill();
         }else{
           drawCenterOrb(d.M);
         }
       }
-      /* Overlay genuine photographed Carrara marble veining strictly onto drawn 3D stone pixels */
-      if(marblePat){
+      /* Multiply genuine monochrome Carrara veining strictly inside rendered marble alpha using reusable offscreen mask (zero transparent-box tint, zero GC) */
+      if(marblePat&&maskCtx){
+        maskCtx.clearRect(0,0,Wc,Hc);
+        maskCtx.drawImage(cv,0,0);
         ctx.save();
-        ctx.globalCompositeOperation="source-atop";
-        ctx.globalAlpha=0.34;
+        ctx.globalCompositeOperation="multiply";
+        ctx.globalAlpha=0.24;
         ctx.fillStyle=marblePat;
         ctx.fillRect(0,0,Wc,Hc);
+        ctx.globalCompositeOperation="destination-in";
+        ctx.globalAlpha=1;
+        ctx.drawImage(maskCv,0,0);
         ctx.restore();
       }
+      /* Soft top-to-bottom interior vignette darkening crevices behind Atlas's static horizontal horizon bar */
+      ctx.save();
+      ctx.globalCompositeOperation="source-atop";
+      var ao=ctx.createLinearGradient(0,CY-BASE_R,0,CY+BASE_R);
+      ao.addColorStop(0,"rgba(8,10,12,.14)");
+      ao.addColorStop(0.28,"rgba(8,10,12,0)");
+      ao.addColorStop(0.51,"rgba(6,8,10,.18)");
+      ao.addColorStop(0.62,"rgba(6,8,10,.02)");
+      ao.addColorStop(1,"rgba(6,8,10,.22)");
+      ctx.fillStyle=ao;
+      ctx.fillRect(0,0,Wc,Hc);
+      ctx.restore();
     }
     function isGyroVisible(){
       if(!desk())return false;
-      return A.c.v<0.55&&A.asc.v<0.85&&!doc.hidden;
+      /* Strictly active on the calm Home screen — paused at 0% CPU on What We Stand For, Frieze, and during page transitions */
+      return A.c.v<0.45&&A.asc.v<0.05&&!aboutTenets&&aboutAnim.v<0.02&&!agoraWalk.on&&!pageGlide.on&&!divPan.on&&!doc.hidden;
     }
     function stepGyro(now){
       gRaf=0;
       var dt=lastNow?clamp((now-lastNow)/1000,0.004,0.04):0.016;
       lastNow=now;
       if(!st.manual&&!reduced()){
-        var stiff=14.5,damp=6.6;
-        var tgtY=-0.24+st.mx*0.44;
-        var tgtP=0.14-st.my*0.30;
-        st.vy+=((tgtY-st.yaw)*stiff-st.vy*damp)*dt;
-        st.vp+=((tgtP-st.pitch)*stiff-st.vp*damp)*dt;
-        st.yaw+=st.vy*dt;
-        st.pitch+=st.vp*dt;
-        /* Gentle gyroscopic counter-spin damping + quiet continuous celestial precession */
-        st.vr2+=(-st.vr2*2.9)*dt;
-        st.vr3+=(-st.vr3*2.4)*dt;
-        st.r2+=(0.15+st.vr2)*dt;
-        st.r3+=(-0.10+st.vr3)*dt;
+        st.phase+=dt;
+        /* Heavy overdamped carved-marble movement: ultra-subtle +/-6.8 deg tilt + whisper-slow +/-1.3 deg drift */
+        var tgtA=BASE_ANGLE+st.mx*0.118-st.my*0.036+Math.sin(st.phase*0.24)*0.022;
+        st.va+=((tgtA-st.angle)*2.8-st.va*3.9)*dt;
+        st.angle+=st.va*dt;
+        /* Quiet secondary turn of the central marble sphere strictly around the rooted polar rod */
+        var tgtG=st.phase*0.032+st.mx*0.14;
+        st.vg+=((tgtG-st.globe)*2.0-st.vg*3.2)*dt;
+        st.globe+=st.vg*dt;
       }
       drawGyro();
       if(!st.manual&&!reduced()&&isGyroVisible()){
@@ -10350,38 +10504,33 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       lastNow=performance.now();
       gRaf=requestAnimationFrame(stepGyro);
     }
+    window.__wakeAtlasGyro=wakeGyro;
     doc.addEventListener("pointermove",function(e){
       if(reduced()||!isGyroVisible())return;
       st.manual=false;
       var r=cv.getBoundingClientRect();
       var ox=r.width>0?(r.left+r.width*0.5):W*0.15;
       var oy=r.height>0?(r.top+r.height*0.5):H*0.42;
-      st.mx=clamp((e.clientX-ox)/Math.max(W*0.58,420),-1,1);
-      st.my=clamp((e.clientY-oy)/Math.max(H*0.55,340),-1,1);
-      if(st.lastX!==null){
-        var dx=clamp((e.clientX-st.lastX)/Math.max(W,900),-0.10,0.10);
-        var dy=clamp((e.clientY-st.lastY)/Math.max(H,600),-0.10,0.10);
-        st.vr2=clamp(st.vr2-dx*5.2+dy*1.8,-2.2,2.2);
-        st.vr3=clamp(st.vr3+dx*3.8-dy*4.6,-2.4,2.4);
-      }
-      st.lastX=e.clientX;st.lastY=e.clientY;
+      st.mx=clamp((e.clientX-ox)/Math.max(W*0.72,560),-1,1);
+      st.my=clamp((e.clientY-oy)/Math.max(H*0.72,460),-1,1);
       wakeGyro();
     },{passive:true});
-    doc.addEventListener("pointerleave",function(){st.lastX=null;st.lastY=null;st.mx=0;st.my=0});
+    doc.addEventListener("pointerleave",function(){st.mx=0;st.my=0});
     doc.addEventListener("visibilitychange",function(){if(!doc.hidden)wakeGyro()});
-    window.addEventListener("hashchange",function(){setTimeout(wakeGyro,120)});
+    window.addEventListener("hashchange",function(){setTimeout(wakeGyro,160)});
     drawGyro();
     if(!reduced())wakeGyro();
     window.__atlasGyroPhysics={
-      setPose:function(yaw,pitch,r2,r3){
+      setPose:function(a,g){
         st.manual=true;if(gRaf){cancelAnimationFrame(gRaf);gRaf=0}
-        st.yaw=+yaw||0;st.pitch=+pitch||0;st.r2=+r2||0;st.r3=+r3||0;st.vy=0;st.vp=0;st.vr2=0;st.vr3=0;
+        st.angle=(typeof a==="number"&&isFinite(a))?a:BASE_ANGLE;
+        st.globe=(typeof g==="number"&&isFinite(g))?g:0;
+        st.va=0;st.vg=0;
         drawGyro();
         return this.state();
       },
       resume:function(){st.manual=false;wakeGyro();return this.state()},
-      nudge:function(vx,vy){st.manual=false;st.vr2=clamp(st.vr2+(+vx||0),-2.4,2.4);st.vr3=clamp(st.vr3+(+vy||0),-2.4,2.4);wakeGyro()},
-      state:function(){return {yaw:+st.yaw.toFixed(3),pitch:+st.pitch.toFixed(3),r2:+st.r2.toFixed(3),r3:+st.r3.toFixed(3),running:!!gRaf}}
+      state:function(){return {angle:+st.angle.toFixed(4),globe:+st.globe.toFixed(4),running:!!gRaf,visible:isGyroVisible()}}
     };
   })();
   var s6ScrollEl=$("#s6");
@@ -10787,8 +10936,8 @@ requestAnimationFrame(function(){if(!W||!H||(ent.offsetHeight&&ent.offsetHeight!
       }
       if(svcId==="__software"){
         divViewMode[col.id]="tools";
-        divDfToolsSub="software";
-        activeSvc="software";activeThreadIdx=-1;
+        divDfToolsSub="hardware";
+        activeSvc="tools";activeThreadIdx=-1;
         syncSceneBackdrop(null,null,false,-1);
         renderServicesHub(-1,panning||!!instant);
         return;
@@ -11798,17 +11947,12 @@ function setPageLoader(on,msg){
   function mountAtlasArmoryVault(host,mode,subMode,onSubChange){
     if(!host)return;
     var m=(mode==="tscm")?"tscm":"df";
-    var sub=(m==="df"&&subMode==="software")?"software":"hardware";
-    host.setAttribute("data-av-sub",sub);
+    var sub="hardware";
+    host.setAttribute("data-av-sub","hardware");
     var d=VAULT_DATA[m];
     var icFn=window.__shIc||function(){return ""};
     var bgHost=doc.getElementById("divArmoryBgHost");
-    var subBar=(m==="df")
-      ?'<div class="av-subbar" role="tablist" aria-label="Digital Forensics tooling view">'+
-          '<button type="button" role="tab" data-av-sub-btn="hardware" aria-selected="'+(sub==="hardware"?"true":"false")+'">Hardware Vault</button>'+
-          '<button type="button" role="tab" data-av-sub-btn="software" aria-selected="'+(sub==="software"?"true":"false")+'">Software &amp; Custom Tools</button>'+
-        '</div>'
-      :'';
+    var subBar="";
     if(bgHost){
       if(sub==="software"){
         var activeSoft=0;
@@ -11923,8 +12067,20 @@ function setPageLoader(on,msg){
           $$("[data-av-item]",host).forEach(function(r,i){r.classList.toggle("is-selected",i===idx)});
           var bx=it.box[0],by=it.box[1],bw=it.box[2],bh=it.box[3];
           var cxF=(bx+bw*0.5)/100,cyF=(by+bh*0.5)/100;
-          var pan=computeArmoryPan(cxF,cyF);
-          applyArmoryPan(pan.x,pan.y,!!instant);
+          var vwC=vaultA.clientWidth||window.innerWidth||1440;
+          var vhC=vaultA.clientHeight||Math.max(520,(window.innerHeight||900)-ENT);
+          var rwC=ratioA.offsetWidth||Math.round(vhC*1.14*(728/406));
+          var colElC=$("#sServices .div-top-band");
+          var colWC=colElC?Math.round(colElC.getBoundingClientRect().width):Math.round(vwC*0.645);
+          var openL=(m==="tscm")?0:colWC;
+          var openR=(m==="tscm")?Math.max(280,vwC-colWC):vwC;
+          var itemL=curPanX+(bx/100)*rwC,itemR=curPanX+((bx+bw)/100)*rwC;
+          var padVis=26;
+          var pan={x:curPanX,y:curPanY,vw:vwC,vh:vhC,rw:rwC,rh:ratioA.offsetHeight||Math.round(vhC*1.14)};
+          if(instant||itemL<openL+padVis||itemR>openR-padVis){
+            pan=computeArmoryPan(cxF,0.48);
+            applyArmoryPan(pan.x,pan.y,!!instant);
+          }
           var px=bx+bw*it.anchor[0],py=by+bh*it.anchor[1];
           var noAnim=!!instant||reduced();
           brkA.classList.toggle("instant",noAnim);
@@ -11968,8 +12124,12 @@ function setPageLoader(on,msg){
           lMainA.classList.add("on");lJointA.classList.add("on");cardA.classList.add("on");
           if(!noAnim)lFlashA.classList.add("go");
         }
-        /* Frame dramatic zoomed opening 3-bay view filling the viewport full-height */
-        var initPan=computeArmoryPan(m==="tscm"?0.36:0.36,0.48);
+        /* Open Armory already framed cleanly on Bay I so hovering first-bay items keeps the camera completely stationary */
+        var b0=d.items[0],b1=d.items[1];
+        var bay1Cx=(b0&&b1&&b0.bay.split("·")[0]===b1.bay.split("·")[0])
+          ?(((b0.box[0]+b0.box[2]*0.5)+(b1.box[0]+b1.box[2]*0.5))/200)
+          :(b0?(b0.box[0]+b0.box[2]*0.5)/100:0.16);
+        var initPan=computeArmoryPan(bay1Cx,0.48);
         applyArmoryPan(initPan.x,initPan.y,true);
         $$("[data-av-item]",host).forEach(function(r){
           r.addEventListener("pointerenter",function(){pickVA(+r.getAttribute("data-av-item"),false)});
@@ -12343,7 +12503,7 @@ function setPageLoader(on,msg){
   peekEl.hidden=true;
   doc.body.appendChild(peekEl);
   var PEEK_MAP={
-    "tools:df":{k:"Window · Digital Forensics Vault",t:"Hardware Vault & Software Lab",thumb:"assets/df-armory-vault.webp",tone:"df",
+    "tools:df":{k:"Window · Digital Forensics Vault",t:"Hardware Vault & Equipment",thumb:"assets/df-armory-vault.webp",tone:"df",
       d:"Inspect all 6 write-protection, imaging, mobile dock, and Faraday bays — plus our Daubert / Rule 702 split of validated commercial suites vs. Atlas custom internal utilities.",
       foot:"Click to open in-place · ← Digital Forensics returns"},
     "tools:tscm":{k:"Window · TSCM Vault",t:"TSCM Instrumentation Categories",thumb:"assets/tscm-armory-real.webp",tone:"tscm",
